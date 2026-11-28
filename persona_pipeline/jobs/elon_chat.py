@@ -31,6 +31,9 @@ def build_prompt(question: str, contexts: list[dict]) -> str:
         source = meta.get("source_name", meta.get("source_type", "unknown"))
         excerpts.append(f"[Source {i}: {source}]\n{item['text']}")
         sources.append(f"{i}. {source} — {meta.get('url', '')}")
+    # Joined before the f-string: a backslash inside an f-string expression is a SyntaxError before Python 3.12.
+    excerpts_text = "\n\n".join(excerpts)
+    sources_text = "\n".join(sources)
     return f"""You are a careful conversational assistant answering questions using a retrieval index about Elon Musk.
 
 Answer the user's question naturally and directly. Synthesize the retrieved material; do not pretend Elon Musk said something unless the context supports it. Distinguish reported context from interpretation, mention uncertainty when appropriate, and do not imitate or impersonate Elon Musk. Do not make up facts. If the context is insufficient, say so. Keep the answer concise but useful. Cite evidence inline as [Source 1], [Source 2], etc.
@@ -39,10 +42,10 @@ User question:
 {question}
 
 Retrieved context:
-{'\n\n'.join(excerpts)}
+{excerpts_text}
 
 After the answer, add a short 'Sources' section listing only the source names and URLs below:
-{'\n'.join(sources)}
+{sources_text}
 """
 
 
