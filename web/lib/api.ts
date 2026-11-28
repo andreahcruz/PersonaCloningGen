@@ -329,9 +329,9 @@ export async function checkGrammar(text: string): Promise<GrammarCheckResult> {
   });
 }
 
-// ---- Ask a persona (proposed: POST /ask) ----
-// Source-grounded answers for the Elon Musk persona. The retrieval index exists on Pukhraj's
-// feature/elon-musk-etl branch, but no API route serves it yet, so live mode reports
+// ---- Ask a persona (POST /ask) ----
+// Source-grounded answers for the Elon Musk persona, served by the backend from the retrieval index on
+// Pukhraj's feature/elon-musk-etl branch. If a backend without the route answers 404, live mode reports
 // "not available" instead of showing anything made up.
 export async function askPersona(req: AskRequest): Promise<AskResult> {
   if (IS_MOCK) {

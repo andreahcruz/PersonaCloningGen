@@ -49,7 +49,7 @@ export const PERSONAS: Record<PersonaId, PersonaConfig> = {
       "Search a separate index of Elon Musk's public tweets and interview transcripts. Every answer cites the passages it used, and it never writes as him.",
     cta: "Ask a question",
     liveNote:
-      "The retrieval index is built (feature/elon-musk-etl), but the API route that serves it is not available yet.",
+      "Connected to the answer service (POST /ask), which uses the index from feature/elon-musk-etl.",
   },
 };
 

@@ -22,7 +22,7 @@ the nginx config on `pukhraj/integration-docs`). Local dev without a proxy: `htt
 | `GET /sources` | Proposed | Sources page | "Not available yet" message |
 | `GET /statistics` | Proposed | Dashboard | Dashboard shows a notice |
 | `GET /evaluation` | Proposed | Evaluation page | Shows the reported run bundled with the app |
-| `POST /ask` | Proposed | Elon Musk persona (ask mode) | Shows "not connected yet" in live mode, sample text in demo mode |
+| `POST /ask` | Exists | Elon Musk persona (ask mode) | Live answer with sources; "not connected yet" only if the backend lacks the route |
 
 ## Endpoints
 
@@ -184,11 +184,17 @@ that is committed today: `host_finetune/output/eval/gold_rag_summary_with_gold.j
 The current backend allows all origins, so the browser can call it directly in local dev. Behind
 nginx the `/api` proxy avoids CORS entirely. Restrict `allow_origins` before any cloud deployment.
 
-### `POST /ask` (proposed)
+### `POST /ask` (exists)
 
-Source-grounded answers for the Elon Musk persona. The retrieval index and a question-answering script
-exist on `feature/elon-musk-etl` (`persona_pipeline/jobs/elon_rag.py`, `elon_chat.py`), but no API route
-serves them yet. The answer cites passages as `[Source 1]`, `[Source 2]` and does not write as Elon Musk.
+Source-grounded answers for the Elon Musk persona. The backend imports Pukhraj's unchanged
+`persona_pipeline/jobs/elon_rag.py` (retrieval from the Chroma collection `elon_persona`) and `elon_chat.py`
+(prompt and Ollama call) from `feature/elon-musk-etl`. The answer cites passages as `[Source 1]`, `[Source 2]`
+and does not write as Elon Musk. The web app relays it through `web/app/api/ask/route.ts` (10-minute timeout).
+
+Backend settings: `ELON_JOBS_DIR` (default `persona_pipeline/jobs` in the repo), `ELON_CHROMA_PATH` (default: the
+path in `elon_rag.py`), `ELON_GEN_MODEL` (default `llama3.1`), and the usual `OLLAMA_BASE`. Errors: 503 when the
+pipeline or index is missing, 502 when the answer model fails, 422 for an empty question or another persona.
+`elon_chat.py` needs the Python 3.11 f-string fix (on `vb-elon-fix`), otherwise the route answers 503.
 
 Request: `{ "persona": "elon_musk", "question": "...", "k": 4 }`
 

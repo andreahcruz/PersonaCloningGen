@@ -52,6 +52,11 @@ LANGUAGETOOL_TIMEOUT = float(os.environ.get("LANGUAGETOOL_TIMEOUT", "30"))
 MODEL_F_ENABLED = os.environ.get("MODEL_F_ENABLED", "false").lower() in {"1", "true", "yes"}
 LIGHTRAG_BASE = os.environ.get("LIGHTRAG_BASE", "http://lightrag-retriever:8010")
 LIGHTRAG_TIMEOUT = float(os.environ.get("LIGHTRAG_TIMEOUT", "480"))
+# Elon Musk "ask" mode uses Pukhraj's pipeline from feature/elon-musk-etl (persona_pipeline/jobs/elon_rag.py and
+# elon_chat.py, Chroma collection elon_persona). Both paths can point at a checkout of that branch.
+ELON_JOBS_DIR = Path(os.environ.get("ELON_JOBS_DIR", BASE / "persona_pipeline" / "jobs"))
+ELON_CHROMA_PATH = os.environ.get("ELON_CHROMA_PATH")
+ELON_GEN_MODEL = os.environ.get("ELON_GEN_MODEL", "llama3.1")
 
 app = FastAPI(title="Lemkin Content Generator API")
 
@@ -739,4 +744,89 @@ def generate(req: GenerateRequest) -> GenerateResponse:
             if req.method in {"qlora", "model_f"}
             else baseline_prompt(req.format, req.topic, req.audience, req.goal, req.cta),
         ),
+    )
+
+
+# ---- Ask a persona: source-grounded answers (Elon Musk) ----
+
+
+class AskRequest(BaseModel):
+    persona: Literal["elon_musk"] = "elon_musk"
+    question: str = Field(min_length=1, max_length=1000)
+    k: int = Field(default=4, ge=1, le=8)
+
+
+class AskSource(BaseModel):
+    id: str
+    text: str
+    score: float | None
+    source_type: str
+    title: str
+    url: str
+
+
+class AskResponse(BaseModel):
+    answer: str
+    sources: list[AskSource]
+    model: str
+    latency_ms: int
+
+
+def _elon_pipeline() -> tuple[Any, Any]:
+    """Import Pukhraj's retrieval and answer modules unchanged. 503 when that branch's files are not present."""
+    import importlib
+    import sys
+
+    if not (ELON_JOBS_DIR / "elon_rag.py").exists() or not (ELON_JOBS_DIR / "elon_chat.py").exists():
+        raise HTTPException(503, f"Elon Musk pipeline not found in {ELON_JOBS_DIR} (feature/elon-musk-etl).")
+    if str(ELON_JOBS_DIR) not in sys.path:
+        sys.path.insert(0, str(ELON_JOBS_DIR))
+    try:
+        elon_rag = importlib.import_module("elon_rag")
+        elon_chat = importlib.import_module("elon_chat")
+    except Exception as error:  # e.g. a SyntaxError on Python 3.11 in an unfixed elon_chat.py
+        raise HTTPException(503, f"Elon Musk pipeline could not be loaded: {error}") from error
+    if ELON_CHROMA_PATH:
+        elon_rag.CHROMA_PATH = Path(ELON_CHROMA_PATH)
+    return elon_rag, elon_chat
+
+
+def _ask_source(item: dict[str, Any], index: int) -> AskSource:
+    meta = item.get("metadata") or {}
+    raw_type = str(meta.get("source_type") or "unknown").lower()
+    distance = item.get("distance")
+    return AskSource(
+        id=str(item.get("id") or f"src-{index}"),
+        text=str(item.get("text") or ""),
+        # The elon_persona collection uses cosine distance, so 1 - distance is the cosine similarity (higher = closer).
+        score=round(1.0 - float(distance), 4) if isinstance(distance, (int, float)) else None,
+        source_type="x" if raw_type == "tweet" else raw_type,
+        title=str(meta.get("source_name") or ""),
+        url=str(meta.get("url") or ""),
+    )
+
+
+@app.post("/ask", response_model=AskResponse)
+def ask(req: AskRequest) -> AskResponse:
+    elon_rag, elon_chat = _elon_pipeline()
+    ollama_base = _settings()[0]
+    started = time.perf_counter()
+    try:
+        contexts = elon_rag.retrieve(req.question, req.k)
+    except Exception as error:
+        raise HTTPException(503, f"Elon Musk index unavailable: {error}") from error
+    if not contexts:
+        raise HTTPException(503, "The Elon Musk index returned no passages. Build it with build_elon_rag.py first.")
+    prompt = elon_chat.build_prompt(req.question, contexts)
+    try:
+        answer = elon_chat.generate(prompt, ollama_base, ELON_GEN_MODEL)
+    except requests.RequestException as error:
+        raise HTTPException(502, f"Answer model unavailable ({ELON_GEN_MODEL} at {ollama_base}): {error}") from error
+    except RuntimeError as error:
+        raise HTTPException(502, str(error)) from error
+    return AskResponse(
+        answer=answer,
+        sources=[_ask_source(item, i) for i, item in enumerate(contexts, start=1)],
+        model=ELON_GEN_MODEL,
+        latency_ms=round((time.perf_counter() - started) * 1000),
     )

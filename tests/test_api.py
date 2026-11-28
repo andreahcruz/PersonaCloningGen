@@ -456,3 +456,70 @@ def test_direct_qlora_prompt_matches_kevin_medium_grid(format_name, sentence, ma
     assert main.DIRECT_QLORA_MAX_TOKENS[format_name] == max_tokens
     assert main.direct_qlora_options(format_name)["repeat_penalty"] == repeat_penalty
     assert main.direct_qlora_options(format_name)["num_predict"] == max_tokens
+
+
+def _fake_elon_pipeline(tmp_path, monkeypatch, generate_body="raise RuntimeError('x')"):
+    import sys
+
+    jobs = tmp_path / "jobs"
+    jobs.mkdir()
+    (jobs / "elon_rag.py").write_text(
+        "CHROMA_PATH = None\n"
+        "def retrieve(query, n_results=5):\n"
+        "    return [{'text': 'We will defeat the spam bots', 'distance': 0.25,\n"
+        "             'metadata': {'source_type': 'tweet', 'source_name': 'Elon Musk tweets', 'url': 'https://t'}},\n"
+        "            {'text': 'A podcast passage', 'distance': 0.5,\n"
+        "             'metadata': {'source_type': 'interview', 'source_name': 'Lex Fridman #400', 'url': 'https://l'}}][:n_results]\n",
+        encoding="utf-8",
+    )
+    (jobs / "elon_chat.py").write_text(
+        "def build_prompt(question, contexts):\n"
+        "    return question + str(len(contexts))\n"
+        f"def generate(prompt, base_url, model):\n    {generate_body}\n",
+        encoding="utf-8",
+    )
+    for name in ("elon_rag", "elon_chat"):
+        monkeypatch.delitem(sys.modules, name, raising=False)
+    monkeypatch.setattr(main, "ELON_JOBS_DIR", jobs)
+    monkeypatch.setattr(main, "ELON_GEN_MODEL", "test-model")
+
+
+def test_ask_returns_answer_and_mapped_sources(monkeypatch, tmp_path):
+    _fake_elon_pipeline(tmp_path, monkeypatch, "return 'Answer [Source 1].'")
+
+    response = TestClient(main.app).post("/ask", json={"persona": "elon_musk", "question": "Spam bots?", "k": 2})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["answer"] == "Answer [Source 1]."
+    assert body["model"] == "test-model"
+    assert [s["source_type"] for s in body["sources"]] == ["x", "interview"]
+    assert body["sources"][0]["score"] == 0.75
+    assert body["sources"][0]["title"] == "Elon Musk tweets" and body["sources"][0]["url"] == "https://t"
+    assert isinstance(body["latency_ms"], int)
+
+
+def test_ask_reports_missing_pipeline(monkeypatch, tmp_path):
+    monkeypatch.setattr(main, "ELON_JOBS_DIR", tmp_path / "missing")
+
+    response = TestClient(main.app).post("/ask", json={"persona": "elon_musk", "question": "Hi", "k": 2})
+
+    assert response.status_code == 503
+    assert "pipeline not found" in response.json()["detail"]
+
+
+def test_ask_reports_model_failure(monkeypatch, tmp_path):
+    _fake_elon_pipeline(tmp_path, monkeypatch, "raise RuntimeError('Ollama returned an empty response.')")
+
+    response = TestClient(main.app).post("/ask", json={"persona": "elon_musk", "question": "Hi", "k": 2})
+
+    assert response.status_code == 502
+    assert "empty response" in response.json()["detail"]
+
+
+def test_ask_rejects_unknown_persona_and_empty_question(monkeypatch, tmp_path):
+    _fake_elon_pipeline(tmp_path, monkeypatch, "return 'ok'")
+    client = TestClient(main.app)
+
+    assert client.post("/ask", json={"persona": "lemkin", "question": "Hi"}).status_code == 422
+    assert client.post("/ask", json={"persona": "elon_musk", "question": ""}).status_code == 422
