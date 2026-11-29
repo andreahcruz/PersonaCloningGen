@@ -1,0 +1,54 @@
+{
+  "n_articles": 30,
+  "n_quote_heavy": 10,
+  "means": {
+    "style_orig": 0.741,
+    "style_para": 1.331,
+    "perspective_orig": 0.694,
+    "perspective_para": 0.949,
+    "first_person_per100_orig": 1.15,
+    "first_person_per100_para": 0.007,
+    "third_person_per100_orig": 0.284,
+    "third_person_per100_para": 2.934,
+    "words_orig": 543.367,
+    "words_para": 418.0,
+    "longest_run_copied_from_source": 10.833
+  },
+  "paragraph_complete": 30,
+  "stopped_at_cap": 0,
+  "median_lemkin_mentions": 4.5,
+  "paired": {
+    "style": {
+      "n": 30,
+      "n_clusters": 30,
+      "mean_diff": 0.589917,
+      "median_diff": 0.5415,
+      "ci_low": 0.483442,
+      "ci_high": 0.706953,
+      "ci_level": 0.95,
+      "p_value": 0.0001,
+      "effect_size_dz": 1.8657,
+      "share_zero_diff": 0.0,
+      "note": null
+    },
+    "perspective": {
+      "n": 30,
+      "n_clusters": 30,
+      "mean_diff": 0.25529,
+      "median_diff": 0.1967,
+      "ci_low": 0.08134,
+      "ci_high": 0.465901,
+      "ci_level": 0.95,
+      "p_value": 0.006799,
+      "effect_size_dz": 0.4671,
+      "share_zero_diff": 0.0,
+      "note": null
+    }
+  },
+  "limits": [
+    "Train articles, not validation drafts: this checks the transform, it is not a model result.",
+    "Paraphrase-only: no SFT was run.",
+    "Pronoun rates and 'Lemkin' counts are our own checks, not Kevin's metrics.",
+    "Attribution correctness needs a human read; the review sheet lists the lines to check."
+  ]
+}

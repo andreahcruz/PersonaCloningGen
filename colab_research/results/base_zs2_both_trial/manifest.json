@@ -1,0 +1,57 @@
+{
+  "run": "base_zs2_both",
+  "mode": "both",
+  "rewriter": "base",
+  "variant": "zs2_both",
+  "n_drafts": 2,
+  "method": "ZeroStylus (adapted): sentence + paragraph template repositories from train blogs; no fine-tuning",
+  "zerostylus_file": "zerostylus_jobs.json",
+  "zerostylus_sha256": "10e368a04add9caca64702b0e2635f4d9836cf4491d45c7136f16ee13e069cee",
+  "params": {
+    "seed": 0,
+    "dbscan_eps": 0.1618,
+    "dbscan_min_samples": 10,
+    "pca_dims_before_dbscan": 16,
+    "sentence_clusters": 20,
+    "noise_fraction": 0.754,
+    "dbscan_pool": 12252,
+    "paragraph_epsilon": 0.6648,
+    "paragraph_templates": 119,
+    "pass_through_words": 8
+  },
+  "encoder": {
+    "model_id": "AnnaWegmann/Style-Embedding",
+    "revision": "d7d0f5ca829316a8f5695e49dfce80b86db5e76c",
+    "role": "sentence/paragraph embeddings"
+  },
+  "source_drafts": "results\\checkpoint250_trimmed\\drafts.jsonl",
+  "decoding": {
+    "temperature": 0.4,
+    "top_p": 0.9,
+    "repetition_penalty": 1.0
+  },
+  "prompts": {
+    "sentence": "Rewrite the sentence below so that it sounds like Jason Lemkin, the SaaS investor and founder of SaaStr.\nKeep the meaning, names, numbers and claims exactly. Add no new facts, ideas or examples, and keep it about the same length.\nUse the example sentence only as a model for sentence shape and word choice. Do not copy its content.\n\nExample sentence by Jason Lemkin: \"{tau_s}\"\n{para_part}\nSentence to rewrite: \"{sentence}\"\n\nReturn only the rewritten sentence.",
+    "paragraph_part": "\nExample paragraph by Jason Lemkin, for the overall shape and flow of the paragraph this sentence sits in: \"{tau_p}\"\n",
+    "refine": "Below is a paragraph assembled from separately rewritten sentences. Fix the transitions, discourse markers and references so it reads as one natural paragraph.\nKeep every fact, name and number. Add nothing new, do not repeat any idea, and keep it about the same length.\nUse the example paragraph only as a model for structure and flow. Do not copy its content.\n\nExample paragraph by Jason Lemkin: \"{tau_p}\"\n\nParagraph to refine:\n{paragraph}\n\nReturn only the refined paragraph.",
+    "direct": "Rewrite the paragraph below so that it sounds like Jason Lemkin, the SaaS investor and founder of SaaStr.\nKeep every fact, name and number. Add nothing new, do not repeat any idea, and keep it about the same length.\n\nParagraph:\n{paragraph}\n\nReturn only the rewritten paragraph."
+  },
+  "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "base_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "adapter_sha256": null,
+  "split_used": "validation drafts only (panel file); templates come from train blogs; the 32-topic test was never read",
+  "metrics": null,
+  "limitations": [
+    "Adapted: Wegmann style encoder instead of GPT-4o / DeepSeek-R1, our own prompts (the paper publishes none).",
+    "The rewritten text inherits the content of the control draft; this tests style transfer, not generation from a title.",
+    "Repetition penalty 1.0 and temperature 0.4 here (Kevin's panel uses 1.15 and 0.7); version 1 at 0.7 added new claims and grew the drafts by about 45%.",
+    "Rewrites that change a sentence by more than 0.5x-1.6x (or a paragraph by more than 0.6x-1.5x) are replaced by the source text; the count is logged per draft.",
+    "Scores are computed afterwards with host_finetune.persona_evaluator (october-2026.v1); none are recorded here.",
+    "12 titles x 2 seeds is a development panel, not an independent test."
+  ],
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.19.1"
+  }
+}

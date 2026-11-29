@@ -1,0 +1,84 @@
+{
+  "run": "checkpoint250_perfine_crit_q7",
+  "variant": "perfine_crit_q14",
+  "method": "PerFine (Maram et al., AACL 2026), adapted to a single-author blog corpus",
+  "profile_in_generator": false,
+  "T": 1,
+  "snapshots": [
+    1
+  ],
+  "k_profile": 4,
+  "profile_words": 450,
+  "seeds": [
+    260,
+    261
+  ],
+  "n_drafts": 4,
+  "conditions": [
+    "control_T0",
+    "perfine_ko_T1",
+    "perfine_plain_T1"
+  ],
+  "retrieval_sha256": "4385d271e0f941cd1319e925834dc3407a8806990066ee756c83f10f65661f50",
+  "control_sha256": "ef7c1de7db6a52b53e158c74cbe4205abf3990c473bf0807f4b0bd983c9c8d0e",
+  "panel_sha256": "aa7542f30df0132c2250202fac5669b8855df182ec281e81af7613c00ef19344",
+  "retriever": "Contriever (facebook/contriever), top-k over train-owned blogs only (computed on the laptop)",
+  "generator": "checkpoint-250 (adapter on)",
+  "critic_and_knockout_judge": "unsloth/Qwen2.5-7B-Instruct-bnb-4bit @ bdd404162d94997f390efbfa660eb3f21cbbc81d (4-bit)",
+  "decoding": {
+    "gen": {
+      "temp": 0.7,
+      "top_p": 0.9,
+      "rep": 1.15
+    },
+    "refine": {
+      "temp": 0.7,
+      "top_p": 0.9,
+      "rep": 1.1
+    },
+    "critic": {
+      "temp": 0.6,
+      "top_p": 0.9,
+      "rep": 1.0
+    }
+  },
+  "batch_size": 4,
+  "guard_min_ratio": 0.5,
+  "guard_events": 6,
+  "cost": {
+    "critic": {
+      "calls": 4,
+      "prompt_tokens": 14652,
+      "new_tokens": 803,
+      "seconds": 174.9
+    },
+    "refine": {
+      "calls": 7,
+      "prompt_tokens": 10036,
+      "new_tokens": 4032,
+      "seconds": 567.2
+    },
+    "knockout": {
+      "calls": 2,
+      "prompt_tokens": 9045,
+      "new_tokens": 327,
+      "seconds": 94.6
+    }
+  },
+  "knockout_kept_new": "2/4",
+  "critic_json_ok": "8/8",
+  "deviations": [
+    "Critic and knockout judge: Qwen2.5-14B-Instruct as in the paper, but the pre-quantised 4-bit build from unsloth (the paper used full precision with vLLM).",
+    "Blog prompts: 'review' -> 'blog post', rating and neighbour profile removed (the paper's CMCC email experiment also has no neighbours).",
+    "Profile blogs are cut to PROFILE_WORDS words each; the paper's reviews are short.",
+    "Topic Relevance is grounded in the query only (the paper grounds it in neighbour reviews).",
+    "Knockout answer position (A/B) is balanced by a seeded hash; the paper does not say. An unparseable answer keeps the previous draft.",
+    "Repetition penalty REFINE_REP for refinement (1.0 by default) and 1.0 for critic and knockout; the first draft uses Kevin's 1.15.",
+    "Validity guard (not in the paper): a refinement shorter than GUARD_MIN_RATIO x the draft it revises is retried once with a new seed, else the previous draft is kept. It looks only at text length, never at scores.",
+    "Knockout is skipped when the new and previous drafts are identical.",
+    "Batched sampling: one random seed per batch, so drafts are not bit-identical to single-prompt runs.",
+    "max_new_tokens 2008 (blog) instead of the paper's 512 (reviews)."
+  ],
+  "split_used": "validation panel titles only; profile = train-owned blogs; no reference answers or scores reach the critic",
+  "metrics": null
+}

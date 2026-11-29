@@ -1,0 +1,55 @@
+{
+  "run": "checkpoint250_c2",
+  "arm": "checkpoint250",
+  "panel_file": "FROZEN_DIAGNOSTIC_PANEL.jsonl",
+  "panel_sha256": "aa7542f30df0132c2250202fac5669b8855df182ec281e81af7613c00ef19344",
+  "panel_ids": [
+    "blog:1000",
+    "blog:1011",
+    "blog:1030",
+    "blog:1037",
+    "blog:1051",
+    "blog:1062",
+    "blog:1015",
+    "blog:1021",
+    "blog:1039",
+    "blog:1047",
+    "blog:1055",
+    "blog:1098"
+  ],
+  "seeds": [
+    260,
+    261
+  ],
+  "n_drafts": 24,
+  "decoding": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "max_new_tokens": 2008
+  },
+  "variant": "control",
+  "length_words": null,
+  "footer_stop_strings": null,
+  "candidate": 2,
+  "sample_seeds": [
+    2260,
+    2261
+  ],
+  "prompt_source": "panel rows (Kevin's one-line prompt, retrieval off)",
+  "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "base_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "adapter_sha256": "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed",
+  "split_used": "validation only (panel file); the 32-topic test was never read",
+  "metrics": null,
+  "limitations": [
+    "Transformers/PEFT load, not a replay of the Unsloth training kernel (not verified token for token).",
+    "Scores are computed afterwards with host_finetune.persona_evaluator (october-2026.v1); none are recorded here.",
+    "12 titles x 2 seeds is a development panel, not an independent test."
+  ],
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.19.1"
+  }
+}

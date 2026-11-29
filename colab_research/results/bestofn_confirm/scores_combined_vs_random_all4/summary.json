@@ -1,0 +1,100 @@
+{
+  "profile": "october-2026.v1",
+  "arms": {
+    "random_all4": {
+      "n_drafts": 96,
+      "n_gate_passing": 95,
+      "failed": {
+        "completion": 0,
+        "length_band": 1,
+        "copying": 0
+      },
+      "stopped_at_token_cap": 18,
+      "style_mean_all": 0.6692,
+      "style_mean_gate_passing": 0.6278,
+      "perspective_mean_all": 0.5643,
+      "perspective_mean_gate_passing": 0.559,
+      "words_median": 881
+    },
+    "all4_combined": {
+      "n_drafts": 24,
+      "n_gate_passing": 24,
+      "failed": {
+        "completion": 0,
+        "length_band": 0,
+        "copying": 0
+      },
+      "stopped_at_token_cap": 4,
+      "style_mean_all": 0.5739,
+      "style_mean_gate_passing": 0.5739,
+      "perspective_mean_all": 0.5257,
+      "perspective_mean_gate_passing": 0.5257,
+      "words_median": 551
+    }
+  },
+  "limits": [
+    "12 titles x 2 seeds is a development panel, not an independent test.",
+    "Style distance is mean absolute z distance to held-out Lemkin references; it is not an authorship probability.",
+    "Gate-passing means completion, 40-1200 word band and no copied span of 12 or more words.",
+    "The closed 32-topic test was not used."
+  ],
+  "paired": {
+    "direction": "all4_combined minus random_all4 (negative = all4_combined closer to Lemkin)",
+    "style_distance__all": {
+      "n": 12,
+      "n_clusters": 12,
+      "mean_diff": -0.095371,
+      "median_diff": -0.060681,
+      "ci_low": -0.18212,
+      "ci_high": -0.042105,
+      "ci_level": 0.95,
+      "p_value": 0.000488,
+      "effect_size_dz": -0.6606,
+      "share_zero_diff": 0.0,
+      "note": null,
+      "n_titles": 12
+    },
+    "style_distance__gate_passing": {
+      "n": 12,
+      "n_clusters": 12,
+      "mean_diff": -0.054059,
+      "median_diff": -0.055406,
+      "ci_low": -0.070789,
+      "ci_high": -0.038457,
+      "ci_level": 0.95,
+      "p_value": 0.000488,
+      "effect_size_dz": -1.8169,
+      "share_zero_diff": 0.0,
+      "note": null,
+      "n_titles": 12
+    },
+    "perspective_distance__all": {
+      "n": 12,
+      "n_clusters": 12,
+      "mean_diff": -0.038594,
+      "median_diff": -0.081787,
+      "ci_low": -0.099101,
+      "ci_high": 0.028362,
+      "ci_level": 0.95,
+      "p_value": 0.265625,
+      "effect_size_dz": -0.3302,
+      "share_zero_diff": 0.0,
+      "note": null,
+      "n_titles": 12
+    },
+    "perspective_distance__gate_passing": {
+      "n": 12,
+      "n_clusters": 12,
+      "mean_diff": -0.032164,
+      "median_diff": -0.080963,
+      "ci_low": -0.089253,
+      "ci_high": 0.031481,
+      "ci_level": 0.95,
+      "p_value": 0.324219,
+      "effect_size_dz": -0.2898,
+      "share_zero_diff": 0.0,
+      "note": null,
+      "n_titles": 12
+    }
+  }
+}

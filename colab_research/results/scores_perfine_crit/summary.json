@@ -1,0 +1,145 @@
+{
+  "profile": "october-2026.v1",
+  "arms": {
+    "control": {
+      "n_drafts": 4,
+      "n_gate_passing": 3,
+      "failed": {
+        "completion": 1,
+        "length_band": 1,
+        "copying": 0
+      },
+      "stopped_at_token_cap": 1,
+      "style_mean_all": 0.552,
+      "style_mean_gate_passing": 0.5385,
+      "perspective_mean_all": 0.5842,
+      "perspective_mean_gate_passing": 0.6305,
+      "words_median": 727
+    },
+    "rep10_plain": {
+      "n_drafts": 4,
+      "n_gate_passing": 2,
+      "failed": {
+        "completion": 2,
+        "length_band": 1,
+        "copying": 0
+      },
+      "stopped_at_token_cap": 1,
+      "style_mean_all": 0.6532,
+      "style_mean_gate_passing": 0.6368,
+      "perspective_mean_all": 0.6155,
+      "perspective_mean_gate_passing": 0.575,
+      "words_median": 759
+    },
+    "rep10_ko": {
+      "n_drafts": 4,
+      "n_gate_passing": 3,
+      "failed": {
+        "completion": 1,
+        "length_band": 1,
+        "copying": 0
+      },
+      "stopped_at_token_cap": 0,
+      "style_mean_all": 0.5544,
+      "style_mean_gate_passing": 0.5416,
+      "perspective_mean_all": 0.5774,
+      "perspective_mean_gate_passing": 0.6214,
+      "words_median": 733
+    },
+    "rep11_plain": {
+      "n_drafts": 4,
+      "n_gate_passing": 2,
+      "failed": {
+        "completion": 2,
+        "length_band": 1,
+        "copying": 0
+      },
+      "stopped_at_token_cap": 1,
+      "style_mean_all": 0.5877,
+      "style_mean_gate_passing": 0.5572,
+      "perspective_mean_all": 0.487,
+      "perspective_mean_gate_passing": 0.4889,
+      "words_median": 819
+    },
+    "rep11_ko": {
+      "n_drafts": 4,
+      "n_gate_passing": 2,
+      "failed": {
+        "completion": 2,
+        "length_band": 1,
+        "copying": 0
+      },
+      "stopped_at_token_cap": 1,
+      "style_mean_all": 0.5821,
+      "style_mean_gate_passing": 0.5461,
+      "perspective_mean_all": 0.5118,
+      "perspective_mean_gate_passing": 0.5384,
+      "words_median": 819
+    }
+  },
+  "limits": [
+    "12 titles x 2 seeds is a development panel, not an independent test.",
+    "Style distance is mean absolute z distance to held-out Lemkin references; it is not an authorship probability.",
+    "Gate-passing means completion, 40-1200 word band and no copied span of 12 or more words.",
+    "The closed 32-topic test was not used."
+  ],
+  "paired": {
+    "direction": "rep10_plain minus control (negative = rep10_plain closer to Lemkin)",
+    "style_distance__all": {
+      "n": 2,
+      "n_clusters": 2,
+      "mean_diff": 0.10115,
+      "median_diff": 0.10115,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_level": 0.95,
+      "p_value": null,
+      "effect_size_dz": 0.825,
+      "share_zero_diff": 0.0,
+      "note": "too few pairs for an interval (need at least 5)",
+      "n_titles": 2
+    },
+    "style_distance__gate_passing": {
+      "n": 2,
+      "n_clusters": 2,
+      "mean_diff": 0.10085,
+      "median_diff": 0.10085,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_level": 0.95,
+      "p_value": null,
+      "effect_size_dz": 2.246,
+      "share_zero_diff": 0.0,
+      "note": "too few pairs for an interval (need at least 5)",
+      "n_titles": 2
+    },
+    "perspective_distance__all": {
+      "n": 2,
+      "n_clusters": 2,
+      "mean_diff": 0.031275,
+      "median_diff": 0.031275,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_level": 0.95,
+      "p_value": null,
+      "effect_size_dz": 0.1658,
+      "share_zero_diff": 0.0,
+      "note": "too few pairs for an interval (need at least 5)",
+      "n_titles": 2
+    },
+    "perspective_distance__gate_passing": {
+      "n": 2,
+      "n_clusters": 2,
+      "mean_diff": -0.09685,
+      "median_diff": -0.09685,
+      "ci_low": null,
+      "ci_high": null,
+      "ci_level": 0.95,
+      "p_value": null,
+      "effect_size_dz": -0.6379,
+      "share_zero_diff": 0.0,
+      "note": "too few pairs for an interval (need at least 5)",
+      "n_titles": 2
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "run": "checkpoint250_logic",
+  "variant": "logic",
+  "method": "LOGIC (Liu et al., Findings of EMNLP 2025), adapted to Lemkin's blog posts; outline then write",
+  "conditions": [
+    "simple",
+    "draft",
+    "imitate",
+    "logic"
+  ],
+  "k_related": 3,
+  "m_feedback": 3,
+  "max_sections": 7,
+  "seeds": [
+    260,
+    261
+  ],
+  "n_drafts": 4,
+  "retrieval_sha256": "4385d271e0f941cd1319e925834dc3407a8806990066ee756c83f10f65661f50",
+  "control_sha256": "ef7c1de7db6a52b53e158c74cbe4205abf3990c473bf0807f4b0bd983c9c8d0e",
+  "panel_sha256": "aa7542f30df0132c2250202fac5669b8855df182ec281e81af7613c00ef19344",
+  "planner_premise_critic": "base model: checkpoint-250's weights with the adapter off (the paper's zero-shot Llama-3.1-8B-Instruct)",
+  "writer": "checkpoint-250 (adapter on), Kevin's one-line prompt plus the outline",
+  "decoding": {
+    "planner_premise_critic": {
+      "temp": 1.0,
+      "top_p": 0.9,
+      "rep": 1.0
+    },
+    "writer": {
+      "temp": 0.7,
+      "top_p": 0.9,
+      "rep": 1.15
+    }
+  },
+  "batch_size": 4,
+  "cost_by_stage": {
+    "simple_outline": {
+      "calls": 4,
+      "prompt_tokens": 500,
+      "new_tokens": 1784,
+      "seconds": 113.1
+    },
+    "plan": {
+      "calls": 4,
+      "prompt_tokens": 656,
+      "new_tokens": 930,
+      "seconds": 61.9
+    },
+    "draft_outline": {
+      "calls": 24,
+      "prompt_tokens": 14798,
+      "new_tokens": 4093,
+      "seconds": 355.6
+    },
+    "premise": {
+      "calls": 28,
+      "prompt_tokens": 12819,
+      "new_tokens": 4258,
+      "seconds": 339.3
+    },
+    "imitate_nofb": {
+      "calls": 24,
+      "prompt_tokens": 54586,
+      "new_tokens": 5278,
+      "seconds": 749.8
+    },
+    "imitate_logic": {
+      "calls": 24,
+      "prompt_tokens": 56617,
+      "new_tokens": 5280,
+      "seconds": 728.2
+    },
+    "critic": {
+      "calls": 24,
+      "prompt_tokens": 53893,
+      "new_tokens": 3915,
+      "seconds": 643.2
+    },
+    "refine_outline": {
+      "calls": 72,
+      "prompt_tokens": 53084,
+      "new_tokens": 15556,
+      "seconds": 1233.8
+    },
+    "write_simple": {
+      "calls": 4,
+      "prompt_tokens": 1579,
+      "new_tokens": 3997,
+      "seconds": 514.1
+    },
+    "write_draft": {
+      "calls": 4,
+      "prompt_tokens": 1524,
+      "new_tokens": 5573,
+      "seconds": 512.5
+    },
+    "write_imitate": {
+      "calls": 4,
+      "prompt_tokens": 1354,
+      "new_tokens": 5558,
+      "seconds": 514.7
+    },
+    "write_logic": {
+      "calls": 4,
+      "prompt_tokens": 1501,
+      "new_tokens": 4611,
+      "seconds": 516.9
+    }
+  },
+  "cost_by_condition": {
+    "simple": {
+      "calls": 8,
+      "prompt_tokens": 2079,
+      "new_tokens": 5781,
+      "seconds": 627.2
+    },
+    "draft": {
+      "calls": 32,
+      "prompt_tokens": 16978,
+      "new_tokens": 10596,
+      "seconds": 930.0
+    },
+    "imitate": {
+      "calls": 84,
+      "prompt_tokens": 84213,
+      "new_tokens": 20117,
+      "seconds": 2021.3
+    },
+    "logic": {
+      "calls": 180,
+      "prompt_tokens": 193368,
+      "new_tokens": 38643,
+      "seconds": 3878.9
+    }
+  },
+  "outline_and_article_stats": {
+    "simple": {
+      "sections_mean": 6.25,
+      "outline_words_mean": 386.2,
+      "points_per_section_mean": 2.76,
+      "article_words_mean": 765.2,
+      "article_hit_token_cap": 1
+    },
+    "draft": {
+      "sections_mean": 6.0,
+      "outline_words_mean": 654.5,
+      "points_per_section_mean": 3.79,
+      "article_words_mean": 1132.2,
+      "article_hit_token_cap": 1
+    },
+    "imitate": {
+      "sections_mean": 6.0,
+      "outline_words_mean": 733.2,
+      "points_per_section_mean": 4.0,
+      "article_words_mean": 1110.8,
+      "article_hit_token_cap": 2
+    },
+    "logic": {
+      "sections_mean": 6.0,
+      "outline_words_mean": 850.5,
+      "points_per_section_mean": 4.17,
+      "article_words_mean": 910.2,
+      "article_hit_token_cap": 1
+    }
+  },
+  "fallbacks": 0,
+  "deviations": [
+    "Wikipedia outlines -> heading outlines of the K_RELATED most similar train-owned Lemkin blogs (Contriever); the paper's related-entity URL list step is replaced by this retrieval.",
+    "Flat outlines ('## section' and '- points') instead of three or four levels: Lemkin's posts are short and flat; the paper's Wikipedia format would push the writer toward an encyclopedic article.",
+    "Planning prompt has no Taylor Hawkins example (Listing 1) and asks for 4-7 sections; the paper's outlines have 8-15.",
+    "Premise modules are definition -> core claim, background -> situation, events -> examples, significance -> takeaway (opinion blog, not a factual entity).",
+    "Critic feedback follows Listing 7 (three pieces in one call) and is applied one piece at a time as in Algorithm 1; the critic is the base model, as the paper's Llama-3.1-8B setting.",
+    "Article writing is ours: the paper (Sec. 3.6) only sketches section-parallel writing. Here checkpoint-250 writes the whole post from Kevin's one-line prompt plus a compact outline; the outline makes the prompt longer than the one the adapter was trained on.",
+    "Not run: the paper's Prometheus rubric (Interest, Organization, Relevance, Coverage, Logicality, Breadth, Depth) and heading soft recall; outline adherence is computed on the laptop from the saved outlines and drafts.",
+    "Batched sampling: one random seed per batch, so outputs are not bit-identical to single-prompt runs.",
+    "Parse failures fall back to the previous stage's text (see trace.json fallbacks); no fallback looks at scores."
+  ],
+  "split_used": "validation panel titles only; related outlines come from train-owned blogs; no reference answers or scores reach any model",
+  "metrics": null
+}

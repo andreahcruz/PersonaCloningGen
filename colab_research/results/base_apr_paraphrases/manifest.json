@@ -1,0 +1,41 @@
+{
+  "run": "base_apr_paraphrases",
+  "variant": "apr_paraphrases",
+  "n_articles": 30,
+  "method": "APR paraphrase-only pilot (CharacterBot Table 14 prompt, English-adapted by Kevin); no fine-tuning",
+  "apr_file": "apr_articles.json",
+  "apr_sha256": "3a7e7ec99b0d59f5b1c8c81da7e27d64cfa21cfed742a246e78b6ed97871d2cf",
+  "prompt_sha256": "88d3d883c2870b83498899708dfea185f31ca3093a84293cbfb5d0f41c4d20d6",
+  "selection": {
+    "seed": 0,
+    "words": [
+      250,
+      900
+    ],
+    "n": 30,
+    "quote_heavy_quota": 10,
+    "source": "included_train.jsonl (train-owned only; validation and test blogs never read)"
+  },
+  "decoding": {
+    "temperature": 0.3,
+    "top_p": 0.9,
+    "repetition_penalty": 1.0,
+    "seed": 260
+  },
+  "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "base_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "adapter": null,
+  "split_used": "train-owned articles only; validation and test blogs were never read",
+  "metrics": null,
+  "limitations": [
+    "Paraphrase-only: no SFT, so this does not test whether APR training helps the model.",
+    "Prompt is Kevin's English adaptation, not the Chinese Table 14 as printed.",
+    "Decoding (temperature 0.3, no repetition penalty) is our choice; the paper gives none for this model.",
+    "Attribution must be checked by hand; the paraphrases are not perspective labels until reviewed.",
+    "Scores are computed afterwards with host_finetune.persona_evaluator (october-2026.v1); none are recorded here."
+  ],
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6"
+  }
+}
