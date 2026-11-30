@@ -15,12 +15,12 @@ const SCRIPT: Record<PersonaId, { label: string; input: string; chips: string[];
     cite: false,
   },
   musk: {
-    label: "Question",
-    input: "How does the company approach hard engineering problems?",
+    label: "Interviewer",
+    input: "Why do you want to make life multiplanetary?",
     chips: ["Interview", "X"],
     output:
-      "Based on the retrieved passages, the answer is summarised here in plain words and each claim points back to the source it came from [Source 1] [Source 2].",
-    cite: true,
+      "(Illustration) He answers in first person, in his own short and direct style, using only what his retrieved tweets and interviews say.",
+    cite: false,
   },
 };
 

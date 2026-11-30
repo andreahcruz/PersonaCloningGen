@@ -5,6 +5,7 @@ Run: uvicorn main:app --reload --port 8000
 """
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -54,9 +55,20 @@ LIGHTRAG_BASE = os.environ.get("LIGHTRAG_BASE", "http://lightrag-retriever:8010"
 LIGHTRAG_TIMEOUT = float(os.environ.get("LIGHTRAG_TIMEOUT", "480"))
 # Elon Musk "ask" mode uses Pukhraj's pipeline from feature/elon-musk-etl (persona_pipeline/jobs/elon_rag.py and
 # elon_chat.py, Chroma collection elon_persona). Both paths can point at a checkout of that branch.
-ELON_JOBS_DIR = Path(os.environ.get("ELON_JOBS_DIR", BASE / "persona_pipeline" / "jobs"))
+# Defaults work with no settings: the repo layout (backend/main.py -> ../persona_pipeline) and the Docker image
+# (/app/main.py -> /app/persona_pipeline). Override with ELON_JOBS_DIR / ELON_CHROMA_PATH.
+_HERE = Path(__file__).resolve().parent
+ELON_JOBS_DIR = Path(os.environ.get("ELON_JOBS_DIR") or next(
+    (d for d in (BASE / "persona_pipeline" / "jobs", _HERE / "persona_pipeline" / "jobs") if (d / "elon_rag.py").exists()),
+    BASE / "persona_pipeline" / "jobs"))
 ELON_CHROMA_PATH = os.environ.get("ELON_CHROMA_PATH")
+# Chroma writes to its folder when it opens it. Work on a temporary copy so the index in the repo (or a read-only
+# Docker mount) is never changed. Set ELON_CHROMA_COPY=false to use the folder in place.
+ELON_CHROMA_COPY = os.environ.get("ELON_CHROMA_COPY", "true").lower() in {"1", "true", "yes"}
+_ELON_CHROMA_READY: Path | None = None
 ELON_GEN_MODEL = os.environ.get("ELON_GEN_MODEL", "llama3.1")
+# Interview answers: a low temperature and a short length leave less room to invent details.
+ELON_INTERVIEW_OPTIONS = {"temperature": 0.3, "top_p": 0.9, "num_predict": 260}
 
 app = FastAPI(title="Lemkin Content Generator API")
 
@@ -754,6 +766,9 @@ class AskRequest(BaseModel):
     persona: Literal["elon_musk"] = "elon_musk"
     question: str = Field(min_length=1, max_length=1000)
     k: int = Field(default=4, ge=1, le=8)
+    # "interview": he answers in first person, in his voice (an AI simulation, labelled as such in the UI).
+    # "report": Pukhraj's original cited third-person summary (elon_chat.build_prompt).
+    style: Literal["interview", "report"] = "interview"
 
 
 class AskSource(BaseModel):
@@ -770,6 +785,50 @@ class AskResponse(BaseModel):
     sources: list[AskSource]
     model: str
     latency_ms: int
+    style: str
+
+
+def interview_prompt(question: str, contexts: list[dict[str, Any]]) -> str:
+    """First-person interview answer in Elon Musk's voice, limited to what the retrieved passages support."""
+    tweets, talks = [], []
+    for item in contexts:
+        meta = item.get("metadata") or {}
+        text = " ".join(html.unescape(str(item.get("text") or "")).split())     # tweets keep codes like &amp;
+        if not text:
+            continue
+        if str(meta.get("source_type") or "").lower() == "tweet":
+            tweets.append(f"- {text}")
+        else:
+            talks.append(f"- ({meta.get('source_name', 'interview')}) {text}")
+    tweet_block = "\n".join(tweets) or "- (none retrieved)"
+    talk_block = "\n".join(talks) or "- (none retrieved)"
+    return f"""This is a mock interview for a university class demo. You play Elon Musk and answer the interviewer's question in the first person, the way he talks: casual, direct, confident, short sentences, plain words, engineering and first-principles framing, a bit of dry humor. Talk like a person in a conversation, not like an assistant. No headings, no bullet lists, no citations, no "As Elon Musk" or "Great question".
+
+What you say must come only from the material below. His tweets are his own words. The podcast excerpts also contain the host's questions and other guests, so use only what Elon himself said there. Do not invent numbers, dates, events or quotes that are not in the material. If the material does not cover the question, say briefly, in character, that you have not really talked about that, and stop.
+
+Every sentence must be something his tweets or his own words below actually say or directly imply. No personal stories, family memories, places or feelings that the material does not mention. Keep it short: 2 to 5 sentences.
+
+His tweets:
+{tweet_block}
+
+Podcast excerpts:
+{talk_block}
+
+Interviewer: {question}
+Elon:"""
+
+
+def _interview_generate(prompt: str, ollama_base: str) -> str:
+    response = requests.post(
+        f"{ollama_base.rstrip('/')}/api/generate",
+        json={"model": ELON_GEN_MODEL, "prompt": prompt, "stream": False, "options": ELON_INTERVIEW_OPTIONS},
+        timeout=LIGHTRAG_TIMEOUT,
+    )
+    response.raise_for_status()
+    answer = str(response.json().get("response") or "").strip()
+    if not answer:
+        raise RuntimeError("Ollama returned an empty response.")
+    return answer
 
 
 def _elon_pipeline() -> tuple[Any, Any]:
@@ -786,8 +845,19 @@ def _elon_pipeline() -> tuple[Any, Any]:
         elon_chat = importlib.import_module("elon_chat")
     except Exception as error:  # e.g. a SyntaxError on Python 3.11 in an unfixed elon_chat.py
         raise HTTPException(503, f"Elon Musk pipeline could not be loaded: {error}") from error
-    if ELON_CHROMA_PATH:
-        elon_rag.CHROMA_PATH = Path(ELON_CHROMA_PATH)
+    global _ELON_CHROMA_READY
+    if _ELON_CHROMA_READY is None:
+        source = Path(ELON_CHROMA_PATH) if ELON_CHROMA_PATH else Path(elon_rag.CHROMA_PATH)
+        if not (source / "chroma.sqlite3").exists():
+            raise HTTPException(503, f"Elon Musk index not found at {source}. Build it with persona_pipeline/jobs/build_elon_rag.py.")
+        if ELON_CHROMA_COPY:
+            import shutil
+            import tempfile
+            copy = Path(tempfile.mkdtemp(prefix="elon_chroma_")) / "chroma_elon"
+            shutil.copytree(source, copy)
+            source = copy
+        _ELON_CHROMA_READY = source
+    elon_rag.CHROMA_PATH = _ELON_CHROMA_READY
     return elon_rag, elon_chat
 
 
@@ -797,7 +867,7 @@ def _ask_source(item: dict[str, Any], index: int) -> AskSource:
     distance = item.get("distance")
     return AskSource(
         id=str(item.get("id") or f"src-{index}"),
-        text=str(item.get("text") or ""),
+        text=html.unescape(str(item.get("text") or "")),
         # The elon_persona collection uses cosine distance, so 1 - distance is the cosine similarity (higher = closer).
         score=round(1.0 - float(distance), 4) if isinstance(distance, (int, float)) else None,
         source_type="x" if raw_type == "tweet" else raw_type,
@@ -817,9 +887,15 @@ def ask(req: AskRequest) -> AskResponse:
         raise HTTPException(503, f"Elon Musk index unavailable: {error}") from error
     if not contexts:
         raise HTTPException(503, "The Elon Musk index returned no passages. Build it with build_elon_rag.py first.")
-    prompt = elon_chat.build_prompt(req.question, contexts)
+    if req.style == "interview":
+        prompt = interview_prompt(req.question, contexts)
+    else:
+        prompt = elon_chat.build_prompt(req.question, contexts)
     try:
-        answer = elon_chat.generate(prompt, ollama_base, ELON_GEN_MODEL)
+        if req.style == "interview":
+            answer = _interview_generate(prompt, ollama_base)
+        else:
+            answer = elon_chat.generate(prompt, ollama_base, ELON_GEN_MODEL)
     except requests.RequestException as error:
         raise HTTPException(502, f"Answer model unavailable ({ELON_GEN_MODEL} at {ollama_base}): {error}") from error
     except RuntimeError as error:
@@ -829,4 +905,5 @@ def ask(req: AskRequest) -> AskResponse:
         sources=[_ask_source(item, i) for i, item in enumerate(contexts, start=1)],
         model=ELON_GEN_MODEL,
         latency_ms=round((time.perf_counter() - started) * 1000),
+        style=req.style,
     )

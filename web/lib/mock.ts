@@ -176,7 +176,7 @@ export const MOCK_MUSK_PERSONA: PersonaProfile = {
   name: "Elon Musk",
   source: "Sample profile: public tweets and interview transcripts",
   summary:
-    "Source-grounded answers about Elon Musk from public tweets and long-form interview transcripts. It cites what it retrieved and does not write as him.",
+    "Interview simulation: answers in Elon Musk's voice, built only from his public tweets and long-form interview transcripts, and labelled as AI output.",
   mock: true,
 };
 
@@ -220,8 +220,7 @@ export function mockAsk(req: AskRequest): AskResult {
     `Question: ${req.question}
 
 ` +
-    `Once the backend is connected, the answer appears here. It is written from the passages retrieved ` +
-    `below and cites them inline, for example [Source 1] and [Source 2]. If the sources do not cover the ` +
-    `question, it says so instead of guessing.`;
-  return { answer, sources, model: "llama3.1", latencyMs: 1100, mock: true };
+    `Once the backend is connected, he answers here in first person, in his own voice, using only the ` +
+    `passages retrieved on the right. If they do not cover the question, he says he has not really talked about it.`;
+  return { answer, sources, model: "llama3.1", latencyMs: 1100, style: "interview", mock: true };
 }

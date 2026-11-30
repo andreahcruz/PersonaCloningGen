@@ -21,9 +21,9 @@ import {
 } from "@/components/ui";
 
 const EXAMPLES = [
-  "How does he describe the way his companies approach hard engineering problems?",
-  "What does he say about the risks and benefits of artificial intelligence?",
-  "How has the way he writes on X changed over the years?",
+  "Why do you want to make humanity multiplanetary?",
+  "What are you going to do about the spam bots on Twitter?",
+  "What do you think about the risks of AI?",
 ];
 
 /** Turns "[Source 2]" in an answer into a small badge so citations are easy to spot. */
@@ -48,6 +48,7 @@ export default function AskPanel() {
   const [k, setK] = useState(4);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<AskResult | null>(null);
+  const [asked, setAsked] = useState("");
   const [error, setError] = useState<ApiError | null>(null);
   const [copied, setCopied] = useState(false);
   const elapsed = useElapsed(busy);
@@ -57,8 +58,10 @@ export default function AskPanel() {
     setBusy(true);
     setError(null);
     setCopied(false);
+    setResult(null);
+    setAsked(question.trim());
     try {
-      setResult(await askPersona({ persona: "elon_musk", question: question.trim(), k }));
+      setResult(await askPersona({ persona: "elon_musk", question: question.trim(), k, style: "interview" }));
     } catch (e) {
       setResult(null);
       setError(e instanceof ApiError ? e : new ApiError(e instanceof Error ? e.message : "Unknown error"));
@@ -82,14 +85,14 @@ export default function AskPanel() {
     <>
       <PageHeader
         eyebrow={persona.name}
-        title="Ask the sources"
-        subtitle="Ask a question and get an answer written from retrieved tweets and interview transcripts, with citations. This mode reports what the sources say. It does not write as Elon Musk."
+        title="Interview Elon Musk"
+        subtitle="Ask him a question and he answers in his own way of talking. Answers are an AI simulation built only from his real public tweets and interview transcripts, which are shown on the right."
       />
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
           <Card className="space-y-4">
-            <Field label="Your question">
+            <Field label="Your question to Elon">
               <textarea
                 className={`${inputClass} min-h-28 resize-y leading-relaxed`}
                 value={question}
@@ -97,7 +100,7 @@ export default function AskPanel() {
                 onKeyDown={(e) => {
                   if ((e.metaKey || e.ctrlKey) && e.key === "Enter") run();
                 }}
-                placeholder="e.g. What does he say about building reusable rockets?"
+                placeholder="e.g. Why are you building reusable rockets?"
               />
             </Field>
             <div className="flex flex-wrap gap-2" aria-label="Example questions">
@@ -124,7 +127,7 @@ export default function AskPanel() {
             <div className="flex flex-wrap items-center gap-3">
               <Button onClick={run} disabled={busy || !question.trim()}>
                 <Icon name="chat" className="h-4 w-4" />
-                {busy ? "Searching and answering..." : result ? "Ask again" : "Ask"}
+                {busy ? "Elon is answering..." : result ? "Ask another" : "Ask"}
               </Button>
               <span className="text-xs text-mute">Ctrl or Cmd + Enter also sends.</span>
             </div>
@@ -143,7 +146,13 @@ export default function AskPanel() {
 
           <Card>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-semibold">Answer</h2>
+              <h2 className="flex items-center gap-2.5 font-semibold">
+                <span className="bg-accent-gradient grid h-8 w-8 place-items-center rounded-lg text-xs font-bold text-primary-ink">
+                  {persona.initials}
+                </span>
+                {persona.name}
+                <span className="rounded-md border border-line px-2 py-0.5 text-[11px] font-medium text-mute">AI simulation</span>
+              </h2>
               {result ? (
                 <Button variant="ghost" onClick={copy}>
                   <Icon name={copied ? "check" : "copy"} className="h-4 w-4" />
@@ -156,7 +165,7 @@ export default function AskPanel() {
                 <div className="mb-4 flex items-center justify-between">
                   <span className="flex items-center gap-2.5 text-sm font-medium">
                     <span className="dot-pulse h-2.5 w-2.5 rounded-full bg-primary" />
-                    Searching and answering
+                    Elon is answering
                   </span>
                   <span className="rounded-full bg-card-2 px-3 py-1 text-sm font-medium tabular-nums">{elapsed} s</span>
                 </div>
@@ -172,16 +181,23 @@ export default function AskPanel() {
                     </Notice>
                   </div>
                 ) : null}
-                <div className="whitespace-pre-wrap wrap-break-word rounded-xl border border-line bg-card-2/60 p-6 text-[16px] leading-[1.75]">
+                {asked ? (
+                  <p className="mb-3 text-sm text-mute">
+                    <span className="font-semibold text-ink">You:</span> {asked}
+                  </p>
+                ) : null}
+                <div className="whitespace-pre-wrap wrap-break-word rounded-xl border border-line bg-card-2/60 p-6 text-[17px] leading-[1.75]">
+                  {result.style === "interview" ? <span className="font-semibold">Elon: </span> : null}
                   {renderAnswer(result.answer)}
                 </div>
                 <p className="mt-3 text-xs text-mute">
                   {result.model}
-                  {result.latencyMs !== null ? ` · ${(result.latencyMs / 1000).toFixed(1)} s` : ""} · {result.sources.length} sources
+                  {result.latencyMs !== null ? ` · ${(result.latencyMs / 1000).toFixed(1)} s` : ""} · built from{" "}
+                  {result.sources.length} passages · AI simulation, not his actual words
                 </p>
               </div>
             ) : error ? null : (
-              <EmptyState title="Your answer will appear here">Ask a question and press Ask.</EmptyState>
+              <EmptyState title="His answer will appear here">Ask him a question and press Ask.</EmptyState>
             )}
           </Card>
         </div>
@@ -203,7 +219,8 @@ export default function AskPanel() {
           </Card>
 
           <Card className="h-fit">
-            <h2 className="mb-3 font-semibold">Retrieved sources</h2>
+            <h2 className="mb-1 font-semibold">What he actually said</h2>
+            <p className="mb-3 text-xs text-mute">The tweets and interview passages this answer was built from.</p>
             {result && result.sources.length > 0 ? (
               <ul className="space-y-3">
                 {result.sources.map((s, i) => (
@@ -225,7 +242,7 @@ export default function AskPanel() {
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-mute">Sources appear after you ask a question.</p>
+              <p className="text-sm text-mute">His tweets and interview passages appear after you ask.</p>
             )}
           </Card>
         </div>

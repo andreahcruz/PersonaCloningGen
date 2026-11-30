@@ -16,15 +16,51 @@ npm run dev        # http://localhost:3000
 By default the app runs in **demo mode**. It shows clearly labelled sample data, so you can see and
 review the design with no backend. A banner on every page says so.
 
-To use the real backend, copy `.env.example` to `.env.local` and set:
+To use the real backend, copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_API_MODE=live`. Keep
+`NEXT_PUBLIC_API_BASE=/api` and `API_INTERNAL_URL=http://localhost:8000`: the browser talks to this app, and the app
+relays to the backend, so no CORS setup is needed. Restart `npm run dev` after changing env files.
 
-```
-NEXT_PUBLIC_API_MODE=live
-NEXT_PUBLIC_API_BASE=http://localhost:8001
-```
+## Test Elon Musk on the UI (live)
 
-Port 8001 is the backend published by `docker-compose.yml`. Restart `npm run dev` after changing
-env files.
+Everything it needs is on this branch: Pukhraj's retrieval and answer code (`persona_pipeline/jobs/elon_rag.py`,
+`elon_chat.py`, with the Python 3.11 fix) and his Chroma index (`persona_pipeline/data/chroma_elon`).
+
+1. **Ollama** running with a model: `ollama pull llama3.1` (about 5 GB of RAM). On a small laptop use
+   `ollama pull llama3.2:3b` and set `ELON_GEN_MODEL=llama3.2:3b` in step 2.
+2. **Backend** (Python 3.11), from the repo root:
+
+   ```bash
+   python -m venv .venv-backend
+   # Windows: .venv-backend\Scriptsctivate     macOS/Linux: source .venv-backend/bin/activate
+   pip install -r backend/requirements.txt
+   cd backend
+   # macOS/Linux:
+   PYTHONPATH=.. uvicorn main:app --port 8000
+   # Windows PowerShell:
+   $env:PYTHONPATH=".."; uvicorn main:app --port 8000
+   ```
+
+   Check it: open `http://localhost:8000/health`. The first Elon question also downloads Chroma's small embedding
+   model (about 80 MB), once.
+3. **Web**, in a second terminal:
+
+   ```bash
+   cd web
+   npm install
+   cp .env.example .env.local     # Windows: copy .env.example .env.local
+   # in .env.local set NEXT_PUBLIC_API_MODE=live
+   npm run dev                    # http://localhost:3000
+   ```
+
+4. In the top bar pick **Elon Musk**, open **Studio**, ask a question (for example "Why do you want to make
+   humanity multiplanetary?"). The top bar shows **Live API**, the answer is in his voice and labelled as an AI
+   simulation, and the passages it came from are listed on the right.
+
+If the page says "not connected yet", the backend is an older version without `POST /ask`. If it shows an error,
+the message says which part is missing (pipeline, index or model).
+
+With Docker, `docker compose -f docker-compose.aws.yml up` builds the backend image with the Elon code and index
+included, and the web image in live mode.
 
 ## Look and feel
 
@@ -32,9 +68,9 @@ env files.
   bar. Elon Musk mode uses a deep green accent instead.
   The choice is remembered in the browser.
 - A persona switch (Jason Lemkin or Elon Musk) in the top bar changes the colours, the home page and the Studio.
-  Lemkin writes drafts. Elon Musk is a source-grounded "ask" mode that cites tweets and interview transcripts and
-  does not write as him. The Musk screen shows sample data in demo mode and says "not connected yet" in live
-  mode, because the API route (`POST /ask`, see the contract) is not built.
+  Lemkin writes drafts. Elon Musk is an interview mode: he answers in first person, in his voice, built only from
+  his retrieved tweets and interview passages (shown beside the answer) and labelled as an AI simulation. It is
+  served by `POST /ask` (see the contract). Demo mode shows labelled sample text instead.
 - Studio: tap-to-fill idea chips and recent briefs, a brief-readiness meter, a typewriter reveal, a real elapsed
   timer while a draft is written, and tabs for Draft, Preview (post, thread, article or script layout), Checks and
   Sources. Ctrl or Cmd + Enter generates.

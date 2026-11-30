@@ -19,9 +19,9 @@ const FEATURES = {
   ],
   musk: [
     { icon: "search", title: "Separate source index", body: "Public tweets and long-form interview transcripts, kept apart from the Lemkin index." },
-    { icon: "doc", title: "Cited answers", body: "Answers point to the passages they used and say so when the sources are not enough." },
-    { icon: "shield", title: "No impersonation", body: "It reports and interprets what the sources say. It does not write as Elon Musk." },
-    { icon: "pulse", title: "Backend status", body: "The retrieval index is built. The API route that serves it is the next step." },
+    { icon: "doc", title: "Answers in his voice", body: "First person, short and direct, the way he talks in his tweets and interviews." },
+    { icon: "shield", title: "Grounded and labelled", body: "Every answer is built only from retrieved passages, shown next to it, and marked as an AI simulation." },
+    { icon: "pulse", title: "Live backend", body: "Served by POST /ask: retrieval from the Elon index, then a local Llama model writes the answer." },
   ],
 } as const;
 
@@ -32,9 +32,9 @@ const STEPS = {
     { title: "Review the evidence", body: "Draft, format preview, rule-based checks and the sources used." },
   ],
   musk: [
-    { title: "Ask a question", body: "In plain words, or start from an example." },
-    { title: "Passages are retrieved", body: "The closest tweets and transcript chunks are found first." },
-    { title: "Read a cited answer", body: "Each claim points to the source it came from." },
+    { title: "Ask him a question", body: "Like an interviewer would, or start from an example." },
+    { title: "His words are retrieved", body: "The closest tweets and interview passages are found first." },
+    { title: "He answers", body: "In first person, from those passages only. The passages are shown beside the answer." },
   ],
 } as const;
 

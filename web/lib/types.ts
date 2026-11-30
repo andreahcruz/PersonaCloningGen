@@ -189,6 +189,8 @@ export interface AskRequest {
   persona: string;
   question: string;
   k: number;
+  /** "interview": he answers in first person (AI simulation). "report": cited third-person summary. */
+  style?: "interview" | "report";
 }
 
 export interface AskResult {
@@ -196,6 +198,7 @@ export interface AskResult {
   sources: Source[];
   model: string;
   latencyMs: number | null;
+  style: "interview" | "report";
   /** True when the data is sample data, not real model output. */
   mock: boolean;
 }

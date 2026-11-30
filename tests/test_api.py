@@ -466,7 +466,7 @@ def _fake_elon_pipeline(tmp_path, monkeypatch, generate_body="raise RuntimeError
     (jobs / "elon_rag.py").write_text(
         "CHROMA_PATH = None\n"
         "def retrieve(query, n_results=5):\n"
-        "    return [{'text': 'We will defeat the spam bots', 'distance': 0.25,\n"
+        "    return [{'text': 'We will defeat the spam bots &amp; win', 'distance': 0.25,\n"
         "             'metadata': {'source_type': 'tweet', 'source_name': 'Elon Musk tweets', 'url': 'https://t'}},\n"
         "            {'text': 'A podcast passage', 'distance': 0.5,\n"
         "             'metadata': {'source_type': 'interview', 'source_name': 'Lex Fridman #400', 'url': 'https://l'}}][:n_results]\n",
@@ -478,23 +478,32 @@ def _fake_elon_pipeline(tmp_path, monkeypatch, generate_body="raise RuntimeError
         f"def generate(prompt, base_url, model):\n    {generate_body}\n",
         encoding="utf-8",
     )
+    index = tmp_path / "chroma_elon"
+    index.mkdir()
+    (index / "chroma.sqlite3").write_bytes(b"fake index")
     for name in ("elon_rag", "elon_chat"):
         monkeypatch.delitem(sys.modules, name, raising=False)
     monkeypatch.setattr(main, "ELON_JOBS_DIR", jobs)
+    monkeypatch.setattr(main, "ELON_CHROMA_PATH", str(index))
+    monkeypatch.setattr(main, "_ELON_CHROMA_READY", None)
     monkeypatch.setattr(main, "ELON_GEN_MODEL", "test-model")
 
 
 def test_ask_returns_answer_and_mapped_sources(monkeypatch, tmp_path):
     _fake_elon_pipeline(tmp_path, monkeypatch, "return 'Answer [Source 1].'")
 
-    response = TestClient(main.app).post("/ask", json={"persona": "elon_musk", "question": "Spam bots?", "k": 2})
+    response = TestClient(main.app).post(
+        "/ask", json={"persona": "elon_musk", "question": "Spam bots?", "k": 2, "style": "report"}
+    )
 
     assert response.status_code == 200
     body = response.json()
     assert body["answer"] == "Answer [Source 1]."
+    assert body["style"] == "report"
     assert body["model"] == "test-model"
     assert [s["source_type"] for s in body["sources"]] == ["x", "interview"]
     assert body["sources"][0]["score"] == 0.75
+    assert body["sources"][0]["text"] == "We will defeat the spam bots & win"          # HTML codes decoded
     assert body["sources"][0]["title"] == "Elon Musk tweets" and body["sources"][0]["url"] == "https://t"
     assert isinstance(body["latency_ms"], int)
 
@@ -511,7 +520,9 @@ def test_ask_reports_missing_pipeline(monkeypatch, tmp_path):
 def test_ask_reports_model_failure(monkeypatch, tmp_path):
     _fake_elon_pipeline(tmp_path, monkeypatch, "raise RuntimeError('Ollama returned an empty response.')")
 
-    response = TestClient(main.app).post("/ask", json={"persona": "elon_musk", "question": "Hi", "k": 2})
+    response = TestClient(main.app).post(
+        "/ask", json={"persona": "elon_musk", "question": "Hi", "k": 2, "style": "report"}
+    )
 
     assert response.status_code == 502
     assert "empty response" in response.json()["detail"]
@@ -523,3 +534,53 @@ def test_ask_rejects_unknown_persona_and_empty_question(monkeypatch, tmp_path):
 
     assert client.post("/ask", json={"persona": "lemkin", "question": "Hi"}).status_code == 422
     assert client.post("/ask", json={"persona": "elon_musk", "question": ""}).status_code == 422
+
+
+def test_ask_interview_answers_in_first_person_from_passages_only(monkeypatch, tmp_path):
+    _fake_elon_pipeline(tmp_path, monkeypatch, "raise AssertionError('interview must not use the report prompt')")
+    sent = {}
+
+    class FakeResponse:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {"response": "We will defeat the spam bots or die trying."}
+
+    def fake_post(url, json, timeout):
+        sent.update(url=url, body=json)
+        return FakeResponse()
+
+    monkeypatch.setattr(main.requests, "post", fake_post)
+
+    response = TestClient(main.app).post("/ask", json={"persona": "elon_musk", "question": "Spam bots?", "k": 2})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["style"] == "interview"
+    assert body["answer"] == "We will defeat the spam bots or die trying."
+    prompt = sent["body"]["prompt"]
+    assert sent["url"].endswith("/api/generate") and sent["body"]["model"] == "test-model"
+    assert sent["body"]["options"]["temperature"] <= 0.5
+    assert "first person" in prompt and "Do not invent" in prompt
+    assert "- We will defeat the spam bots & win" in prompt and "(Lex Fridman #400) A podcast passage" in prompt
+    assert prompt.rstrip().endswith("Interviewer: Spam bots?\nElon:")
+
+
+def test_ask_uses_a_copy_of_the_index_and_reports_a_missing_one(monkeypatch, tmp_path):
+    import sys
+
+    _fake_elon_pipeline(tmp_path, monkeypatch, "return 'ok'")
+    client = TestClient(main.app)
+    assert client.post("/ask", json={"persona": "elon_musk", "question": "Hi", "style": "report"}).status_code == 200
+    used = sys.modules["elon_rag"].CHROMA_PATH
+    assert used != tmp_path / "chroma_elon" and (used / "chroma.sqlite3").read_bytes() == b"fake index"
+
+    monkeypatch.setattr(main, "ELON_CHROMA_PATH", str(tmp_path / "missing"))
+    monkeypatch.setattr(main, "_ELON_CHROMA_READY", None)
+    response = client.post("/ask", json={"persona": "elon_musk", "question": "Hi", "style": "report"})
+    assert response.status_code == 503 and "index not found" in response.json()["detail"]
+
+
+def test_elon_pipeline_is_found_in_the_repo_without_settings():
+    assert (main.ELON_JOBS_DIR / "elon_rag.py").exists() and (main.ELON_JOBS_DIR / "elon_chat.py").exists()

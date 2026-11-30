@@ -16,6 +16,8 @@ artifacts/
 models/*.gguf
 metricsft/
 *.sqlite3
+# The Elon Musk index is needed inside the backend image (POST /ask).
+!persona_pipeline/data/chroma_elon/chroma.sqlite3
 .env
 .env.*
 !/.env.example

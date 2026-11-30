@@ -330,7 +330,8 @@ export async function checkGrammar(text: string): Promise<GrammarCheckResult> {
 }
 
 // ---- Ask a persona (POST /ask) ----
-// Source-grounded answers for the Elon Musk persona, served by the backend from the retrieval index on
+// Interview answers in Elon Musk's voice (an AI simulation built only from retrieved passages), served by the
+// backend from the retrieval index on
 // Pukhraj's feature/elon-musk-etl branch. If a backend without the route answers 404, live mode reports
 // "not available" instead of showing anything made up.
 export async function askPersona(req: AskRequest): Promise<AskResult> {
@@ -344,6 +345,7 @@ export async function askPersona(req: AskRequest): Promise<AskResult> {
     sources?: RawSource[];
     model?: string;
     latency_ms?: number;
+    style?: string;
   }>("/ask", { method: "POST", body: JSON.stringify(req) });
   const answer = raw.answer ?? "";
   if (!answer.trim()) {
@@ -354,6 +356,7 @@ export async function askPersona(req: AskRequest): Promise<AskResult> {
     sources: (raw.sources ?? []).map(mapSource),
     model: raw.model ?? "default",
     latencyMs: raw.latency_ms ?? Math.round(performance.now() - started),
+    style: raw.style === "report" ? "report" : "interview",
     mock: false,
   };
 }

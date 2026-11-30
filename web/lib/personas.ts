@@ -39,17 +39,17 @@ export const PERSONAS: Record<PersonaId, PersonaConfig> = {
     id: "musk",
     name: "Elon Musk",
     initials: "EM",
-    tagline: "Source-grounded answers",
+    tagline: "Interview simulation",
     mode: "ask",
-    modeLabel: "Answers from sources",
+    modeLabel: "Interview in his voice",
     corpus: "Public tweets and long-form interview transcripts",
     sourceTypes: ["x", "interview"],
-    heroTitle: "Ask questions, get answers from the sources",
+    heroTitle: "Interview Elon Musk",
     heroBody:
-      "Search a separate index of Elon Musk's public tweets and interview transcripts. Every answer cites the passages it used, and it never writes as him.",
-    cta: "Ask a question",
+      "Ask him anything and he answers in his own way of talking, built only from his real public tweets and interview transcripts. It is an AI simulation, and every answer shows the passages it came from.",
+    cta: "Start the interview",
     liveNote:
-      "Connected to the answer service (POST /ask), which uses the index from feature/elon-musk-etl.",
+      "Connected to the interview service (POST /ask), built on the index from feature/elon-musk-etl. Answers are an AI simulation, not his actual words.",
   },
 };
 

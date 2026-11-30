@@ -3,9 +3,8 @@
 export const API_MODE: "mock" | "live" =
   process.env.NEXT_PUBLIC_API_MODE === "live" ? "live" : "mock";
 
-// Default "/api" assumes a reverse proxy that strips the prefix, as in the nginx.conf on
-// Pukhraj's frontend branch. For local dev without a proxy use http://localhost:8001, which is
-// the backend port in docker-compose.
+// Default "/api": the browser calls this Next.js app, which relays to the backend at API_INTERNAL_URL
+// (app/api/* routes and the rewrite in next.config.ts). That also works for local dev, with no CORS setup.
 export const API_BASE: string = (process.env.NEXT_PUBLIC_API_BASE ?? "/api").replace(/\/$/, "");
 
 export const IS_MOCK = API_MODE === "mock";

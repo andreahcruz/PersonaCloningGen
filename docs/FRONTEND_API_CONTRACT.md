@@ -8,7 +8,7 @@ still needed. Nothing here requires the frontend to change when an endpoint land
 app falls back gracefully and says so on screen.
 
 Base URL: `NEXT_PUBLIC_API_BASE` (default `/api`, expecting a proxy that strips the prefix, as in
-the nginx config on `pukhraj/integration-docs`). Local dev without a proxy: `http://localhost:8001`.
+the nginx config on `pukhraj/integration-docs`). Local dev: keep `/api`; the Next.js app relays to the backend at `API_INTERNAL_URL` (default `http://localhost:8000`).
 
 ## Status at a glance
 
@@ -196,7 +196,12 @@ path in `elon_rag.py`), `ELON_GEN_MODEL` (default `llama3.1`), and the usual `OL
 pipeline or index is missing, 502 when the answer model fails, 422 for an empty question or another persona.
 `elon_chat.py` needs the Python 3.11 f-string fix (on `vb-elon-fix`), otherwise the route answers 503.
 
-Request: `{ "persona": "elon_musk", "question": "...", "k": 4 }`
+Request: `{ "persona": "elon_musk", "question": "...", "k": 4, "style": "interview" }`
+
+`style` is `interview` (default) or `report`. **Interview**: he answers in first person, in his voice, built only
+from the retrieved passages (temperature 0.3, at most about 260 tokens, no citations); the UI labels it as an AI
+simulation and shows the passages beside it. **Report**: Pukhraj's original cited third-person summary
+(`elon_chat.build_prompt`). The response echoes `style`.
 
 Response: `{ "answer": "...", "sources": [{ "id", "text", "score", "source_type", "title", "url" }], "model": "llama3.1", "latency_ms": 1200 }`
 
