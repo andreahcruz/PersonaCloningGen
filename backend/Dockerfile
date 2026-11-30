@@ -10,7 +10,13 @@ COPY spark_jobs/corpus_footer_scrub.py ./spark_jobs/corpus_footer_scrub.py
 COPY spark_jobs/output_checks.py ./spark_jobs/output_checks.py
 COPY formats/ ./formats/
 COPY scripts/capture_personarag_smoke.py ./scripts/capture_personarag_smoke.py
+COPY tools/ontology_smoke.py ./scripts/ontology_smoke.py
+COPY tools/verify_ontology_release.py ./tools/verify_ontology_release.py
 COPY backend/main.py ./main.py
+COPY backend/ontology.py ./backend/ontology.py
+COPY backend/ontology_contract.py ./backend/ontology_contract.py
+COPY research/ontology_validation.py ./research/ontology_validation.py
+COPY research/ontology_publication.py ./research/ontology_publication.py
 
 ENV CHROMA_USE_HTTP=true
 ENV CHROMA_HOST=chroma

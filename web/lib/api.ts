@@ -20,6 +20,7 @@ import type {
   GrammarCheckResult,
   ModelInfo,
   ModelFStatus,
+  OntologyStatus,
   PersonaProfile,
   ServiceStatus,
   Source,
@@ -151,6 +152,31 @@ export async function getModelFStatus(): Promise<ModelFStatus> {
   }
 }
 
+// ---- Ontology RAG status (GET /health/ontology) ----
+export async function getOntologyStatus(): Promise<OntologyStatus> {
+  if (IS_MOCK) {
+    return {
+      enabled: true,
+      available: true,
+      state: "ready",
+      detail: "Sample reviewed ontology evidence is available in mock mode.",
+      eligible_claims: 1,
+      collection: "lemkin_train_only_v2_shadow",
+      documents: 21193,
+    };
+  }
+  try {
+    return await request<OntologyStatus>("/ontology/status");
+  } catch (error) {
+    return {
+      enabled: false,
+      available: false,
+      state: "unavailable",
+      detail: error instanceof ApiError ? error.message : "Ontology RAG status is unavailable.",
+    };
+  }
+}
+
 // ---- Generate (exists: POST /generate -> { draft }; target adds sources, model, latency) ----
 interface RawSource {
   id?: string;
@@ -160,6 +186,12 @@ interface RawSource {
   title?: string;
   url?: string;
   date?: string;
+  assertion_id?: string;
+  claim?: string;
+  support_type?: "passage" | "document";
+  retrieval_rank?: number;
+  validation_origin?: "human" | "automated";
+  calibration_id?: string;
 }
 
 interface RawGenerate {
@@ -170,6 +202,9 @@ interface RawGenerate {
   latency_ms?: number;
   request_id?: string;
   method?: GenerationMethod;
+  status?: "complete" | "insufficient_evidence";
+  evidence_pack?: GenerateResult["evidencePack"];
+  finish_reason?: string | null;
   metrics?: {
     word_count?: number;
     character_count?: number;
@@ -200,6 +235,12 @@ function mapSource(s: RawSource, i: number): Source {
     title: s.title,
     url: s.url,
     date: s.date,
+    assertionId: s.assertion_id,
+    claim: s.claim,
+    supportType: s.support_type,
+    retrievalRank: s.retrieval_rank,
+    validationOrigin: s.validation_origin,
+    calibrationId: s.calibration_id,
   };
 }
 
@@ -242,8 +283,9 @@ export async function generate(req: GenerateRequest): Promise<GenerateResult> {
     method: "POST",
     body: JSON.stringify(req),
   });
+  const status = raw.status ?? "complete";
   const content = raw.content ?? raw.draft ?? "";
-  if (!content.trim()) {
+  if (status === "complete" && !content.trim()) {
     throw new ApiError("The model returned an empty draft.", 502, "Try again or pick another model.");
   }
   const sources = (raw.sources ?? []).map(mapSource);
@@ -267,6 +309,9 @@ export async function generate(req: GenerateRequest): Promise<GenerateResult> {
     method: raw.method ?? req.method,
     metrics,
     checks: mapChecks(raw.checks),
+    status,
+    evidencePack: raw.evidence_pack,
+    finishReason: raw.finish_reason,
     mock: false,
   };
 }

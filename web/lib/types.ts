@@ -19,7 +19,7 @@ export const FORMATS: FormatOption[] = [
 ];
 
 export type SourceType = "blog" | "linkedin" | "x" | "youtube" | "unknown";
-export type GenerationMethod = "baseline" | "personarag" | "qlora" | "model_f";
+export type GenerationMethod = "baseline" | "personarag" | "qlora" | "model_f" | "ontology_rag";
 
 /** Readiness of the optional LightRAG + Relabel deployment path. */
 export interface ModelFStatus {
@@ -28,6 +28,17 @@ export interface ModelFStatus {
   detail: string;
   snapshot_documents?: number;
   embedding_dimension?: number;
+}
+
+/** Readiness of the separately deployed experimental ontology pilot. */
+export interface OntologyStatus {
+  enabled: boolean;
+  available: boolean;
+  state: "disabled" | "ready" | "unavailable";
+  detail: string;
+  eligible_claims?: number;
+  collection?: string;
+  documents?: number;
 }
 
 export interface PersonaProfile {
@@ -47,6 +58,12 @@ export interface Source {
   title?: string;
   url?: string;
   date?: string;
+  assertionId?: string;
+  claim?: string;
+  supportType?: "passage" | "document";
+  retrievalRank?: number;
+  validationOrigin?: "human" | "automated";
+  calibrationId?: string;
 }
 
 export interface GenerateRequest {
@@ -102,6 +119,17 @@ export interface GenerateResult {
   method: GenerationMethod;
   metrics: DraftMetrics;
   checks: DraftChecks;
+  status: "complete" | "insufficient_evidence";
+  finishReason?: string | null;
+  evidencePack?: {
+    status: "complete" | "insufficient_evidence";
+    collection?: string;
+    documents?: number;
+    retrieval_latency_ms?: number;
+    exclusions?: Array<{ assertion_id: string; reason: string }>;
+    release_id?: string;
+    claims?: Array<{ assertion_id: string; claim: string; support_quote: string; support_type: string; source_url?: string; retrieval_rank: number; validation_origin?: "human" | "automated"; validation_scope?: string }>;
+  };
   /** True when the data is sample data, not real model output. */
   mock: boolean;
 }

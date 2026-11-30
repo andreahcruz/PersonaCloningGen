@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -9,6 +10,32 @@ pytest.importorskip("starlette")
 from fastapi.testclient import TestClient
 
 from backend import main
+
+
+def test_numeric_rank_is_not_a_hashtag_but_a_word_tag_is():
+    draft = "The #1 priority is a real customer conversation. Keep it specific. Then follow up."
+    assert main._format_check("x_thread", "ontology_rag", draft).status == "pass"
+    assert main._format_check("x_thread", "ontology_rag", draft + " #Growth").status == "fail"
+
+
+def test_ontology_long_format_refuses_one_claim_without_writer_call(monkeypatch):
+    assert main.required_ontology_claims("blog_draft") == 3
+    assert main.required_ontology_claims("x_thread") == 1
+    fake = SimpleNamespace(
+        status=lambda: SimpleNamespace(available=True),
+        retrieve=lambda _embedding: {"status": "complete", "claims": [{"assertion_id": "a1"}],
+                                     "sources": [{"text": "A short source."}], "exclusions": []},
+    )
+    monkeypatch.setattr(main, "ontology_retriever", fake)
+    monkeypatch.setattr(main, "_settings", lambda: ("http://unused", main.ONTOLOGY_EMBED_MODEL, "llama3.1:8b", "lemkin-qlora"))
+    monkeypatch.setattr(main, "ollama_embed", lambda *_args: [0.0] * 768)
+    monkeypatch.setattr(main, "write_audit", lambda *_args: None)
+    monkeypatch.setattr(main, "ontology_chat", lambda *_args, **_kwargs: (_ for _ in ()).throw(AssertionError("writer called")))
+    response = TestClient(main.app).post("/generate", json={"method": "ontology_rag", "format": "blog_draft", "topic": "Raising prices"})
+    assert response.status_code == 200
+    assert response.json()["status"] == "insufficient_evidence"
+    assert response.json()["draft"] is None
+    assert response.json()["evidence_pack"]["selected_claims"] == 1
 
 
 def test_persona_exposes_active_profile(monkeypatch, tmp_path):

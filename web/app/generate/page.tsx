@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ApiError, checkGrammar, generate, getModelFStatus, getPersona } from "@/lib/api";
+import { ApiError, checkGrammar, generate, getModelFStatus, getOntologyStatus, getPersona } from "@/lib/api";
 import { type ComparisonEntry, LiveComparison } from "@/components/LiveComparison";
 import { addHistory } from "@/lib/history";
 import {
@@ -12,6 +12,7 @@ import {
   type DraftCheckStatus,
   type GrammarCheckResult,
   type ModelFStatus,
+  type OntologyStatus,
   type PersonaProfile,
 } from "@/lib/types";
 import {
@@ -55,6 +56,12 @@ const METHODS: Array<{
     label: "LightRAG + Relabel",
     model: "Relabel GGUF + hybrid retrieval",
     detail: "Retrieves source-grounded passages from the verified LightRAG snapshot, then writes with the same Relabel GGUF.",
+  },
+  {
+    id: "ontology_rag",
+    label: "Experimental Ontology RAG",
+    model: "Relabel GGUF + evidence-screened claims",
+    detail: "Uses human-approved and separately labeled development-screened claims from Chroma v2. Automated screening is not independent validation; unsupported topics still refuse.",
   },
 ];
 
@@ -130,6 +137,7 @@ export default function GeneratorPage() {
   const [persona, setPersona] = useState<PersonaProfile | null>(null);
   const [personaError, setPersonaError] = useState<string | null>(null);
   const [modelFStatus, setModelFStatus] = useState<ModelFStatus | null>(null);
+  const [ontologyStatus, setOntologyStatus] = useState<OntologyStatus | null>(null);
   const [grammarResult, setGrammarResult] = useState<GrammarCheckResult | null>(null);
   const [grammarError, setGrammarError] = useState<string | null>(null);
   const [grammarBusy, setGrammarBusy] = useState(false);
@@ -150,6 +158,16 @@ export default function GeneratorPage() {
 
   useEffect(() => {
     let active = true;
+    getOntologyStatus().then((status) => {
+      if (active) setOntologyStatus(status);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
     getModelFStatus().then((status) => {
       if (active) setModelFStatus(status);
     });
@@ -161,7 +179,7 @@ export default function GeneratorPage() {
   const missing = useMemo(() => {
     const out: string[] = [];
     if (!topic.trim()) out.push("topic");
-    if (compareMode || (method !== "qlora" && method !== "model_f")) {
+    if (compareMode || (method !== "qlora" && method !== "model_f" && method !== "ontology_rag")) {
       if (!audience.trim()) out.push("audience");
       if (!goal.trim()) out.push("goal");
     }
@@ -172,7 +190,7 @@ export default function GeneratorPage() {
     // QLoRA remains training-aligned. The shared brief is the topic; the
     // baseline and RAG paths additionally receive audience/goal/CTA because
     // those are part of their deployed prompt contracts.
-    return targetMethod === "qlora" || targetMethod === "model_f"
+    return targetMethod === "qlora" || targetMethod === "model_f" || targetMethod === "ontology_rag"
       ? {
           format,
           topic: qloraTopicOnly(topic).trim(),
@@ -298,7 +316,10 @@ export default function GeneratorPage() {
     URL.revokeObjectURL(url);
   }
 
-  const visibleMethods = METHODS.filter((item) => item.id !== "model_f" || modelFStatus?.available);
+  const visibleMethods = METHODS.filter(
+    (item) => (item.id !== "model_f" || modelFStatus?.available)
+      && (item.id !== "ontology_rag" || ontologyStatus?.available),
+  );
   const activeMethod = visibleMethods.find((item) => item.id === method) ?? METHODS[0];
   const displayedSourceResult = compareMode ? comparison.find((entry) => entry.method === "personarag")?.result : result;
 
@@ -401,6 +422,11 @@ export default function GeneratorPage() {
                 LightRAG + Relabel is staged but unavailable: {modelFStatus.detail}
               </p>
             ) : null}
+            {ontologyStatus && !ontologyStatus.available ? (
+              <p className="text-xs leading-relaxed text-mute">
+                Ontology RAG is staged but unavailable: {ontologyStatus.detail}
+              </p>
+            ) : null}
             {(method === "personarag" || compareMode) ? (
               <Field label={`Retrieved chunks: ${k}`}>
                 <input
@@ -439,7 +465,7 @@ export default function GeneratorPage() {
                 </p>
               </div>
             ) : null}
-            {(method !== "qlora" && method !== "model_f") || compareMode ? (
+            {(method !== "qlora" && method !== "model_f" && method !== "ontology_rag") || compareMode ? (
               <>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Audience">
@@ -483,7 +509,7 @@ export default function GeneratorPage() {
           <Card>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-semibold">{compareMode ? "Comparison results" : "Draft"}</h2>
-              {result && !compareMode ? (
+              {result && result.status === "complete" && !compareMode ? (
                 <div className="flex gap-2">
                   <Button variant="ghost" onClick={copy}>
                     {copied ? "Copied" : "Copy"}
@@ -516,14 +542,23 @@ export default function GeneratorPage() {
                     </Notice>
                   </div>
                 ) : null}
-                <div className="whitespace-pre-wrap wrap-break-word rounded-xl border border-line bg-bg p-4 text-sm leading-relaxed">
-                  {result.content}
-                </div>
-                <p className="mt-3 text-xs text-mute">
-                  {result.metrics.wordCount} words - {result.method === "personarag" ? "PersonaRAG" : result.method === "qlora" ? "direct QLoRA" : "Base Llama"} - {result.model}
-                  {result.latencyMs !== null ? ` - ${(result.latencyMs / 1000).toFixed(1)} s` : ""}
-                </p>
-                <div className="mt-4 rounded-xl border border-line bg-bg p-3">
+                {result.status === "insufficient_evidence" ? (
+                  <Notice tone="warn" title="Insufficient reviewed evidence">
+                    Ontology RAG found too few eligible, passage-supported claims for this topic and format. No draft was generated, and it did not fall back to another method or call the writer.
+                  </Notice>
+                ) : (
+                  <>
+                    {result.finishReason === "length" ? <Notice tone="warn" title="Draft reached its output limit">This draft is incomplete. Its evidence trail is still available below.</Notice> : null}
+                    <div className="whitespace-pre-wrap wrap-break-word rounded-xl border border-line bg-bg p-4 text-sm leading-relaxed">
+                      {result.content}
+                    </div>
+                    <p className="mt-3 text-xs text-mute">
+                      {result.metrics.wordCount} words - {result.method === "personarag" ? "PersonaRAG" : result.method === "qlora" ? "direct QLoRA" : result.method === "model_f" ? "LightRAG + Relabel" : result.method === "ontology_rag" ? "Ontology RAG pilot" : "Base Llama"} - {result.model}
+                      {result.latencyMs !== null ? ` - ${(result.latencyMs / 1000).toFixed(1)} s` : ""}
+                    </p>
+                  </>
+                )}
+                {result.status === "complete" ? <div className="mt-4 rounded-xl border border-line bg-bg p-3">
                   <p className="text-sm font-medium">Live operational measurement</p>
                   <div className="mt-2 grid grid-cols-2 gap-2 text-xs text-mute sm:grid-cols-4">
                     <span>{result.metrics.wordCount} words</span>
@@ -534,8 +569,29 @@ export default function GeneratorPage() {
                   <p className="mt-2 text-xs text-mute">
                     These are comparable runtime/output measurements, not a score of factuality, writing quality, or persona voice.
                   </p>
-                </div>
-                <div className="mt-4 rounded-xl border border-line bg-bg p-3">
+                </div> : null}
+                {result.evidencePack ? (
+                  <details className="mt-4 rounded-xl border border-line bg-bg p-3 text-xs text-mute">
+                    <summary className="cursor-pointer font-medium text-text">Ontology evidence trail</summary>
+                    <p className="mt-2">Release: {result.evidencePack.release_id ?? "unknown"}</p>
+                    <p>Collection: {result.evidencePack.collection} · {result.evidencePack.documents?.toLocaleString()} indexed documents</p>
+                    <p>{result.evidencePack.claims?.length ?? 0} eligible claim(s) selected. Human-approved and experimental machine-screened claims are distinct.</p>
+                    {result.evidencePack.claims?.map((claim) => (
+                      <div key={claim.assertion_id} className="mt-2 rounded-lg border border-line p-2">
+                        <p className="font-medium text-text">{claim.validation_origin === "automated" ? "Development-screened (not independently validated)" : "Human-approved"}</p>
+                        <p className="mt-1">{claim.claim}</p>
+                        <p className="mt-1 italic">Evidence: “{claim.support_quote}”</p>
+                        {claim.source_url ? <a href={claim.source_url} target="_blank" rel="noreferrer" className="text-accent underline">Open source</a> : null}
+                      </div>
+                    ))}
+                    {result.evidencePack.exclusions?.length ? (
+                      <ul className="mt-2 space-y-1">
+                        {result.evidencePack.exclusions.map((item) => <li key={item.assertion_id} className="break-all">{item.assertion_id}: {item.reason.replaceAll("_", " ")}</li>)}
+                      </ul>
+                    ) : <p className="mt-2">No claim exclusions were recorded.</p>}
+                  </details>
+                ) : null}
+                {result.status === "complete" ? <div className="mt-4 rounded-xl border border-line bg-bg p-3">
                   <p className="text-sm font-medium">Deterministic draft checks</p>
                   <p className="mt-1 text-xs text-mute">
                     Transparent rule-based diagnostics, not an overall quality or factuality grade.
@@ -562,8 +618,8 @@ export default function GeneratorPage() {
                       );
                     })}
                   </div>
-                </div>
-                <div className="mt-4 rounded-xl border border-line bg-bg p-3">
+                </div> : null}
+                {result.status === "complete" ? <div className="mt-4 rounded-xl border border-line bg-bg p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <p className="text-sm font-medium">Optional grammar screen</p>
@@ -592,7 +648,7 @@ export default function GeneratorPage() {
                       ) : <p className="mt-2 text-xs text-mute">No screened issues. This is not a guarantee that the draft is error-free.</p>}
                     </div>
                   ) : null}
-                </div>
+                </div> : null}
               </>
             ) : (
               <EmptyState title={compareMode ? "Your comparison will appear here" : "Your draft will appear here"}>
@@ -632,7 +688,16 @@ export default function GeneratorPage() {
                     <SourceTag type={s.sourceType} />
                     {s.title ? <span className="truncate text-xs text-mute">{s.title}</span> : null}
                   </div>
-                  <p className="line-clamp-4 text-xs leading-relaxed text-mute">{s.text}</p>
+                  <p className={`${s.assertionId ? "whitespace-pre-wrap" : "line-clamp-4"} text-xs leading-relaxed text-mute`}>{s.text}</p>
+                  {s.claim ? <p className="mt-2 text-xs leading-relaxed text-text">{s.validationOrigin === "automated" ? "Automatically validated claim" : "Human-reviewed claim"}: {s.claim}</p> : null}
+                  {s.assertionId ? (
+                    <div className="mt-2 space-y-1 text-xs text-mute">
+                      <p>Passage-supported · retrieval rank {s.retrievalRank}</p>
+                      {s.calibrationId ? <p className="break-all">Calibration: {s.calibrationId}</p> : null}
+                      <p className="break-all">Assertion: {s.assertionId}</p>
+                      {s.url ? <a href={s.url} target="_blank" rel="noreferrer" className="text-accent underline">Read source article</a> : null}
+                    </div>
+                  ) : null}
                   <div className="mt-2">
                     <ScoreBar score={s.score} />
                   </div>
@@ -643,6 +708,8 @@ export default function GeneratorPage() {
             <p className="text-sm text-mute">
               PersonaRAG sources for the shared brief appear in its comparison card after that method completes.
             </p>
+          ) : result?.status === "insufficient_evidence" ? (
+            <p className="text-sm text-mute">No source card is shown because no passage-supported reviewed claim matched this topic.</p>
           ) : result?.method === "qlora" ? (
             <p className="text-sm text-mute">
               direct QLoRA writes from the merged model. It does not retrieve Chroma sources.

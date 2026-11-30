@@ -241,6 +241,44 @@ describe("live mode", () => {
     await expect(api.getModelFStatus()).resolves.toMatchObject({ available: false, enabled: false });
   });
 
+  it("loads Ontology RAG readiness independently from generation", async () => {
+    const api = await loadApi("live");
+    fetchMock.mockResolvedValueOnce(jsonResponse({
+      enabled: true,
+      available: true,
+      state: "ready",
+      detail: "Reviewed ontology evidence and Chroma v2 are verified.",
+      eligible_claims: 1,
+      collection: "lemkin_train_only_v2_shadow",
+      documents: 21193,
+    }));
+
+    await expect(api.getOntologyStatus()).resolves.toMatchObject({
+      available: true,
+      eligible_claims: 1,
+      documents: 21193,
+    });
+    expect(fetchMock).toHaveBeenCalledWith("http://backend.test/ontology/status", expect.any(Object));
+  });
+
+  it("keeps an insufficient-evidence ontology result as a non-draft response", async () => {
+    const api = await loadApi("live");
+    fetchMock.mockResolvedValueOnce(jsonResponse({
+      draft: null,
+      method: "ontology_rag",
+      status: "insufficient_evidence",
+      model: "lemkin-qlora",
+      sources: [],
+      metrics: { word_count: 0, character_count: 0, sentence_count: 0, source_count: 0, source_types: [], scope: "operational" },
+    }));
+
+    const res = await api.generate({ ...REQ, method: "ontology_rag" });
+
+    expect(res.status).toBe("insufficient_evidence");
+    expect(res.content).toBe("");
+    expect(res.sources).toEqual([]);
+  });
+
   it("loads the versioned evaluation manifest", async () => {
     const api = await loadApi("live");
     fetchMock.mockResolvedValueOnce(jsonResponse({

@@ -91,6 +91,53 @@ services:
         max-file: "2"
     restart: unless-stopped
 
+  # A one-time, private seed step for the separately transferred Chroma v2
+  # package. It verifies Kevin's file checksums before copying into a named
+  # runtime volume, so neither the Downloads archive nor PersonaRAG's legacy
+  # Chroma data is ever mounted as the live ontology database.
+  ontology-chroma-init:
+    image: alpine:3.20
+    profiles: ["ontology"]
+    environment:
+      ONTOLOGY_SNAPSHOT_DIR: /seed
+    volumes:
+      - ${ONTOLOGY_SNAPSHOT_DIR:-/opt/ontology-rag/chroma-v2-snapshot-20261005}:/seed:ro
+      - ${ONTOLOGY_RELEASE_DIR:-./data/ontology}:/contract:ro
+      - ontology-chroma-data:/runtime
+    entrypoint: ["/bin/sh", "-ec"]
+    command: |
+      test -f /seed/SHA256SUMS.txt
+      test -f /seed/chroma/chroma.sqlite3
+      cd /seed
+      sha256sum -c SHA256SUMS.txt
+      sha256sum -c /contract/package-files.sha256
+      if test -f /runtime/.ontology_snapshot_ready; then
+        test "$$(cat /runtime/.ontology_snapshot_ready)" = "$$(sha256sum /contract/package-files.sha256 | cut -d ' ' -f 1)"
+        exit 0
+      fi
+      test -z "$$(find /runtime -mindepth 1 -maxdepth 1 -print -quit)"
+      cp -a /seed/chroma/. /runtime/
+      sha256sum /contract/package-files.sha256 | cut -d ' ' -f 1 > /runtime/.ontology_snapshot_ready
+    restart: "no"
+
+  # Private Chroma server for the governed v2 collection. It has no host port
+  # and is distinct from the existing `chroma` PersonaRAG service.
+  chroma-ontology:
+    image: chromadb/chroma:1.5.5
+    profiles: ["ontology"]
+    volumes:
+      # Chroma 1.5 uses /data, matching the existing pinned Chroma service.
+      - ontology-chroma-data:/data
+    depends_on:
+      ontology-chroma-init:
+        condition: service_completed_successfully
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    restart: unless-stopped
+
   # Private Model F retrieval sidecar. It reads only a staged runtime copy of
   # Kevin's verified LightRAG snapshot; no port is exposed to the host or web.
   # MODEL_F_ENABLED remains false until the snapshot is verified on EC2.
@@ -160,6 +207,18 @@ services:
       # Retrieval can be slow on the CPU candidate; remain below the web
       # relay's ten-minute ceiling so the client gets a controlled response.
       LIGHTRAG_TIMEOUT: ${LIGHTRAG_TIMEOUT:-480}
+      # Ontology RAG is an opt-in pilot. Enabling it requires the separate
+      # verified Chroma v2 volume and reviewed DuckDB/mapping artifacts.
+      ONTOLOGY_RAG_ENABLED: ${ONTOLOGY_RAG_ENABLED:-false}
+      ONTOLOGY_DB_PATH: /app/ontology-release/published-evidence.duckdb
+      ONTOLOGY_RELEASE_PATH: /app/ontology-release/release-contract.json
+      ONTOLOGY_SEED_MARKER: /app/ontology-runtime/.ontology_snapshot_ready
+      ONTOLOGY_MAPPING_PATH: /app/ontology-release/chroma-v2-mapping.json
+      ONTOLOGY_CHROMA_HOST: chroma-ontology
+      ONTOLOGY_CHROMA_PORT: "8000"
+      ONTOLOGY_CHROMA_COLLECTION: lemkin_train_only_v2_shadow
+      ONTOLOGY_EMBED_MODEL: nomic-embed-text
+      ONTOLOGY_AUDIT_DIR: /app/artifacts/ontology-audit
       EVALUATION_RESULTS_PATH: /app/data/evaluation/batch_results.json
       CHROMA_USE_HTTP: "true"
       CHROMA_HOST: chroma
@@ -170,6 +229,9 @@ services:
     volumes:
       - ./data:/app/data:ro
       - ./experiments:/app/experiments
+      - ./artifacts/ontology-audit:/app/artifacts/ontology-audit
+      - ${ONTOLOGY_RELEASE_DIR:-./data/ontology}:/app/ontology-release:ro
+      - ontology-chroma-data:/app/ontology-runtime:ro
     depends_on:
       ollama:
         condition: service_healthy
@@ -244,3 +306,4 @@ services:
 
 volumes:
   ollama-data:
+  ontology-chroma-data:

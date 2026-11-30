@@ -36,6 +36,15 @@ from generate import (
     retrieve,
     summarize_persona,
 )
+from backend.ontology import (
+    EXPECTED_EMBED_MODEL as ONTOLOGY_EMBED_MODEL,
+    OntologyRetriever,
+    OntologyUnavailable,
+    ontology_chat,
+    ontology_prompt,
+    prompt_sha256,
+    write_audit,
+)
 
 BASE = Path(__file__).resolve().parent.parent
 FORMAT_SPECS_PATH = Path(os.environ.get("FORMAT_SPECS_PATH", BASE / "formats" / "format_specs.yaml"))
@@ -52,6 +61,8 @@ LANGUAGETOOL_TIMEOUT = float(os.environ.get("LANGUAGETOOL_TIMEOUT", "30"))
 MODEL_F_ENABLED = os.environ.get("MODEL_F_ENABLED", "false").lower() in {"1", "true", "yes"}
 LIGHTRAG_BASE = os.environ.get("LIGHTRAG_BASE", "http://lightrag-retriever:8010")
 LIGHTRAG_TIMEOUT = float(os.environ.get("LIGHTRAG_TIMEOUT", "480"))
+ONTOLOGY_AUDIT_DIR = Path(os.environ.get("ONTOLOGY_AUDIT_DIR", BASE / "artifacts" / "ontology-audit"))
+ontology_retriever = OntologyRetriever()
 
 app = FastAPI(title="Lemkin Content Generator API")
 
@@ -59,11 +70,11 @@ app = FastAPI(title="Lemkin Content Generator API")
 class GenerateRequest(BaseModel):
     format: str
     topic: str
-    audience: str
-    goal: str
+    audience: str = ""
+    goal: str = ""
     cta: str = "none"
     k: int = Field(default=8, ge=1, le=20)
-    method: Literal["baseline", "personarag", "qlora", "model_f"] = "personarag"
+    method: Literal["baseline", "personarag", "qlora", "model_f", "ontology_rag"] = "personarag"
 
 
 class DraftMetrics(BaseModel):
@@ -102,14 +113,26 @@ class DraftChecks(BaseModel):
 
 
 class GenerateResponse(BaseModel):
-    draft: str
+    draft: str | None
     sources: list[dict[str, Any]]
     model: str
     latency_ms: int
     request_id: str
-    method: Literal["baseline", "personarag", "qlora", "model_f"]
+    method: Literal["baseline", "personarag", "qlora", "model_f", "ontology_rag"]
     metrics: DraftMetrics
     checks: DraftChecks
+    status: Literal["complete", "insufficient_evidence"] = "complete"
+    evidence_pack: dict[str, Any] | None = None
+    finish_reason: str | None = None
+
+
+def required_ontology_claims(format_name: str) -> int:
+    """Conservative evidence floor for a complete draft of each medium.
+
+    One short assertion is not enough to support a 250-word blog without
+    factual expansion. This is a pilot refusal rule, not a quality score.
+    """
+    return {"x_thread": 1, "linkedin_post": 2, "youtube_script": 2, "blog_draft": 3}[format_name]
 
 
 class PersonaResponse(BaseModel):
@@ -212,7 +235,7 @@ def _draft_metrics(draft: str, sources: list[dict[str, Any]]) -> DraftMetrics:
     sentence_count = len(re.findall(r"[^.!?]+[.!?]+(?:\s|$)", stripped))
     if stripped and not sentence_count:
         sentence_count = 1
-    source_types = sorted({_source_type(chunk.get("source")) for chunk in sources})
+    source_types = sorted({_source_type(chunk.get("source_type") or chunk.get("source")) for chunk in sources})
     return DraftMetrics(
         word_count=_word_count(draft),
         character_count=len(draft),
@@ -248,7 +271,7 @@ def _number_tokens(text: str) -> set[str]:
 def _format_check(format_name: str, method: str, draft: str) -> DraftCheck:
     """Check only explicit, observable format constraints—not writing quality."""
     words = _word_count(draft)
-    if method in {"qlora", "model_f"}:
+    if method in {"qlora", "model_f", "ontology_rag"}:
         ranges = {
             "linkedin_post": (40, 140),
             "blog_draft": (150, 450),
@@ -267,17 +290,17 @@ def _format_check(format_name: str, method: str, draft: str) -> DraftCheck:
     if not low <= words <= high:
         violations.append(f"{words} words; expected {low}–{high}")
 
-    if format_name == "x_thread" and method in {"qlora", "model_f"}:
+    if format_name == "x_thread" and method in {"qlora", "model_f", "ontology_rag"}:
         sentences = len(re.findall(r"[^.!?]+[.!?]+(?:\s|$)", draft.strip()))
         if sentences != 3:
             violations.append(f"{sentences} sentences; expected 3")
-        if "#" in draft:
+        if re.search(r"(?<!\w)#[A-Za-z_][A-Za-z_0-9]*", draft):
             violations.append("contains a hashtag")
     elif format_name == "x_thread":
         labels = len(re.findall(r"(?m)^\s*(?:post\s+)?\d+[/.)]", draft, flags=re.IGNORECASE))
         if labels < 3:
             violations.append("fewer than 3 numbered posts")
-    elif format_name == "linkedin_post" and method in {"qlora", "model_f"} and "#" in draft:
+    elif format_name == "linkedin_post" and method in {"qlora", "model_f", "ontology_rag"} and re.search(r"(?<!\w)#[A-Za-z_][A-Za-z_0-9]*", draft):
         violations.append("contains a hashtag")
 
     if violations:
@@ -417,6 +440,16 @@ def direct_qlora_options(format_name: str) -> dict[str, object]:
     return {**DIRECT_QLORA_OPTIONS, "repeat_penalty": repeat_penalty, "num_predict": DIRECT_QLORA_MAX_TOKENS[format_name]}
 
 
+def ontology_qlora_options(format_name: str) -> dict[str, object]:
+    """Return the separately frozen Ontology RAG writer configuration.
+
+    The direct QLoRA control stays at its evaluated 4,096-token context.  The
+    ontology writer needs room for its bounded, reviewed evidence pack, so its
+    release contract pins an 8,192-token context instead.
+    """
+    return {**direct_qlora_options(format_name), "num_ctx": 8192, "repeat_penalty": 1.1}
+
+
 def baseline_prompt(format_name: str, topic: str, audience: str, goal: str, cta: str) -> str:
     """Build the plain base-model control prompt without persona or RAG context."""
     try:
@@ -448,14 +481,31 @@ def _source_payload(chunks: list[dict]) -> list[dict[str, Any]]:
             {
                 "id": str(chunk.get("id") or chunk.get("doc_id") or f"chunk-{index + 1}"),
                 "text": str(chunk.get("chunk_text") or chunk.get("text") or ""),
-                "score": None,
-                "source_type": _source_type(chunk.get("source")),
+                "score": chunk.get("score") if isinstance(chunk.get("score"), (int, float)) else None,
+                "source_type": _source_type(chunk.get("source_type") or chunk.get("source")),
                 "title": chunk.get("title"),
                 "url": chunk.get("url"),
                 "date": chunk.get("date"),
+                **({"assertion_id": chunk["assertion_id"]} if chunk.get("assertion_id") else {}),
+                **({"claim": chunk["claim"]} if chunk.get("claim") else {}),
+                **({"support_type": chunk["support_type"]} if chunk.get("support_type") else {}),
+                **({"retrieval_rank": chunk["retrieval_rank"]} if chunk.get("retrieval_rank") else {}),
+                **({"validation_origin": chunk["validation_origin"]} if chunk.get("validation_origin") else {}),
+                **({"calibration_id": chunk["calibration_id"]} if chunk.get("calibration_id") else {}),
             }
         )
     return sources
+
+
+def _not_run_checks() -> DraftChecks:
+    check = DraftCheck(status="na", detail="Not run because ontology evidence was insufficient.")
+    return DraftChecks(
+        completion=check,
+        format_compliance=check,
+        prompt_echo=check,
+        unsupported_numbers=check,
+        source_copying=check,
+    )
 
 
 def _model_f_status() -> dict[str, Any]:
@@ -558,6 +608,9 @@ def health() -> dict:
     model_f = _model_f_status()
     if model_f["enabled"]:
         checks.append(("LightRAG Model F", bool(model_f["available"]), str(model_f["detail"])))
+    ontology = ontology_retriever.status()
+    if ontology.enabled:
+        checks.append(("Ontology RAG pilot", ontology.available, ontology.detail))
     return {
         "status": "ok" if all(ok for _, ok, _ in checks) else "degraded",
         "model": gen_model,
@@ -583,6 +636,12 @@ def healthz() -> dict:
 def model_f_status() -> dict[str, Any]:
     """Public-backend status only; the LightRAG service itself remains private."""
     return _model_f_status()
+
+
+@app.get("/health/ontology")
+def ontology_status() -> dict[str, Any]:
+    """Readiness of the private Chroma v2 + reviewed-claim release artifact."""
+    return ontology_retriever.status().public()
 
 
 @app.get("/persona", response_model=PersonaResponse)
@@ -679,6 +738,8 @@ def generate(req: GenerateRequest) -> GenerateResponse:
     started = time.perf_counter()
     request_id = uuid.uuid4().hex
     chunks: list[dict] = []
+    evidence_pack: dict[str, Any] | None = None
+    writer_record: dict[str, Any] | None = None
     if req.method == "personarag":
         profile = load_persona(PERSONA_PATH)
         persona_summary = summarize_persona(profile)
@@ -700,12 +761,72 @@ def generate(req: GenerateRequest) -> GenerateResponse:
         chunks = retrieve_model_f(req.topic, req.k)
         prompt = model_f_prompt(req.format, req.topic, chunks)
         model = qlora_model
+    elif req.method == "ontology_rag":
+        status = ontology_retriever.status()
+        if not status.available:
+            raise HTTPException(503, status.detail)
+        if embed_model != ONTOLOGY_EMBED_MODEL:
+            raise HTTPException(503, "Ontology RAG embedding model does not match its Chroma v2 snapshot.")
+        if qlora_model != "lemkin-qlora":
+            raise HTTPException(503, "Ontology RAG requires the release-pinned lemkin-qlora writer.")
+        try:
+            query_embed = ollama_embed(req.topic, ollama_base, embed_model)
+            evidence_pack = ontology_retriever.retrieve(query_embed)
+        except Exception as error:
+            raise HTTPException(503, str(error)) from error
+        chunks = list(evidence_pack.get("sources") or [])
+        model = qlora_model
+        claim_count = len(evidence_pack.get("claims") or [])
+        required_count = required_ontology_claims(req.format)
+        if evidence_pack.get("status") == "insufficient_evidence" or claim_count < required_count:
+            evidence_pack = {**evidence_pack, "status": "insufficient_evidence",
+                             "minimum_claims_for_format": required_count,
+                             "selected_claims": claim_count,
+                             "insufficiency_reason": "Too few eligible passage-supported claims for the selected format."}
+            audit = {
+                "version": "ontology-generation-audit.v1",
+                "request_id": request_id,
+                "status": "insufficient_evidence",
+                "timestamp": time.time(),
+                "method": req.method,
+                "format": req.format,
+                "topic": req.topic,
+                "model": model,
+                "settings": ontology_qlora_options(req.format),
+                "evidence_pack": evidence_pack,
+                "finish_reason": "insufficient_passage_supported_claims_for_format",
+                "writer_called": False,
+            }
+            try:
+                write_audit(ONTOLOGY_AUDIT_DIR, audit)
+            except OSError as error:
+                raise HTTPException(500, "Could not record ontology audit evidence.") from error
+            return GenerateResponse(
+                draft=None,
+                sources=[],
+                model=model,
+                latency_ms=round((time.perf_counter() - started) * 1000),
+                request_id=request_id,
+                method=req.method,
+                metrics=_draft_metrics("", []),
+                checks=_not_run_checks(),
+                status="insufficient_evidence",
+                evidence_pack=evidence_pack,
+            )
+        prompt = ontology_prompt(direct_qlora_prompt(req.format, req.topic), req.topic, evidence_pack["claims"])
     else:
         prompt = baseline_prompt(req.format, req.topic, req.audience, req.goal, req.cta)
         model = gen_model
 
     try:
-        if req.method in {"qlora", "model_f"}:
+        if req.method == "ontology_rag":
+            remaining = 600 - (time.perf_counter() - started) - 10
+            if remaining <= 0:
+                raise TimeoutError("Ontology retrieval exhausted the ten-minute request budget.")
+            writer_record = ontology_chat(prompt, ollama_base, model, ontology_qlora_options(req.format), timeout_seconds=remaining)
+            writer_record["request_timeout_seconds"] = remaining
+            draft = writer_record["draft"]
+        elif req.method in {"qlora", "model_f"}:
             draft = ollama_chat(
                 prompt,
                 ollama_base,
@@ -721,11 +842,48 @@ def generate(req: GenerateRequest) -> GenerateResponse:
                 max_tokens=280,
             )
     except Exception as e:
+        if req.method == "ontology_rag":
+            try:
+                write_audit(ONTOLOGY_AUDIT_DIR, {
+                    "version": "ontology-generation-audit.v1", "request_id": request_id,
+                    "status": "generation_failed", "timestamp": time.time(), "method": req.method,
+                    "format": req.format, "topic": req.topic, "model": model,
+                    "settings": ontology_qlora_options(req.format), "prompt_sha256": prompt_sha256(prompt),
+                    "evidence_pack": evidence_pack, "writer_called": True,
+                    "finish_reason": "transport_or_response_failure", "error": str(e),
+                })
+            except OSError as audit_error:
+                raise HTTPException(500, "Could not record ontology failure audit.") from audit_error
         raise HTTPException(502, f"Generation failed: {e}") from e
+
+    sources = _source_payload(chunks)
+    if req.method == "ontology_rag":
+        assert evidence_pack is not None
+        audit = {
+            "version": "ontology-generation-audit.v1",
+            "request_id": request_id,
+            "status": "complete",
+            "timestamp": time.time(),
+            "method": req.method,
+            "format": req.format,
+            "topic": req.topic,
+            "model": model,
+            "settings": ontology_qlora_options(req.format),
+            "prompt_sha256": prompt_sha256(prompt),
+            "evidence_pack": evidence_pack,
+            "draft": draft,
+            "finish_reason": writer_record["finish_reason"],
+            "writer_called": True,
+            "writer_record": writer_record,
+        }
+        try:
+            write_audit(ONTOLOGY_AUDIT_DIR, audit)
+        except OSError as error:
+            raise HTTPException(500, "Could not record ontology audit evidence.") from error
 
     return GenerateResponse(
         draft=draft,
-        sources=_source_payload(chunks),
+        sources=sources,
         model=model,
         latency_ms=round((time.perf_counter() - started) * 1000),
         request_id=request_id,
@@ -736,7 +894,9 @@ def generate(req: GenerateRequest) -> GenerateResponse:
             chunks,
             req,
             direct_qlora_prompt(req.format, req.topic)
-            if req.method in {"qlora", "model_f"}
+            if req.method in {"qlora", "model_f", "ontology_rag"}
             else baseline_prompt(req.format, req.topic, req.audience, req.goal, req.cta),
         ),
+        evidence_pack=evidence_pack,
+        finish_reason=writer_record["finish_reason"] if writer_record else None,
     )

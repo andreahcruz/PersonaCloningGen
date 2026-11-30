@@ -104,7 +104,7 @@ export function mockGenerate(req: GenerateRequest): GenerateResult {
   return {
     content,
     sources,
-    model: req.model ?? (req.method === "qlora" ? "lemkin-qlora" : "llama3.1"),
+    model: req.model ?? (["qlora", "model_f", "ontology_rag"].includes(req.method) ? "lemkin-qlora" : "llama3.1"),
     latencyMs: 1200,
     requestId: "demo",
     method: req.method,
@@ -128,6 +128,7 @@ export function mockGenerate(req: GenerateRequest): GenerateResult {
         : { status: "na", detail: "N/A: this method did not retrieve source evidence.", value: null },
       scope: "deterministic",
     },
+    status: "complete",
     mock: true,
   };
 }
