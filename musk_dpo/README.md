@@ -1,11 +1,12 @@
 # Musk DPO: training data and test prompts
 
-Everything you need to train the Elon Musk DPO model and test it. Three files:
+Everything you need to train the Elon Musk DPO model and test it. Four files:
 
 | File | What it is | What you do with it |
 |---|---|---|
 | `data/dpo_pilot_brief_paraphrase_lenbal.jsonl` | **Training data**: 101 DPO pairs | Train DPO on it |
 | `data/eval_prompts_val.jsonl` | **Test prompts**: 142 briefs the model has never seen | Run your models on them |
+| `scripts/train_dpo.py` | Trains the DPO adapter on the training data | Run it once to get your DPO adapter |
 | `scripts/generate_eval_outputs.py` | Runs a model on the test prompts | Use it for the base model and your DPO model |
 
 ## What is in the training file
@@ -25,26 +26,35 @@ fields (`qa`, `tweet_meta`, ...) are quality-check notes; you can ignore them.
 ### 1. Get the files
 
 ```python
+from google.colab import drive; drive.mount('/content/drive')
 !git clone --depth 1 -b vb-musk-dpo-data https://github.com/andreahcruz/PersonaCloningGen.git
 %cd PersonaCloningGen
-!pip install -q "transformers>=4.46,<5" bitsandbytes accelerate peft trl datasets
+!pip install -q "transformers>=4.51,<5" "trl==0.19.1" bitsandbytes accelerate peft datasets
 ```
+
+Keep `trl==0.19.1`: `train_dpo.py` was tested with it, and newer TRL releases change the trainer API.
 
 ### 2. Train DPO
 
-Start from **plain Llama 3.1 8B Instruct** (`unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit`) with a LoRA/QLoRA
-adapter. **Do not** start from the Lemkin adapter. Load the training data like this:
-
 ```python
-from datasets import load_dataset
-train = load_dataset("json", data_files="musk_dpo/data/dpo_pilot_brief_paraphrase_lenbal.jsonl", split="train")
-train = train.select_columns(["prompt", "chosen", "rejected"])
-print(train[0])
+!python musk_dpo/scripts/train_dpo.py --out /content/drive/MyDrive/musk_dpo_adapter
 ```
 
-Pass `train` to TRL's `DPOTrainer` (or Unsloth's DPO) as the training set. Starting settings: `beta=0.1`, learning
-rate about `5e-6` to `1e-5`, 1 to 3 epochs. Save the adapter folder, for example to Google Drive:
-`/content/drive/MyDrive/musk_dpo_adapter`.
+The script starts from **plain Llama 3.1 8B Instruct** (`unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit`, same
+revision as `generate_eval_outputs.py`) with a new QLoRA adapter. It **does not** start from the Lemkin adapter.
+It uses the `prompt`, `chosen` and `rejected` fields, wrapped in the Llama 3.1 chat template so training matches
+how `generate_eval_outputs.py` prompts the model.
+
+Default settings: `beta=0.1`, learning rate `1e-5`, 3 epochs, batch 1 with 8 gradient-accumulation steps, LoRA
+rank 16 (alpha 32) on all attention and MLP projections, seed 3407. Change them with flags, for example
+`--lr 5e-6 --epochs 1`; see `python musk_dpo/scripts/train_dpo.py --help`.
+
+The adapter folder also gets `run_manifest.json` (training-data hash, git commit, settings, package versions,
+GPU) and `train_log.json` (loss and rewards per step). Keep both with the output files.
+
+When it finishes, it prints the last logged step. `rewards/accuracies` above 0.5 and `rewards/margins` above 0
+mean the model has started to prefer Elon's tweet over the plain version on the training pairs. This only checks
+training; the test prompts in step 3 are the real check.
 
 101 pairs is a **pilot**: it shows that training works and moves in the right direction. A bigger set (about 500
 pairs) can come next.
