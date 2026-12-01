@@ -1,0 +1,68 @@
+{
+  "version": "ontology-generation-audit.v1",
+  "request_id": "ca423cac093846d38abfe773f2e0a84f",
+  "status": "insufficient_evidence",
+  "timestamp": 1796130243.3583481,
+  "method": "ontology_rag",
+  "format": "blog_draft",
+  "topic": "How should I select a pet insurance policy for my dog?",
+  "model": "lemkin-qlora",
+  "settings": {
+    "temperature": 0,
+    "seed": 42,
+    "top_p": 0.9,
+    "num_ctx": 8192,
+    "stop": [
+      "<|eot_id|>"
+    ],
+    "repeat_penalty": 1.1,
+    "num_predict": 500
+  },
+  "evidence_pack": {
+    "status": "insufficient_evidence",
+    "claims": [],
+    "sources": [],
+    "exclusions": [
+      {
+        "assertion_id": "automatic:16837d196b060c099e3517718077cd2c66e6eaad876fe35533397f333b3b5fc0",
+        "reason": "outside_pilot_relevance_threshold"
+      },
+      {
+        "assertion_id": "automatic:ddd46806ff2fd1b3063e17a24f57dd5c869bccd0356702081c84615917b291b8",
+        "reason": "outside_pilot_relevance_threshold"
+      },
+      {
+        "assertion_id": "assertion:d7a0d25dcd40702ab04b9087599c2af7ee88522b8e318ab57bf60a669e752c1e",
+        "reason": "no_retrieved_supporting_passage"
+      },
+      {
+        "assertion_id": "automatic:3f5ea16158cb9241915e2401bf4f0c8d21fa77fbf6f0d0a125cfae4badcf27cb",
+        "reason": "no_retrieved_supporting_passage"
+      },
+      {
+        "assertion_id": "automatic:935e9bea996f529fbfe29dcc136aca1ef6220b82e8d9b3401b443a1701451cfc",
+        "reason": "no_retrieved_supporting_passage"
+      }
+    ],
+    "document_expansions": [],
+    "constraints": {},
+    "collection": "lemkin_train_only_v2_shadow",
+    "release_id": "ontology-auto-3026827b2c37b024",
+    "snapshot_sha256": "fac17d1af1d65e3f925a6a408a26a1df82f2ceb9ed8f98bb003be909e6d77e7a",
+    "bundle_sha256": "21021c43dc5bdd46e4cd776ffb2a94e8d2d76553ab1aa28c8ce7fae36b3cc865",
+    "package_sha256": "4af213cc32f321109d067acc73720579b15c13058ee5badd46da235207f413c1",
+    "model_identities": {
+      "nomic-embed-text": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "lemkin-qlora": "469a74fcde3596165bd5a5e0e1752e6340dbfdac197c46988a1a62432a633e69"
+    },
+    "evidence_tokens_upper_bound": 0,
+    "evidence_token_budget": 1024,
+    "documents": 21193,
+    "retrieval_latency_ms": 22,
+    "minimum_claims_for_format": 3,
+    "selected_claims": 0,
+    "insufficiency_reason": "Too few eligible passage-supported claims for the selected format."
+  },
+  "finish_reason": "insufficient_passage_supported_claims_for_format",
+  "writer_called": false
+}

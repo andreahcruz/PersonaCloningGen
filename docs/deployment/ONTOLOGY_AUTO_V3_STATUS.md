@@ -50,7 +50,9 @@ existing four generation methods have not been changed.
   increases will backfire. Those additions are **not established by this
   evidence**. Treat this as a failed faithfulness sample, even though the API
   returned `status=complete`. Deterministic punctuation/length/number checks
-  do not establish factual or semantic faithfulness.
+  do not establish factual or semantic faithfulness. A separately recorded
+  generic one-claim X prompt tightening (`EXP-20261201-002`) still invented
+  unsupported explanations, so that prompt was reverted rather than promoted.
 - The unchanged 30-topic gold questions have been prepared for evaluation,
   but reference answers/support have not been adjudicated and no valid
   five-method correctness/faithfulness comparison has run. The local checkout

@@ -1,0 +1,139 @@
+{
+  "draft": "Raising prices is not a growth strategy. It’s a sign you have no new leads or customers. It’s a sign your product has no real value anymore.",
+  "sources": [
+    {
+      "id": "assertion:d7a0d25dcd40702ab04b9087599c2af7ee88522b8e318ab57bf60a669e752c1e",
+      "text": "Raising Prices Isn’t a Growth Strategy.",
+      "score": 0.7534691099999999,
+      "source_type": "blog",
+      "title": "Human-approved ontology evidence",
+      "url": "https://www.saastr.com/raising-prices-has-its-place-but-it-shouldnt-be-one-of-your-best-ideas/",
+      "date": "2025-08-06T12:10:09+00:00",
+      "assertion_id": "assertion:d7a0d25dcd40702ab04b9087599c2af7ee88522b8e318ab57bf60a669e752c1e",
+      "claim": "Jason Lemkin discourages raising prices as a growth strategy.",
+      "support_type": "passage",
+      "retrieval_rank": 1,
+      "validation_origin": "human"
+    }
+  ],
+  "model": "lemkin-qlora",
+  "latency_ms": 8061,
+  "request_id": "68c4c0a5722446a88ab4b94bfe0a0e08",
+  "method": "ontology_rag",
+  "metrics": {
+    "word_count": 27,
+    "character_count": 140,
+    "sentence_count": 3,
+    "source_count": 1,
+    "source_types": [
+      "blog"
+    ],
+    "scope": "operational"
+  },
+  "checks": {
+    "completion": {
+      "status": "pass",
+      "detail": "Ends with terminal punctuation.",
+      "value": null
+    },
+    "format_compliance": {
+      "status": "pass",
+      "detail": "Matches the selected format's observable constraints (27 words).",
+      "value": 27
+    },
+    "prompt_echo": {
+      "status": "pass",
+      "detail": "No long exact instruction span was repeated.",
+      "value": 3
+    },
+    "unsupported_numbers": {
+      "status": "pass",
+      "detail": "All detected numeric forms appear in returned sources.",
+      "value": 0
+    },
+    "source_copying": {
+      "status": "pass",
+      "detail": "No long exact source span was copied.",
+      "value": 3
+    },
+    "scope": "deterministic"
+  },
+  "status": "complete",
+  "evidence_pack": {
+    "status": "complete",
+    "claims": [
+      {
+        "assertion_id": "assertion:d7a0d25dcd40702ab04b9087599c2af7ee88522b8e318ab57bf60a669e752c1e",
+        "claim": "Jason Lemkin discourages raising prices as a growth strategy.",
+        "support_quote": "Raising Prices Isn’t a Growth Strategy.",
+        "support_type": "passage",
+        "document_id": "document:f7328e23e82542c396c4628545ce1704a50595a6fd1a34703d0e756b65b9eea7",
+        "passage_id": "passage:459f85941ee07236c3046167f1a90ff6f9abd1679b09e6ccbea6023dbf40cee7",
+        "span_ids": [
+          "span:15d00216b0f2a33141b57bde214ef6c0b4bf49434e35306433062218f1608b6b"
+        ],
+        "source_url": "https://www.saastr.com/raising-prices-has-its-place-but-it-shouldnt-be-one-of-your-best-ideas/",
+        "source_type": "blog",
+        "publication_date": "2025-08-06T12:10:09+00:00",
+        "chroma_ids": [
+          "train_3977"
+        ],
+        "retrieval_rank": 1,
+        "distance": 0.24653089
+      }
+    ],
+    "sources": [
+      {
+        "id": "assertion:d7a0d25dcd40702ab04b9087599c2af7ee88522b8e318ab57bf60a669e752c1e",
+        "text": "Raising Prices Isn’t a Growth Strategy.",
+        "score": 0.7534691099999999,
+        "source_type": "blog",
+        "title": "Human-approved ontology evidence",
+        "url": "https://www.saastr.com/raising-prices-has-its-place-but-it-shouldnt-be-one-of-your-best-ideas/",
+        "date": "2025-08-06T12:10:09+00:00",
+        "assertion_id": "assertion:d7a0d25dcd40702ab04b9087599c2af7ee88522b8e318ab57bf60a669e752c1e",
+        "claim": "Jason Lemkin discourages raising prices as a growth strategy.",
+        "support_type": "passage",
+        "retrieval_rank": 1,
+        "validation_origin": "human",
+        "calibration_id": null,
+        "validation_scope": null,
+        "validation_run_id": null
+      }
+    ],
+    "exclusions": [
+      {
+        "assertion_id": "automatic:16837d196b060c099e3517718077cd2c66e6eaad876fe35533397f333b3b5fc0",
+        "reason": "outside_pilot_relevance_threshold"
+      },
+      {
+        "assertion_id": "automatic:3f5ea16158cb9241915e2401bf4f0c8d21fa77fbf6f0d0a125cfae4badcf27cb",
+        "reason": "no_retrieved_supporting_passage"
+      },
+      {
+        "assertion_id": "automatic:935e9bea996f529fbfe29dcc136aca1ef6220b82e8d9b3401b443a1701451cfc",
+        "reason": "no_retrieved_supporting_passage"
+      },
+      {
+        "assertion_id": "automatic:ddd46806ff2fd1b3063e17a24f57dd5c869bccd0356702081c84615917b291b8",
+        "reason": "no_retrieved_supporting_passage"
+      }
+    ],
+    "document_expansions": [],
+    "constraints": {},
+    "collection": "lemkin_train_only_v2_shadow",
+    "release_id": "ontology-auto-3026827b2c37b024",
+    "snapshot_sha256": "fac17d1af1d65e3f925a6a408a26a1df82f2ceb9ed8f98bb003be909e6d77e7a",
+    "bundle_sha256": "21021c43dc5bdd46e4cd776ffb2a94e8d2d76553ab1aa28c8ce7fae36b3cc865",
+    "package_sha256": "4af213cc32f321109d067acc73720579b15c13058ee5badd46da235207f413c1",
+    "model_identities": {
+      "nomic-embed-text": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+      "lemkin-qlora": "469a74fcde3596165bd5a5e0e1752e6340dbfdac197c46988a1a62432a633e69"
+    },
+    "evidence_tokens_upper_bound": 124,
+    "evidence_token_budget": 1024,
+    "documents": 21193,
+    "retrieval_latency_ms": 22
+  },
+  "finish_reason": "stop"
+}
