@@ -169,8 +169,8 @@ def replay_screen(recorded: Path, out: Path) -> dict:
 def run(source_catalog: Path, out: Path, ids: list[str], model=None) -> dict:
     if out.exists():
         raise ValueError("Refusing to overwrite a recorded experiment")
-    if not ids or len(ids) > 5 or len(ids) != len(set(ids)):
-        raise ValueError("Choose one to five distinct admitted source IDs")
+    if not ids or len(ids) > 24 or len(ids) != len(set(ids)):
+        raise ValueError("Choose one to 24 distinct admitted source IDs")
     sources = json.loads(source_catalog.read_text(encoding="utf-8"))
     by_id = {source["development_question_id"]: source for source in sources}
     if any(key not in by_id for key in ids):
@@ -234,6 +234,9 @@ def run(source_catalog: Path, out: Path, ids: list[str], model=None) -> dict:
                           "candidates": sum(row["source_id"] == source["source_id"] for row in records)}), flush=True)
     summary = {
         "sources": len(selected), "candidates": len(records),
+        "sources_with_time_bound_numeric_lines": sum(
+            any(time_bound_spans(text) for _, _, text in windows(source["body"], Settings()))
+            for source in selected),
         "tentative_automatic_passes": sum(row["decision"] == "automatic_pass_candidate" for row in records),
         "review_required": sum(row["decision"] == "review_required" for row in records),
         "automatic_reject": sum(row["decision"] == "automatic_reject" for row in records),
@@ -249,11 +252,15 @@ if __name__ == "__main__":
     parser.add_argument("--source-catalog", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--ids", nargs="+")
+    parser.add_argument("--all-admitted", action="store_true")
     parser.add_argument("--replay-screen", type=Path)
     args = parser.parse_args()
     if args.replay_screen:
         print(json.dumps(replay_screen(args.replay_screen, args.out), indent=2))
-    elif args.source_catalog and args.ids:
-        print(json.dumps(run(args.source_catalog, args.out, args.ids), indent=2))
+    elif args.source_catalog and (args.ids or args.all_admitted):
+        if args.ids and args.all_admitted:
+            parser.error("choose --ids or --all-admitted")
+        ids = args.ids or [row["development_question_id"] for row in json.loads(args.source_catalog.read_text())]
+        print(json.dumps(run(args.source_catalog, args.out, ids), indent=2))
     else:
-        parser.error("provide --replay-screen or both --source-catalog and --ids")
+        parser.error("provide --replay-screen or --source-catalog with --ids/--all-admitted")

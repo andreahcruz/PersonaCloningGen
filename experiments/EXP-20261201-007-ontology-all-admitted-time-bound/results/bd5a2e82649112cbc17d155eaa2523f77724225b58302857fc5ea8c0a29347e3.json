@@ -1,0 +1,53 @@
+{
+  "version": "ontology-automation.v8",
+  "claim_id": "bd5a2e82649112cbc17d155eaa2523f77724225b58302857fc5ea8c0a29347e3",
+  "source_id": "source:8455ea7e544741e8a73d1ff2ea9a9444f7db6db8f22b67e0ce9d7b0c20bf4e22",
+  "source_sha256": "6ae3440760ff6b8dfd5b25cc629419e5d40e3cefa13eb843ae54c929b09f64f5",
+  "claim": {
+    "text": "costs $2,000 a year, that might be around 1,000 customers.",
+    "subject": "your product",
+    "speaker": "Jason Lemkin",
+    "predicate": "has_metric",
+    "object": "1,000 customers",
+    "quote": "If your product costs $2,000 a year, that might be around 1,000 customers.",
+    "conditions": [
+      "a year"
+    ],
+    "time": "around 1,000 customers",
+    "quantities": [
+      {
+        "surface": "$2,000",
+        "subject": "your product",
+        "metric": "costs",
+        "period": "a year"
+      }
+    ],
+    "legacy_structure": null
+  },
+  "programmatic": {
+    "passed": false,
+    "issues": [
+      "claim_subject_not_explicit"
+    ],
+    "start": 296,
+    "end": 370,
+    "quote_sha256": "b778fd315bf736aa4a20224dae6e190ba36b11767f5d1d16b16dcb149a692fb9"
+  },
+  "validation_origin": "automated",
+  "decision": "review_required",
+  "extraction": {
+    "request_id": "276d0ab8b7d1e41971d3ef51eb967267e01e9e16f99b3fe8d8992cea457ee749",
+    "attempt": 1,
+    "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "seconds": 23.657833916018717,
+    "eval_count": 287
+  },
+  "window": {
+    "start": 0,
+    "end": 1354,
+    "claim_limit_reached": true
+  },
+  "extraction_protocol": "metric-role-time-bound.v2",
+  "human_approved": false,
+  "runtime_eligible": false
+}

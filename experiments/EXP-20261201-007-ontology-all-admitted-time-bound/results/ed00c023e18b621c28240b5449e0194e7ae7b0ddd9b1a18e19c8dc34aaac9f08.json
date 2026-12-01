@@ -1,0 +1,45 @@
+{
+  "claim_id": "ed00c023e18b621c28240b5449e0194e7ae7b0ddd9b1a18e19c8dc34aaac9f08",
+  "source_id": "document:4e19ee6711a209ab340771263d3d19a9bbd163291b32ce19fd27370e3b8d50e1",
+  "source_sha256": "9cc2e8c571f68392e919baf827fa2dc939a12f00236931904aa0f70231f5f83a",
+  "claim": {
+    "text": "Zoom’s existing customers buy 30% more every year",
+    "subject": "Zoom’s existing customers",
+    "speaker": "Jason Lemkin",
+    "predicate": "has_metric",
+    "object": "buy 30% more",
+    "quote": "#3. Zoom’s existing customers buy 30% more every year — and have for 13 straight quarters!",
+    "conditions": [
+      "every year"
+    ],
+    "time": "year",
+    "quantities": [
+      {
+        "surface": "30%",
+        "subject": "Zoom’s existing customers",
+        "metric": "buy 30% more",
+        "period": "year"
+      }
+    ],
+    "legacy_structure": null
+  },
+  "decision": "review_required",
+  "typed_scope_issues": [
+    "numeric_context_omitted_from_claim"
+  ],
+  "extraction": {
+    "request_id": "1549b317f167806cb31760358013a63d92430d49f0c4493506a35e6480e99988",
+    "attempt": 1,
+    "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "seconds": 22.92271700000856,
+    "eval_count": 276
+  },
+  "window": {
+    "start": 0,
+    "end": 1079,
+    "claim_limit_reached": true
+  },
+  "extraction_protocol": "metric-role-time-bound.v2",
+  "human_approved": false,
+  "runtime_eligible": false
+}

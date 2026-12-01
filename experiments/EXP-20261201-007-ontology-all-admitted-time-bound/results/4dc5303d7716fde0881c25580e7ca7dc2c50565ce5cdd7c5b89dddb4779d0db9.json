@@ -1,0 +1,47 @@
+{
+  "claim_id": "4dc5303d7716fde0881c25580e7ca7dc2c50565ce5cdd7c5b89dddb4779d0db9",
+  "source_id": "document:3f1fe0a55dbc8e7f5aa8a4bb1dfab4863ba678f4a0009c37a73e7f8466a555b9",
+  "source_sha256": "c4a3de298b0e8d9f86a32a1df8f42223e5d5795ca32c157922dc52fffa20ac4a",
+  "claim": {
+    "text": "Jason Lemkin has_metric $10m ARR",
+    "subject": "Jason Lemkin",
+    "speaker": "Jason Lemkin",
+    "predicate": "has_metric",
+    "object": "$10m ARR",
+    "quote": "If you are at $10m ARR, you need at least $5m in the bank to comfortable hire the, say, 50+ folks you’ll need to hire the next year. People aren’t cheap.",
+    "conditions": [
+      "at $10m ARR"
+    ],
+    "time": "next year",
+    "quantities": [
+      {
+        "surface": "$10m",
+        "subject": "ARR",
+        "metric": "ARR",
+        "period": "next year"
+      }
+    ],
+    "legacy_structure": null
+  },
+  "decision": "review_required",
+  "typed_scope_issues": [
+    "numeric_context_omitted_from_claim",
+    "metric_or_role_subject_not_in_evidence",
+    "quantity_subject_mismatch"
+  ],
+  "extraction": {
+    "request_id": "05e060d5ddebfa6525117e29670674207de06d34405f245bdd1f7a2d16e48e68",
+    "attempt": 1,
+    "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "seconds": 14.928390624932945,
+    "eval_count": 138
+  },
+  "window": {
+    "start": 0,
+    "end": 1035,
+    "claim_limit_reached": false
+  },
+  "extraction_protocol": "metric-role-time-bound.v2",
+  "human_approved": false,
+  "runtime_eligible": false
+}

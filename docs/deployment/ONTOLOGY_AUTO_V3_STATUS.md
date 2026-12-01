@@ -84,6 +84,17 @@ This is a concrete false-pass finding, not evidence that automated semantic
 validation is calibrated on fresh metric claims. The recorded model outputs
 and corrections are preserved for a future metric-binding regression set.
 
+The deadline-sized follow-up (`EXP-20261201-007`) scanned **all 24 admitted
+articles** for explicit time-bound numeric lines. Only three articles matched
+that intentionally narrow pattern; the local extractor produced five more
+candidates, and all five remained review-required. It did not extract every
+possible role, recommendation, or observation from those articles, so this
+screen is not a claim of exhaustive coverage. The earlier full-source advice
+run had already extracted 69 candidates across the 24 articles, with four
+automatically eligible under the release policy. Together these runs show the
+current bottleneck is safe claim extraction/validation, not missing Chroma
+embeddings. No new claims were added to the candidate release.
+
 ## Reproduction and release boundary
 
 Run these in the active `codex/ontology-rag-candidate` checkout with the
