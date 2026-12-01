@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-12-01T20:20:10.521314+00:00",
+  "response": {
+    "model": "llama3.1:8b",
+    "created_at": "2026-12-01T20:20:35.376283Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"claims\": [\n    {\n      \"text\": \"UiPath is at $600m ARR now growing 65% a year\",\n      \"subject\": \"UiPath\",\n      \"speaker\": \"Jason Lemkin\",\n      \"predicate\": \"has_metric\",\n      \"object\": \"ARR\",\n      \"supporting_spans\": [\"s7\"],\n      \"conditions\": [\"growing 65% a year\"],\n      \"time\": \"year\",\n      \"quantities\": [\n        {\n          \"surface\": \"$600m\",\n          \"subject\": \"UiPath\",\n          \"metric\": \"ARR\",\n          \"period\": \"year\"\n        }\n      ]\n    },\n    {\n      \"text\": \"Zoom’s existing customers buy 30% more every year\",\n      \"subject\": \"Zoom’s existing customers\",\n      \"speaker\": \"Jason Lemkin\",\n      \"predicate\": \"has_metric\",\n      \"object\": \"buy 30% more\",\n      \"supporting_spans\": [\"s11\"],\n      \"conditions\": [\"every year\"],\n      \"time\": \"year\",\n      \"quantities\": [\n        {\n          \"surface\": \"30%\",\n          \"subject\": \"Zoom’s existing customers\",\n          \"metric\": \"buy 30% more\",\n          \"period\": \"year\"\n        }\n      ]\n    }\n  ]\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 24854369667,
+    "load_duration": 6583438750,
+    "prompt_eval_count": 505,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 2708091000,
+    "eval_count": 276,
+    "eval_duration": 15559137000
+  },
+  "seconds": 24.85837549995631
+}

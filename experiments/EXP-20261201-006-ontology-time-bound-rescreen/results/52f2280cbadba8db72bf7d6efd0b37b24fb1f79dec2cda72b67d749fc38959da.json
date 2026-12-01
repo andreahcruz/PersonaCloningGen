@@ -1,0 +1,86 @@
+{
+  "version": "ontology-automation.v8",
+  "claim_id": "52f2280cbadba8db72bf7d6efd0b37b24fb1f79dec2cda72b67d749fc38959da",
+  "source_id": "document:4e19ee6711a209ab340771263d3d19a9bbd163291b32ce19fd27370e3b8d50e1",
+  "source_sha256": "9cc2e8c571f68392e919baf827fa2dc939a12f00236931904aa0f70231f5f83a",
+  "claim": {
+    "text": "Zoom’s existing customers buy 30% more every year",
+    "subject": "Zoom’s existing customers",
+    "speaker": "Jason Lemkin",
+    "predicate": "has_metric",
+    "object": "buy 30% more",
+    "quote": "#3. Zoom’s existing customers buy 30% more every year — and have for 13 straight quarters!",
+    "conditions": [
+      "every year"
+    ],
+    "time": "year",
+    "quantities": [
+      {
+        "surface": "30%",
+        "subject": "Zoom’s existing customers",
+        "metric": "buy 30% more",
+        "period": "year"
+      }
+    ],
+    "legacy_structure": null
+  },
+  "programmatic": {
+    "passed": true,
+    "issues": [],
+    "start": 463,
+    "end": 553,
+    "quote_sha256": "96ddbd79f61125767f1f1c47178d478fa10b8277dbb48073a6e65b9edf356c01"
+  },
+  "validation_origin": "automated",
+  "decision": "review_required",
+  "semantic": {
+    "meaning": "supported",
+    "structured_scope": "supported",
+    "evidence_alignment": "supported",
+    "claim_completeness": "supported",
+    "speaker": "supported",
+    "conditions": "supported",
+    "numbers": "supported",
+    "time": "supported",
+    "reason": "The claim 'Zoom’s existing customers buy 30% more every year' is directly supported by the source text '#3. Zoom’s existing customers buy 30% more every year — and have for 13 straight quarters!' The claim retains the required qualifications, the speaker is identified as Jason Lemkin, the conditions, numbers, and time are preserved, and the structured fields accurately represent the meaning of the quote.",
+    "missing_qualifications": []
+  },
+  "verification": {
+    "request_id": "5ccc5068a8e2621735fb582a8968392748375f12c9bbb14151d31f396cb42842",
+    "attempt": 1,
+    "model_digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+    "seconds": 19.42056937504094,
+    "eval_count": 181
+  },
+  "semantic_applicability": {
+    "meaning": true,
+    "structured_scope": true,
+    "evidence_alignment": true,
+    "claim_completeness": true,
+    "speaker": true,
+    "conditions": true,
+    "numbers": true,
+    "time": true
+  },
+  "verifier_prompt_sha256": "f528eb321eb846a97a112a3f73114d23312af8923b998f3f054c08b1cdd8245a",
+  "extraction": {
+    "request_id": "1549b317f167806cb31760358013a63d92430d49f0c4493506a35e6480e99988",
+    "attempt": 1,
+    "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "seconds": 24.85837549995631,
+    "eval_count": 276
+  },
+  "window": {
+    "start": 0,
+    "end": 1079,
+    "claim_limit_reached": true
+  },
+  "extraction_protocol": "metric-role-time-bound.v2",
+  "human_approved": false,
+  "runtime_eligible": false,
+  "prior_decision": "automatic_pass_candidate",
+  "typed_scope_issues": [
+    "numeric_context_omitted_from_claim"
+  ],
+  "rescreen_experiment": "EXP-20261201-006-ontology-time-bound-rescreen"
+}

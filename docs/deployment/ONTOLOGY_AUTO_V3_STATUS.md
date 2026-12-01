@@ -34,7 +34,7 @@ existing four generation methods have not been changed.
   website relay returned ontology `ready`; an unsupported LinkedIn request
   returned `insufficient_evidence`, an empty draft, and an audit confirming
   zero writer calls. A supported X request reached Chroma v2 and Relabel.
-- Backend tests: 192 passed, 4 skipped. Frontend tests: 23 passed. The
+- Backend tests: 197 passed, 4 skipped. Frontend tests: 23 passed. The
   production Next.js build and `git diff --check` passed.
 
 ## Important failures and limitations
@@ -66,6 +66,23 @@ existing four generation methods have not been changed.
   audit (`EXP-20261129-027`) examined 38 further candidates and found no
   novel automatic passes after duplicate and current-policy checks; it does
   not provide a safe shortcut to broader coverage.
+
+### Bounded metric/role follow-up
+
+The original extractor's recorded candidates were all advice predicates, so
+`tools/ontology_typed_extraction.py` tried a separate, candidate-only metric
+pass on admitted pilot articles. The first run (`EXP-20261201-003`) exposed a
+blank-period validation gap: a Salesforce percentage with no measurement
+period was incorrectly marked an automatic pass candidate. The corrected
+two-source run (`EXP-20261201-004`) withheld all four candidates. A narrower
+time-bound run (`EXP-20261201-005`) produced two model/verifier passes, but
+inspection found that one attached an annual period to UiPath ARR while the
+sentence used it for growth, and the other omitted Zoom's 13-quarter duration.
+The deterministic, zero-model-call rescreen (`EXP-20261201-006`) flagged both
+as needing review. **None were published, and the eligible count remains five.**
+This is a concrete false-pass finding, not evidence that automated semantic
+validation is calibrated on fresh metric claims. The recorded model outputs
+and corrections are preserved for a future metric-binding regression set.
 
 ## Reproduction and release boundary
 

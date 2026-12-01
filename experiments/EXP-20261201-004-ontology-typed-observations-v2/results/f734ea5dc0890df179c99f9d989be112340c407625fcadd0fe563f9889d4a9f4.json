@@ -1,0 +1,52 @@
+{
+  "version": "ontology-automation.v8",
+  "claim_id": "f734ea5dc0890df179c99f9d989be112340c407625fcadd0fe563f9889d4a9f4",
+  "source_id": "document:3f1fe0a55dbc8e7f5aa8a4bb1dfab4863ba678f4a0009c37a73e7f8466a555b9",
+  "source_sha256": "c4a3de298b0e8d9f86a32a1df8f42223e5d5795ca32c157922dc52fffa20ac4a",
+  "claim": {
+    "text": "$5m in the bank to comfortable hire the, say, 50+ folks you’ll need to hire the next year",
+    "subject": "$10m ARR",
+    "speaker": "Jason Lemkin",
+    "predicate": "has_metric",
+    "object": "$5m",
+    "quote": "If you are at $10m ARR, you need at least $5m in the bank to comfortable hire the, say, 50+ folks you’ll need to hire the next year. People aren’t cheap.",
+    "conditions": [],
+    "time": "next year",
+    "quantities": [
+      {
+        "surface": "$5m",
+        "subject": "$10m ARR",
+        "metric": "bank",
+        "period": "next year"
+      }
+    ],
+    "legacy_structure": null
+  },
+  "programmatic": {
+    "passed": false,
+    "issues": [
+      "claim_subject_not_explicit",
+      "possible_missing_condition"
+    ],
+    "start": 366,
+    "end": 519,
+    "quote_sha256": "61dc1fb7c5e19a01be4063aa086ccadd4f20551af824c36a3180382ccad3b248"
+  },
+  "validation_origin": "automated",
+  "decision": "review_required",
+  "extraction": {
+    "request_id": "64bcb647967aa401507023e8b232cfde218dd780bd7277a52d453dff5a8dba82",
+    "attempt": 1,
+    "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "seconds": 23.623546916991472,
+    "eval_count": 264
+  },
+  "window": {
+    "start": 0,
+    "end": 1035,
+    "claim_limit_reached": true
+  },
+  "extraction_protocol": "metric-role.v1",
+  "human_approved": false,
+  "runtime_eligible": false
+}
