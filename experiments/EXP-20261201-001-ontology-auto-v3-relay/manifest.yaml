@@ -1,0 +1,40 @@
+experiment_id: EXP-20261201-001-ontology-auto-v3-relay
+timestamp: 2026-12-01T12:59:24Z
+execution_commands:
+  - "python -m tools.verify_ontology_release --release artifacts/ontology-contract-auto-v3-20261201 --package /Users/andreah/Downloads/chroma-v2-snapshot-20261005"
+  - "uvicorn backend.main:app --host 127.0.0.1 --port 8101 (ontology v3 environment; see notes.md)"
+  - "API_INTERNAL_URL=http://127.0.0.1:8101 npm start -- --hostname 127.0.0.1 --port 3101"
+  - "GET http://127.0.0.1:3101/api/ontology/status"
+  - "POST http://127.0.0.1:3101/api/generate method=ontology_rag format=linkedin_post topic='How should I select a pet insurance policy for my dog?'"
+  - "POST http://127.0.0.1:3101/api/generate method=ontology_rag format=x_thread topic='Should a SaaS startup use price increases as its growth strategy?'"
+git:
+  commit: 1a6da8188201ab23d30e97552892f4f1c4ad19c3
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261129-009-ontology-v8-rescreen/sources.json
+  source_hashes: 33701430168dd0f0d282b24987d05259e012dd50c8574a08cc3720e18b895c33
+  processed_dataset_hash: "release-contract 8ef4fc7b6c9f00c4daee4803195f0f889f9ca2ddd56903197d05531e5e7aef40"
+  split_manifest_hash: "train-only v2 package SHA256SUMS a629edf4bfb795b67f3a728bbbab81b43c32ba70091a940155ab065ae0d8b0d4"
+  gold_eval_hash: "not evaluated; frozen 30-topic file bb7c787e98292bafedd158f2c28657d42c702009289447e94dd6e2db4e2a022b"
+rag:
+  persona_profile_hash: "not used for ontology writer; file 0e834f3e6168c22766cc4342ac4c1aeb341e4a2f9a79c7a8154b65af396debd8"
+  chroma_collection: lemkin_train_only_v2_shadow
+  index_version_or_snapshot: /Users/andreah/Downloads/chroma-v2-snapshot-20261005; byte-identical working copy served on port 8100
+  embedding_model: "nomic-embed-text digest 0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+model:
+  model_name: lemkin-qlora
+  model_or_adapter_hash: 469a74fcde3596165bd5a5e0e1752e6340dbfdac197c46988a1a62432a633e69
+  config: "ontology_qlora_options(format); prompt hash stored per request in raw audit"
+  random_seed: 42
+evaluation:
+  evaluator_commit: "1a6da8188201ab23d30e97552892f4f1c4ad19c3 + dirty ontology v3 changes"
+  judge_model: "none; manual evidence-faithfulness inspection of one draft"
+  judge_config: "n/a"
+environment:
+  python_version: 3.12.12
+  package_snapshot: "isolated local venv; fastapi 0.115.0, chromadb 1.5.5, duckdb 1.1.3, requests 2.31.0, pytest 9.2.0; Next.js 16.3.7"
+  hardware: Darwin 23.6.0 arm64, local CPU Ollama
+outputs:
+  raw: raw/
+  metrics: metrics/development-coverage.json
+  warnings_and_failures: notes.md

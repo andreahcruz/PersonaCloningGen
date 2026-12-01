@@ -127,6 +127,7 @@ export interface GenerateResult {
     documents?: number;
     retrieval_latency_ms?: number;
     exclusions?: Array<{ assertion_id: string; reason: string }>;
+    document_expansions?: Array<{ assertion_id: string; source_url?: string; support_quote: string; retrieval_rank: number; support_type: "document"; writer_eligible: false }>;
     release_id?: string;
     claims?: Array<{ assertion_id: string; claim: string; support_quote: string; support_type: string; source_url?: string; retrieval_rank: number; validation_origin?: "human" | "automated"; validation_scope?: string }>;
   };

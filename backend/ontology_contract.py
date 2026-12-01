@@ -13,7 +13,7 @@ from enum import Enum
 import hashlib
 import json
 import re
-from typing import Any, Mapping
+from typing import Any, Literal, Mapping
 
 VERSION = "author_claim.v1"
 AUTHOR = "Jason Lemkin"
@@ -390,7 +390,13 @@ def _statement_errors(statement: Statement, entities: dict) -> list[Reason]:
     return errors
 
 
-def validate_snapshot(snapshot: Snapshot, bodies: Mapping[str, str], proofs: Mapping[str, str] | None = None) -> Validation:
+EligibilityPolicy = Literal["human_reviewed_v1", "automatic_checked_v1"]
+
+
+def validate_snapshot(snapshot: Snapshot, bodies: Mapping[str, str], proofs: Mapping[str, str] | None = None,
+                      *, policy: EligibilityPolicy = "human_reviewed_v1") -> Validation:
+    if policy not in {"human_reviewed_v1", "automatic_checked_v1"}:
+        raise ContractError("unknown ontology eligibility policy")
     if snapshot.schema_version != VERSION: raise ContractError(Reason.WRONG_VERSION.value)
     documents=_indexed(snapshot.documents); decisions=_indexed(snapshot.decisions); passages=_indexed(snapshot.passages)
     spans=_indexed(snapshot.spans); entities=_indexed(snapshot.entities); supports=_indexed(snapshot.supports); assertions=_indexed(snapshot.assertions)
@@ -448,10 +454,26 @@ def validate_snapshot(snapshot: Snapshot, bodies: Mapping[str, str], proofs: Map
                 qtext=" ".join((q.surface,q.canonical,q.metric,q.basis)).casefold()
                 if not any(piece.strip() and piece.strip() in text for piece in (q.surface,q.metric,q.basis)):
                     reasons.append(Reason.UNSUPPORTED_QUANTITY)
-        if assertion.lifecycle is Lifecycle.CANDIDATE: reasons.append(Reason.PENDING_REVIEW)
+        if assertion.lifecycle is Lifecycle.CANDIDATE and policy == "human_reviewed_v1":
+            reasons.append(Reason.PENDING_REVIEW)
+        if assertion.lifecycle is Lifecycle.CANDIDATE and policy == "automatic_checked_v1" and support:
+            slots = {binding.slot for binding in support.evidence}
+            required = {"speaker", "predicate", "object", "polarity", "modality"}
+            if assertion.statement.quantity is not None:
+                required.update({"quantity", "time"})
+            if assertion.statement.conditions.clauses:
+                required.add("conditions")
+            if assertion.statement.time.kind is TimeKind.EXPLICIT:
+                required.add("time")
+            if not required.issubset(slots):
+                reasons.append(Reason.MISSING_BINDING)
+            if assertion.statement.predicate is Predicate.METRIC and assertion.statement.quantity is None:
+                reasons.append(Reason.UNSUPPORTED_QUANTITY)
         if assertion.lifecycle is Lifecycle.REVIEWED and not _approved(assertion.review,assertion_subject(assertion,snapshot)):
             reasons.append(Reason.STALE_REVIEW)
-        state=State.ELIGIBLE if not reasons and assertion.lifecycle is Lifecycle.REVIEWED else State.PENDING if Reason.PENDING_REVIEW in reasons else State.QUARANTINED
+        permitted_lifecycle = assertion.lifecycle is Lifecycle.REVIEWED or (
+            policy == "automatic_checked_v1" and assertion.lifecycle is Lifecycle.CANDIDATE)
+        state=State.ELIGIBLE if not reasons and permitted_lifecycle else State.PENDING if Reason.PENDING_REVIEW in reasons else State.QUARANTINED
         results[assertion.id]=Eligibility(assertion.id,state,tuple(dict.fromkeys(reasons)))
     # Identical statements are deduplicated deterministically; explicit conflict
     # groups quarantine all members, so no side of a contradiction is served.
@@ -470,7 +492,8 @@ def validate_snapshot(snapshot: Snapshot, bodies: Mapping[str, str], proofs: Map
     return Validation(tuple(doc_results.values()),tuple(results[a.id] for a in snapshot.assertions))
 
 
-def retrievable_assertions(snapshot: Snapshot, bodies: Mapping[str, str], proofs: Mapping[str, str] | None = None) -> tuple[Assertion, ...]:
-    validation=validate_snapshot(snapshot,bodies,proofs)
+def retrievable_assertions(snapshot: Snapshot, bodies: Mapping[str, str], proofs: Mapping[str, str] | None = None,
+                           *, policy: EligibilityPolicy = "human_reviewed_v1") -> tuple[Assertion, ...]:
+    validation=validate_snapshot(snapshot,bodies,proofs,policy=policy)
     eligible={item.record_id for item in validation.assertions if item.retrievable}
     return tuple(item for item in snapshot.assertions if item.id in eligible)

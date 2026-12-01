@@ -75,6 +75,7 @@ class GenerateRequest(BaseModel):
     cta: str = "none"
     k: int = Field(default=8, ge=1, le=20)
     method: Literal["baseline", "personarag", "qlora", "model_f", "ontology_rag"] = "personarag"
+    ontology_constraints: dict[str, str] = Field(default_factory=dict)
 
 
 class DraftMetrics(BaseModel):
@@ -357,9 +358,14 @@ def _draft_checks(
             value=shared_words,
         )
 
+    format_compliance = _format_check(req.format, req.method, draft)
+    if req.method == "ontology_rag" and req.format == "x_thread":
+        first_line = next((line.strip() for line in draft.splitlines() if line.strip()), "")
+        if _normalized_words(first_line) == _normalized_words(req.topic):
+            format_compliance = DraftCheck(status="fail", detail="Opens by repeating the question instead of making a point.")
     return DraftChecks(
         completion=completion,
-        format_compliance=_format_check(req.format, req.method, draft),
+        format_compliance=format_compliance,
         prompt_echo=prompt_echo,
         unsupported_numbers=unsupported_numbers,
         source_copying=source_copying,
@@ -771,7 +777,7 @@ def generate(req: GenerateRequest) -> GenerateResponse:
             raise HTTPException(503, "Ontology RAG requires the release-pinned lemkin-qlora writer.")
         try:
             query_embed = ollama_embed(req.topic, ollama_base, embed_model)
-            evidence_pack = ontology_retriever.retrieve(query_embed)
+            evidence_pack = ontology_retriever.retrieve(query_embed, constraints=req.ontology_constraints)
         except Exception as error:
             raise HTTPException(503, str(error)) from error
         chunks = list(evidence_pack.get("sources") or [])
@@ -813,7 +819,8 @@ def generate(req: GenerateRequest) -> GenerateResponse:
                 status="insufficient_evidence",
                 evidence_pack=evidence_pack,
             )
-        prompt = ontology_prompt(direct_qlora_prompt(req.format, req.topic), req.topic, evidence_pack["claims"])
+        writer_topic = "; ".join(claim["claim"] for claim in evidence_pack["claims"])
+        prompt = ontology_prompt(direct_qlora_prompt(req.format, writer_topic), req.topic, evidence_pack["claims"])
     else:
         prompt = baseline_prompt(req.format, req.topic, req.audience, req.goal, req.cta)
         model = gen_model
@@ -857,12 +864,25 @@ def generate(req: GenerateRequest) -> GenerateResponse:
         raise HTTPException(502, f"Generation failed: {e}") from e
 
     sources = _source_payload(chunks)
+    draft_checks = _draft_checks(
+        draft, chunks, req,
+        prompt if req.method == "ontology_rag" else direct_qlora_prompt(req.format, req.topic)
+        if req.method in {"qlora", "model_f", "ontology_rag"}
+        else baseline_prompt(req.format, req.topic, req.audience, req.goal, req.cta),
+    )
     if req.method == "ontology_rag":
         assert evidence_pack is not None
+        sample_status = ("passed_deterministic_checks"
+                         if draft_checks.completion.status == "pass"
+                         and draft_checks.format_compliance.status == "pass"
+                         and writer_record["finish_reason"] == "stop"
+                         else "failed_deterministic_checks")
         audit = {
             "version": "ontology-generation-audit.v1",
             "request_id": request_id,
-            "status": "complete",
+            "status": "complete" if sample_status == "passed_deterministic_checks" else "draft_failed_checks",
+            "sample_status": sample_status,
+            "draft_checks": draft_checks.model_dump(),
             "timestamp": time.time(),
             "method": req.method,
             "format": req.format,
@@ -889,14 +909,7 @@ def generate(req: GenerateRequest) -> GenerateResponse:
         request_id=request_id,
         method=req.method,
         metrics=_draft_metrics(draft, chunks),
-        checks=_draft_checks(
-            draft,
-            chunks,
-            req,
-            direct_qlora_prompt(req.format, req.topic)
-            if req.method in {"qlora", "model_f", "ontology_rag"}
-            else baseline_prompt(req.format, req.topic, req.audience, req.goal, req.cta),
-        ),
+        checks=draft_checks,
         evidence_pack=evidence_pack,
         finish_reason=writer_record["finish_reason"] if writer_record else None,
     )

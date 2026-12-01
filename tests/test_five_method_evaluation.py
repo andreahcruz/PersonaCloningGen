@@ -1,6 +1,7 @@
 import pytest
 
 from tools.evaluate_five_methods import METHODS, outcome, summarize
+from tools.prepare_ontology_gold_eval import prepare
 
 
 def test_all_methods_share_one_denominator_and_failures_are_retained():
@@ -50,3 +51,22 @@ def test_ontology_subset_keeps_same_five_methods_and_unknown_answerability():
     assert all(value["requests"] == 1 for value in report["ontology_supported_subset"]["methods"].values())
     assert report["methods"]["ontology_rag"]["refusal_rate_all"] == 1
     assert report["methods"]["ontology_rag"]["citation_accuracy"] is None
+
+
+def test_gold_preparation_preserves_thirty_briefs_without_inventing_evidence(tmp_path):
+    from pathlib import Path
+    source = Path(__file__).resolve().parents[1] / "data/openai_ft/lemkin_gold_eval.jsonl"
+    packet = prepare(source, tmp_path / "gold.json")
+    assert len(packet["questions"]) == 30
+    assert packet["questions"][0]["id"] == "gold_001"
+    assert packet["questions"][0]["reference_review"]["status"] == "provided_not_evidence_adjudicated"
+    assert packet["questions"][0]["answerability"] == "unknown"
+
+
+def test_outcome_keeps_format_failure_separate_from_draft_presence():
+    response = {"status": "complete", "draft": "A draft.",
+                "checks": {"format_compliance": {"status": "fail"}, "completion": {"status": "pass"}}}
+    row = outcome({"question_id": "q1", "method": "ontology_rag", "payload": {}}, response, None, 1)
+    assert row["completed"]
+    assert not row["format_pass"]
+    assert row["completion_pass"]

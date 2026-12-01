@@ -15,6 +15,8 @@ from research.ontology_validation import (
 
 def validate_automatic_evidence(payload: dict) -> list[dict]:
     """Recompute gates from frozen labels/results; never trust a passed boolean."""
+    if payload.get("version") in {"ontology-contract-auto.v1", "ontology-contract-auto.v2"}:
+        return validate_contract_automatic_evidence(payload)
     if payload.get("version") == "ontology-development-evidence.v1":
         return validate_development_evidence(payload)
     if payload.get("version") != "ontology-automatic-evidence.v1":
@@ -62,7 +64,7 @@ def validate_automatic_evidence(payload: dict) -> list[dict]:
         if (result.get("validation_origin") != "automated"
                 or result.get("source_sha256") != source["body_sha256"]
                 or result.get("claim_id") != digest({"source": source["source_id"], "body": source["body_sha256"], "claim": claim.model_dump()})
-                or result.get("verification", {}).get("model_digest") != Settings().verifier_digest
+                or (result.get("verification") or {}).get("model_digest") != Settings().verifier_digest
                 or result.get("verifier_prompt_sha256") != report["verifier_prompt_sha256"]):
             raise ValueError("Automatic claim identity or verification provenance mismatch")
         verdict = result.get("semantic") or {}
@@ -71,6 +73,71 @@ def validate_automatic_evidence(payload: dict) -> list[dict]:
                 or verdict.get("missing_qualifications")):
             raise ValueError("Automatic claim has uncertain or contradicted semantics")
         claims.append({**result, "source": source, "calibration_id": report["calibration_id"]})
+    return claims
+
+
+def validate_contract_automatic_evidence(payload: dict) -> list[dict]:
+    """Validate a machine-only release without pretending it has human claim review.
+
+    This policy is deliberately separate from the historical reviewed contract.
+    It retains the independent semantic verdict as an additional automatic
+    check because exact quote matching alone has produced false advice claims.
+    """
+    if payload.get("version") not in {"ontology-contract-auto.v1", "ontology-contract-auto.v2"}:
+        raise ValueError("Unsupported automatic contract version")
+    if payload.get("validation_scope") != "automatic_contract_checks_not_human_approved":
+        raise ValueError("Automatic evidence scope is missing")
+    if payload.get("validator_version") != VERSION:
+        raise ValueError("Automatic validator version changed")
+    if payload.get("verifier_prompt_sha256") != hashlib.sha256(VERIFY_PROMPT.encode()).hexdigest():
+        raise ValueError("Automatic verifier prompt changed")
+    vetoes = payload.get("review_vetoes") or []
+    if payload["version"] == "ontology-contract-auto.v2" and (
+            len(vetoes) != 4 or len({row.get("claim_id") for row in vetoes}) != len(vetoes)
+            or any(row.get("human_label") not in {"reject", "unsure"} or not row.get("reviewer")
+                   or not row.get("review_reference") for row in vetoes)):
+        raise ValueError("Historical human veto records are incomplete")
+    veto_ids = {row["claim_id"] for row in vetoes}
+    sources = payload.get("sources") or []
+    by_source = {row["source_id"]: row for row in sources}
+    if len(by_source) != len(sources) or not sources:
+        raise ValueError("Automatic source identities are missing or duplicated")
+    for source in sources:
+        if (source.get("author_status") != "human_admitted" or source.get("split") != "train"
+                or hashlib.sha256(source["body"].encode()).hexdigest() != source.get("body_sha256")
+                or not source.get("chroma_ids")):
+            raise ValueError("Automatic source admission, body, or Chroma mapping changed")
+    rows = payload.get("results") or []
+    if len({row["claim_id"] for row in rows}) != len(rows):
+        raise ValueError("Automatic results have duplicate claim identities")
+    claims = []
+    for result in rows:
+        if result.get("decision") != "automatic_pass_candidate":
+            continue
+        if result.get("claim_id") in veto_ids:
+            raise ValueError("Previously rejected or uncertain claim cannot be automatically published")
+        source = by_source.get(result.get("source_id"))
+        if source is None:
+            raise ValueError("Automatic claim has an unadmitted source")
+        claim = Proposal.model_validate(result["claim"])
+        checks = programmatic_checks(source, claim)
+        if not checks["passed"] or checks != result.get("programmatic"):
+            raise ValueError("Automatic claim failed current exact-evidence checks")
+        if (result.get("validation_origin") != "automated"
+                or result.get("source_sha256") != source["body_sha256"]
+                or result.get("claim_id") != digest({"source": source["source_id"], "body": source["body_sha256"],
+                                                     "claim": claim.model_dump()})
+                or (result.get("verification") or {}).get("model_digest") != Settings().verifier_digest
+                or result.get("verifier_prompt_sha256") != payload["verifier_prompt_sha256"]):
+            raise ValueError("Automatic claim or verifier identity changed")
+        verdict = result.get("semantic") or {}
+        active = active_dimensions(claim)
+        if (any(verdict.get(name) != ("supported" if name in active else "not_applicable") for name in DIMENSIONS)
+                or verdict.get("missing_qualifications")):
+            raise ValueError("Automatic claim has unsupported or uncertain semantics")
+        claims.append({**result, "source": source, "calibration_id": None,
+                       "validation_scope": payload["validation_scope"],
+                       "validation_run_id": payload.get("validation_run_id")})
     return claims
 
 

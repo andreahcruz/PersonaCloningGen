@@ -5,7 +5,7 @@ from copy import deepcopy
 import pytest
 
 from research.ontology_publication import validate_automatic_evidence, expand_mapping
-from research.ontology_validation import Settings, VERIFY_PROMPT, DIMENSIONS, calibration_report, digest, active_dimensions
+from research.ontology_validation import Settings, VERIFY_PROMPT, DIMENSIONS, VERSION, calibration_report, digest, active_dimensions, programmatic_checks
 from test_ontology_automation import source, proposal
 
 
@@ -119,3 +119,146 @@ def test_development_evidence_rejects_forged_scope_and_changed_claim():
     next(row for row in veto["results"] if row["claim_id"] == case["claim_id"])["decision"] = "automatic_pass_candidate"
     with pytest.raises(ValueError, match="recorded human decisions"):
         validate_automatic_evidence(veto)
+
+
+def contract_payload():
+    document = source()
+    document["url"] = "https://example.test/source"
+    claim = proposal()
+    verdict = {name: "supported" if name in active_dimensions(claim) else "not_applicable" for name in DIMENSIONS}
+    result = {
+        "decision": "automatic_pass_candidate", "validation_origin": "automated",
+        "source_id": document["source_id"], "source_sha256": document["body_sha256"],
+        "claim": claim.model_dump(), "claim_id": digest({"source": document["source_id"],
+                                                        "body": document["body_sha256"], "claim": claim.model_dump()}),
+        "programmatic": programmatic_checks(document, claim),
+        "verification": {"model_digest": Settings().verifier_digest},
+        "semantic": {**verdict, "missing_qualifications": []},
+        "verifier_prompt_sha256": hashlib.sha256(VERIFY_PROMPT.encode()).hexdigest(),
+    }
+    return {"version": "ontology-contract-auto.v1", "validation_scope":
+            "automatic_contract_checks_not_human_approved", "validation_run_id": "synthetic",
+            "validator_version": VERSION, "verifier_prompt_sha256": result["verifier_prompt_sha256"],
+            "sources": [document], "results": [result]}
+
+
+def test_contract_auto_policy_keeps_provenance_and_no_human_approval():
+    value = contract_payload()
+    claims = validate_automatic_evidence(value)
+    assert len(claims) == 1
+    assert claims[0]["validation_scope"] == "automatic_contract_checks_not_human_approved"
+    assert "reviewer" not in claims[0]
+    mapping = expand_mapping({"assertions": [], "admitted_chroma_ids": []}, value)
+    assert mapping["assertions"][0]["validation_origin"] == "automated"
+
+
+def test_contract_v2_keeps_historical_human_veto_without_requiring_new_approvals():
+    value = contract_payload()
+    value["version"] = "ontology-contract-auto.v2"
+    value["review_vetoes"] = [{"claim_id": f"historical-{i}", "human_label": "reject",
+                                "reviewer": "Andrea", "review_reference": "recorded review"} for i in range(4)]
+    assert len(validate_automatic_evidence(value)) == 1
+    value["review_vetoes"][0]["claim_id"] = value["results"][0]["claim_id"]
+    with pytest.raises(ValueError, match="Previously rejected"):
+        validate_automatic_evidence(value)
+
+
+@pytest.mark.parametrize("tamper", ["body", "claim", "programmatic", "semantic", "decision", "source", "model"])
+def test_contract_auto_fails_closed_on_changed_evidence(tamper):
+    value = contract_payload()
+    row = value["results"][0]
+    if tamper == "body":
+        value["sources"][0]["body"] += " More text."
+    elif tamper == "claim":
+        row["claim"]["text"] += " Always."
+    elif tamper == "programmatic":
+        row["programmatic"]["start"] += 1
+    elif tamper == "semantic":
+        row["semantic"]["conditions"] = "contradicted"
+    elif tamper == "decision":
+        row["decision"] = "review_required"
+    elif tamper == "source":
+        value["sources"][0]["author_status"] = "pending"
+    elif tamper == "model":
+        row["verification"] = None
+    if tamper == "decision":
+        assert validate_automatic_evidence(value) == []
+    else:
+        with pytest.raises(ValueError):
+            validate_automatic_evidence(value)
+
+
+def test_contract_release_round_trip_preserves_prior_human_bundle(tmp_path):
+    from pathlib import Path
+    import json
+    import duckdb
+    from tools.build_contract_ontology_release import build
+    from backend.ontology import OntologyRetriever, OntologyUnavailable
+
+    root = Path(__file__).resolve().parents[1]
+    source_release = root / "artifacts/ontology-human-local-20261129"
+    screening = root / "experiments/EXP-20261129-009-ontology-v8-rescreen"
+    review = root / "artifacts/ontology-v7-independent-calibration-review"
+    if not (source_release / "release-contract.json").exists() or not (screening / "manifest.json").exists():
+        pytest.skip("Local pilot artifacts are not distributed with this checkout")
+    output = tmp_path / "new-release"
+    release = build(source_release, screening, review, output)
+    assert release["evidence_policy"] == "human_reviewed_v1_plus_automatic_checked_v2"
+    assert release["automatically_checked_claims"] == 4
+    assert (output / "published-snapshot.json").read_bytes() == (source_release / "published-snapshot.json").read_bytes()
+    retriever = OntologyRetriever({"ONTOLOGY_RAG_ENABLED": "true",
+                                   "ONTOLOGY_DB_PATH": str(output / "published-evidence.duckdb"),
+                                   "ONTOLOGY_MAPPING_PATH": str(output / "chroma-v2-mapping.json"),
+                                   "ONTOLOGY_RELEASE_PATH": str(output / "release-contract.json")})
+    bundle, archive, _ = retriever._load_bundle()
+    mapping = retriever._load_mapping(bundle, archive["eligible"])
+    assert len(mapping["assertions"]) == 5
+    assert sum(row.get("validation_origin") == "automated" for row in mapping["assertions"]) == 4
+    with pytest.raises(ValueError, match="overwrite"):
+        build(source_release, screening, review, output)
+
+    # Even if a release checksum were updated, a divergent DB archive cannot
+    # masquerade as the authoritative JSON evidence.
+    db = duckdb.connect(str(output / "published-evidence.duckdb"))
+    db.execute("UPDATE automatic_evidence_archive SET payload_json='{}' WHERE id=1")
+    db.close()
+    contract = json.loads((output / "release-contract.json").read_text())
+    from tools.verify_ontology_release import sha256
+    contract["files"]["published-evidence.duckdb"] = sha256(output / "published-evidence.duckdb")
+    (output / "release-contract.json").write_text(json.dumps(contract))
+    with pytest.raises(OntologyUnavailable, match="parity"):
+        retriever._load_mapping(bundle, archive["eligible"])
+
+
+def test_typed_ontology_constraints_do_not_guess_missing_scope():
+    from backend.ontology import _constraint_reasons
+    candidate = {"structured_claim": {"subject": "Jason Lemkin", "speaker": "Jason Lemkin",
+                                      "object": "choosing a CRM", "predicate": "recommends",
+                                      "conditions": ["when hiring a VP of Sales"], "time": None}}
+    assert _constraint_reasons(candidate, {"entity": "Jason Lemkin", "predicate": "recommends",
+                                           "condition": "when hiring a VP of Sales"}) == []
+    assert _constraint_reasons(candidate, {"time": "2025"}) == ["time_constraint_mismatch"]
+    assert _constraint_reasons(candidate, {"condition": "when hiring"}) == ["condition_constraint_mismatch"]
+    assert _constraint_reasons({"claim": "No structured fields"}, {"entity": "Jason Lemkin"}) == [
+        "unstructured_claim_cannot_satisfy_constraints"]
+
+
+def test_v2_row_binding_rejects_v1_or_wrong_source_group():
+    from backend.ontology import OntologyRetriever, OntologyUnavailable
+
+    class Collection:
+        def __init__(self, metadata):
+            self.metadata = metadata
+
+        def get(self, *, ids, include):
+            return {"ids": ids, "metadatas": [self.metadata]}
+
+    mapping = {"row_bindings": {"train_718": {"group_id": "frozen-group", "split": "train"}}}
+    OntologyRetriever._verify_mapped_rows(Collection({"split": "train", "group_id": "frozen-group",
+                                                      "row_id": 718}), mapping)
+    with pytest.raises(OntologyUnavailable, match="source group"):
+        OntologyRetriever._verify_mapped_rows(Collection({"split": "train", "group_id": "v1-other-group",
+                                                          "row_id": 718}), mapping)
+    with pytest.raises(OntologyUnavailable, match="source group"):
+        OntologyRetriever._verify_mapped_rows(Collection({"split": "test", "group_id": "frozen-group",
+                                                          "row_id": 718}), mapping)

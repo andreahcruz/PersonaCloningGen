@@ -1,6 +1,7 @@
 """Verify an immutable ontology release and the Chroma v2 source package."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -51,3 +52,11 @@ def verify(release: Path, package: Path) -> dict:
     return {"release_id": contract["release_id"], "release_contract_sha256": sha256(release / "release-contract.json"),
             "package_checksums_sha256": sha256(package / "SHA256SUMS.txt"), "collection": EXPECTED_COLLECTION,
             "documents": count, "dimensions": EXPECTED_DIMENSION, "package_file_count": len(checksums)}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--release", type=Path, required=True)
+    parser.add_argument("--package", type=Path, required=True)
+    arguments = parser.parse_args()
+    print(json.dumps(verify(arguments.release, arguments.package), indent=2))

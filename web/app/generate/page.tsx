@@ -61,7 +61,7 @@ const METHODS: Array<{
     id: "ontology_rag",
     label: "Experimental Ontology RAG",
     model: "Relabel GGUF + evidence-screened claims",
-    detail: "Uses human-approved and separately labeled development-screened claims from Chroma v2. Automated screening is not independent validation; unsupported topics still refuse.",
+    detail: "Uses human-approved and separately labeled automatically checked claims from Chroma v2. Automatic checks do not prove semantic truth; unsupported topics still refuse.",
   },
 ];
 
@@ -543,12 +543,19 @@ export default function GeneratorPage() {
                   </div>
                 ) : null}
                 {result.status === "insufficient_evidence" ? (
-                  <Notice tone="warn" title="Insufficient reviewed evidence">
+                  <Notice tone="warn" title="Insufficient ontology evidence">
                     Ontology RAG found too few eligible, passage-supported claims for this topic and format. No draft was generated, and it did not fall back to another method or call the writer.
                   </Notice>
                 ) : (
                   <>
                     {result.finishReason === "length" ? <Notice tone="warn" title="Draft reached its output limit">This draft is incomplete. Its evidence trail is still available below.</Notice> : null}
+                    {result.method === "ontology_rag" ? (
+                      <div className="mb-3">
+                        <Notice tone="warn" title="Check this draft against the evidence">
+                          The claims supplied to Relabel were screened, but the generated wording has not been verified sentence by sentence. A format pass does not prove factual support.
+                        </Notice>
+                      </div>
+                    ) : null}
                     <div className="whitespace-pre-wrap wrap-break-word rounded-xl border border-line bg-bg p-4 text-sm leading-relaxed">
                       {result.content}
                     </div>
@@ -575,15 +582,18 @@ export default function GeneratorPage() {
                     <summary className="cursor-pointer font-medium text-text">Ontology evidence trail</summary>
                     <p className="mt-2">Release: {result.evidencePack.release_id ?? "unknown"}</p>
                     <p>Collection: {result.evidencePack.collection} · {result.evidencePack.documents?.toLocaleString()} indexed documents</p>
-                    <p>{result.evidencePack.claims?.length ?? 0} eligible claim(s) selected. Human-approved and experimental machine-screened claims are distinct.</p>
+                    <p>{result.evidencePack.claims?.length ?? 0} eligible claim(s) selected. Human-approved and automatically checked claims are distinct.</p>
                     {result.evidencePack.claims?.map((claim) => (
                       <div key={claim.assertion_id} className="mt-2 rounded-lg border border-line p-2">
-                        <p className="font-medium text-text">{claim.validation_origin === "automated" ? "Development-screened (not independently validated)" : "Human-approved"}</p>
+                        <p className="font-medium text-text">{claim.validation_origin === "automated" ? (claim.validation_scope === "automatic_contract_checks_not_human_approved" ? "Automatically checked (not human-approved)" : "Development-screened (not independently validated)") : "Human-approved"}</p>
                         <p className="mt-1">{claim.claim}</p>
                         <p className="mt-1 italic">Evidence: “{claim.support_quote}”</p>
                         {claim.source_url ? <a href={claim.source_url} target="_blank" rel="noreferrer" className="text-accent underline">Open source</a> : null}
                       </div>
                     ))}
+                    {result.evidencePack.document_expansions?.length ? (
+                      <p className="mt-2">{result.evidencePack.document_expansions.length} related article claim(s) were found outside the retrieved passages and were not sent to the writer.</p>
+                    ) : null}
                     {result.evidencePack.exclusions?.length ? (
                       <ul className="mt-2 space-y-1">
                         {result.evidencePack.exclusions.map((item) => <li key={item.assertion_id} className="break-all">{item.assertion_id}: {item.reason.replaceAll("_", " ")}</li>)}

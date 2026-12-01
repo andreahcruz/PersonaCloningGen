@@ -31,10 +31,13 @@ def median_or_none(values: list[float]) -> float | None:
 
 def outcome(request: dict, response: dict | None, error: str | None, elapsed: float) -> dict:
     status = response.get("status") if response else "error"
+    checks = response.get("checks") or {} if response else {}
     return {"question_id": request["question_id"], "method": request["method"],
             "request": request["payload"], "response": response,
             "error": error, "elapsed_seconds": round(elapsed, 3),
             "completed": bool(response and status == "complete" and response.get("draft")),
+            "format_pass": checks.get("format_compliance", {}).get("status") == "pass" if response else False,
+            "completion_pass": checks.get("completion", {}).get("status") == "pass" if response else False,
             "refused": bool(response and status == "insufficient_evidence"),
             "response_status": status,
             "input_tokens": None, "output_tokens": None}
@@ -60,6 +63,8 @@ def summarize(rows: list[dict], questions: list[dict], hourly_rate: float | None
         unanswerable = [row for row in selected if by_id[row["question_id"]]["answerability"] == "unanswerable"]
         groups[method] = {
             "requests": len(selected), "completed": sum(row["completed"] for row in selected),
+            "format_passes": sum(row.get("format_pass", False) for row in selected),
+            "completion_passes": sum(row.get("completion_pass", False) for row in selected),
             "failed_requests": sum(row["response_status"] == "error" for row in selected),
             "coverage_all": round(sum(row["completed"] for row in selected) / len(selected), 4),
             "refusal_rate_all": round(sum(row["refused"] for row in selected) / len(selected), 4),
@@ -89,25 +94,40 @@ def summarize(rows: list[dict], questions: list[dict], hourly_rate: float | None
                             "Model token counts are unavailable through the current unified API and remain null."]}
 
 
-def run(base_url: str, dataset: Path, out: Path, hourly_rate: float | None):
-    if out.exists():
+def run(base_url: str, dataset: Path, out: Path, hourly_rate: float | None, *, resume: bool = False):
+    if out.exists() and not resume:
         raise ValueError("Refusing to overwrite a comparison run")
     prepared = json.loads(dataset.read_text())
     questions = prepared["questions"]
-    if len(questions) != 24 or len({row["id"] for row in questions}) != 24:
-        raise ValueError("Expected 24 distinct frozen questions")
-    out.mkdir(parents=True)
-    (out / "manifest.json").write_text(json.dumps({
-        "experiment_id": out.name, "created_at": datetime.now(timezone.utc).isoformat(),
-        "dataset_sha256": hash_file(dataset), "base_url": base_url,
-        "methods": METHODS, "execution": "sequential, one request per question/method",
-        "reference_status": "reviewed" if all(q.get("reference_review", {}).get("status") == "approved" for q in questions) else "provisional_unreviewed",
-        "hourly_rate_usd": hourly_rate}, indent=2) + "\n")
+    if len(questions) not in {24, 30} or len({row["id"] for row in questions}) != len(questions):
+        raise ValueError("Expected 24 development or 30 gold questions")
+    if resume and out.exists():
+        manifest = json.loads((out / "manifest.json").read_text())
+        if (manifest.get("dataset_sha256") != hash_file(dataset) or manifest.get("base_url") != base_url
+                or tuple(manifest.get("methods", [])) != METHODS or manifest.get("hourly_rate_usd") != hourly_rate):
+            raise ValueError("Cannot resume a comparison with changed input, endpoint, or cost assumptions")
+    else:
+        out.mkdir(parents=True)
+        (out / "manifest.json").write_text(json.dumps({
+            "experiment_id": out.name, "created_at": datetime.now(timezone.utc).isoformat(),
+            "dataset_sha256": hash_file(dataset), "base_url": base_url,
+            "methods": METHODS, "execution": "sequential, one request per question/method",
+            "reference_status": "reviewed" if all(q.get("reference_review", {}).get("status") == "approved" for q in questions) else "provisional_unreviewed",
+            "hourly_rate_usd": hourly_rate}, indent=2) + "\n")
     rows = []
     for question in questions:
         for method in METHODS:
+            existing = out / "raw" / f"{question['id']}-{method}.json"
+            if existing.exists():
+                prior = json.loads(existing.read_text())
+                if prior.get("question_id") != question["id"] or prior.get("method") != method:
+                    raise ValueError("Existing comparison row has a mismatched identity")
+                rows.append(prior)
+                continue
             payload = {"method": method, "format": question["format"], "topic": question["topic"],
-                       "audience": "B2B SaaS founders", "goal": "Answer the topic using available evidence", "cta": "none", "k": 4}
+                       "audience": question.get("audience", "B2B SaaS founders"),
+                       "goal": question.get("goal", "Answer the topic using available evidence"),
+                       "cta": question.get("cta", "none"), "k": question.get("k", 4)}
             request = {"question_id": question["id"], "method": method, "payload": payload}
             started = time.perf_counter()
             response = None
@@ -123,8 +143,9 @@ def run(base_url: str, dataset: Path, out: Path, hourly_rate: float | None):
                 error = str(failure)
             row = outcome(request, response, error, time.perf_counter() - started)
             rows.append(row)
-            (out / "raw" / f"{question['id']}-{method}.json").parent.mkdir(parents=True, exist_ok=True)
-            (out / "raw" / f"{question['id']}-{method}.json").write_text(json.dumps(row, ensure_ascii=False, indent=2) + "\n")
+            existing.parent.mkdir(parents=True, exist_ok=True)
+            with existing.open("x", encoding="utf-8") as handle:
+                handle.write(json.dumps(row, ensure_ascii=False, indent=2) + "\n")
             print(json.dumps({"question": question["id"], "method": method, "status": row["response_status"]}), flush=True)
     report = summarize(rows, questions, hourly_rate)
     (out / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
@@ -137,7 +158,8 @@ if __name__ == "__main__":
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--hourly-rate-usd", type=float)
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     if args.hourly_rate_usd is not None and args.hourly_rate_usd < 0:
         parser.error("Hourly rate must be nonnegative")
-    print(json.dumps(run(args.base_url, args.dataset, args.out, args.hourly_rate_usd), indent=2))
+    print(json.dumps(run(args.base_url, args.dataset, args.out, args.hourly_rate_usd, resume=args.resume), indent=2))

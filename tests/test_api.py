@@ -23,7 +23,7 @@ def test_ontology_long_format_refuses_one_claim_without_writer_call(monkeypatch)
     assert main.required_ontology_claims("x_thread") == 1
     fake = SimpleNamespace(
         status=lambda: SimpleNamespace(available=True),
-        retrieve=lambda _embedding: {"status": "complete", "claims": [{"assertion_id": "a1"}],
+        retrieve=lambda _embedding, **_kwargs: {"status": "complete", "claims": [{"assertion_id": "a1"}],
                                      "sources": [{"text": "A short source."}], "exclusions": []},
     )
     monkeypatch.setattr(main, "ontology_retriever", fake)
@@ -36,6 +36,15 @@ def test_ontology_long_format_refuses_one_claim_without_writer_call(monkeypatch)
     assert response.json()["status"] == "insufficient_evidence"
     assert response.json()["draft"] is None
     assert response.json()["evidence_pack"]["selected_claims"] == 1
+
+
+def test_ontology_x_check_rejects_question_echo_even_with_three_sentences():
+    req = main.GenerateRequest(method="ontology_rag", format="x_thread",
+                               topic="Should I let my VP of Sales pick the CRM?")
+    draft = "Should I let my VP of Sales pick the CRM?\nYes.\nLet them pick it."
+    checks = main._draft_checks(draft, [], req, main.direct_qlora_prompt("x_thread", req.topic))
+    assert checks.format_compliance.status == "fail"
+    assert "repeating the question" in checks.format_compliance.detail
 
 
 def test_persona_exposes_active_profile(monkeypatch, tmp_path):
