@@ -1,0 +1,96 @@
+{
+  "name": "multitask-dpo-pass-2",
+  "decision": "DEC-035",
+  "selected": "2026-11-30",
+  "role": "Active persona adapter before joint fine-tuning. Later December 1 supervised runs were not promoted over this adapter.",
+  "experiment": "EXP-20261128-001-dpo-cp250-multitask",
+  "adapter_relative_path": "adapter",
+  "source_adapter_path": "experiments/EXP-20261128-001-dpo-cp250-multitask/raw/multitask/step_8000/adapter",
+  "adapter_step": 8000,
+  "adapter_directory_hash": "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a",
+  "adapter_weights_sha256": "240ca0af94941150f2bcf926044a1afc4ca40e60549447d1df293d76263caee5",
+  "directory_hash_rule": "SHA-256 over each file in sorted path order: filename bytes, then file bytes. The three files in adapter/ are the whole identity. Do not add, rename, or edit them.",
+  "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "base_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "base_class": "LlamaForCausalLM",
+  "loading": "transformers AutoModelForCausalLM in 4-bit NF4 with double quantization and bfloat16 compute, then PeftModel.from_pretrained. Do not import unsloth in the generation process. Do not call AutoPeftModel.from_pretrained on this folder: adapter_config.json still names the training machine's local snapshot path.",
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.0,
+    "bias": "none",
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  },
+  "training": {
+    "method": "sequence-summed DPO",
+    "started_from": "checkpoint 250 of EXP-20261111-010 multitask SFT",
+    "checkpoint_250_adapter_sha256": "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed",
+    "learning_rate": 5e-7,
+    "beta": 0.1,
+    "pairs": 4000,
+    "passes": 2,
+    "optimizer_steps": 8000,
+    "sequence_ceiling_tokens": 5137,
+    "pairs_sha256": "57b3427ee926605fcfa65cd309657cc4c70ce6058abeb30502df059551101c6e",
+    "rows_by_task": {
+      "blog|complete_article": 1600,
+      "blog|opening": 800,
+      "blog|continuation": 600,
+      "x|complete_short": 700,
+      "linkedin|complete_short": 300
+    },
+    "prompt_note": "X and LinkedIn each used one shared training prompt. Blog prompts varied by title."
+  },
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "do_sample": true,
+    "top_k": null,
+    "num_beams": 1,
+    "eos_token_ids": [128001, 128008, 128009],
+    "pad_token_id": 128009,
+    "reliable_total_sequence_tokens": 4096,
+    "prompt_budget_tokens": {"blog": 768, "x": 1536, "linkedin": 1536},
+    "output_ceiling_tokens": {"blog": 4096, "x": 256, "linkedin": 768},
+    "new_tokens": "min(output ceiling, 4096 - prompt tokens)",
+    "chat": "one user message, no system message, generation prompt on",
+    "tokenization": "Render the chat template to text, then call the tokenizer with its default special-token handling. That is the scored generation path. Training log-probabilities used add_special_tokens=False on the same rendered prompt.",
+    "instructions": {
+      "blog": "Write a blog post in the style of Jason Lemkin about: {title}",
+      "x": "Write an X post in the style of Jason Lemkin about: {title}",
+      "linkedin": "Write a LinkedIn post in the style of Jason Lemkin about: {title}"
+    },
+    "historical_controls": {
+      "x": "Write an X post in the style of Jason Lemkin about: a sharp SaaS observation",
+      "linkedin": "Write a LinkedIn post in the style of Jason Lemkin about: a SaaS founder takeaway"
+    }
+  },
+  "selection_panel": {
+    "experiment": "EXP-20261129-002-independent-adapter-selection",
+    "panel": "64 family-disjoint blog titles, two seeds, full-article style distance, lower is closer to the author",
+    "means": {
+      "checkpoint_250": 0.6158,
+      "original_12_pair_dpo": 0.5830,
+      "full_blog_dpo_pass_1": 0.5855,
+      "multitask_dpo_pass_2": 0.5661
+    },
+    "pass2_minus_checkpoint_250_style": {"mean": -0.0496, "ci95": [-0.0746, -0.0256]},
+    "original_dpo_minus_pass2_style": {"mean": 0.0169, "ci95": [-0.0046, 0.0381], "includes_zero": true},
+    "pass2_minus_checkpoint_250_perspective": {"mean": -0.0008, "ci95": [-0.0487, 0.0468], "includes_zero": true}
+  },
+  "measured_stack": {
+    "python": "3.11.9",
+    "torch": "2.10.0+cu128",
+    "transformers": "5.5.0",
+    "peft": "0.19.1",
+    "bitsandbytes": "0.49.2",
+    "hardware": "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+  },
+  "not_included": [
+    "optimizer state",
+    "the 4-bit base model weights",
+    "retrieval indexes",
+    "later joint-training checkpoints"
+  ]
+}
