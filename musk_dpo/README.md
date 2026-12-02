@@ -1,10 +1,12 @@
 # Musk DPO: training data and test prompts
 
-Everything you need to train the Elon Musk DPO model and test it. Four files:
+Everything you need to train the Elon Musk DPO model and test it:
 
 | File | What it is | What you do with it |
 |---|---|---|
-| `data/dpo_pilot_brief_paraphrase_lenbal.jsonl` | **Training data**: 101 DPO pairs | Train DPO on it |
+| `data/dpo_full_brief_paraphrase_lenbal.jsonl` | **New: full training set**, 530 pairs | Train DPO on it (see "Full training set" below) |
+| `data/dpo_full_brief_mixed.jsonl` | **New: full set + mixed negatives**, 1,124 pairs | Second run, to compare |
+| `data/dpo_pilot_brief_paraphrase_lenbal.jsonl` | Pilot training data: 101 pairs (already trained) | Kept for reference |
 | `data/eval_prompts_val.jsonl` | **Test prompts**: 142 briefs the model has never seen | Run your models on them |
 | `scripts/train_dpo.py` | Trains the DPO adapter on the training data | Run it once to get your DPO adapter |
 | `scripts/generate_eval_outputs.py` | Runs a model on the test prompts | Use it for the base model and your DPO model |
@@ -81,6 +83,32 @@ where it stopped.
 Either push `musk_dpo/outputs/out_base.jsonl` and `musk_dpo/outputs/out_dpo.jsonl` to this branch, or send them
 to Vrushabh. He scores them with the Musk evaluator: does it sound like Elon, does it keep the content, and does it
 avoid copying his training tweets. You get charts and a base-vs-DPO comparison.
+
+## Full training set (December 1)
+
+The pilot worked: on the 142 test prompts the DPO model sounded more like Elon than the base model
+(0.44 vs 0.30, real tweets 0.79), without copying his tweets. But it also picked up habits Elon doesn't have,
+like hashtags (41% of posts vs 2% for Elon) and exclamation marks. So the next round has two changes.
+
+**More data.** The same pipeline was run on all 1,526 usable training tweets. After the same quality checks and
+length balancing, that gives 530 pairs (the 101 pilot pairs are included). Rejected answers are about the same
+length as Elon's tweets (mean ratio 1.05), so the model can't win just by writing shorter.
+
+**Mixed negatives.** `dpo_full_brief_mixed.jsonl` has the 530 pairs plus 594 pairs where the rejected answer is
+the base model's own post for the same brief. Those carry the generic social-media voice (hashtags in 8% vs 1%
+for Elon), so DPO also learns "don't sound like a generic AI post".
+
+Fewer epochs: the pilot reached 100% training reward accuracy at step 9 of 39, so it was overfitting.
+
+Train both (about 15 to 20 minutes each on an L4):
+
+```python
+!python musk_dpo/scripts/train_dpo.py --data musk_dpo/data/dpo_full_brief_paraphrase_lenbal.jsonl --epochs 2 --out /content/drive/MyDrive/musk_dpo_full_adapter
+!python musk_dpo/scripts/train_dpo.py --data musk_dpo/data/dpo_full_brief_mixed.jsonl --epochs 1 --out /content/drive/MyDrive/musk_dpo_mixed_adapter
+```
+
+Both runs take about the same number of training steps (about 130 to 140), so the comparison is fair. Then test
+both on the same 142 val prompts with notebook 08 (or step 3 above with each `--adapter`).
 
 ## Rules
 
