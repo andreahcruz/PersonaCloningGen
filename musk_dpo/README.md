@@ -23,11 +23,15 @@ Colab notebooks, the Musk evaluator, and every result so far.
 Full write-ups: [round 1 (pilot)](reports/RESULTS_ROUND1_PILOT.md), [round 2 (full + mixed)](reports/RESULTS_ROUND2_FULL_AND_MIXED.md),
 [data audit](reports/AUDIT_REPORT.md), [pilot data report](reports/PILOT_REPORT.md).
 
+**Use the trained model:** see [handoff/README.md](handoff/README.md). The DPO mixed adapter is in Git LFS
+(`git lfs pull`), and one command writes posts with it.
+
 ## What is in this folder
 
 | Folder | What |
 |---|---|
 | `data/` | DPO training files (pilot 101, full 530, mixed 1,124), val test prompts, `manifests/` (split of every tweet id, no tweet text) |
+| `handoff/` | **The trained model** (DPO mixed adapter, Git LFS) and `generate.py` to use it |
 | `scripts/` | `train_dpo.py` (train an adapter), `generate_eval_outputs.py` (run a model on the test prompts) |
 | `pipeline/` | How the training data was made: audit and label tweets, frozen splits, Colab prompts, automated QA, length balancing, mixed file |
 | `notebooks/` | `07_musk_dpo_pilot.ipynb` (Colab: makes neutral briefs and rewrites with the base model, plus judge checks), `08_musk_eval.ipynb` (Colab: generate, score, charts) |
@@ -38,7 +42,7 @@ Full write-ups: [round 1 (pilot)](reports/RESULTS_ROUND1_PILOT.md), [round 2 (fu
 **Not on GitHub, on purpose:** the raw Kaggle tweet dump (unclear license), the real tweets behind the test
 prompts (so the test stays fair), the test / chrono_test prompts (kept sealed until the final comparison), the
 evaluator's trained weights (trained partly on teammate data that is not public; ask Vrushabh for the Drive bundle
-`musk_eval_bundle.zip`), and the adapters (about 170 MB each, on Drive).
+`musk_eval_bundle.zip`), and the pilot and full adapters (on Drive; only the best one, DPO mixed, is in `handoff/`).
 
 The steps below are how to train and test a model yourself.
 

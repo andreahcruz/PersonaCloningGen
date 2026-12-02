@@ -1,0 +1,79 @@
+{
+ "name": "musk-dpo-mixed",
+ "date_trained": "2026-12-01",
+ "adapter_dir_sha256": "de467b047e8f2f47c36c58505e6ec56570596a7bd6748d322b61bf08ccafc38a",
+ "files": {
+  "adapter_config.json": "b4e95e6eae54f0fe626de465a352da9c8f794728d6917dc8eb653c5e902150f6",
+  "adapter_model.safetensors": "02a8189cffab36da8cf83ed3f4cf2500812e9ad3f7f25eb26b1ee8cc7d633a3f"
+ },
+ "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+ "base_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+ "start_adapter": null,
+ "train_file": "musk_dpo/data/dpo_full_brief_mixed.jsonl",
+ "train_sha256": "012f953f16203003d27af7e58c8148bcc3b087698b4de8aa31f10e0f51653094",
+ "n_pairs": 1124,
+ "settings": {
+  "beta": 0.1,
+  "lr": 1e-05,
+  "epochs": 1.0,
+  "max_steps": -1,
+  "batch": 1,
+  "grad_accum": 8,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "scheduler": "cosine",
+  "warmup_ratio": 0.1,
+  "max_length": 512,
+  "max_prompt_length": 256,
+  "four_bit": true,
+  "bf16": true,
+  "seed": 3407
+ },
+ "train_loss": 0.13741838346327925,
+ "train_seconds": 8143.9,
+ "gpu": "Tesla T4",
+ "git_commit_at_training": "860e7813b080991f2181bc45dfff75d71b12350e",
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.6",
+  "trl": "0.19.1",
+  "peft": "0.21.2"
+ },
+ "prompt_format": "Write a post <brief>. Make it a single social media post of about <N> words.",
+ "decoding": {
+  "max_new_tokens": 120,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "repetition_penalty": 1.0
+ },
+ "val_results_evaluator_v2": {
+  "base": {
+   "style": 0.339,
+   "content_sim": 0.73
+  },
+  "dpo": {
+   "style": 0.486,
+   "content_sim": 0.706
+  },
+  "dpo_full": {
+   "style": 0.554,
+   "content_sim": 0.672
+  },
+  "dpo_mixed": {
+   "style": 0.63,
+   "content_sim": 0.655
+  },
+  "REFERENCE_real_tweets": {
+   "style": 0.763,
+   "content_sim": 1.0
+  }
+ },
+ "known_issues": [
+  "hype tone: ALL CAPS words in 40% of val posts (Elon 2%), '!' 54% (Elon 16%), hashtags 29% (Elon 2%)",
+  "opens most posts with a lone curly quote; generate.py removes it",
+  "content similarity to the real tweet 0.655 vs base 0.730",
+  "trained for brief -> tweet, not for answering interview questions"
+ ]
+}
