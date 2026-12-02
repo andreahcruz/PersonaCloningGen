@@ -1,0 +1,42 @@
+{
+  "labeled_file": "labeled_posts.jsonl",
+  "labeled_sha256": "0a1ae8a100907dadb682a39f76df94328c4b34bb9fd86e2ca153564e03aa3e5d",
+  "split_manifest_sha256": "abd017189a734742256c88bd0a95690b264c0658553f6219ba7df75a9192cf78",
+  "chrono_cutoff": "2024-10-01",
+  "salt": "musk-dpo-v1",
+  "ratios": {
+    "train": 0.8,
+    "val": 0.1,
+    "test": 0.1
+  },
+  "grouping": "near-duplicate text (letters only) and self-thread conversation; groups never cross splits",
+  "groups_moved_to_chrono_because_they_straddle_the_cutoff": 372,
+  "counts_by_split_and_tier": {
+    "train": {
+      "A_eligible": 1526,
+      "B_ambiguous": 5997,
+      "C_excluded": 26044
+    },
+    "test": {
+      "B_ambiguous": 772,
+      "A_eligible": 185,
+      "C_excluded": 3234
+    },
+    "val": {
+      "B_ambiguous": 766,
+      "A_eligible": 188,
+      "C_excluded": 3285
+    },
+    "chrono_test": {
+      "B_ambiguous": 4935,
+      "C_excluded": 7989,
+      "A_eligible": 178
+    }
+  },
+  "tierA_posts_sharing_an_8_word_span_with_train": {
+    "val": 8,
+    "test": 4,
+    "chrono_test": 2
+  },
+  "rule": "test and chrono_test are never used for generation prompts, retrieval, selection or tuning"
+}

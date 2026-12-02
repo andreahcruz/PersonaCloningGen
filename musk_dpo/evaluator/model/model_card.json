@@ -1,0 +1,61 @@
+{
+  "seed": 298,
+  "train": {
+    "musk": 6389,
+    "lemkin_x": 6389,
+    "plain_llm_sentences": 3194,
+    "base_model_title_posts": 300
+  },
+  "validation": {
+    "musk_val_tweets": 826,
+    "negatives": 2150
+  },
+  "views": {
+    "style": {
+      "C": 3.0,
+      "val_auc": 0.933,
+      "val_mean_p_musk": 0.799,
+      "val_mean_p_negatives": 0.223,
+      "pilot_real_vs_neutral_rewrite": {
+        "pairs": 144,
+        "real_higher": 0.708,
+        "mean_real": 0.763,
+        "mean_rewrite": 0.636
+      },
+      "pilot_real_vs_base_model_from_brief": {
+        "pairs": 252,
+        "real_higher": 0.813,
+        "mean_real": 0.737,
+        "mean_base": 0.366
+      }
+    },
+    "all": {
+      "C": 3.0,
+      "val_auc": 0.9864,
+      "val_mean_p_musk": 0.868,
+      "val_mean_p_negatives": 0.125,
+      "pilot_real_vs_neutral_rewrite": {
+        "pairs": 144,
+        "real_higher": 0.729,
+        "mean_real": 0.848,
+        "mean_rewrite": 0.748
+      },
+      "pilot_real_vs_base_model_from_brief": {
+        "pairs": 252,
+        "real_higher": 0.853,
+        "mean_real": 0.845,
+        "mean_base": 0.562
+      }
+    }
+  },
+  "files": {
+    "style_classifier_all.joblib": "ac4a445f00d3724aad3c14195232478ee2d1f8cd9a8739256fb97b79afe96955",
+    "style_classifier_style.joblib": "29321e0b9f6007aa4584e315e5e08e4cc15b3f62ab256afee48b4b8d2307367b"
+  },
+  "cleaning": "v2-typography: html unescape, curly quotes/apostrophes made straight, ellipsis to ..., links removed, leading @mentions removed, whitespace collapsed, lone wrapping quote removed",
+  "limits": [
+    "A proxy for style, never proof of authorship.",
+    "Negatives are Lemkin's X posts and plain Llama text; a different author style that is also not Musk would need its own check.",
+    "Musk posts from 2010 to Sept 2024 only (train split)."
+  ]
+}

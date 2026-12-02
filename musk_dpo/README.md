@@ -1,4 +1,48 @@
-# Musk DPO: training data and test prompts
+# Musk DPO: data, training, evaluation and results
+
+Can DPO make Llama 3.1 8B write like Elon Musk? This folder has the whole Musk pipeline: data prep, training data,
+Colab notebooks, the Musk evaluator, and every result so far.
+
+## Latest results (December 1, 142 held-out val prompts)
+
+![scorecard](results/eval_val/charts/1_scorecard.png)
+
+| | Base Llama | DPO pilot (101 pairs) | DPO full (530) | **DPO mixed (1,124)** | Elon's real tweets |
+|---|---|---|---|---|---|
+| Sounds like Elon (style) | 0.34 | 0.49 | 0.55 | **0.63** | 0.76 |
+| Content match to the real tweet | 0.73 | 0.71 | 0.67 | 0.65 | 1.00 |
+| Copied a training tweet | 0 | 0 | 0 | 0 | - |
+
+- **DPO mixed is the best so far.** It closes about 69% of the style gap between the base model and the real
+  tweets, and the gain over base is significant (+0.29, 95% CI +0.23 to +0.35).
+- **Known problems:** it overuses hype (ALL CAPS words in 40% of posts vs 2% for Elon, "!" 54% vs 16%), and it
+  matches the content a bit less well than the base model.
+- **Scorer fix:** the first scores (mixed 0.78) were inflated because the models copied Elon's curly quote marks.
+  The evaluator now treats curly and straight quotes as the same (v2), and every number above uses v2.
+
+Full write-ups: [round 1 (pilot)](reports/RESULTS_ROUND1_PILOT.md), [round 2 (full + mixed)](reports/RESULTS_ROUND2_FULL_AND_MIXED.md),
+[data audit](reports/AUDIT_REPORT.md), [pilot data report](reports/PILOT_REPORT.md).
+
+## What is in this folder
+
+| Folder | What |
+|---|---|
+| `data/` | DPO training files (pilot 101, full 530, mixed 1,124), val test prompts, `manifests/` (split of every tweet id, no tweet text) |
+| `scripts/` | `train_dpo.py` (train an adapter), `generate_eval_outputs.py` (run a model on the test prompts) |
+| `pipeline/` | How the training data was made: audit and label tweets, frozen splits, Colab prompts, automated QA, length balancing, mixed file |
+| `notebooks/` | `07_musk_dpo_pilot.ipynb` (Colab: makes neutral briefs and rewrites with the base model, plus judge checks), `08_musk_eval.ipynb` (Colab: generate, score, charts) |
+| `evaluator/` | The Musk evaluator: style classifier, content checks (similarity + NLI), gates, paired statistics, charts |
+| `results/` | `eval_val/` (every model's outputs, per-output scores, summary, charts), `training/` (each run's manifest and loss log), `data_qc/` (data quality reports) |
+| `reports/` | Written results and data reports |
+
+**Not on GitHub, on purpose:** the raw Kaggle tweet dump (unclear license), the real tweets behind the test
+prompts (so the test stays fair), the test / chrono_test prompts (kept sealed until the final comparison), the
+evaluator's trained weights (trained partly on teammate data that is not public; ask Vrushabh for the Drive bundle
+`musk_eval_bundle.zip`), and the adapters (about 170 MB each, on Drive).
+
+The steps below are how to train and test a model yourself.
+
+---
 
 Everything you need to train the Elon Musk DPO model and test it:
 

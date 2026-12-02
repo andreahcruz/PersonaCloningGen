@@ -1,0 +1,228 @@
+{
+  "n_tweets": 1526,
+  "runtime_seconds_qa": 2335.2,
+  "style_reference_posts": 1526,
+  "acceptance": {
+    "brief+paraphrase": {
+      "accepted": 726,
+      "rate": 0.476,
+      "mean_style_gap": 0.091,
+      "mean_markers_removed": 1.06,
+      "mean_entail_min": 0.873,
+      "mean_similarity": 0.864
+    },
+    "brief+base": {
+      "accepted": 623,
+      "rate": 0.408,
+      "mean_style_gap": 0.074,
+      "mean_markers_removed": 0.9,
+      "mean_entail_min": 0.237,
+      "mean_similarity": 0.736
+    },
+    "title+paraphrase": {
+      "accepted": 968,
+      "rate": 0.634,
+      "mean_style_gap": 0.079,
+      "mean_markers_removed": 1.05,
+      "mean_entail_min": 0.867,
+      "mean_similarity": 0.862
+    },
+    "title+base": {
+      "accepted": 685,
+      "rate": 0.449,
+      "mean_style_gap": 0.068,
+      "mean_markers_removed": 1.04,
+      "mean_entail_min": 0.016,
+      "mean_similarity": 0.624
+    }
+  },
+  "length_ratio_rejected_over_chosen": {
+    "brief+paraphrase": {
+      "mean": 1.145,
+      "share_rejected_longer_5pct": 0.624
+    },
+    "brief+base": {
+      "mean": 1.027,
+      "share_rejected_longer_5pct": 0.392
+    },
+    "title+paraphrase": {
+      "mean": 1.151,
+      "share_rejected_longer_5pct": 0.632
+    },
+    "title+base": {
+      "mean": 1.012,
+      "share_rejected_longer_5pct": 0.343
+    }
+  },
+  "brief": {
+    "candidates": 3052,
+    "candidates_passed": 1818,
+    "unclear": 672,
+    "tweets_with_a_passing_brief": 1018,
+    "fail_reasons_all_candidates": {
+      "brief_unclear": 672,
+      "brief_copies_wording": 371,
+      "brief_changes_stance": 112,
+      "brief_off_topic": 94,
+      "brief_misses_content": 9,
+      "brief_adds_information": 5
+    }
+  },
+  "title": {
+    "passed": 1489,
+    "fail_reasons": {
+      "title_copies_wording": 36,
+      "title_length": 1
+    }
+  },
+  "paraphrase_candidates": {
+    "total": 4578,
+    "passed": 2099,
+    "tweets_with_at_least_one_passing": 995,
+    "fail_reasons": {
+      "judge_meaning_changed": 968,
+      "low_similarity": 910,
+      "judge_stance_changed": 831,
+      "entities_missing": 636,
+      "judge_stance_stronger": 591,
+      "sentiment_shift": 523,
+      "judge_sentiment_changed": 432,
+      "meaning_not_entailed": 420,
+      "judge_added_facts": 327,
+      "number_missing": 324,
+      "length_imbalance": 294,
+      "number_added": 237,
+      "judge_stance_softer": 235,
+      "contradiction": 146,
+      "not_plainer_than_tweet": 128,
+      "near_copy_no_style_change": 127,
+      "identical_to_tweet": 19,
+      "judge_dropped_facts": 18,
+      "emoji_or_hashtag_in_neutral": 9,
+      "meta_text": 9,
+      "judge_not_fluent": 1
+    }
+  },
+  "base_candidates": {
+    "base_brief_1": {
+      "total": 1206,
+      "passed": 721,
+      "fail_reasons": {
+        "not_plainer_than_tweet": 392,
+        "contradiction": 71,
+        "off_topic": 62,
+        "near_copy_no_style_change": 2
+      }
+    },
+    "base_brief_2": {
+      "total": 1174,
+      "passed": 685,
+      "fail_reasons": {
+        "not_plainer_than_tweet": 403,
+        "contradiction": 80,
+        "off_topic": 48,
+        "near_copy_no_style_change": 4,
+        "identical_to_tweet": 1,
+        "meta_text": 1
+      }
+    },
+    "base_title": {
+      "total": 1526,
+      "passed": 708,
+      "fail_reasons": {
+        "off_topic": 388,
+        "not_plainer_than_tweet": 388,
+        "contradiction": 266,
+        "near_copy_no_style_change": 1
+      }
+    }
+  },
+  "judge_flags_not_backed_by_nli_or_checks": {
+    "judge_meaning_changed": 252,
+    "judge_stance_changed": 192,
+    "judge_stance_stronger": 146,
+    "judge_sentiment_changed": 98,
+    "judge_added_facts": 80,
+    "judge_stance_softer": 44,
+    "judge_dropped_facts": 1
+  },
+  "musk_profile_gap_reported_only": {
+    "paraphrase_mean": 0.062,
+    "share_positive": 0.524
+  },
+  "judge_vs_nli_on_paraphrases": {
+    "both_ok": 3505,
+    "nli_ok_judge_says_meaning_changed": 653,
+    "judge_ok_nli_not_entailed": 105
+  },
+  "by_length_bucket_brief+paraphrase": {
+    "long_21_plus": {
+      "tweets": 480,
+      "accepted": 282
+    },
+    "medium_12_20": {
+      "tweets": 606,
+      "accepted": 310
+    },
+    "short_6_11": {
+      "tweets": 440,
+      "accepted": 134
+    }
+  },
+  "generation": {
+    "generator": {
+      "model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+      "adapter": null
+    },
+    "judge": {
+      "model": "unsloth/Qwen2.5-7B-Instruct-bnb-4bit",
+      "revision": "bdd404162d94997f390efbfa660eb3f21cbbc81d"
+    },
+    "gpu": "NVIDIA L4",
+    "cost_by_kind": {
+      "brief": {
+        "calls": 3052,
+        "prompt_tokens": 1504450,
+        "new_tokens": 128670,
+        "seconds": 3108.2
+      },
+      "title": {
+        "calls": 1526,
+        "prompt_tokens": 157085,
+        "new_tokens": 12986,
+        "seconds": 163.8
+      },
+      "para": {
+        "calls": 5478,
+        "prompt_tokens": 2200263,
+        "new_tokens": 149672,
+        "seconds": 2439.2
+      },
+      "base_brief": {
+        "calls": 2275,
+        "prompt_tokens": 196687,
+        "new_tokens": 66519,
+        "seconds": 744.3
+      },
+      "base_title": {
+        "calls": 1526,
+        "prompt_tokens": 104234,
+        "new_tokens": 39587,
+        "seconds": 488.7
+      },
+      "judge_pair": {
+        "calls": 9166,
+        "prompt_tokens": 1922317,
+        "new_tokens": 688408,
+        "seconds": 4377.6
+      },
+      "judge_brief": {
+        "calls": 2275,
+        "prompt_tokens": 403575,
+        "new_tokens": 93404,
+        "seconds": 571.0
+      }
+    }
+  }
+}
