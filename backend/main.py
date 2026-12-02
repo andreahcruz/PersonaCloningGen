@@ -38,6 +38,7 @@ from generate import (
 )
 from backend.ontology import (
     EXPECTED_EMBED_MODEL as ONTOLOGY_EMBED_MODEL,
+    EXPECTED_SCREEN_MODEL as ONTOLOGY_SCREEN_MODEL,
     OntologyRetriever,
     OntologyUnavailable,
     ontology_chat,
@@ -45,6 +46,7 @@ from backend.ontology import (
     prompt_sha256,
     write_audit,
 )
+from backend.ontology_screen import screen_draft
 
 BASE = Path(__file__).resolve().parent.parent
 FORMAT_SPECS_PATH = Path(os.environ.get("FORMAT_SPECS_PATH", BASE / "formats" / "format_specs.yaml"))
@@ -122,9 +124,11 @@ class GenerateResponse(BaseModel):
     method: Literal["baseline", "personarag", "qlora", "model_f", "ontology_rag"]
     metrics: DraftMetrics
     checks: DraftChecks
-    status: Literal["complete", "insufficient_evidence"] = "complete"
+    status: Literal["complete", "insufficient_evidence", "validation_failed"] = "complete"
     evidence_pack: dict[str, Any] | None = None
     finish_reason: str | None = None
+    quality_screen: dict[str, Any] | None = None
+    usage: dict[str, int | None] | None = None
 
 
 def required_ontology_claims(format_name: str) -> int:
@@ -775,6 +779,8 @@ def generate(req: GenerateRequest) -> GenerateResponse:
             raise HTTPException(503, "Ontology RAG embedding model does not match its Chroma v2 snapshot.")
         if qlora_model != "lemkin-qlora":
             raise HTTPException(503, "Ontology RAG requires the release-pinned lemkin-qlora writer.")
+        if gen_model not in {ONTOLOGY_SCREEN_MODEL, ONTOLOGY_SCREEN_MODEL + ":latest", ONTOLOGY_SCREEN_MODEL + ":8b"}:
+            raise HTTPException(503, "Ontology RAG requires the frozen Llama 3.1 draft screen.")
         try:
             query_embed = ollama_embed(req.topic, ollama_base, embed_model)
             evidence_pack = ontology_retriever.retrieve(query_embed, constraints=req.ontology_constraints)
@@ -827,7 +833,9 @@ def generate(req: GenerateRequest) -> GenerateResponse:
 
     try:
         if req.method == "ontology_rag":
-            remaining = 600 - (time.perf_counter() - started) - 10
+            # Reserve time for the independent output screen inside the web
+            # relay's ten-minute deadline. A timeout fails closed.
+            remaining = 600 - (time.perf_counter() - started) - 120
             if remaining <= 0:
                 raise TimeoutError("Ontology retrieval exhausted the ten-minute request budget.")
             writer_record = ontology_chat(prompt, ollama_base, model, ontology_qlora_options(req.format), timeout_seconds=remaining)
@@ -872,17 +880,23 @@ def generate(req: GenerateRequest) -> GenerateResponse:
     )
     if req.method == "ontology_rag":
         assert evidence_pack is not None
-        sample_status = ("passed_deterministic_checks"
-                         if draft_checks.completion.status == "pass"
-                         and draft_checks.format_compliance.status == "pass"
-                         and writer_record["finish_reason"] == "stop"
-                         else "failed_deterministic_checks")
+        screen = screen_draft(
+            draft, evidence_pack["claims"],
+            completion_status=draft_checks.completion.status,
+            format_status=draft_checks.format_compliance.status,
+            finish_reason=writer_record["finish_reason"],
+            base_url=ollama_base,
+            model=gen_model,
+            timeout_seconds=min(90, max(0, 600 - (time.perf_counter() - started) - 10)),
+        )
+        sample_status = "passed_automated_screen" if screen["verdict"] == "supported" else "failed_automated_screen"
         audit = {
             "version": "ontology-generation-audit.v1",
             "request_id": request_id,
-            "status": "complete" if sample_status == "passed_deterministic_checks" else "draft_failed_checks",
+            "status": "complete" if sample_status == "passed_automated_screen" else "validation_failed",
             "sample_status": sample_status,
             "draft_checks": draft_checks.model_dump(),
+            "quality_screen": screen,
             "timestamp": time.time(),
             "method": req.method,
             "format": req.format,
@@ -901,6 +915,18 @@ def generate(req: GenerateRequest) -> GenerateResponse:
         except OSError as error:
             raise HTTPException(500, "Could not record ontology audit evidence.") from error
 
+        if screen["verdict"] != "supported":
+            return GenerateResponse(
+                draft=None, sources=sources, model=model,
+                latency_ms=round((time.perf_counter() - started) * 1000),
+                request_id=request_id, method=req.method,
+                metrics=_draft_metrics("", chunks), checks=draft_checks,
+                status="validation_failed", evidence_pack=evidence_pack,
+                finish_reason=writer_record["finish_reason"], quality_screen=screen,
+                usage={"input_tokens": writer_record.get("prompt_eval_count"),
+                       "output_tokens": writer_record.get("eval_count")},
+            )
+
     return GenerateResponse(
         draft=draft,
         sources=sources,
@@ -912,4 +938,7 @@ def generate(req: GenerateRequest) -> GenerateResponse:
         checks=draft_checks,
         evidence_pack=evidence_pack,
         finish_reason=writer_record["finish_reason"] if writer_record else None,
+        quality_screen=screen if req.method == "ontology_rag" else None,
+        usage={"input_tokens": writer_record.get("prompt_eval_count"),
+               "output_tokens": writer_record.get("eval_count")} if writer_record else None,
     )

@@ -70,3 +70,14 @@ def test_outcome_keeps_format_failure_separate_from_draft_presence():
     assert row["completed"]
     assert not row["format_pass"]
     assert row["completion_pass"]
+
+
+def test_withheld_ontology_draft_is_not_coverage_or_refusal():
+    response = {"status": "validation_failed", "draft": None,
+                "quality_screen": {"verdict": "unsupported", "reason": "new causal assertion"},
+                "usage": {"input_tokens": 100, "output_tokens": 25}}
+    row = outcome({"question_id": "q1", "method": "ontology_rag", "payload": {}}, response, None, 3)
+    assert not row["completed"]
+    assert not row["refused"]
+    assert row["output_tokens"] == 25
+    assert row["quality_screen"]["verdict"] == "unsupported"

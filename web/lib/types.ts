@@ -119,8 +119,16 @@ export interface GenerateResult {
   method: GenerationMethod;
   metrics: DraftMetrics;
   checks: DraftChecks;
-  status: "complete" | "insufficient_evidence";
+  status: "complete" | "insufficient_evidence" | "validation_failed";
   finishReason?: string | null;
+  qualityScreen?: {
+    version: string;
+    verdict: "supported" | "unsupported" | "uncertain";
+    reason: string;
+    unsupported_assertions: string[];
+    scope: "automated_provisional_not_human_verified";
+  };
+  usage?: { input_tokens: number | null; output_tokens: number | null };
   evidencePack?: {
     status: "complete" | "insufficient_evidence";
     collection?: string;

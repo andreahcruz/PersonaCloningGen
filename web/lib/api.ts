@@ -202,9 +202,11 @@ interface RawGenerate {
   latency_ms?: number;
   request_id?: string;
   method?: GenerationMethod;
-  status?: "complete" | "insufficient_evidence";
+  status?: "complete" | "insufficient_evidence" | "validation_failed";
   evidence_pack?: GenerateResult["evidencePack"];
   finish_reason?: string | null;
+  quality_screen?: GenerateResult["qualityScreen"];
+  usage?: GenerateResult["usage"];
   metrics?: {
     word_count?: number;
     character_count?: number;
@@ -312,6 +314,8 @@ export async function generate(req: GenerateRequest): Promise<GenerateResult> {
     status,
     evidencePack: raw.evidence_pack,
     finishReason: raw.finish_reason,
+    qualityScreen: raw.quality_screen,
+    usage: raw.usage,
     mock: false,
   };
 }

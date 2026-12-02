@@ -38,6 +38,37 @@ def test_ontology_long_format_refuses_one_claim_without_writer_call(monkeypatch)
     assert response.json()["evidence_pack"]["selected_claims"] == 1
 
 
+def test_ontology_writer_failure_is_a_typed_withheld_result(monkeypatch):
+    claim = {"assertion_id": "a1", "claim": "Jason Lemkin discourages raising prices as a growth strategy.",
+             "support_quote": "Don't raise prices as a growth strategy.", "source_url": "https://example.test/source"}
+    fake = SimpleNamespace(
+        status=lambda: SimpleNamespace(available=True),
+        retrieve=lambda _embedding, **_kwargs: {"status": "complete", "claims": [claim],
+                                                "sources": [{"text": claim["support_quote"]}], "exclusions": []},
+    )
+    audits = []
+    monkeypatch.setattr(main, "ontology_retriever", fake)
+    monkeypatch.setattr(main, "_settings", lambda: ("http://unused", main.ONTOLOGY_EMBED_MODEL, "llama3.1:8b", "lemkin-qlora"))
+    monkeypatch.setattr(main, "ollama_embed", lambda *_args: [0.0] * 768)
+    monkeypatch.setattr(main, "ontology_chat", lambda *_args, **_kwargs: {
+        "draft": "Raising prices means you ran out of ideas. It will backfire.", "finish_reason": "stop"})
+    monkeypatch.setattr(main, "screen_draft", lambda *_args, **_kwargs: {
+        "version": "ontology-draft-screen.v1", "verdict": "unsupported",
+        "reason": "unsupported_causal_claim", "unsupported_assertions": ["It will backfire."],
+        "scope": "automated_provisional_not_human_verified"})
+    monkeypatch.setattr(main, "write_audit", lambda _path, payload: audits.append(payload))
+
+    response = TestClient(main.app).post("/generate", json={
+        "method": "ontology_rag", "format": "x_thread", "topic": "Raising prices"})
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "validation_failed"
+    assert response.json()["draft"] is None
+    assert response.json()["quality_screen"]["verdict"] == "unsupported"
+    assert audits[0]["writer_called"] is True
+    assert "ran out of ideas" in audits[0]["draft"]
+
+
 def test_ontology_x_check_rejects_question_echo_even_with_three_sentences():
     req = main.GenerateRequest(method="ontology_rag", format="x_thread",
                                topic="Should I let my VP of Sales pick the CRM?")

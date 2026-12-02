@@ -6,11 +6,17 @@ artifact. Writes each response and never alters the source snapshot.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
+import platform
+import subprocess
 import sys
 import time
+
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -40,7 +46,37 @@ def main() -> int:
     from backend.main import app, ollama_embed, ontology_retriever
     from fastapi.testclient import TestClient
 
-    args.out.mkdir(parents=True, exist_ok=True)
+    if args.out.exists():
+        raise ValueError("Refusing to overwrite a recorded smoke experiment")
+    args.out.mkdir(parents=True)
+    digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip())
+    contract = json.loads((release / "release-contract.json").read_text(encoding="utf-8"))
+    manifest = {
+        "experiment_id": args.out.name,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "execution_commands": sys.argv,
+        "git": {"commit": commit, "dirty": dirty},
+        "data": {"source_manifest": "frozen release contract", "source_hashes": {},
+                 "processed_dataset_hash": digest(release / "published-snapshot.json"),
+                 "split_manifest_hash": "train-only Chroma v2", "gold_eval_hash": "not used in smoke test"},
+        "rag": {"persona_profile_hash": "not used by ontology method",
+                "chroma_collection": contract["chroma"]["collection"],
+                "index_version_or_snapshot": contract["chroma"],
+                "embedding_model": "nomic-embed-text"},
+        "model": {"model_name": "lemkin-qlora; draft verifier llama3.1",
+                  "model_or_adapter_hash": contract["writer"],
+                  "config": {"format": args.format, "topic": args.topic}, "random_seed": 42},
+        "evaluation": {"evaluator_commit": commit, "judge_model": "llama3.1:latest",
+                       "judge_config": "ontology-draft-screen.v1; automated provisional"},
+        "environment": {"python_version": sys.version, "package_snapshot": "isolated ontology test environment",
+                        "hardware": platform.platform()},
+        "outputs": {"raw": "*.json and audits/", "metrics": "supported-response.json",
+                    "warnings_and_failures": "supported-response.json quality_screen"},
+    }
+    (args.out / "manifest.yaml").write_text(yaml.safe_dump(manifest, sort_keys=False), encoding="utf-8")
+    (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     health = TestClient(app).get("/health/ontology")
     (args.out / "health.json").write_text(json.dumps(health.json(), indent=2) + "\n")
     if health.status_code != 200 or not health.json().get("available"):
@@ -68,7 +104,9 @@ def main() -> int:
     (args.out / "supported-response.json").write_text(json.dumps(response.json(), ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"supported_http": response.status_code, "status": response.json().get("status"),
                       "seconds": round(time.perf_counter() - start, 1)}))
-    return 0 if response.status_code == 200 else 4
+    if response.status_code != 200:
+        return 4
+    return 0 if response.json().get("status") == "complete" else 5
 
 
 if __name__ == "__main__":

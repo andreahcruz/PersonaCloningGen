@@ -134,6 +134,22 @@ describe("live mode", () => {
     await expect(api.generate(REQ)).rejects.toMatchObject({ name: "ApiError", hint: expect.any(String) });
   });
 
+  it("preserves a withheld ontology draft as a typed outcome without inventing content", async () => {
+    const api = await loadApi("live");
+    fetchMock.mockResolvedValueOnce(jsonResponse({
+      method: "ontology_rag", status: "validation_failed", draft: null,
+      quality_screen: { version: "ontology-draft-screen.v1", verdict: "unsupported",
+        reason: "unsupported_causal_claim", unsupported_assertions: ["It will backfire."],
+        scope: "automated_provisional_not_human_verified" },
+      usage: { input_tokens: 120, output_tokens: 35 },
+    }));
+    const result = await api.generate({ ...REQ, method: "ontology_rag" });
+    expect(result.status).toBe("validation_failed");
+    expect(result.content).toBe("");
+    expect(result.qualityScreen?.verdict).toBe("unsupported");
+    expect(result.usage?.output_tokens).toBe(35);
+  });
+
   it("surfaces the backend detail message on errors", async () => {
     const api = await loadApi("live");
     fetchMock.mockResolvedValueOnce(jsonResponse({ detail: "Generation failed: model not found" }, 502));

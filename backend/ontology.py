@@ -33,6 +33,8 @@ EXPECTED_DOCUMENTS = 21_193
 EXPECTED_DIMENSION = 768
 EXPECTED_EMBED_MODEL = "nomic-embed-text"
 EXPECTED_EMBED_DIGEST = "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+EXPECTED_SCREEN_MODEL = "llama3.1"
+EXPECTED_SCREEN_DIGEST = "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
 
 
 class OntologyUnavailable(RuntimeError):
@@ -301,7 +303,11 @@ class OntologyRetriever:
         writer = self._verify_release()["writer"]
         if identities.get(writer["model"]) != writer["digest"]:
             raise OntologyUnavailable("Ontology writer model digest does not match this release.")
-        return {EXPECTED_EMBED_MODEL: identities[EXPECTED_EMBED_MODEL], writer["model"]: identities[writer["model"]]}
+        if identities.get(EXPECTED_SCREEN_MODEL) != EXPECTED_SCREEN_DIGEST:
+            raise OntologyUnavailable("Ontology draft screen model digest does not match the frozen verifier.")
+        return {EXPECTED_EMBED_MODEL: identities[EXPECTED_EMBED_MODEL],
+                writer["model"]: identities[writer["model"]],
+                EXPECTED_SCREEN_MODEL: identities[EXPECTED_SCREEN_MODEL]}
 
     def _collection(self):
         try:
@@ -516,7 +522,8 @@ def ontology_prompt(format_prompt: str, topic: str, claims: list[dict[str, Any]]
             "Never invent a company example, numerical result, "
             "price, percentage, or historical event that is absent from the evidence. "
             "Do not add broad claims about what leaders, companies, or customers generally do unless they are in the eligible claims. "
-            "If the evidence is narrow, explain the practical takeaway in your own words while staying within its scope. "
+            "Do not add a reason, benefit, consequence, or claim about someone's competence unless the evidence explicitly states it. "
+            "If the evidence is narrow, make the post short and stay within the claim; do not fill space with plausible explanations. "
             "Meet the requested medium length and finish with a complete sentence.",
             format_prompt,
         ]

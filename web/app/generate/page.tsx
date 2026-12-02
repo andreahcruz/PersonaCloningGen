@@ -546,6 +546,10 @@ export default function GeneratorPage() {
                   <Notice tone="warn" title="Insufficient ontology evidence">
                     Ontology RAG found too few eligible, passage-supported claims for this topic and format. No draft was generated, and it did not fall back to another method or call the writer.
                   </Notice>
+                ) : result.status === "validation_failed" ? (
+                  <Notice tone="warn" title="Ontology draft withheld by automated screen">
+                    Relabel generated a draft, but the automated screen could not establish that it stayed within the eligible evidence. No draft is presented as verified. Reason: {result.qualityScreen?.reason.replaceAll("_", " ") ?? "screen unavailable"}. This is a conservative screen, not human fact-checking.
+                  </Notice>
                 ) : (
                   <>
                     {result.finishReason === "length" ? <Notice tone="warn" title="Draft reached its output limit">This draft is incomplete. Its evidence trail is still available below.</Notice> : null}
@@ -720,6 +724,8 @@ export default function GeneratorPage() {
             </p>
           ) : result?.status === "insufficient_evidence" ? (
             <p className="text-sm text-mute">No source card is shown because no passage-supported reviewed claim matched this topic.</p>
+          ) : result?.status === "validation_failed" ? (
+            <p className="text-sm text-mute">Eligible evidence is listed above, but the generated draft failed the automated screen and was withheld.</p>
           ) : result?.method === "qlora" ? (
             <p className="text-sm text-mute">
               direct QLoRA writes from the merged model. It does not retrieve Chroma sources.
