@@ -132,12 +132,10 @@ class GenerateResponse(BaseModel):
 
 
 def required_ontology_claims(format_name: str) -> int:
-    """Conservative evidence floor for a complete draft of each medium.
-
-    One short assertion is not enough to support a 250-word blog without
-    factual expansion. This is a pilot refusal rule, not a quality score.
-    """
-    return {"x_thread": 1, "linkedin_post": 2, "youtube_script": 2, "blog_draft": 3}[format_name]
+    """Kevin's claim-expansion design permits a narrow draft from one claim."""
+    if format_name not in {"x_thread", "linkedin_post", "youtube_script", "blog_draft"}:
+        raise ValueError("Unknown generation format")
+    return 1
 
 
 class PersonaResponse(BaseModel):
@@ -276,7 +274,13 @@ def _number_tokens(text: str) -> set[str]:
 def _format_check(format_name: str, method: str, draft: str) -> DraftCheck:
     """Check only explicit, observable format constraints—not writing quality."""
     words = _word_count(draft)
-    if method in {"qlora", "model_f", "ontology_rag"}:
+    if method == "ontology_rag":
+        # The ontology writer may have only one eligible assertion. Do not
+        # force it to invent supporting material to fill a medium's usual
+        # length. Upper bounds and completion still apply.
+        ranges = {"linkedin_post": (1, 140), "blog_draft": (1, 450),
+                  "x_thread": (1, 60), "youtube_script": (1, 300)}
+    elif method in {"qlora", "model_f"}:
         ranges = {
             "linkedin_post": (40, 140),
             "blog_draft": (150, 450),
@@ -297,7 +301,10 @@ def _format_check(format_name: str, method: str, draft: str) -> DraftCheck:
 
     if format_name == "x_thread" and method in {"qlora", "model_f", "ontology_rag"}:
         sentences = len(re.findall(r"[^.!?]+[.!?]+(?:\s|$)", draft.strip()))
-        if sentences != 3:
+        if method == "ontology_rag":
+            if not 1 <= sentences <= 3:
+                violations.append(f"{sentences} sentences; expected 1–3 for narrow evidence")
+        elif sentences != 3:
             violations.append(f"{sentences} sentences; expected 3")
         if re.search(r"(?<!\w)#[A-Za-z_][A-Za-z_0-9]*", draft):
             violations.append("contains a hashtag")
@@ -310,6 +317,13 @@ def _format_check(format_name: str, method: str, draft: str) -> DraftCheck:
 
     if violations:
         return DraftCheck(status="fail", detail="; ".join(violations))
+    if method == "ontology_rag" and words < {
+        "linkedin_post": 40, "blog_draft": 150, "x_thread": 1, "youtube_script": 100,
+    }[format_name]:
+        return DraftCheck(status="pass", detail=(
+            f"Narrow-evidence exception: {words} words, below the usual {format_name} length; "
+            "no extra claims added to fill space."
+        ), value=words)
     return DraftCheck(status="pass", detail=f"Matches the selected format's observable constraints ({words} words).", value=words)
 
 

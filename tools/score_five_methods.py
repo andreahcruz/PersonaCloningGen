@@ -162,6 +162,7 @@ def summarize(judgments: list[dict], questions: list[dict]) -> dict:
 
     supported = {q["id"] for q in questions if q.get("ontology_coverage") == "sufficient"}
     return {"version": "five-method-provisional-quality.v1", "scope": "automated_provisional_not_human_verified",
+            "panel": "deployed_app_five; historical_relabel_dense_arm_absent",
             "question_count": len(questions), "judgment_rows": len(judgments),
             "all_questions": group(set(by_id)),
             "ontology_supported_subset": {"question_ids": sorted(supported), "methods": group(supported)},

@@ -524,7 +524,8 @@ def ontology_prompt(format_prompt: str, topic: str, claims: list[dict[str, Any]]
             "Do not add broad claims about what leaders, companies, or customers generally do unless they are in the eligible claims. "
             "Do not add a reason, benefit, consequence, or claim about someone's competence unless the evidence explicitly states it. "
             "If the evidence is narrow, make the post short and stay within the claim; do not fill space with plausible explanations. "
-            "Meet the requested medium length and finish with a complete sentence.",
+            "Use the requested medium's style, but a short answer is better than adding facts to fill its usual length. "
+            "Finish with a complete sentence.",
             format_prompt,
         ]
     )

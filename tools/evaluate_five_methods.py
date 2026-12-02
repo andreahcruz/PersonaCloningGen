@@ -1,8 +1,9 @@
-"""Capture comparable five-method API outcomes for frozen questions.
+"""Capture the five currently deployed app methods on frozen questions.
 
 The runner stores every response/error and computes only observable measures.
-Correctness and faithfulness need separate human annotations; pending reference
-answers cannot become final scores through this tool.
+This is not Kevin's historical five-arm panel: Relabel+dense RAG is absent
+from the current app, and ontology is an added arm. Correctness/faithfulness
+require a separate, provisional scoring experiment.
 """
 from __future__ import annotations
 
@@ -90,7 +91,9 @@ def summarize(rows: list[dict], questions: list[dict], hourly_rate: float | None
       return groups
     groups = groups_for(set(by_id))
     reviewed = all(q.get("reference_review", {}).get("status") == "approved" for q in questions)
-    return {"version": "five-method-comparison.v1", "reference_status": "reviewed" if reviewed else "provisional_unreviewed",
+    return {"version": "deployed-app-five-method-comparison.v2",
+            "panel": "deployed_app_five; historical_relabel_dense_arm_absent",
+            "reference_status": "reviewed" if reviewed else "provisional_unreviewed",
             "question_count": len(questions), "rows": len(rows), "methods": groups,
             "ontology_supported_subset": {"question_ids": sorted(supported_ids), "question_count": len(supported_ids),
                                           "methods": groups_for(supported_ids)},
@@ -130,6 +133,7 @@ def run(base_url: str, dataset: Path, out: Path, hourly_rate: float | None, *,
             "git": {"commit": commit, "dirty": dirty}, "hardware": platform.platform(),
             "python_version": sys.version,
             "warnings": ["Reference prose is unadjudicated; generation success is not correctness.",
+                         "This app panel omits Kevin's historical Relabel+dense RAG arm; ontology is an added research arm.",
                          "Generation paths use different writers, so this is not a retrieval-only ablation."],
         }
         (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

@@ -18,24 +18,31 @@ def test_numeric_rank_is_not_a_hashtag_but_a_word_tag_is():
     assert main._format_check("x_thread", "ontology_rag", draft + " #Growth").status == "fail"
 
 
-def test_ontology_long_format_refuses_one_claim_without_writer_call(monkeypatch):
-    assert main.required_ontology_claims("blog_draft") == 3
+def test_ontology_long_format_allows_one_claim_without_padding(monkeypatch):
+    assert main.required_ontology_claims("blog_draft") == 1
     assert main.required_ontology_claims("x_thread") == 1
+    claim = {"assertion_id": "a1", "claim": "Jason Lemkin discourages raising prices as a growth strategy.",
+             "support_quote": "Raising prices is not a growth strategy.", "source_url": "https://example.test/source"}
     fake = SimpleNamespace(
         status=lambda: SimpleNamespace(available=True),
-        retrieve=lambda _embedding, **_kwargs: {"status": "complete", "claims": [{"assertion_id": "a1"}],
-                                     "sources": [{"text": "A short source."}], "exclusions": []},
+        retrieve=lambda _embedding, **_kwargs: {"status": "complete", "claims": [claim],
+                                     "sources": [{"text": claim["support_quote"]}], "exclusions": []},
     )
     monkeypatch.setattr(main, "ontology_retriever", fake)
     monkeypatch.setattr(main, "_settings", lambda: ("http://unused", main.ONTOLOGY_EMBED_MODEL, "llama3.1:8b", "lemkin-qlora"))
     monkeypatch.setattr(main, "ollama_embed", lambda *_args: [0.0] * 768)
     monkeypatch.setattr(main, "write_audit", lambda *_args: None)
-    monkeypatch.setattr(main, "ontology_chat", lambda *_args, **_kwargs: (_ for _ in ()).throw(AssertionError("writer called")))
+    monkeypatch.setattr(main, "ontology_chat", lambda *_args, **_kwargs: {
+        "draft": "Do not rely on raising prices as a growth strategy.", "finish_reason": "stop"})
+    monkeypatch.setattr(main, "screen_draft", lambda *_args, **_kwargs: {
+        "version": "ontology-draft-screen.v2", "verdict": "supported", "reason": "Narrow paraphrase.",
+        "unsupported_assertions": [], "scope": "automated_provisional_not_human_verified"})
     response = TestClient(main.app).post("/generate", json={"method": "ontology_rag", "format": "blog_draft", "topic": "Raising prices"})
     assert response.status_code == 200
-    assert response.json()["status"] == "insufficient_evidence"
-    assert response.json()["draft"] is None
-    assert response.json()["evidence_pack"]["selected_claims"] == 1
+    assert response.json()["status"] == "complete"
+    assert response.json()["draft"] == "Do not rely on raising prices as a growth strategy."
+    assert response.json()["checks"]["format_compliance"]["status"] == "pass"
+    assert "Narrow-evidence exception" in response.json()["checks"]["format_compliance"]["detail"]
 
 
 def test_ontology_writer_failure_is_a_typed_withheld_result(monkeypatch):

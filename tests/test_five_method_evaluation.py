@@ -61,6 +61,7 @@ def test_gold_preparation_preserves_thirty_briefs_without_inventing_evidence(tmp
     assert packet["questions"][0]["id"] == "gold_001"
     assert packet["questions"][0]["reference_review"]["status"] == "provided_not_evidence_adjudicated"
     assert packet["questions"][0]["answerability"] == "unknown"
+    assert packet["historical_crlf_sha256"] == "d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e"
 
 
 def test_outcome_keeps_format_failure_separate_from_draft_presence():
