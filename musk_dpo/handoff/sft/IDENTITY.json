@@ -1,0 +1,95 @@
+{
+ "name": "musk-sft",
+ "date_trained": "2026-12-02",
+ "adapter_dir_sha256": "2fc16d8a2da9b20631e227126a8009de2fbfc6ec960bbeaf877249b4aab79760",
+ "files": {
+  "adapter_config.json": "23abb3d27255a39e03006342b04fb48b855c7dc5acc8071669b4b39a8e73e4ca",
+  "adapter_model.safetensors": "c3cf342f5cc1ec4058b9e7232d996e169ff9619ba28de38b121032ef650059b7"
+ },
+ "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+ "base_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+ "start_adapter": null,
+ "train_sha256": "7f90fa9fdf005eda21b2b424a327fb63dd7e164128d3dc5aef4abf6fc8860042",
+ "n_train": 3130,
+ "settings": {
+  "lr": 0.0002,
+  "epochs": 1,
+  "max_steps": -1,
+  "batch": 2,
+  "grad_accum": 8,
+  "max_length": 1024,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "scheduler": "cosine",
+  "warmup_ratio": 0.05,
+  "completion_only_loss": true,
+  "four_bit": true,
+  "bf16": true,
+  "seed": 3407
+ },
+ "train_loss": 2.12116674744353,
+ "final_eval": {
+  "eval_loss": 1.873304009437561,
+  "eval_runtime": 17.9948,
+  "eval_samples_per_second": 9.558,
+  "eval_steps_per_second": 4.779
+ },
+ "train_seconds": 1328.9,
+ "gpu": "NVIDIA L4",
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.6",
+  "trl": "0.19.1",
+  "peft": "0.22.0"
+ },
+ "tasks": {
+  "x_title": "Write an X post in the style of Elon Musk about: {title}",
+  "x_brief": "Write a post <brief>. Make it a single social media post of about <N> words.",
+  "interview": "Answer this interview question in the style of Elon Musk: {question}"
+ },
+ "decoding": {
+  "max_new_tokens": 120,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "repetition_penalty": 1.0
+ },
+ "val_results_evaluator_v2": {
+  "base": {
+   "style": 0.339,
+   "content_sim": 0.73,
+   "nli": 0.448
+  },
+  "dpo": {
+   "style": 0.486,
+   "content_sim": 0.706,
+   "nli": 0.425
+  },
+  "dpo_mixed": {
+   "style": 0.63,
+   "content_sim": 0.655,
+   "nli": 0.43
+  },
+  "sft": {
+   "style": 0.778,
+   "content_sim": 0.793,
+   "nli": 0.667
+  },
+  "sft_dpo": {
+   "style": 0.895,
+   "content_sim": 0.716,
+   "nli": 0.536
+  },
+  "REFERENCE_real_tweets": {
+   "style": 0.763,
+   "content_sim": 1.0,
+   "nli": 0.978
+  }
+ },
+ "known_issues": [
+  "sometimes invents a detail (e.g. a number)",
+  "contradicts the real tweet in 7% of val prompts",
+  "interview answers not yet scored by the evaluator (it is tweet-level)"
+ ]
+}

@@ -1,11 +1,31 @@
-# Musk DPO: data, training, evaluation and results
+# Musk persona: data, training, evaluation and results
 
-Can DPO make Llama 3.1 8B write like Elon Musk? This folder has the whole Musk pipeline: data prep, training data,
-Colab notebooks, the Musk evaluator, and every result so far.
+Can Llama 3.1 8B write like Elon Musk? This folder has the whole Musk pipeline, following the Lemkin recipe (SFT
+first, then DPO): data prep for tweets, interviews and long-form posts, training data, Colab notebooks and scripts,
+the Musk evaluator, and every result so far.
 
-## Latest results (December 1, 142 held-out val prompts)
+## Latest results (December 2, round 3: SFT, 142 held-out val prompts)
 
-![scorecard](results/eval_val/charts/1_scorecard.png)
+![scorecard](results/eval_val/charts_round3/1_scorecard.png)
+
+| | Base Llama | DPO mixed (round 2) | **SFT** | SFT + DPO | Elon's real tweets |
+|---|---|---|---|---|---|
+| Sounds like Elon (style) | 0.34 | 0.63 | **0.78** | 0.90 | 0.76 |
+| Content match to the real tweet | 0.73 | 0.65 | **0.79** | 0.72 | 1.00 |
+| Says the same thing (NLI) | 0.45 | 0.43 | **0.67** | 0.54 | 0.98 |
+| Hashtags / "!" / emoji | 26% / 39% / 0% | 29% / 54% / 1% | **0% / 13% / 0%** | 0% / 32% / 48% | 2% / 16% / 6% |
+
+- **SFT is the best Musk model.** Multitask SFT on his tweets (Lemkin's X instruction) and 883 interview answers:
+  it sounds as much like him as his real tweets, has the best content match of any model, and its habits match his.
+  No copying (6+ word overlap with a training tweet in 1% of posts, vs 6% for his own held-out tweets).
+- **SFT + DPO overshoots** into a caricature (emoji in 48% of posts, more contradictions), so its 0.90 is not
+  "more Elon than Elon". DPO needs a gentler setting on top of SFT (as in Kevin's Lemkin pass 2).
+- Data added for round 3: 14 interviews (Lex Fridman, TED, DealBook, BBC, ...; Elon's turns only, 1,910 Q&A pairs)
+  and 7 long-form Tesla blog posts he wrote. The texts stay off GitHub (copyright); manifests are in `data/manifests/`.
+
+Write-up: [round 3 (SFT)](reports/RESULTS_ROUND3_SFT.md).
+
+## Round 2 results (December 1, DPO only)
 
 | | Base Llama | DPO pilot (101 pairs) | DPO full (530) | **DPO mixed (1,124)** | Elon's real tweets |
 |---|---|---|---|---|---|
@@ -21,19 +41,19 @@ Colab notebooks, the Musk evaluator, and every result so far.
   The evaluator now treats curly and straight quotes as the same (v2), and every number above uses v2.
 
 Full write-ups: [round 1 (pilot)](reports/RESULTS_ROUND1_PILOT.md), [round 2 (full + mixed)](reports/RESULTS_ROUND2_FULL_AND_MIXED.md),
-[data audit](reports/AUDIT_REPORT.md), [pilot data report](reports/PILOT_REPORT.md).
+[round 3 (SFT)](reports/RESULTS_ROUND3_SFT.md), [data audit](reports/AUDIT_REPORT.md), [pilot data report](reports/PILOT_REPORT.md).
 
-**Use the trained model:** see [handoff/README.md](handoff/README.md). The DPO mixed adapter is in Git LFS
-(`git lfs pull`), and one command writes posts with it.
+**Use the trained model:** see [handoff/README.md](handoff/README.md). The SFT adapter (best) and the DPO mixed
+adapter are in Git LFS (`git lfs pull`), and one command writes posts or interview answers with them.
 
 ## What is in this folder
 
 | Folder | What |
 |---|---|
 | `data/` | DPO training files (pilot 101, full 530, mixed 1,124), val test prompts, `manifests/` (split of every tweet id, no tweet text) |
-| `handoff/` | **The trained model** (DPO mixed adapter, Git LFS) and `generate.py` to use it |
-| `scripts/` | `train_dpo.py` (train an adapter), `generate_eval_outputs.py` (run a model on the test prompts) |
-| `pipeline/` | How the training data was made: audit and label tweets, frozen splits, Colab prompts, automated QA, length balancing, mixed file |
+| `handoff/` | **The trained models** (SFT = best, and DPO mixed; Git LFS) and `generate.py` to use them |
+| `scripts/` | `train_sft.py` (SFT step), `train_dpo_on_sft.py` (DPO with the SFT model as reference), `train_dpo.py` (DPO from plain Llama), `generate_eval_outputs.py` (run a model on the test prompts). The SFT and DPO-on-SFT scripts save checkpoints and resume. |
+| `pipeline/` | How the training data was made: audit and label tweets, frozen splits, Colab prompts, automated QA, length balancing, mixed file; `parse_interviews.py` (Elon-only turns), `parse_longform.py`, `split_interviews.py` (split by whole interview), `build_sft_data.py` (multitask SFT file) |
 | `notebooks/` | `07_musk_dpo_pilot.ipynb` (Colab: makes neutral briefs and rewrites with the base model, plus judge checks), `08_musk_eval.ipynb` (Colab: generate, score, charts) |
 | `evaluator/` | The Musk evaluator: style classifier, content checks (similarity + NLI), gates, paired statistics, charts |
 | `results/` | `eval_val/` (every model's outputs, per-output scores, summary, charts), `training/` (each run's manifest and loss log), `data_qc/` (data quality reports) |
@@ -42,7 +62,9 @@ Full write-ups: [round 1 (pilot)](reports/RESULTS_ROUND1_PILOT.md), [round 2 (fu
 **Not on GitHub, on purpose:** the raw Kaggle tweet dump (unclear license), the real tweets behind the test
 prompts (so the test stays fair), the test / chrono_test prompts (kept sealed until the final comparison), the
 evaluator's trained weights (trained partly on teammate data that is not public; ask Vrushabh for the Drive bundle
-`musk_eval_bundle.zip`), and the pilot and full adapters (on Drive; only the best one, DPO mixed, is in `handoff/`).
+`musk_eval_bundle.zip`), the interview transcripts, long-form posts and the SFT data file built from them
+(copyright; manifests with ids, titles, hashes and word counts are in `data/manifests/`), and the pilot, full and
+SFT+DPO adapters (on Drive).
 
 The steps below are how to train and test a model yourself.
 

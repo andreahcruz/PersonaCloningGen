@@ -27,7 +27,8 @@ HABITS = {
     "ends without . ! ?": lambda t: t.strip().rstrip("\"”")[-1:] not in ".!?",
     "multi-line": lambda t: "\n" in t.strip(),
 }
-PAIRS = [("base", "dpo"), ("base", "dpo_full"), ("base", "dpo_mixed"), ("dpo", "dpo_full"), ("dpo", "dpo_mixed"), ("dpo_full", "dpo_mixed")]
+PAIRS = [("base", "dpo"), ("base", "dpo_full"), ("base", "dpo_mixed"), ("dpo", "dpo_full"), ("dpo", "dpo_mixed"), ("dpo_full", "dpo_mixed"),
+         ("base", "sft"), ("base", "sft_dpo"), ("sft", "sft_dpo"), ("dpo_mixed", "sft"), ("dpo_mixed", "sft_dpo")]
 
 
 def main():

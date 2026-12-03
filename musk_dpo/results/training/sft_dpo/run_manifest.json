@@ -1,0 +1,37 @@
+{
+ "timestamp": "2026-12-03T00:03:04+0000",
+ "stage": "dpo_on_sft",
+ "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+ "base_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+ "start_adapter": "/content/drive/MyDrive/musk_sft_adapter",
+ "reference": "the same SFT adapter, frozen (ref_adapter_name)",
+ "start_adapter_train_sha256": "7f90fa9fdf005eda21b2b424a327fb63dd7e164128d3dc5aef4abf6fc8860042",
+ "train_file": "dpo_full_brief_mixed.jsonl",
+ "train_sha256": "7cb4566ed5c27585365bcabe41dad6e40751f984adc4c8288ecade52f163fea5",
+ "n_pairs": 1124,
+ "settings": {
+  "beta": 0.1,
+  "lr": 1e-05,
+  "epochs": 1,
+  "max_steps": -1,
+  "batch": 1,
+  "grad_accum": 8,
+  "scheduler": "cosine",
+  "warmup_ratio": 0.1,
+  "max_length": 512,
+  "max_prompt_length": 256,
+  "four_bit": true,
+  "bf16": true,
+  "seed": 3407
+ },
+ "train_loss": 0.1247576102639172,
+ "seconds": 1141.1,
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.6",
+  "trl": "0.19.1",
+  "peft": "0.22.0"
+ },
+ "gpu": "NVIDIA L4"
+}

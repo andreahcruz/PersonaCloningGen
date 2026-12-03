@@ -1,0 +1,37 @@
+{
+ "train_rows": 3130,
+ "eval_rows": 172,
+ "train_by_task": {
+  "interview": 883,
+  "x_title": 1414,
+  "x_brief": 833
+ },
+ "eval_by_task": {
+  "x_title": 75,
+  "x_brief": 53,
+  "interview": 44
+ },
+ "train_answer_words_by_task": {
+  "interview": 51109,
+  "x_title": 24854,
+  "x_brief": 15620
+ },
+ "dropped": {
+  "title_copies_wording": 36,
+  "title_length": 1,
+  "interview_answer_too_long": 10
+ },
+ "sha256": {
+  "musk_sft_train.jsonl": "7f90fa9fdf005eda21b2b424a327fb63dd7e164128d3dc5aef4abf6fc8860042",
+  "musk_sft_eval.jsonl": "d199cbbb25222be84e304beddacedcf4da1113b7056c6f4591b3ed5bc41e4435"
+ },
+ "instructions": {
+  "x_title": "Write an X post in the style of Elon Musk about: {title}",
+  "interview": "Answer this interview question in the style of Elon Musk: {question}",
+  "x_brief": "QA-passed brief prompt from the DPO pipeline"
+ },
+ "sources": {
+  "tweets": "Kaggle dadalyndell tier A train split (musk_dpo_full run)",
+  "interviews": "data/interviews/qa_pairs_split.jsonl, train documents only"
+ }
+}

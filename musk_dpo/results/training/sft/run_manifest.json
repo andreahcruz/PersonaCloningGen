@@ -1,0 +1,46 @@
+{
+ "timestamp": "2026-12-02T23:43:14+0000",
+ "stage": "sft",
+ "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+ "base_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+ "start_adapter": null,
+ "train_file": "musk_sft_train.jsonl",
+ "train_sha256": "7f90fa9fdf005eda21b2b424a327fb63dd7e164128d3dc5aef4abf6fc8860042",
+ "n_train": 3130,
+ "eval_file": "musk_sft_eval.jsonl",
+ "eval_sha256": "d199cbbb25222be84e304beddacedcf4da1113b7056c6f4591b3ed5bc41e4435",
+ "n_eval": 172,
+ "settings": {
+  "lr": 0.0002,
+  "epochs": 1,
+  "max_steps": -1,
+  "batch": 2,
+  "grad_accum": 8,
+  "max_length": 1024,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "scheduler": "cosine",
+  "warmup_ratio": 0.05,
+  "completion_only_loss": true,
+  "four_bit": true,
+  "bf16": true,
+  "seed": 3407
+ },
+ "train_loss": 2.12116674744353,
+ "final_eval": {
+  "eval_loss": 1.873304009437561,
+  "eval_runtime": 17.9948,
+  "eval_samples_per_second": 9.558,
+  "eval_steps_per_second": 4.779
+ },
+ "seconds": 1328.9,
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.6",
+  "trl": "0.19.1",
+  "peft": "0.22.0"
+ },
+ "gpu": "NVIDIA L4"
+}
