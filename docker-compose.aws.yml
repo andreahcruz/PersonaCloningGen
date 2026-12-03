@@ -5,6 +5,12 @@
 #   docker compose -f docker-compose.yml -f docker-compose.aws.yml exec ollama ollama pull llama3.1
 #   docker compose -f docker-compose.yml -f docker-compose.aws.yml exec ollama ollama create lemkin-qlora -f /models/Modelfile
 #
+# Elon Musk with the trained Musk SFT model (CPU, no GPU needed; see models/elon-sft/README.md):
+#   python models/elon-sft/fetch_adapter.py            # once, on the host: downloads and checks the adapter
+#   docker compose -f docker-compose.yml -f docker-compose.aws.yml exec ollama ollama pull llama3.1:8b
+#   docker compose -f docker-compose.yml -f docker-compose.aws.yml exec ollama ollama create elon-sft -f /models/elon-sft/Modelfile
+#   then set ELON_SFT_MODEL=elon-sft in .env and `up -d backend` again.
+#
 # - Ollama runs as a private container for embeddings, base-Llama PersonaRAG, and QLoRA comparison generation.
 # - Airflow reads the cleaned corpus (data/cleaned/) and writes the persona copy under data/deploy/
 #   so the tracked data/persona_profile.json is not overwritten. MinIO keeps the canonical copy.
@@ -148,6 +154,10 @@ services:
       EMBED_MODEL: nomic-embed-text
       GEN_MODEL: llama3.1
       QLORA_MODEL: lemkin-qlora
+      # Trained Musk model for the Elon interview page (empty = previous retrieval-prompt path).
+      ELON_SFT_MODEL: ${ELON_SFT_MODEL:-}
+      # Optional GPU model server (demo_server/README.md); takes priority over ELON_SFT_MODEL when set.
+      MODEL_SERVER_URL: ${MODEL_SERVER_URL:-}
       # CPU cold starts can take longer than the library default of 60 seconds
       # when Ollama switches from a writer GGUF to the embedding model. Keep
       # this aligned with the ten-minute relay window used by the React app.

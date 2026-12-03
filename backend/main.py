@@ -74,6 +74,12 @@ ELON_INTERVIEW_OPTIONS = {"temperature": 0.3, "top_p": 0.9, "num_predict": 260}
 # Studio offers "DPO pass 2". Empty = previous behaviour (Ollama only).
 MODEL_SERVER_URL = os.environ.get("MODEL_SERVER_URL", "").strip().rstrip("/")
 MODEL_SERVER_TIMEOUT = float(os.environ.get("MODEL_SERVER_TIMEOUT", "600"))
+# Optional CPU path: the Musk SFT adapter as an Ollama model (models/elon-sft/Modelfile). When set (and no model server),
+# Elon interview answers come from it with the exact training instruction; the Modelfile holds template and settings.
+ELON_SFT_MODEL = os.environ.get("ELON_SFT_MODEL", "").strip()
+ELON_SFT_INSTRUCTION = "Answer this interview question in the style of Elon Musk: {question}"
+# Optional CPU path for the "base" comparison: plain Llama 3.1 8B in Ollama (e.g. llama3.1), same instruction.
+ELON_BASE_MODEL = os.environ.get("ELON_BASE_MODEL", "").strip()
 PASS2_MEDIUM = {"blog_draft": "blog", "linkedin_post": "linkedin", "x_thread": "x"}
 # The Elon interview demo does not simulate political opinions: questions on elections, parties and politicians get a
 # labelled "not answered" reply and are never sent to a model. Set ELON_POLITICS_FILTER=false to turn this off.
@@ -834,6 +840,9 @@ class AskRequest(BaseModel):
     # "interview": he answers in first person, in his voice (an AI simulation, labelled as such in the UI).
     # "report": Pukhraj's original cited third-person summary (elon_chat.build_prompt).
     style: Literal["interview", "report"] = "interview"
+    # How he answers (interview style): "sft" = our trained Musk model, "base" = the same Llama 3.1 8B with no training,
+    # "rag" = a base model answering from retrieved passages. None = "sft" when it is connected, otherwise "rag".
+    method: Literal["sft", "base", "rag"] | None = None
 
 
 class AskSource(BaseModel):
@@ -853,8 +862,10 @@ class AskResponse(BaseModel):
     style: str
     # "retrieval_prompt": a base model answers from the passages in its prompt.
     # "trained_model": the Musk SFT model answers; the passages are shown as related real quotes, not given to it.
+    # "base_model": Llama 3.1 8B with no training, asked the same question; the passages are shown for comparison.
     # "declined": a political question; nothing was generated.
-    answer_source: Literal["retrieval_prompt", "trained_model", "declined"] = "retrieval_prompt"
+    answer_source: Literal["retrieval_prompt", "trained_model", "base_model", "declined"] = "retrieval_prompt"
+    method: str = "rag"
 
 
 def interview_prompt(question: str, contexts: list[dict[str, Any]]) -> str:
@@ -959,18 +970,18 @@ def ask(req: AskRequest) -> AskResponse:
         raise HTTPException(503, f"Elon Musk index unavailable: {error}") from error
     if not contexts:
         raise HTTPException(503, "The Elon Musk index returned no passages. Build it with build_elon_rag.py first.")
-    if req.style == "interview" and MODEL_SERVER_URL:
-        data = _model_server_post("/elon", {"question": req.question, "kind": "interview"})
-        answer = str(data.get("answer") or "").strip()
-        if not answer:
-            raise HTTPException(502, "The model server returned an empty answer.")
+    method = _elon_method(req)
+    sources = [_ask_source(item, i) for i, item in enumerate(contexts, start=1)]
+    if method in ("sft", "base"):
+        answer, model_label = _elon_direct_answer(method, req.question, ollama_base)
         return AskResponse(
             answer=answer,
-            sources=[_ask_source(item, i) for i, item in enumerate(contexts, start=1)],
-            model=str(data.get("model") or "Llama 3.1 8B + Musk SFT"),
+            sources=sources,
+            model=model_label,
             latency_ms=round((time.perf_counter() - started) * 1000),
             style=req.style,
-            answer_source="trained_model",
+            answer_source="trained_model" if method == "sft" else "base_model",
+            method=method,
         )
     if req.style == "interview":
         prompt = interview_prompt(req.question, contexts)
@@ -987,8 +998,56 @@ def ask(req: AskRequest) -> AskResponse:
         raise HTTPException(502, str(error)) from error
     return AskResponse(
         answer=answer,
-        sources=[_ask_source(item, i) for i, item in enumerate(contexts, start=1)],
+        sources=sources,
         model=ELON_GEN_MODEL,
         latency_ms=round((time.perf_counter() - started) * 1000),
         style=req.style,
+        method="rag",
     )
+
+
+def _elon_options() -> dict[str, bool]:
+    """Which ways of answering are connected. RAG is always offered (it reports its own errors)."""
+    return {"sft": bool(MODEL_SERVER_URL or ELON_SFT_MODEL), "base": bool(MODEL_SERVER_URL or ELON_BASE_MODEL), "rag": True}
+
+
+def _elon_method(req: AskRequest) -> str:
+    if req.style == "report":
+        return "rag"                                   # the cited report is a retrieval answer by design
+    options = _elon_options()
+    method = req.method or ("sft" if options["sft"] else "rag")
+    if not options[method]:
+        need = "MODEL_SERVER_URL or ELON_SFT_MODEL" if method == "sft" else "MODEL_SERVER_URL or ELON_BASE_MODEL"
+        raise HTTPException(503, f"'{method}' is not connected: set {need} for the backend.")
+    return method
+
+
+def _elon_direct_answer(method: str, question: str, ollama_base: str) -> tuple[str, str]:
+    """The trained Musk model ("sft") or the untrained base ("base"), both with the exact training instruction."""
+    if MODEL_SERVER_URL:
+        data = _model_server_post("/elon", {"question": question, "kind": "interview", "model": method})
+        answer = str(data.get("answer") or "").strip()
+        label = str(data.get("model") or ("Llama 3.1 8B + Musk SFT" if method == "sft" else "Llama 3.1 8B base"))
+    else:
+        name = ELON_SFT_MODEL if method == "sft" else ELON_BASE_MODEL
+        body: dict[str, Any] = {"model": name, "prompt": ELON_SFT_INSTRUCTION.format(question=question.strip()),
+                                "stream": False, "keep_alive": "30m"}
+        if method == "base":                           # elon-sft carries these in its Modelfile; the base gets them here
+            body["options"] = {"temperature": 0.7, "top_p": 0.9, "repeat_penalty": 1.0, "num_predict": 300}
+        try:
+            response = requests.post(f"{ollama_base.rstrip('/')}/api/generate", json=body, timeout=MODEL_SERVER_TIMEOUT)
+            response.raise_for_status()
+        except requests.RequestException as error:
+            raise HTTPException(502, f"Model unavailable ({name} at {ollama_base}): {error}") from error
+        answer = str(response.json().get("response") or "").strip()
+        label = f"{name} (Llama 3.1 8B + Musk SFT adapter, Ollama)" if method == "sft" else f"{name} (base, no training, Ollama)"
+    if not answer:
+        raise HTTPException(502, f"The {method} model returned an empty answer.")
+    return answer, label
+
+
+@app.get("/ask/options")
+def ask_options() -> dict[str, Any]:
+    """For the Elon page picker: which methods are connected and which one is used by default."""
+    options = _elon_options()
+    return {**options, "default": "sft" if options["sft"] else "rag"}

@@ -1,10 +1,10 @@
 "use client";
 
-import { Fragment, useState } from "react";
-import { ApiError, NotAvailableError, askPersona } from "@/lib/api";
+import { Fragment, useEffect, useState } from "react";
+import { ApiError, NotAvailableError, askPersona, getElonOptions } from "@/lib/api";
 import { useElapsed } from "@/lib/motion";
 import { PERSONAS } from "@/lib/personas";
-import type { AskResult } from "@/lib/types";
+import type { AskResult, ElonMethod, ElonOptions } from "@/lib/types";
 import {
   Button,
   Card,
@@ -21,9 +21,33 @@ import {
 } from "@/components/ui";
 
 const EXAMPLES = [
-  "Why do you want to make humanity multiplanetary?",
-  "What are you going to do about the spam bots on Twitter?",
-  "What do you think about the risks of AI?",
+  "What advice would you give to university students?",
+  "Why did you start SpaceX?",
+  "What is Neuralink trying to achieve?",
+];
+
+const METHODS: Array<{ id: ElonMethod; label: string; model: string; detail: string; footer: string }> = [
+  {
+    id: "sft",
+    label: "Fine-tuned (best)",
+    model: "Llama 3.1 8B + our Musk model",
+    detail: "Our trained model: fine-tuned on his tweets and 883 real interview answers. It answers from what it learned.",
+    footer: "our trained Musk model (fine-tuned on his tweets and interviews)",
+  },
+  {
+    id: "base",
+    label: "Base Llama",
+    model: "Llama 3.1 8B, no training",
+    detail: "The same base model asked the same question, with no Musk training. The comparison point.",
+    footer: "base Llama 3.1 8B with no Musk training",
+  },
+  {
+    id: "rag",
+    label: "Base + RAG",
+    model: "Retrieves his tweets and interviews",
+    detail: "Searches his real tweets and interview transcripts first, then a base model answers from those passages.",
+    footer: "built from retrieved passages",
+  },
 ];
 
 /** Turns "[Source 2]" in an answer into a small badge so citations are easy to spot. */
@@ -51,7 +75,26 @@ export default function AskPanel() {
   const [asked, setAsked] = useState("");
   const [error, setError] = useState<ApiError | null>(null);
   const [copied, setCopied] = useState(false);
+  const [options, setOptions] = useState<ElonOptions | null>(null);
+  const [method, setMethod] = useState<ElonMethod | null>(null);
   const elapsed = useElapsed(busy);
+
+  useEffect(() => {
+    let active = true;
+    getElonOptions().then((o) => {
+      if (!active) return;
+      setOptions(o);
+      setMethod((m) => m ?? o.default);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const available = METHODS.filter((m) => options?.[m.id]);
+  const chosen = method ?? options?.default ?? "rag";
+  const footerFor = (r: AskResult) =>
+    METHODS.find((m) => m.id === r.method)?.footer.replace("retrieved passages", `${r.sources.length} retrieved passages`) ?? "";
 
   async function run() {
     if (!question.trim() || busy) return;
@@ -61,7 +104,7 @@ export default function AskPanel() {
     setResult(null);
     setAsked(question.trim());
     try {
-      setResult(await askPersona({ persona: "elon_musk", question: question.trim(), k, style: "interview" }));
+      setResult(await askPersona({ persona: "elon_musk", question: question.trim(), k, style: "interview", method: chosen }));
     } catch (e) {
       setResult(null);
       setError(e instanceof ApiError ? e : new ApiError(e instanceof Error ? e.message : "Unknown error"));
@@ -115,6 +158,36 @@ export default function AskPanel() {
                 </button>
               ))}
             </div>
+            {available.length > 1 ? (
+              <div>
+                <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-mute">How he answers</span>
+                <fieldset className="grid gap-2.5 sm:grid-cols-3" aria-label="How he answers">
+                  {available.map((item) => {
+                    const on = chosen === item.id;
+                    return (
+                      <label
+                        key={item.id}
+                        className={`lift block cursor-pointer rounded-xl border p-3 ${
+                          on ? "border-primary bg-primary/8 ring-1 ring-primary/30" : "border-line hover:bg-card-2"
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="elon-method"
+                          value={item.id}
+                          checked={on}
+                          onChange={() => setMethod(item.id)}
+                          className="sr-only"
+                        />
+                        <span className="block text-sm font-medium">{item.label}</span>
+                        <span className="block text-xs text-mute">{item.model}</span>
+                      </label>
+                    );
+                  })}
+                </fieldset>
+                <p className="mt-2 text-xs leading-relaxed text-mute">{METHODS.find((m) => m.id === chosen)?.detail}</p>
+              </div>
+            ) : null}
             <div>
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-mute">Passages to retrieve</span>
@@ -199,10 +272,7 @@ export default function AskPanel() {
                 ) : (
                   <p className="mt-3 text-xs text-mute">
                     {result.model}
-                    {result.latencyMs !== null ? ` · ${(result.latencyMs / 1000).toFixed(1)} s` : ""} ·{" "}
-                    {result.answerSource === "trained_model"
-                      ? "our trained Musk model (fine-tuned on his tweets and interviews)"
-                      : `built from ${result.sources.length} passages`}{" "}
+                    {result.latencyMs !== null ? ` · ${(result.latencyMs / 1000).toFixed(1)} s` : ""} · {footerFor(result)}{" "}
                     · AI simulation, not his actual words
                   </p>
                 )}
@@ -232,8 +302,8 @@ export default function AskPanel() {
           <Card className="h-fit">
             <h2 className="mb-1 font-semibold">What he actually said</h2>
             <p className="mb-3 text-xs text-mute">
-              {result?.answerSource === "trained_model"
-                ? "Real tweets and interview passages on the same topic, for comparison. The trained model does not read them."
+              {result?.answerSource === "trained_model" || result?.answerSource === "base_model"
+                ? "Real tweets and interview passages on the same topic, for comparison. The model does not read them."
                 : "The tweets and interview passages this answer was built from."}
             </p>
             {result && result.sources.length > 0 ? (

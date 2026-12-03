@@ -141,24 +141,34 @@ LEMKIN_INSTR = {"blog": "Write a blog post in the style of Jason Lemkin about: {
 LEMKIN_CEIL = {"blog": BLOG_MAX_NEW_TOKENS, "x": 256, "linkedin": 768}
 
 def _run(adapter, ids, mask, max_new, rep, seed):
+    """adapter=None: the plain base model (every adapter switched off for this call)."""
     with LOCK:
-        model.set_adapter(adapter)
         torch.manual_seed(seed)
         t0 = time.time()
+        kw = dict(input_ids=ids.to(model.device), attention_mask=mask.to(model.device), do_sample=True,
+                  temperature=0.7, top_p=0.9, repetition_penalty=rep, max_new_tokens=max_new,
+                  eos_token_id=EOT + [128001, 128008], pad_token_id=128009)
         with torch.inference_mode():
-            out = model.generate(input_ids=ids.to(model.device), attention_mask=mask.to(model.device), do_sample=True,
-                                 temperature=0.7, top_p=0.9, repetition_penalty=rep, max_new_tokens=max_new,
-                                 eos_token_id=EOT + [128001, 128008], pad_token_id=128009)
+            if adapter is None:
+                with model.disable_adapter():
+                    out = model.generate(**kw)
+            else:
+                model.set_adapter(adapter)
+                out = model.generate(**kw)
         new = out[0, ids.shape[1]:]
         return tok.decode(new, skip_special_tokens=True).strip(), int(len(new)), round(time.time() - t0, 1)
 
-def elon(question, kind="interview", seed=260):
-    """Musk SFT exactly as evaluated: chat template, no extra BOS, temp 0.7, top-p 0.9, no repetition penalty."""
+ELON_MODELS = {"sft": ("elon", "Llama 3.1 8B + Musk SFT adapter"), "base": (None, "Llama 3.1 8B base (no adapter)")}
+
+def elon(question, kind="interview", seed=260, which="sft"):
+    """Musk SFT exactly as evaluated (chat template, no extra BOS, temp 0.7, top-p 0.9, no repetition penalty).
+    which="base": the same prompt and settings with the adapter off, as the untrained comparison."""
+    adapter, label = ELON_MODELS[which]
     prompt = (ELON_INTERVIEW if kind == "interview" else ELON_X).format(q=question.strip())
     text = tok.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
     enc = tok(text, return_tensors="pt", add_special_tokens=False)
-    out, n, s = _run("elon", enc["input_ids"], enc["attention_mask"], 300 if kind == "interview" else 120, 1.0, seed)
-    return {"answer": out, "prompt": prompt, "new_tokens": n, "seconds": s, "model": "Llama 3.1 8B + Musk SFT adapter"}
+    out, n, s = _run(adapter, enc["input_ids"], enc["attention_mask"], 300 if kind == "interview" else 120, 1.0, seed)
+    return {"answer": out, "prompt": prompt, "new_tokens": n, "seconds": s, "model": label, "which": which}
 
 def lemkin(medium, title, seed=None):
     """Kevin's pass 2 exactly as measured: rendered chat template tokenized with the default (extra BOS), rep 1.15."""
@@ -182,6 +192,10 @@ if RUN_TEST_QUESTIONS:
             r = elon(q)
             h.write(json.dumps({"persona": "elon", "question": q, **r}, ensure_ascii=False) + "\n")
             print(f"\nQ: {q}\nELON ({r['seconds']} s): {r['answer']}")
+        for q in TEST_ELON[:3]:                     # the untrained comparison for the UI picker
+            r = elon(q, which="base")
+            h.write(json.dumps({"persona": "elon_base", "question": q, **r}, ensure_ascii=False) + "\n")
+            print(f"\nQ: {q}\nBASE ({r['seconds']} s): {r['answer']}")
         for medium, title in TEST_LEMKIN:
             r = lemkin(medium, title)
             h.write(json.dumps({"persona": "lemkin", "medium": medium, "title": title, **r}, ensure_ascii=False) + "\n")
@@ -201,6 +215,7 @@ app = FastAPI(title="Persona demo model server")
 class ElonIn(BaseModel):
     question: str = Field(min_length=1, max_length=1000)
     kind: str = "interview"                 # "interview" or "x"
+    model: str = "sft"                      # "sft" (trained Musk model) or "base" (adapter off)
 
 class LemkinIn(BaseModel):
     title: str = Field(min_length=1, max_length=300)
@@ -214,7 +229,9 @@ def health():
 def post_elon(body: ElonIn):
     if body.kind not in ("interview", "x"):
         raise HTTPException(422, "kind must be interview or x")
-    return elon(body.question, body.kind)
+    if body.model not in ELON_MODELS:
+        raise HTTPException(422, "model must be sft or base")
+    return elon(body.question, body.kind, which=body.model)
 
 @app.post("/lemkin")
 def post_lemkin(body: LemkinIn):
@@ -231,11 +248,16 @@ print("local health:", urllib.request.urlopen(f"http://localhost:{PORT}/health")
 if not os.path.exists("/content/cloudflared"):
     urllib.request.urlretrieve("https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64", "/content/cloudflared")
     os.chmod("/content/cloudflared", 0o755)
+# The tunnel writes its log to a file: a pipe that nobody reads fills up and freezes the tunnel.
+if "TUNNEL" in globals():
+    TUNNEL.kill()
+TUNNEL_LOG = open("/content/cloudflared.log", "w")
 TUNNEL = subprocess.Popen(["/content/cloudflared", "tunnel", "--url", f"http://localhost:{PORT}", "--no-autoupdate"],
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                          stdout=TUNNEL_LOG, stderr=subprocess.STDOUT)
 PUBLIC_URL = None
-for line in TUNNEL.stdout:
-    m = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", line)
+for _ in range(90):
+    time.sleep(1)
+    m = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", open("/content/cloudflared.log").read())
     if m:
         PUBLIC_URL = m.group(0)
         break

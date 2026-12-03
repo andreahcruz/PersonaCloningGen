@@ -191,6 +191,18 @@ export interface AskRequest {
   k: number;
   /** "interview": he answers in first person (AI simulation). "report": cited third-person summary. */
   style?: "interview" | "report";
+  /** "sft" = our trained Musk model, "base" = Llama 3.1 8B with no training, "rag" = base model answering from passages. */
+  method?: ElonMethod;
+}
+
+export type ElonMethod = "sft" | "base" | "rag";
+
+/** Which Elon answer methods the backend has connected (GET /ask/options). */
+export interface ElonOptions {
+  sft: boolean;
+  base: boolean;
+  rag: boolean;
+  default: ElonMethod;
 }
 
 export interface AskResult {
@@ -200,7 +212,8 @@ export interface AskResult {
   latencyMs: number | null;
   style: "interview" | "report";
   /** "trained_model": the Musk SFT model wrote it, the sources are related real quotes. "retrieval_prompt": built from them. */
-  answerSource: "trained_model" | "retrieval_prompt" | "declined";
+  answerSource: "trained_model" | "retrieval_prompt" | "base_model" | "declined";
+  method: ElonMethod;
   /** True when the data is sample data, not real model output. */
   mock: boolean;
 }

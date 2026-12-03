@@ -1,0 +1,29 @@
+# Ollama model "elon-sft": Llama 3.1 8B Instruct + the Musk SFT LoRA adapter (best Musk model, December 2).
+# Adapter: branch vb-musk-dpo-data, musk_dpo/handoff/sft/adapter (Git LFS). Fetch it into ./adapter with
+# models/elon-sft/fetch_adapter.py, then:  ollama create elon-sft -f /models/elon-sft/Modelfile
+#
+# The template is the exact text the adapter was trained and evaluated with (Llama 3.1 chat format with the default
+# system block). Ollama adds the one beginning-of-sequence token itself, as in the evaluation. The backend sends only
+# "Answer this interview question in the style of Elon Musk: <question>".
+# The base here is Ollama's 4-bit GGUF; training used a 4-bit bitsandbytes base, so answers can differ slightly from
+# the measured ones (check with a few questions after `ollama create`).
+FROM llama3.1:8b
+ADAPTER /models/elon-sft/adapter
+
+TEMPLATE """<|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 26 Jul 2024
+
+<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+{{ .Prompt }}<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+"""
+
+PARAMETER temperature 0.7
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.0
+PARAMETER num_predict 300
+PARAMETER num_ctx 2048
+PARAMETER stop "<|eot_id|>"

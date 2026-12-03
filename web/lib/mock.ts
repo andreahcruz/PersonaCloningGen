@@ -222,5 +222,5 @@ export function mockAsk(req: AskRequest): AskResult {
 ` +
     `Once the backend is connected, he answers here in first person, in his own voice, using only the ` +
     `passages retrieved on the right. If they do not cover the question, he says he has not really talked about it.`;
-  return { answer, sources, model: "llama3.1", latencyMs: 1100, style: "interview", answerSource: "retrieval_prompt", mock: true };
+  return { answer, sources, model: "llama3.1", latencyMs: 1100, style: "interview", answerSource: "retrieval_prompt", method: "rag", mock: true };
 }

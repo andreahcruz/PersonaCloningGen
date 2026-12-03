@@ -15,6 +15,7 @@ app = FastAPI()
 class ElonIn(BaseModel):
     question: str
     kind: str = "interview"
+    model: str = "sft"
 
 
 class LemkinIn(BaseModel):
@@ -30,7 +31,7 @@ def health():
 @app.post("/elon")
 def elon(body: ElonIn):
     time.sleep(1)
-    return {"answer": f"[FAKE local check] Elon-model answer to: {body.question}", "model": "FAKE server (Musk SFT path)",
+    return {"answer": f"[FAKE local check] {body.model} answer to: {body.question}", "model": f"FAKE server ({body.model})", "which": body.model,
             "prompt": f"Answer this interview question in the style of Elon Musk: {body.question}", "seconds": 1.0}
 
 

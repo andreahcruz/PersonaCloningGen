@@ -51,6 +51,19 @@ class FakeModel:
     def set_adapter(self, name):
         self.active = name
 
+    def disable_adapter(self):
+        import contextlib
+        outer = self
+
+        @contextlib.contextmanager
+        def off():
+            saved, outer.active = outer.active, None
+            try:
+                yield
+            finally:
+                outer.active = saved
+        return off()
+
     def generate(self, input_ids, attention_mask, **kw):
         SEEN.append({"adapter": self.active, "ids": input_ids[0].tolist(), **{k: kw[k] for k in ("repetition_penalty", "max_new_tokens", "temperature", "top_p")}})
         reply = tok("Hello class.<|eot_id|>", add_special_tokens=False, return_tensors="pt")["input_ids"]
@@ -68,6 +81,9 @@ assert "Answer this interview question in the style of Elon Musk: Why Mars?" in 
 assert SEEN[-1]["repetition_penalty"] == 1.0 and SEEN[-1]["max_new_tokens"] == 300
 ns["elon"]("Starship", kind="x")
 assert "Write an X post in the style of Elon Musk about: Starship" in tok.decode(SEEN[-1]["ids"]) and SEEN[-1]["max_new_tokens"] == 120
+b = ns["elon"]("Why Mars?", which="base")
+assert SEEN[-1]["adapter"] is None and b["which"] == "base" and "base" in b["model"], "base must run with every adapter off"
+assert "Answer this interview question in the style of Elon Musk: Why Mars?" in tok.decode(SEEN[-1]["ids"])
 lk = ns["lemkin"]("linkedin", "Hiring your first VP of Sales")
 ids = SEEN[-1]["ids"]
 assert SEEN[-1]["adapter"] == "lemkin" and ids.count(128000) == 2, "Lemkin path must keep Kevin's extra BOS"
@@ -94,6 +110,8 @@ def post(path, body):
 
 
 assert post("/elon", {"question": "Why Mars?"})["answer"] == "Hello class."
+assert post("/elon", {"question": "Why Mars?", "model": "base"})["which"] == "base"
+assert post("/elon", {"question": "Why Mars?", "model": "gpt"})["status"] == 422
 assert post("/lemkin", {"title": "NRR", "medium": "x"})["draft"] == "Hello class."
 assert post("/lemkin", {"title": "NRR", "medium": "tiktok"})["status"] == 422
 assert post("/elon", {"question": ""})["status"] == 422

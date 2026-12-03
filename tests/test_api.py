@@ -611,7 +611,8 @@ def test_ask_uses_trained_musk_model_when_model_server_is_set(monkeypatch, tmp_p
 
     assert response.status_code == 200
     body = response.json()
-    assert calls == [("https://demo.example/elon", {"question": "Why Mars?", "kind": "interview"})]
+    assert calls == [("https://demo.example/elon", {"question": "Why Mars?", "kind": "interview", "model": "sft"})]
+    assert body["method"] == "sft"
     assert body["answer"] == "Mars is life insurance for consciousness."
     assert body["answer_source"] == "trained_model" and "Musk SFT" in body["model"]
     assert [s["source_type"] for s in body["sources"]] == ["x", "interview"]     # real passages still shown
@@ -666,3 +667,72 @@ def test_ask_declines_political_questions_without_calling_a_model(monkeypatch):
     assert body["answer_source"] == "declined" and body["sources"] == [] and "political" in body["answer"]
     assert main.POLITICS_RE.search("How do you vote on product decisions at SpaceX?") is None
     assert main.POLITICS_RE.search("Should AI be regulated by governments?") is None
+
+
+def test_ask_uses_trained_ollama_model_with_training_instruction(monkeypatch, tmp_path):
+    _fake_elon_pipeline(tmp_path, monkeypatch, "raise AssertionError('the retrieval prompt path must not be used')")
+    calls = []
+
+    def fake_post(url, json, timeout):
+        calls.append((url, json))
+        return _FakeServerResponse({"response": "Mars is the backup drive for civilization."})
+
+    monkeypatch.setattr(main, "MODEL_SERVER_URL", "")
+    monkeypatch.setattr(main, "ELON_SFT_MODEL", "elon-sft")
+    monkeypatch.setattr(main.requests, "post", fake_post)
+    body = TestClient(main.app).post("/ask", json={"persona": "elon_musk", "question": " Why Mars? ", "k": 2}).json()
+
+    url, sent = calls[0]
+    assert url.endswith("/api/generate") and sent["model"] == "elon-sft"
+    assert sent["prompt"] == "Answer this interview question in the style of Elon Musk: Why Mars?"   # exact training text
+    assert body["answer_source"] == "trained_model" and "elon-sft" in body["model"]
+    assert len(body["sources"]) == 2
+
+
+def test_ask_base_method_uses_untrained_model_through_model_server(monkeypatch, tmp_path):
+    _fake_elon_pipeline(tmp_path, monkeypatch, "raise AssertionError('the retrieval prompt path must not be used')")
+    calls = []
+
+    def fake_post(url, json, timeout):
+        calls.append((url, json))
+        return _FakeServerResponse({"answer": "As Elon Musk, I believe...", "model": "Llama 3.1 8B base (no adapter)"})
+
+    monkeypatch.setattr(main, "MODEL_SERVER_URL", "https://demo.example")
+    monkeypatch.setattr(main.requests, "post", fake_post)
+    body = TestClient(main.app).post("/ask", json={"persona": "elon_musk", "question": "Why Mars?", "k": 2, "method": "base"}).json()
+    assert calls[0][1]["model"] == "base"
+    assert body["answer_source"] == "base_model" and body["method"] == "base" and len(body["sources"]) == 2
+
+
+def test_ask_rag_method_and_options(monkeypatch, tmp_path):
+    _fake_elon_pipeline(tmp_path, monkeypatch, "return 'unused'")
+    monkeypatch.setattr(main, "MODEL_SERVER_URL", "https://demo.example")
+    monkeypatch.setattr(main, "_interview_generate", lambda prompt, base: "From my tweets: we will fix the bots.")
+    client = TestClient(main.app)
+    body = client.post("/ask", json={"persona": "elon_musk", "question": "Spam bots?", "k": 2, "method": "rag"}).json()
+    assert body["answer_source"] == "retrieval_prompt" and body["method"] == "rag"
+    assert client.get("/ask/options").json() == {"sft": True, "base": True, "rag": True, "default": "sft"}
+
+    monkeypatch.setattr(main, "MODEL_SERVER_URL", "")
+    monkeypatch.setattr(main, "ELON_SFT_MODEL", "")
+    monkeypatch.setattr(main, "ELON_BASE_MODEL", "")
+    assert client.get("/ask/options").json() == {"sft": False, "base": False, "rag": True, "default": "rag"}
+    r = client.post("/ask", json={"persona": "elon_musk", "question": "Why Mars?", "k": 2, "method": "sft"})
+    assert r.status_code == 503 and "not connected" in r.json()["detail"]
+
+
+def test_ask_base_method_on_ollama_sends_settings(monkeypatch, tmp_path):
+    _fake_elon_pipeline(tmp_path, monkeypatch, "raise AssertionError('unused')")
+    calls = []
+
+    def fake_post(url, json, timeout):
+        calls.append(json)
+        return _FakeServerResponse({"response": "Generic answer."})
+
+    monkeypatch.setattr(main, "MODEL_SERVER_URL", "")
+    monkeypatch.setattr(main, "ELON_BASE_MODEL", "llama3.1")
+    monkeypatch.setattr(main.requests, "post", fake_post)
+    body = TestClient(main.app).post("/ask", json={"persona": "elon_musk", "question": "Why Mars?", "k": 2, "method": "base"}).json()
+    assert calls[0]["model"] == "llama3.1" and calls[0]["options"]["temperature"] == 0.7
+    assert calls[0]["prompt"] == "Answer this interview question in the style of Elon Musk: Why Mars?"
+    assert body["answer_source"] == "base_model"

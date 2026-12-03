@@ -16,6 +16,7 @@ import type {
   EvaluationData,
   DraftMetrics,
   DraftChecks,
+  ElonOptions,
   FormatId,
   GenerateRequest,
   GenerateResult,
@@ -348,6 +349,7 @@ export async function askPersona(req: AskRequest): Promise<AskResult> {
     latency_ms?: number;
     style?: string;
     answer_source?: string;
+    method?: string;
   }>("/ask", { method: "POST", body: JSON.stringify(req) });
   const answer = raw.answer ?? "";
   if (!answer.trim()) {
@@ -360,9 +362,23 @@ export async function askPersona(req: AskRequest): Promise<AskResult> {
     latencyMs: raw.latency_ms ?? Math.round(performance.now() - started),
     style: raw.style === "report" ? "report" : "interview",
     answerSource:
-      raw.answer_source === "trained_model" ? "trained_model" : raw.answer_source === "declined" ? "declined" : "retrieval_prompt",
+      raw.answer_source === "trained_model" || raw.answer_source === "base_model" || raw.answer_source === "declined"
+        ? raw.answer_source
+        : "retrieval_prompt",
+    method: raw.method === "sft" || raw.method === "base" ? raw.method : "rag",
     mock: false,
   };
+}
+
+// ---- Elon answer methods (GET /ask/options) ----
+export async function getElonOptions(): Promise<ElonOptions> {
+  const fallback: ElonOptions = { sft: false, base: false, rag: true, default: "rag" };
+  if (IS_MOCK) return fallback;
+  try {
+    return await request<ElonOptions>("/ask/options");
+  } catch {
+    return fallback;
+  }
 }
 
 // ---- GPU model server status (GET /model-server/status) ----
