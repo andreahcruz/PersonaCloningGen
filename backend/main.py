@@ -901,7 +901,10 @@ def generate(req: GenerateRequest) -> GenerateResponse:
             finish_reason=writer_record["finish_reason"],
             base_url=ollama_base,
             model=gen_model,
-            timeout_seconds=min(90, max(0, 600 - (time.perf_counter() - started) - 10)),
+            # Cold-loading the base verifier on a CPU-only candidate can exceed
+            # 90 seconds even for a short draft. Keep a bounded verifier window
+            # inside the web relay's 600-second end-to-end deadline.
+            timeout_seconds=min(300, max(0, 600 - (time.perf_counter() - started) - 10)),
         )
         sample_status = "passed_automated_screen" if screen["verdict"] == "supported" else "failed_automated_screen"
         audit = {
