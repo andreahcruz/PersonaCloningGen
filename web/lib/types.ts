@@ -200,7 +200,7 @@ export interface AskResult {
   latencyMs: number | null;
   style: "interview" | "report";
   /** "trained_model": the Musk SFT model wrote it, the sources are related real quotes. "retrieval_prompt": built from them. */
-  answerSource: "trained_model" | "retrieval_prompt";
+  answerSource: "trained_model" | "retrieval_prompt" | "declined";
   /** True when the data is sample data, not real model output. */
   mock: boolean;
 }

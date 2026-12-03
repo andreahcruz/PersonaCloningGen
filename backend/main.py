@@ -75,6 +75,16 @@ ELON_INTERVIEW_OPTIONS = {"temperature": 0.3, "top_p": 0.9, "num_predict": 260}
 MODEL_SERVER_URL = os.environ.get("MODEL_SERVER_URL", "").strip().rstrip("/")
 MODEL_SERVER_TIMEOUT = float(os.environ.get("MODEL_SERVER_TIMEOUT", "600"))
 PASS2_MEDIUM = {"blog_draft": "blog", "linkedin_post": "linkedin", "x_thread": "x"}
+# The Elon interview demo does not simulate political opinions: questions on elections, parties and politicians get a
+# labelled "not answered" reply and are never sent to a model. Set ELON_POLITICS_FILTER=false to turn this off.
+ELON_POLITICS_FILTER = os.environ.get("ELON_POLITICS_FILTER", "true").lower() in {"1", "true", "yes"}
+POLITICS_RE = re.compile(
+    r"\b(elections?|electoral|vote for|voted for|voting for|voters?|ballots?|republicans?|democrats?|democratic party|gop|maga|"
+    r"trump|biden|harris|kamala|obama|vance|walz|presidential|president of the (us|united states)|congress(wo)?m[ae]n|"
+    r"senators?|political part(y|ies)|left[- ]wing|right[- ]wing|liberals?|conservatives?|abortion|immigration)\b",
+    re.IGNORECASE)
+POLITICS_REPLY = ("Not answered: this demo does not simulate Elon Musk's political opinions. "
+                  "Try a question about technology, science, engineering or building companies.")
 
 app = FastAPI(title="Lemkin Content Generator API")
 
@@ -843,7 +853,8 @@ class AskResponse(BaseModel):
     style: str
     # "retrieval_prompt": a base model answers from the passages in its prompt.
     # "trained_model": the Musk SFT model answers; the passages are shown as related real quotes, not given to it.
-    answer_source: Literal["retrieval_prompt", "trained_model"] = "retrieval_prompt"
+    # "declined": a political question; nothing was generated.
+    answer_source: Literal["retrieval_prompt", "trained_model", "declined"] = "retrieval_prompt"
 
 
 def interview_prompt(question: str, contexts: list[dict[str, Any]]) -> str:
@@ -936,6 +947,9 @@ def _ask_source(item: dict[str, Any], index: int) -> AskSource:
 
 @app.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest) -> AskResponse:
+    if ELON_POLITICS_FILTER and POLITICS_RE.search(req.question):
+        return AskResponse(answer=POLITICS_REPLY, sources=[], model="politics filter (no model called)",
+                           latency_ms=0, style=req.style, answer_source="declined")
     elon_rag, elon_chat = _elon_pipeline()
     ollama_base = _settings()[0]
     started = time.perf_counter()

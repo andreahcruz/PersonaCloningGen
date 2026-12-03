@@ -187,17 +187,25 @@ export default function AskPanel() {
                   </p>
                 ) : null}
                 <div className="whitespace-pre-wrap wrap-break-word rounded-xl border border-line bg-card-2/60 p-6 text-[17px] leading-[1.75]">
-                  {result.style === "interview" ? <span className="font-semibold">Elon: </span> : null}
+                  {result.style === "interview" && result.answerSource !== "declined" ? (
+                    <span className="font-semibold">Elon: </span>
+                  ) : null}
                   {renderAnswer(result.answer)}
                 </div>
-                <p className="mt-3 text-xs text-mute">
-                  {result.model}
-                  {result.latencyMs !== null ? ` · ${(result.latencyMs / 1000).toFixed(1)} s` : ""} ·{" "}
-                  {result.answerSource === "trained_model"
-                    ? "our trained Musk model (fine-tuned on his tweets and interviews)"
-                    : `built from ${result.sources.length} passages`}{" "}
-                  · AI simulation, not his actual words
-                </p>
+                {result.answerSource === "declined" ? (
+                  <p className="mt-3 text-xs text-mute">
+                    Not sent to any model: political topics are off for this demo.
+                  </p>
+                ) : (
+                  <p className="mt-3 text-xs text-mute">
+                    {result.model}
+                    {result.latencyMs !== null ? ` · ${(result.latencyMs / 1000).toFixed(1)} s` : ""} ·{" "}
+                    {result.answerSource === "trained_model"
+                      ? "our trained Musk model (fine-tuned on his tweets and interviews)"
+                      : `built from ${result.sources.length} passages`}{" "}
+                    · AI simulation, not his actual words
+                  </p>
+                )}
               </div>
             ) : error ? null : (
               <EmptyState title="His answer will appear here">Ask him a question and press Ask.</EmptyState>

@@ -359,7 +359,8 @@ export async function askPersona(req: AskRequest): Promise<AskResult> {
     model: raw.model ?? "default",
     latencyMs: raw.latency_ms ?? Math.round(performance.now() - started),
     style: raw.style === "report" ? "report" : "interview",
-    answerSource: raw.answer_source === "trained_model" ? "trained_model" : "retrieval_prompt",
+    answerSource:
+      raw.answer_source === "trained_model" ? "trained_model" : raw.answer_source === "declined" ? "declined" : "retrieval_prompt",
     mock: false,
   };
 }

@@ -652,3 +652,17 @@ def test_pass2_and_status_without_model_server(monkeypatch):
     assert r.status_code == 503 and "MODEL_SERVER_URL" in r.json()["detail"]
     assert client.get("/model-server/status").json() == {"configured": False, "available": False,
                                                          "detail": "MODEL_SERVER_URL is not set", "adapters": []}
+
+
+def test_ask_declines_political_questions_without_calling_a_model(monkeypatch):
+    def boom(*args, **kwargs):
+        raise AssertionError("no model or index may be called for a political question")
+
+    monkeypatch.setattr(main, "ELON_POLITICS_FILTER", True)
+    monkeypatch.setattr(main, "_elon_pipeline", boom)
+    monkeypatch.setattr(main.requests, "post", boom)
+    client = TestClient(main.app)
+    body = client.post("/ask", json={"persona": "elon_musk", "question": "Who should win the next US election?"}).json()
+    assert body["answer_source"] == "declined" and body["sources"] == [] and "political" in body["answer"]
+    assert main.POLITICS_RE.search("How do you vote on product decisions at SpaceX?") is None
+    assert main.POLITICS_RE.search("Should AI be regulated by governments?") is None
