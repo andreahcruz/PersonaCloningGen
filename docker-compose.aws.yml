@@ -105,19 +105,20 @@ services:
       - ${ONTOLOGY_RELEASE_DIR:-./data/ontology}:/contract:ro
       - ontology-chroma-data:/runtime
     entrypoint: ["/bin/sh", "-ec"]
-    command: |
-      test -f /seed/SHA256SUMS.txt
-      test -f /seed/chroma/chroma.sqlite3
-      cd /seed
-      sha256sum -c SHA256SUMS.txt
-      sha256sum -c /contract/package-files.sha256
-      if test -f /runtime/.ontology_snapshot_ready; then
-        test "$$(cat /runtime/.ontology_snapshot_ready)" = "$$(sha256sum /contract/package-files.sha256 | cut -d ' ' -f 1)"
-        exit 0
-      fi
-      test -z "$$(find /runtime -mindepth 1 -maxdepth 1 -print -quit)"
-      cp -a /seed/chroma/. /runtime/
-      sha256sum /contract/package-files.sha256 | cut -d ' ' -f 1 > /runtime/.ontology_snapshot_ready
+    command:
+      - |
+        test -f /seed/SHA256SUMS.txt
+        test -f /seed/chroma/chroma.sqlite3
+        cd /seed
+        tr -d '\r' < SHA256SUMS.txt | sha256sum -c -
+        tr -d '\r' < /contract/package-files.sha256 | sha256sum -c -
+        if test -f /runtime/.ontology_snapshot_ready; then
+          test "$$(cat /runtime/.ontology_snapshot_ready)" = "$$(sha256sum /contract/package-files.sha256 | cut -d ' ' -f 1)"
+          exit 0
+        fi
+        test -z "$$(find /runtime -mindepth 1 -maxdepth 1 -print -quit)"
+        cp -a /seed/chroma/. /runtime/
+        sha256sum /contract/package-files.sha256 | cut -d ' ' -f 1 > /runtime/.ontology_snapshot_ready
     restart: "no"
 
   # Private Chroma server for the governed v2 collection. It has no host port
@@ -224,7 +225,7 @@ services:
       CHROMA_HOST: chroma
       CHROMA_PORT: "8000"
       CHROMA_COLLECTION_NAME: lemkin_content
-      PERSONA_PATH: /app/data/deploy/persona_profile.json
+      PERSONA_PATH: /app/data/persona_profile.json
       FORMAT_SPECS_PATH: /app/formats/format_specs.yaml
     volumes:
       - ./data:/app/data:ro

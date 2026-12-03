@@ -14,6 +14,7 @@ COPY tools/ontology_smoke.py ./scripts/ontology_smoke.py
 COPY tools/verify_ontology_release.py ./tools/verify_ontology_release.py
 COPY backend/main.py ./main.py
 COPY backend/ontology.py ./backend/ontology.py
+COPY backend/ontology_screen.py ./backend/ontology_screen.py
 COPY backend/ontology_contract.py ./backend/ontology_contract.py
 COPY research/ontology_validation.py ./research/ontology_validation.py
 COPY research/ontology_publication.py ./research/ontology_publication.py
