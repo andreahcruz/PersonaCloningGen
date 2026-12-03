@@ -46,10 +46,10 @@ export const PERSONAS: Record<PersonaId, PersonaConfig> = {
     sourceTypes: ["x", "interview"],
     heroTitle: "Interview Elon Musk",
     heroBody:
-      "Ask him anything and he answers in his own way of talking, built only from his real public tweets and interview transcripts. It is an AI simulation, and every answer shows the passages it came from.",
+      "Ask him anything and he answers in his own way of talking, from a model trained on his real public tweets and interview transcripts. It is an AI simulation, and every answer shows real passages on the same topic.",
     cta: "Start the interview",
     liveNote:
-      "Connected to the interview service (POST /ask), built on the index from feature/elon-musk-etl. Answers are an AI simulation, not his actual words.",
+      "Connected to the interview service (POST /ask): the trained Musk model when the GPU model server is on, otherwise a base model answering from retrieved passages. Answers are an AI simulation, not his actual words.",
   },
 };
 

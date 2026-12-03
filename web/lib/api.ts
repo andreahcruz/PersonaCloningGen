@@ -23,6 +23,7 @@ import type {
   GrammarCheckResult,
   ModelInfo,
   ModelFStatus,
+  ModelServerStatus,
   PersonaProfile,
   ServiceStatus,
   Source,
@@ -346,6 +347,7 @@ export async function askPersona(req: AskRequest): Promise<AskResult> {
     model?: string;
     latency_ms?: number;
     style?: string;
+    answer_source?: string;
   }>("/ask", { method: "POST", body: JSON.stringify(req) });
   const answer = raw.answer ?? "";
   if (!answer.trim()) {
@@ -357,6 +359,17 @@ export async function askPersona(req: AskRequest): Promise<AskResult> {
     model: raw.model ?? "default",
     latencyMs: raw.latency_ms ?? Math.round(performance.now() - started),
     style: raw.style === "report" ? "report" : "interview",
+    answerSource: raw.answer_source === "trained_model" ? "trained_model" : "retrieval_prompt",
     mock: false,
   };
+}
+
+// ---- GPU model server status (GET /model-server/status) ----
+export async function getModelServerStatus(): Promise<ModelServerStatus> {
+  if (IS_MOCK) return { configured: false, available: false, detail: "mock mode", adapters: [] };
+  try {
+    return await request<ModelServerStatus>("/model-server/status");
+  } catch {
+    return { configured: false, available: false, detail: "older backend without /model-server/status", adapters: [] };
+  }
 }

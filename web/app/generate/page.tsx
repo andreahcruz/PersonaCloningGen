@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ApiError, checkGrammar, generate, getModelFStatus, getPersona } from "@/lib/api";
+import { ApiError, checkGrammar, generate, getModelFStatus, getModelServerStatus, getPersona } from "@/lib/api";
 import DraftPreview from "@/components/DraftPreview";
 import Typewriter from "@/components/Typewriter";
 import { useElapsed } from "@/lib/motion";
@@ -19,6 +19,7 @@ import {
   type HistoryItem,
   type GrammarCheckResult,
   type ModelFStatus,
+  type ModelServerStatus,
   type PersonaProfile,
 } from "@/lib/types";
 import {
@@ -62,6 +63,12 @@ const METHODS: Array<{
     label: "direct QLoRA",
     model: "Relabel GGUF",
     detail: "Writes from the merged Relabel model. It does not retrieve sources.",
+  },
+  {
+    id: "pass2",
+    label: "DPO pass 2 (best)",
+    model: "Llama 3.1 8B + Lemkin DPO pass 2",
+    detail: "Kevin's best Lemkin model (multitask SFT, then DPO). One instruction per medium, no retrieval. Runs on the GPU model server.",
   },
   {
     id: "model_f",
@@ -151,6 +158,15 @@ const STAGES: Record<GenerationMethod, (k: number) => string[]> = {
   personarag: (k) => ["Embed your brief", `Retrieve ${k} passages`, "Write a grounded draft", "Run the draft checks"],
   qlora: () => ["Build the training-style request", "Write with the Relabel model", "Run the draft checks"],
   model_f: () => ["Hybrid retrieval from LightRAG", "Write with the Relabel model", "Run the draft checks"],
+  pass2: () => ["Build Kevin's medium instruction", "Write with DPO pass 2 on the GPU server", "Run the draft checks"],
+};
+
+// Methods that take the topic only (training-aligned instruction, no audience or goal).
+const TOPIC_ONLY: GenerationMethod[] = ["qlora", "model_f", "pass2"];
+const PASS2_INSTRUCTIONS: Partial<Record<FormatId, string>> = {
+  blog_draft: "Write a blog post in the style of Jason Lemkin about: {topic}",
+  linkedin_post: "Write a LinkedIn post in the style of Jason Lemkin about: {topic}",
+  x_thread: "Write an X post in the style of Jason Lemkin about: {topic}",
 };
 
 function WriteStudio() {
@@ -170,6 +186,7 @@ function WriteStudio() {
   const [persona, setPersona] = useState<PersonaProfile | null>(null);
   const [personaError, setPersonaError] = useState<string | null>(null);
   const [modelFStatus, setModelFStatus] = useState<ModelFStatus | null>(null);
+  const [modelServer, setModelServer] = useState<ModelServerStatus | null>(null);
   const [grammarResult, setGrammarResult] = useState<GrammarCheckResult | null>(null);
   const [grammarError, setGrammarError] = useState<string | null>(null);
   const [grammarBusy, setGrammarBusy] = useState(false);
@@ -202,6 +219,9 @@ function WriteStudio() {
     getModelFStatus().then((status) => {
       if (active) setModelFStatus(status);
     });
+    getModelServerStatus().then((status) => {
+      if (active) setModelServer(status);
+    });
     return () => {
       active = false;
     };
@@ -210,7 +230,7 @@ function WriteStudio() {
   const missing = useMemo(() => {
     const out: string[] = [];
     if (!topic.trim()) out.push("topic");
-    if (compareMode || (method !== "qlora" && method !== "model_f")) {
+    if (compareMode || !TOPIC_ONLY.includes(method)) {
       if (!audience.trim()) out.push("audience");
       if (!goal.trim()) out.push("goal");
     }
@@ -221,7 +241,7 @@ function WriteStudio() {
     // QLoRA remains training-aligned. The shared brief is the topic; the
     // baseline and RAG paths additionally receive audience/goal/CTA because
     // those are part of their deployed prompt contracts.
-    return targetMethod === "qlora" || targetMethod === "model_f"
+    return TOPIC_ONLY.includes(targetMethod)
       ? {
           format,
           topic: qloraTopicOnly(topic).trim(),
@@ -349,11 +369,13 @@ function WriteStudio() {
     URL.revokeObjectURL(url);
   }
 
-  const visibleMethods = METHODS.filter((item) => item.id !== "model_f" || modelFStatus?.available);
+  const visibleMethods = METHODS.filter(
+    (item) => (item.id !== "model_f" || modelFStatus?.available) && (item.id !== "pass2" || modelServer?.available),
+  );
   const activeMethod = visibleMethods.find((item) => item.id === method) ?? METHODS[0];
   const displayedSourceResult = compareMode ? comparison.find((entry) => entry.method === "personarag")?.result : result;
 
-  const needsBrief = compareMode || (method !== "qlora" && method !== "model_f");
+  const needsBrief = compareMode || !TOPIC_ONLY.includes(method);
   const requiredCount = needsBrief ? 3 : 1;
   const readiness = (requiredCount - missing.length) / requiredCount;
   const meta = FORMAT_META[resultFormat];
@@ -501,6 +523,16 @@ function WriteStudio() {
                 <p className="mt-2">
                   Audience, goal, and call to action are for Base Llama and PersonaRAG. Retrieved-chunk settings
                   are PersonaRAG-only and are not sent to QLoRA.
+                </p>
+              </div>
+            ) : null}
+
+            {method === "pass2" && !compareMode ? (
+              <div className="rounded-xl border border-line bg-card-2/60 p-3 text-xs leading-relaxed text-mute">
+                <p className="font-medium text-text">DPO pass 2 receives Kevin&apos;s instruction for this medium:</p>
+                <p className="mt-1 break-words font-mono text-[11px] text-mute">
+                  {PASS2_INSTRUCTIONS[format]?.replace("{topic}", topic.trim() || "…") ??
+                    "Not available for this format: pick a blog, LinkedIn or X post."}
                 </p>
               </div>
             ) : null}
@@ -734,7 +766,7 @@ function WriteStudio() {
                       />
                     </div>
                     <p className="text-xs text-mute">
-                      {result.method === "personarag" ? "PersonaRAG" : result.method === "qlora" ? "direct QLoRA" : result.method === "model_f" ? "LightRAG + Relabel" : "Base Llama"} · {result.model}
+                      {result.method === "personarag" ? "PersonaRAG" : result.method === "qlora" ? "direct QLoRA" : result.method === "model_f" ? "LightRAG + Relabel" : result.method === "pass2" ? "DPO pass 2" : "Base Llama"} · {result.model}
                     </p>
                   </div>
                 ) : null}
@@ -838,6 +870,8 @@ function WriteStudio() {
                       </ul>
                     ) : result.method === "qlora" ? (
                       <p className="text-sm text-mute">direct QLoRA writes from the merged model. It does not retrieve Chroma sources.</p>
+                    ) : result.method === "pass2" ? (
+                      <p className="text-sm text-mute">DPO pass 2 writes from the trained adapter alone. Retrieval is off, as in Kevin&apos;s measured setup.</p>
                     ) : result.method === "baseline" ? (
                       <p className="text-sm text-mute">Base Llama writes from the user brief only. It does not use a persona profile or retrieve Chroma sources.</p>
                     ) : (

@@ -20,6 +20,11 @@ To use the real backend, copy `.env.example` to `.env.local` and set `NEXT_PUBLI
 `NEXT_PUBLIC_API_BASE=/api` and `API_INTERNAL_URL=http://localhost:8000`: the browser talks to this app, and the app
 relays to the backend, so no CORS setup is needed. Restart `npm run dev` after changing env files.
 
+## Demo with the trained models
+
+To show the trained Musk model and Kevin's Lemkin DPO pass 2 in this UI, run the Colab model server and set
+`MODEL_SERVER_URL` for the backend: see [`../demo_server/README.md`](../demo_server/README.md).
+
 ## Test Elon Musk on the UI (live)
 
 Everything it needs is on this branch: Pukhraj's retrieval and answer code (`persona_pipeline/jobs/elon_rag.py`,

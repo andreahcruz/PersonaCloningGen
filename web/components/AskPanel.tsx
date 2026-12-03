@@ -86,7 +86,7 @@ export default function AskPanel() {
       <PageHeader
         eyebrow={persona.name}
         title="Interview Elon Musk"
-        subtitle="Ask him a question and he answers in his own way of talking. Answers are an AI simulation built only from his real public tweets and interview transcripts, which are shown on the right."
+        subtitle="Ask him a question and he answers in his own way of talking. Answers are an AI simulation from a model trained on his real public tweets and interview transcripts; real passages on the same topic are shown on the right."
       />
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -192,8 +192,11 @@ export default function AskPanel() {
                 </div>
                 <p className="mt-3 text-xs text-mute">
                   {result.model}
-                  {result.latencyMs !== null ? ` · ${(result.latencyMs / 1000).toFixed(1)} s` : ""} · built from{" "}
-                  {result.sources.length} passages · AI simulation, not his actual words
+                  {result.latencyMs !== null ? ` · ${(result.latencyMs / 1000).toFixed(1)} s` : ""} ·{" "}
+                  {result.answerSource === "trained_model"
+                    ? "our trained Musk model (fine-tuned on his tweets and interviews)"
+                    : `built from ${result.sources.length} passages`}{" "}
+                  · AI simulation, not his actual words
                 </p>
               </div>
             ) : error ? null : (
@@ -220,7 +223,11 @@ export default function AskPanel() {
 
           <Card className="h-fit">
             <h2 className="mb-1 font-semibold">What he actually said</h2>
-            <p className="mb-3 text-xs text-mute">The tweets and interview passages this answer was built from.</p>
+            <p className="mb-3 text-xs text-mute">
+              {result?.answerSource === "trained_model"
+                ? "Real tweets and interview passages on the same topic, for comparison. The trained model does not read them."
+                : "The tweets and interview passages this answer was built from."}
+            </p>
             {result && result.sources.length > 0 ? (
               <ul className="space-y-3">
                 {result.sources.map((s, i) => (

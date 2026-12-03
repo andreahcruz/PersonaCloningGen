@@ -15,6 +15,7 @@ const METHOD_LABEL: Record<GenerationMethod, string> = {
   personarag: "PersonaRAG",
   qlora: "direct QLoRA",
   model_f: "LightRAG + Relabel",
+  pass2: "DPO pass 2",
 };
 
 function metric(value: string | number, label: string) {

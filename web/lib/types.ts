@@ -19,7 +19,7 @@ export const FORMATS: FormatOption[] = [
 ];
 
 export type SourceType = "blog" | "linkedin" | "x" | "youtube" | "interview" | "unknown";
-export type GenerationMethod = "baseline" | "personarag" | "qlora" | "model_f";
+export type GenerationMethod = "baseline" | "personarag" | "qlora" | "model_f" | "pass2";
 
 /** Readiness of the optional LightRAG + Relabel deployment path. */
 export interface ModelFStatus {
@@ -199,8 +199,18 @@ export interface AskResult {
   model: string;
   latencyMs: number | null;
   style: "interview" | "report";
+  /** "trained_model": the Musk SFT model wrote it, the sources are related real quotes. "retrieval_prompt": built from them. */
+  answerSource: "trained_model" | "retrieval_prompt";
   /** True when the data is sample data, not real model output. */
   mock: boolean;
+}
+
+/** Readiness of the optional GPU model server with the trained adapters (Musk SFT, Lemkin DPO pass 2). */
+export interface ModelServerStatus {
+  configured: boolean;
+  available: boolean;
+  detail: string;
+  adapters: string[];
 }
 
 export interface HistoryItem {

@@ -20,7 +20,7 @@ const FEATURES = {
   musk: [
     { icon: "search", title: "Separate source index", body: "Public tweets and long-form interview transcripts, kept apart from the Lemkin index." },
     { icon: "doc", title: "Answers in his voice", body: "First person, short and direct, the way he talks in his tweets and interviews." },
-    { icon: "shield", title: "Grounded and labelled", body: "Every answer is built only from retrieved passages, shown next to it, and marked as an AI simulation." },
+    { icon: "shield", title: "Grounded and labelled", body: "Every answer is marked as an AI simulation and shown next to real passages on the same topic." },
     { icon: "pulse", title: "Live backend", body: "Served by POST /ask: retrieval from the Elon index, then a local Llama model writes the answer." },
   ],
 } as const;

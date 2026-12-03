@@ -69,6 +69,12 @@ _ELON_CHROMA_READY: Path | None = None
 ELON_GEN_MODEL = os.environ.get("ELON_GEN_MODEL", "llama3.1")
 # Interview answers: a low temperature and a short length leave less room to invent details.
 ELON_INTERVIEW_OPTIONS = {"temperature": 0.3, "top_p": 0.9, "num_predict": 260}
+# Optional GPU model server (demo_server/09_demo_model_server.ipynb): Llama 3.1 8B with the trained adapters
+# (Musk SFT for Elon, Kevin's DPO pass 2 for Lemkin). When set, Elon answers come from the trained Musk model and the
+# Studio offers "DPO pass 2". Empty = previous behaviour (Ollama only).
+MODEL_SERVER_URL = os.environ.get("MODEL_SERVER_URL", "").strip().rstrip("/")
+MODEL_SERVER_TIMEOUT = float(os.environ.get("MODEL_SERVER_TIMEOUT", "600"))
+PASS2_MEDIUM = {"blog_draft": "blog", "linkedin_post": "linkedin", "x_thread": "x"}
 
 app = FastAPI(title="Lemkin Content Generator API")
 
@@ -80,7 +86,7 @@ class GenerateRequest(BaseModel):
     goal: str
     cta: str = "none"
     k: int = Field(default=8, ge=1, le=20)
-    method: Literal["baseline", "personarag", "qlora", "model_f"] = "personarag"
+    method: Literal["baseline", "personarag", "qlora", "model_f", "pass2"] = "personarag"
 
 
 class DraftMetrics(BaseModel):
@@ -124,7 +130,7 @@ class GenerateResponse(BaseModel):
     model: str
     latency_ms: int
     request_id: str
-    method: Literal["baseline", "personarag", "qlora", "model_f"]
+    method: Literal["baseline", "personarag", "qlora", "model_f", "pass2"]
     metrics: DraftMetrics
     checks: DraftChecks
 
@@ -596,6 +602,31 @@ def healthz() -> dict:
     return {"status": "ok"}
 
 
+def _model_server_post(path: str, body: dict[str, Any]) -> dict[str, Any]:
+    """Call the GPU model server. 503 when it is not configured, 502 when it does not answer."""
+    if not MODEL_SERVER_URL:
+        raise HTTPException(503, "MODEL_SERVER_URL is not set: start demo_server/09_demo_model_server.ipynb and set the link.")
+    try:
+        response = requests.post(f"{MODEL_SERVER_URL}{path}", json=body, timeout=MODEL_SERVER_TIMEOUT)
+        response.raise_for_status()
+        return response.json()
+    except requests.RequestException as error:
+        raise HTTPException(502, f"Model server unavailable at {MODEL_SERVER_URL}: {error}") from error
+
+
+@app.get("/model-server/status")
+def model_server_status() -> dict[str, Any]:
+    """Whether the trained-adapter model server is configured and answering."""
+    if not MODEL_SERVER_URL:
+        return {"configured": False, "available": False, "detail": "MODEL_SERVER_URL is not set", "adapters": []}
+    try:
+        data = requests.get(f"{MODEL_SERVER_URL}/health", timeout=8).json()
+        return {"configured": True, "available": bool(data.get("ok")), "detail": str(data.get("gpu") or ""),
+                "adapters": list(data.get("adapters") or [])}
+    except Exception as error:  # noqa: BLE001 - status must always answer
+        return {"configured": True, "available": False, "detail": f"not reachable: {error}", "adapters": []}
+
+
 @app.get("/model-f/status")
 def model_f_status() -> dict[str, Any]:
     """Public-backend status only; the LightRAG service itself remains private."""
@@ -685,6 +716,8 @@ def list_formats() -> list[str]:
 def generate(req: GenerateRequest) -> GenerateResponse:
     if req.method == "personarag" and not PERSONA_PATH.exists():
         raise HTTPException(500, f"Persona profile not found: {PERSONA_PATH}")
+    if req.method == "pass2":
+        return _generate_pass2(req)
 
     try:
         format_spec = load_format_spec(FORMAT_SPECS_PATH, req.format)
@@ -759,6 +792,28 @@ def generate(req: GenerateRequest) -> GenerateResponse:
     )
 
 
+def _generate_pass2(req: GenerateRequest) -> GenerateResponse:
+    """Kevin's multitask DPO pass 2 on the GPU model server, with his exact instruction per medium, no retrieval."""
+    medium = PASS2_MEDIUM.get(req.format)
+    if medium is None:
+        raise HTTPException(400, f"DPO pass 2 writes {', '.join(PASS2_MEDIUM)}; {req.format} is not one of them.")
+    started = time.perf_counter()
+    data = _model_server_post("/lemkin", {"medium": medium, "title": req.topic})
+    draft = str(data.get("draft") or "").strip()
+    if not draft:
+        raise HTTPException(502, "The model server returned an empty draft.")
+    return GenerateResponse(
+        draft=draft,
+        sources=[],
+        model=str(data.get("model") or "Llama 3.1 8B + Lemkin DPO pass 2"),
+        latency_ms=round((time.perf_counter() - started) * 1000),
+        request_id=uuid.uuid4().hex,
+        method=req.method,
+        metrics=_draft_metrics(draft, []),
+        checks=_draft_checks(draft, [], req, str(data.get("prompt") or req.topic)),
+    )
+
+
 # ---- Ask a persona: source-grounded answers (Elon Musk) ----
 
 
@@ -786,6 +841,9 @@ class AskResponse(BaseModel):
     model: str
     latency_ms: int
     style: str
+    # "retrieval_prompt": a base model answers from the passages in its prompt.
+    # "trained_model": the Musk SFT model answers; the passages are shown as related real quotes, not given to it.
+    answer_source: Literal["retrieval_prompt", "trained_model"] = "retrieval_prompt"
 
 
 def interview_prompt(question: str, contexts: list[dict[str, Any]]) -> str:
@@ -887,6 +945,19 @@ def ask(req: AskRequest) -> AskResponse:
         raise HTTPException(503, f"Elon Musk index unavailable: {error}") from error
     if not contexts:
         raise HTTPException(503, "The Elon Musk index returned no passages. Build it with build_elon_rag.py first.")
+    if req.style == "interview" and MODEL_SERVER_URL:
+        data = _model_server_post("/elon", {"question": req.question, "kind": "interview"})
+        answer = str(data.get("answer") or "").strip()
+        if not answer:
+            raise HTTPException(502, "The model server returned an empty answer.")
+        return AskResponse(
+            answer=answer,
+            sources=[_ask_source(item, i) for i, item in enumerate(contexts, start=1)],
+            model=str(data.get("model") or "Llama 3.1 8B + Musk SFT"),
+            latency_ms=round((time.perf_counter() - started) * 1000),
+            style=req.style,
+            answer_source="trained_model",
+        )
     if req.style == "interview":
         prompt = interview_prompt(req.question, contexts)
     else:

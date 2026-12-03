@@ -584,3 +584,71 @@ def test_ask_uses_a_copy_of_the_index_and_reports_a_missing_one(monkeypatch, tmp
 
 def test_elon_pipeline_is_found_in_the_repo_without_settings():
     assert (main.ELON_JOBS_DIR / "elon_rag.py").exists() and (main.ELON_JOBS_DIR / "elon_chat.py").exists()
+
+
+class _FakeServerResponse:
+    def __init__(self, data):
+        self._data = data
+
+    def raise_for_status(self):
+        return None
+
+    def json(self):
+        return self._data
+
+
+def test_ask_uses_trained_musk_model_when_model_server_is_set(monkeypatch, tmp_path):
+    _fake_elon_pipeline(tmp_path, monkeypatch, "raise AssertionError('Ollama must not be called')")
+    calls = []
+
+    def fake_post(url, json, timeout):
+        calls.append((url, json))
+        return _FakeServerResponse({"answer": "Mars is life insurance for consciousness.", "model": "Llama 3.1 8B + Musk SFT adapter"})
+
+    monkeypatch.setattr(main, "MODEL_SERVER_URL", "https://demo.example")
+    monkeypatch.setattr(main.requests, "post", fake_post)
+    response = TestClient(main.app).post("/ask", json={"persona": "elon_musk", "question": "Why Mars?", "k": 2})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert calls == [("https://demo.example/elon", {"question": "Why Mars?", "kind": "interview"})]
+    assert body["answer"] == "Mars is life insurance for consciousness."
+    assert body["answer_source"] == "trained_model" and "Musk SFT" in body["model"]
+    assert [s["source_type"] for s in body["sources"]] == ["x", "interview"]     # real passages still shown
+
+
+def test_ask_without_model_server_keeps_retrieval_prompt_path(monkeypatch, tmp_path):
+    _fake_elon_pipeline(tmp_path, monkeypatch, "return 'Answer.'")
+    monkeypatch.setattr(main, "MODEL_SERVER_URL", "")
+    response = TestClient(main.app).post("/ask", json={"persona": "elon_musk", "question": "Spam bots?", "k": 2, "style": "report"})
+    assert response.status_code == 200 and response.json()["answer_source"] == "retrieval_prompt"
+
+
+def test_generate_pass2_calls_model_server_with_kevins_medium(monkeypatch):
+    calls = []
+
+    def fake_post(url, json, timeout):
+        calls.append((url, json))
+        return _FakeServerResponse({"draft": "Most founders misread NRR.", "model": "Llama 3.1 8B + Lemkin DPO pass 2 adapter",
+                                    "prompt": "Write a LinkedIn post in the style of Jason Lemkin about: NRR"})
+
+    monkeypatch.setattr(main, "MODEL_SERVER_URL", "https://demo.example")
+    monkeypatch.setattr(main.requests, "post", fake_post)
+    client = TestClient(main.app)
+    response = client.post("/generate", json={"format": "linkedin_post", "topic": "NRR", "audience": "", "goal": "", "method": "pass2"})
+
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert calls == [("https://demo.example/lemkin", {"medium": "linkedin", "title": "NRR"})]
+    assert body["draft"] == "Most founders misread NRR." and body["method"] == "pass2" and body["sources"] == []
+    assert client.post("/generate", json={"format": "youtube_script", "topic": "NRR", "audience": "", "goal": "",
+                                          "method": "pass2"}).status_code == 400
+
+
+def test_pass2_and_status_without_model_server(monkeypatch):
+    monkeypatch.setattr(main, "MODEL_SERVER_URL", "")
+    client = TestClient(main.app)
+    r = client.post("/generate", json={"format": "x_thread", "topic": "NRR", "audience": "", "goal": "", "method": "pass2"})
+    assert r.status_code == 503 and "MODEL_SERVER_URL" in r.json()["detail"]
+    assert client.get("/model-server/status").json() == {"configured": False, "available": False,
+                                                         "detail": "MODEL_SERVER_URL is not set", "adapters": []}
