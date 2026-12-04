@@ -1,0 +1,82 @@
+{
+  "name": "dpo-step-735",
+  "also_called": "joint 735 is a nickname for this checkpoint. It is the 8B DPO adapter trained after interleaved multitask SFT. It is not a 3B joint adapter from the 96-run architecture search.",
+  "decision": "DEC-046, reaffirmed by DEC-049. Pass 2 stays the operational writer. This adapter stays the unelected social candidate. This package does not install it.",
+  "selected": "2026-12-02",
+  "role": "Social candidate for X and LinkedIn. Not installed. Conventional blogs, Dear SaaStr, openings, and continuations stay on multitask DPO pass 2.",
+  "experiment": "EXP-20261202-002-interleaved-sft",
+  "adapter_relative_path": "adapter",
+  "source_adapter_path": "experiments/EXP-20261202-002-interleaved-sft/raw/dpo/step_0735",
+  "adapter_step": 735,
+  "adapter_directory_hash": "f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43",
+  "adapter_weights_sha256": "9eff5be2ab6ad84a0ae1a48bf853dd3ac210873a10a059ffe3cd30271d09af23",
+  "directory_hash_rule": "SHA-256 over each file in sorted path order: filename bytes, then file bytes. The three files in adapter/ are the whole identity. Do not add, rename, or edit them.",
+  "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "base_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "base_class": "LlamaForCausalLM",
+  "loading": "transformers AutoModelForCausalLM in 4-bit NF4 with double quantization and bfloat16 compute, then PeftModel.from_pretrained. Do not import unsloth in the generation process. Do not call AutoPeftModel.from_pretrained on this folder: adapter_config.json still names the training machine's local snapshot path.",
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.0,
+    "bias": "none",
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  },
+  "training": {
+    "method": "DPO on the interleaved multitask SFT checkpoint",
+    "started_from": "experiments/EXP-20261202-002-interleaved-sft/raw/interleaved/step_3632",
+    "learning_rate": 5e-7,
+    "beta": 0.1,
+    "constructed_rows": 740,
+    "packed_rows": 735,
+    "optimizer_steps": 735,
+    "rows_in_preference_file": {
+      "blog": 320,
+      "x": 200,
+      "linkedin": 180,
+      "opening": 40
+    },
+    "preference_file": "experiments/EXP-20261202-002-interleaved-sft/raw/preference_pairs.jsonl",
+    "prompt_note": "The preference file is context-free. It is not in git. The offline package has the copy."
+  },
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "do_sample": true,
+    "eos_token_ids": [128001, 128008, 128009],
+    "pad_token_id": 128009,
+    "reliable_total_sequence_tokens": 4096,
+    "output_ceiling_tokens": {"blog": 4096, "x": 256, "linkedin": 768},
+    "new_tokens": "min(output ceiling, 4096 - prompt tokens)",
+    "chat": "one user message, no system message, generation prompt on",
+    "context": "fine-tuning only. No guidance, style examples, dense retrieval, LightRAG, or PersonaRAG.",
+    "tokenization": "Render the chat template to text, then call the tokenizer with its default special-token handling. That is the scored generation path.",
+    "instructions": {
+      "blog": "Write a blog post in the style of Jason Lemkin about: {title}",
+      "x": "Write an X post in the style of Jason Lemkin about: {title}",
+      "linkedin": "Write a LinkedIn post in the style of Jason Lemkin about: {title}"
+    }
+  },
+  "independent_panel": {
+    "experiment": "EXP-20261203-001",
+    "panel": "30 no-context prompts per medium",
+    "comparison": "handoffs/dpo-step-735/PASS2_AND_STEP735.md"
+  },
+  "measured_stack": {
+    "python": "3.11.9",
+    "torch": "2.10.0+cu128",
+    "transformers": "5.5.0",
+    "peft": "0.19.1",
+    "bitsandbytes": "0.49.2",
+    "hardware": "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+  },
+  "not_included": [
+    "optimizer state",
+    "the 4-bit base model weights",
+    "preference pairs",
+    "the interleaved SFT parent checkpoint",
+    "intermediate DPO steps 184, 368, and 551",
+    "retrieval indexes"
+  ]
+}
