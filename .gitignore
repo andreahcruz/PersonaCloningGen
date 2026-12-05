@@ -73,3 +73,16 @@ audits/**/questions.json
 !.env.example
 *.pem
 credentials.json
+
+# Colab handoff exports and session outputs. The documentation stays tracked.
+handoffs/colab_research/results/local/
+handoffs/colab_research/local_bundles/
+handoffs/colab_research/colab_research_handoff.zip
+handoffs/colab_research.zip
+
+# Private Model F raw bundle. The local zip stays on disk and is not published.
+experiments/EXP-20261102-001-model-f-unified-panel/raw.zip
+
+# Duplicate base-tokenizer copies saved beside experiment adapters.
+# Adapter configs, metrics, and notes stay eligible. Already-tracked files stay tracked.
+experiments/**/tokenizer.json
