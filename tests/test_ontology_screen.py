@@ -114,6 +114,53 @@ def test_exact_supported_winback_claims_do_not_depend_on_faulty_judge(monkeypatc
     assert result["reason"] == "exact_eligible_claims_with_two_direct_topic_terms"
 
 
+def test_recorded_third_person_claim_echo_is_withheld_for_author_voice(monkeypatch):
+    claims = [
+        {"claim": "Jason Lemkin recommends inviting churned customers to new product releases and webinars."},
+        {"claim": "Jason Lemkin discourages letting SDRs or AEs turn reactivation efforts into spam."},
+    ]
+    monkeypatch.setattr(ontology_screen.requests, "post", lambda *_args, **_kwargs: (_ for _ in ()).throw(
+        AssertionError("A third-person draft should be withheld before the verifier runs")))
+    draft = " ".join(item["claim"] for item in claims)
+    result = ontology_screen.screen_draft(
+        draft, claims, completion_status="pass", format_status="pass", finish_reason="stop",
+        base_url="http://ollama.test", model="llama3.1:8b", timeout_seconds=10,
+        topic="How should we win back customers who left?", require_author_voice=True,
+    )
+    assert result["verdict"] == "uncertain"
+    assert result["reason"] == "third_person_persona_voice"
+
+
+def test_exact_first_person_rendering_passes_without_faulty_judge(monkeypatch):
+    monkeypatch.setattr(ontology_screen.requests, "post", lambda *_args, **_kwargs: (_ for _ in ()).throw(
+        AssertionError("Exact first-person claim wording should not need the factuality model")))
+    claims = [
+        {"claim": "Jason Lemkin recommends inviting churned customers to new product releases and webinars.",
+         "support_quote": "Invite churned customers to new product releases and webinars to win them back."},
+        {"claim": "Jason Lemkin discourages letting SDRs or AEs turn reactivation efforts into spam.",
+         "support_quote": "Do not let SDRs or AEs turn win-back efforts into spam."},
+    ]
+    result = ontology_screen.screen_draft(
+        "I recommend inviting churned customers to new product releases and webinars. "
+        "I discourage letting SDRs or AEs turn reactivation efforts into spam.", claims,
+        completion_status="pass", format_status="pass", finish_reason="stop",
+        base_url="http://ollama.test", model="llama3.1:8b", timeout_seconds=10,
+        topic="How should we win back customers who left?", require_author_voice=True,
+    )
+    assert result["verdict"] == "supported"
+    assert result["reason"] == "exact_eligible_claims_with_two_direct_topic_terms"
+
+
+def test_first_person_shortcut_does_not_impersonate_a_third_party():
+    claim = {"claim": "Jason Lemkin recommends inviting churned customers to webinars.",
+             "structured_claim": {"speaker": "Another author"}}
+    assert not ontology_screen._exact_claim_sentences(
+        "I recommend inviting churned customers to webinars.", [claim])
+    assert not ontology_screen._exact_claim_sentences(
+        "I recommend inviting churned customers to webinars and doubling revenue.",
+        [{"claim": "Jason Lemkin recommends inviting churned customers to webinars."}])
+
+
 def test_one_generic_topic_word_is_not_enough_for_exact_claim_shortcut():
     claim = {"claim": "Jason Lemkin recommends inviting churned customers to webinars.",
              "support_quote": "Invite churned customers to webinars."}

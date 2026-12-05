@@ -56,6 +56,18 @@ def test_ontology_one_claim_uses_short_blog_prompt_without_changing_direct_qlora
     assert main._format_check("x_thread", "qlora", "One supported point.").status == "fail"
 
 
+def test_ontology_writer_translates_evidence_into_first_person():
+    prompt = main.ontology_prompt(
+        main.ontology_writer_format_prompt("x_thread", "winning back churned customers", 1),
+        "winning back churned customers",
+        [{"claim": "Jason Lemkin recommends inviting churned customers to webinars."}],
+    )
+    assert "speaking in the first person" in prompt
+    assert "never describe Jason Lemkin in the third person" in prompt
+    assert "claims above are evidence notes, not sentences to copy" in prompt
+    assert "Prefer the exact wording" not in prompt
+
+
 def test_ontology_one_claim_calls_writer_but_withholds_failed_screen(monkeypatch):
     fake = SimpleNamespace(
         status=lambda: SimpleNamespace(available=True),
@@ -75,9 +87,12 @@ def test_ontology_one_claim_calls_writer_but_withholds_failed_screen(monkeypatch
     monkeypatch.setattr(main, "ontology_chat", lambda prompt, *_args, **_kwargs: (
         writer_calls.append(prompt) or {"draft": "Raising prices always backfires.", "finish_reason": "stop"}
     ))
-    monkeypatch.setattr(main, "screen_draft", lambda *_args, **_kwargs: {
-        "verdict": "unsupported", "reason": "unsupported_expansion", "unsupported_assertions": ["always backfires"]
-    })
+    screen_calls = []
+    monkeypatch.setattr(main, "screen_draft", lambda *_args, **kwargs: (
+        screen_calls.append(kwargs) or {
+            "verdict": "unsupported", "reason": "unsupported_expansion", "unsupported_assertions": ["always backfires"]
+        }
+    ))
 
     response = TestClient(main.app).post("/generate", json={
         "method": "ontology_rag", "format": "blog_draft", "topic": "Raising prices"
@@ -91,6 +106,44 @@ def test_ontology_one_claim_calls_writer_but_withholds_failed_screen(monkeypatch
     assert "about Jason Lemkin discourages" not in writer_calls[0]
     assert audits[0]["draft"] == "Raising prices always backfires."
     assert audits[0]["status"] == "draft_withheld"
+    assert screen_calls[0]["require_author_voice"] is True
+
+
+def test_ontology_first_person_draft_reaches_api_with_evidence(monkeypatch):
+    claims = [
+        {"assertion_id": "a1", "claim": "Jason Lemkin recommends inviting churned customers to new product releases and webinars.",
+         "support_quote": "Invite churned customers to new product releases and webinars to win them back."},
+        {"assertion_id": "a2", "claim": "Jason Lemkin discourages letting SDRs or AEs turn reactivation efforts into spam.",
+         "support_quote": "Do not let SDRs or AEs turn win-back efforts into spam."},
+    ]
+    fake = SimpleNamespace(
+        status=lambda: SimpleNamespace(available=True),
+        retrieve=lambda _embedding, **_kwargs: {
+            "status": "complete", "claims": claims,
+            "sources": [{"text": claim["support_quote"], "claim": claim["claim"]} for claim in claims],
+            "exclusions": [],
+        },
+    )
+    draft = ("I recommend inviting churned customers to new product releases and webinars. "
+             "I discourage letting SDRs or AEs turn reactivation efforts into spam.")
+    monkeypatch.setattr(main, "ontology_retriever", fake)
+    monkeypatch.setattr(main, "_settings", lambda: ("http://unused", main.ONTOLOGY_EMBED_MODEL, "llama3.1:8b", "lemkin-qlora"))
+    monkeypatch.setattr(main, "ollama_embed", lambda *_args: [0.0] * 768)
+    monkeypatch.setattr(main, "write_audit", lambda *_args: None)
+    monkeypatch.setattr(main, "ontology_chat", lambda *_args, **_kwargs: {
+        "draft": draft, "finish_reason": "stop",
+    })
+
+    response = TestClient(main.app).post("/generate", json={
+        "method": "ontology_rag", "format": "x_thread",
+        "topic": "How should we win back customers who left?",
+    })
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "complete"
+    assert body["draft"] == draft
+    assert len(body["evidence_pack"]["claims"]) == 2
 
 
 def test_ontology_x_check_rejects_question_echo_even_with_three_sentences():

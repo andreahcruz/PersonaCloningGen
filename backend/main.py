@@ -919,6 +919,7 @@ def generate(req: GenerateRequest) -> GenerateResponse:
             model=gen_model,
             timeout_seconds=max(0, 600 - (time.perf_counter() - started) - 10),
             topic=req.topic,
+            require_author_voice=True,
         )
         sample_status = ("passed_deterministic_checks"
                          if draft_checks.completion.status == "pass"
