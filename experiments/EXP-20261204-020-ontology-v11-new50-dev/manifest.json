@@ -1,0 +1,43 @@
+{
+  "experiment_id": "EXP-20261204-020-ontology-v11-new50-dev",
+  "timestamp": "2026-12-04T12:45:59.159898+00:00",
+  "command": [
+    "/Users/andreah/.codex/worktrees/ontology-coverage-recovery/298P/tools/ontology_extraction_v11.py",
+    "--sources",
+    "experiments/EXP-20261204-002-ontology-source-selection/batches/batch-001.json",
+    "--out",
+    "experiments/EXP-20261204-020-ontology-v11-new50-dev"
+  ],
+  "source_catalog_sha256": "10682251cb19ab9affc026348d10f9b551d98216916c30dc0ea88153722d7f87",
+  "development_questions_sha256": null,
+  "gold_eval": "not used",
+  "chroma_collection": "lemkin_train_only_v2_shadow",
+  "embedding_model": "nomic-embed-text",
+  "vector_calls": 0,
+  "model_settings": {
+    "model": "llama3.1:8b",
+    "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "verifier_model": "mistral:latest",
+    "verifier_digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "output_tokens": 1200,
+    "timeout": 600,
+    "attempts": 2,
+    "window_bytes": 2200,
+    "overlap_bytes": 400
+  },
+  "validator_version": "ontology-automation.v11",
+  "extraction_protocol": "ontology-extraction.v11",
+  "prompt_sha256": "9c5124d2a66ee3d8bc37203d3d7a5bccca758ccc7f6b3f9aa43c6d99f2debfc9",
+  "code_sha256": {
+    "research/ontology_validation.py": "0bec74b4a92b929264fad02504eef5956d122ea7c7bc64926e75c0bae3769aa7",
+    "research/ontology_validation_v9.py": "5d0669a68d27ff3649622b3e70845109d9917814b75f6dd9baeba63e1e50719c",
+    "research/ontology_validation_v11.py": "a797f95bce5cd1d81563e0e9f5696d6e478e9c54fc6317d1f611fdbc1d430735",
+    "tools/ontology_extraction_v11.py": "163351eb0300f4f9021c3828dbc338d149b5d3dc48ca4141a55ecb80e8dad2fd"
+  },
+  "git_commit": "b207591ec6586b2da16ee7fd733ac6967906a033",
+  "git_dirty": true,
+  "candidate_only": true
+}

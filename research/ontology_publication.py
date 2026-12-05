@@ -11,10 +11,19 @@ from research.ontology_validation import (
     DIMENSIONS, Proposal, Settings, VERSION, VERIFY_PROMPT,
     calibration_report, digest, programmatic_checks, active_dimensions,
 )
+from research.ontology_validation_v9 import VERSION as V9_VERSION, programmatic_checks_v9
+from research.ontology_validation_v11 import VERSION as V11_VERSION, ProposalV11, programmatic_checks_v11
+from research.ontology_advice_anchor import VERSION as ADVICE_SCREEN_VERSION, screen_pass_candidates
 
 
 def validate_automatic_evidence(payload: dict) -> list[dict]:
     """Recompute gates from frozen labels/results; never trust a passed boolean."""
+    if payload.get("version") == "ontology-contract-auto.v5":
+        return validate_observation_automatic_evidence(payload)
+    if payload.get("version") == "ontology-contract-auto.v3":
+        return validate_coverage_automatic_evidence(payload)
+    if payload.get("version") == "ontology-contract-auto.v4":
+        return validate_screened_automatic_evidence(payload)
     if payload.get("version") in {"ontology-contract-auto.v1", "ontology-contract-auto.v2"}:
         return validate_contract_automatic_evidence(payload)
     if payload.get("version") == "ontology-development-evidence.v1":
@@ -74,6 +83,180 @@ def validate_automatic_evidence(payload: dict) -> list[dict]:
             raise ValueError("Automatic claim has uncertain or contradicted semantics")
         claims.append({**result, "source": source, "calibration_id": report["calibration_id"]})
     return claims
+
+
+def validate_coverage_automatic_evidence(payload: dict) -> list[dict]:
+    """v9 claims plus the unchanged, independently revalidated v8 release.
+
+    Machine eligibility is not a human approval. Every published result must
+    reproduce its programmatic and semantic checks from the recorded version.
+    """
+    if (payload.get("validation_scope") != "automatic_contract_checks_not_human_approved"
+            or payload.get("validator_version") != V9_VERSION
+            or payload.get("verifier_prompt_sha256") != hashlib.sha256(VERIFY_PROMPT.encode()).hexdigest()):
+        raise ValueError("v9 automatic evidence policy or verifier changed")
+    legacy = payload.get("legacy_evidence")
+    if not isinstance(legacy, dict) or legacy.get("version") != "ontology-contract-auto.v2":
+        raise ValueError("Historical v8 evidence is absent or changed")
+    old_claims = validate_contract_automatic_evidence(legacy)
+    sources = payload.get("sources") or []
+    by_source = {row["source_id"]: row for row in sources}
+    if len(by_source) != len(sources) or not sources:
+        raise ValueError("v9 source identities are missing or duplicated")
+    for source in sources:
+        if (source.get("author_status") not in {"human_admitted", "dataset_attributed_unverified"}
+                or source.get("split") != "train" or not source.get("chroma_ids")
+                or hashlib.sha256(source["body"].encode()).hexdigest() != source.get("body_sha256")):
+            raise ValueError("v9 source identity, admission, or frozen body changed")
+    rows = payload.get("results") or []
+    if len({row["claim_id"] for row in rows}) != len(rows):
+        raise ValueError("v9 results have duplicate claim identities")
+    veto_ids = {row["claim_id"] for row in legacy["review_vetoes"]}
+    veto_text = set()
+    for row in legacy["results"]:
+        if row["claim_id"] in veto_ids:
+            veto_text.add((row["source_id"], re.sub(r"\W+", " ", row["claim"]["text"].casefold()).strip()))
+    accepted = list(old_claims)
+    seen_ids = {row["claim_id"] for row in old_claims}
+    for result in rows:
+        if result.get("decision") != "automatic_pass_candidate":
+            continue
+        source = by_source.get(result.get("source_id"))
+        if source is None:
+            raise ValueError("v9 claim source is not admitted")
+        claim = Proposal.model_validate(result["claim"])
+        identity = digest({"source": source["source_id"], "body": source["body_sha256"],
+                           "claim": claim.model_dump()})
+        normalized = (source["source_id"], re.sub(r"\W+", " ", claim.text.casefold()).strip())
+        if result["claim_id"] in veto_ids or normalized in veto_text:
+            raise ValueError("Historical human-vetoed claim cannot be republished")
+        checks = programmatic_checks_v9(source, claim)
+        if checks != result.get("programmatic") or not checks["passed"]:
+            raise ValueError("v9 claim fails current exact-evidence checks")
+        if (result.get("version") != V9_VERSION or result.get("validation_origin") != "automated"
+                or result.get("human_approved") is True or result.get("reviewer")
+                or result.get("source_sha256") != source["body_sha256"]
+                or result["claim_id"] != identity
+                or (result.get("verification") or {}).get("model_digest") != Settings().verifier_digest
+                or result.get("verifier_prompt_sha256") != payload["verifier_prompt_sha256"]):
+            raise ValueError("v9 claim or semantic verifier provenance changed")
+        verdict = result.get("semantic") or {}
+        active = active_dimensions(claim)
+        if (any(verdict.get(name) != ("supported" if name in active else "not_applicable") for name in DIMENSIONS)
+                or verdict.get("missing_qualifications")):
+            raise ValueError("v9 claim has unsupported or uncertain semantics")
+        passage_ids = result.get("passage_chroma_ids")
+        if not isinstance(passage_ids, list) or len(passage_ids) != len(set(passage_ids)):
+            raise ValueError("v9 passage binding is absent or duplicated")
+        if set(passage_ids) - set(source["chroma_ids"]):
+            raise ValueError("v9 passage binding uses a row outside the admitted source")
+        if not passage_ids:
+            continue  # Valid document-level claim; never give it to the writer.
+        # Extra publication gate for typed observations: the quote itself
+        # must name the real subject and every quantity must bind to it.
+        # A nearby mention elsewhere in the article is not enough.
+        if claim.predicate in {"has_metric", "has_role"}:
+            if claim.subject.casefold() not in claim.quote.casefold():
+                continue
+            if claim.predicate == "has_metric" and any(
+                    quantity.subject.casefold() != claim.subject.casefold() for quantity in claim.quantities):
+                continue
+        if result["claim_id"] in seen_ids:
+            continue
+        seen_ids.add(result["claim_id"])
+        accepted.append({**result, "source": source, "calibration_id": None,
+                         "validation_scope": payload["validation_scope"],
+                         "validation_run_id": payload.get("validation_run_id")})
+    return accepted
+
+
+def validate_screened_automatic_evidence(payload: dict) -> list[dict]:
+    """A separately versioned, deterministic screen on new v9 candidates.
+
+    The historical v8 policy and raw extraction decisions are unchanged.
+    Withheld candidates remain in the authoritative JSON for audit.
+    """
+    screen = payload.get("publication_screen") or {}
+    screen_path = Path(__file__).with_name("ontology_advice_anchor.py")
+    if (screen.get("version") != ADVICE_SCREEN_VERSION
+            or screen.get("code_sha256") != hashlib.sha256(screen_path.read_bytes()).hexdigest()):
+        raise ValueError("Automatic publication screen identity changed")
+    observed = screen_pass_candidates(payload.get("results") or [])
+    if screen.get("withheld_claims") != observed:
+        raise ValueError("Automatic publication screen results are missing or changed")
+    claims = validate_coverage_automatic_evidence(payload)
+    return [item for item in claims if item["claim_id"] not in observed]
+
+
+def validate_observation_automatic_evidence(payload: dict) -> list[dict]:
+    """Validate v11 additions without changing eligibility of the v4 archive."""
+    if (payload.get("validation_scope") != "automatic_contract_checks_not_human_approved"
+            or payload.get("validator_version") != V11_VERSION
+            or payload.get("verifier_prompt_sha256") != hashlib.sha256(VERIFY_PROMPT.encode()).hexdigest()):
+        raise ValueError("v11 evidence policy or verifier changed")
+    previous = payload.get("previous_evidence")
+    if not isinstance(previous, dict) or previous.get("version") != "ontology-contract-auto.v4":
+        raise ValueError("Verified v4 evidence archive is missing")
+    old_claims = validate_automatic_evidence(previous)
+    sources = payload.get("sources") or []
+    by_source = {row["source_id"]: row for row in sources}
+    if not sources or len(by_source) != len(sources):
+        raise ValueError("v11 sources are missing or duplicated")
+    for source in sources:
+        if (source.get("author_status") not in {"human_admitted", "dataset_attributed_unverified"}
+                or source.get("split") != "train" or not source.get("chroma_ids")
+                or hashlib.sha256(source["body"].encode()).hexdigest() != source.get("body_sha256")):
+            raise ValueError("v11 source admission or frozen body changed")
+    rows = payload.get("results") or []
+    if len({row["claim_id"] for row in rows}) != len(rows):
+        raise ValueError("v11 results have duplicate identities")
+    old_ids = {row["claim_id"] for row in old_claims}
+    vetoes = (previous.get("legacy_evidence") or {}).get("review_vetoes") or []
+    veto_ids = {row["claim_id"] for row in vetoes}
+    old_results = (previous.get("legacy_evidence") or {}).get("results") or []
+    veto_text = {(row["source_id"], re.sub(r"\W+", " ", row["claim"]["text"].casefold()).strip())
+                 for row in old_results if row["claim_id"] in veto_ids}
+    accepted = list(old_claims)
+    for result in rows:
+        if result.get("decision") != "automatic_pass_candidate":
+            continue
+        source = by_source.get(result.get("source_id"))
+        if source is None:
+            raise ValueError("v11 claim source is not admitted")
+        claim = ProposalV11.model_validate(result["claim"])
+        identity = digest({"source": source["source_id"], "body": source["body_sha256"],
+                           "claim": claim.model_dump()})
+        normalized = (source["source_id"], re.sub(r"\W+", " ", claim.text.casefold()).strip())
+        if result["claim_id"] in veto_ids or normalized in veto_text:
+            raise ValueError("Historical human veto cannot become automatically eligible")
+        checks = programmatic_checks_v11(source, claim)
+        if checks != result.get("programmatic") or not checks["passed"]:
+            raise ValueError("v11 claim fails exact source checks")
+        if (result.get("version") != V11_VERSION or result.get("validation_origin") != "automated"
+                or result.get("human_approved") is True or result.get("reviewer")
+                or result.get("source_sha256") != source["body_sha256"]
+                or result["claim_id"] != identity
+                or (result.get("verification") or {}).get("model_digest") != Settings().verifier_digest
+                or result.get("verifier_prompt_sha256") != payload["verifier_prompt_sha256"]):
+            raise ValueError("v11 claim or verifier provenance changed")
+        verdict = result.get("semantic") or {}
+        active = active_dimensions(claim)
+        if (any(verdict.get(name) != ("supported" if name in active else "not_applicable")
+                for name in DIMENSIONS) or verdict.get("missing_qualifications")):
+            raise ValueError("v11 claim has uncertain or contradicted semantics")
+        passage_ids = result.get("passage_chroma_ids")
+        if (not isinstance(passage_ids, list) or len(passage_ids) != len(set(passage_ids))
+                or set(passage_ids) - set(source["chroma_ids"])):
+            raise ValueError("v11 passage binding is missing or invalid")
+        if not passage_ids:
+            continue  # A document-level match cannot become writer evidence.
+        if result["claim_id"] in old_ids:
+            continue
+        old_ids.add(result["claim_id"])
+        accepted.append({**result, "source": source, "calibration_id": None,
+                         "validation_scope": payload["validation_scope"],
+                         "validation_run_id": payload.get("validation_run_id")})
+    return accepted
 
 
 def validate_contract_automatic_evidence(payload: dict) -> list[dict]:
@@ -252,8 +435,13 @@ def expand_mapping(mapping: dict, automatic: dict) -> dict:
         rows.append({
             "assertion_id": "automatic:" + item["claim_id"], "claim": claim["text"], "support_quote": claim["quote"],
             "support_type": "passage", "document_id": source["source_id"], "source_url": source["url"],
-            "source_type": "blog", "publication_date": source.get("date"), "chroma_ids": source["chroma_ids"],
+            "source_type": "blog", "publication_date": source.get("date"),
+            "chroma_ids": (item.get("passage_chroma_ids", source["chroma_ids"])
+                           if automatic.get("version") in {"ontology-contract-auto.v3", "ontology-contract-auto.v4", "ontology-contract-auto.v5"}
+                           else source["chroma_ids"]),
             "validation_origin": "automated", "calibration_id": item["calibration_id"],
+            **({"source_author_status": source["author_status"]}
+               if automatic.get("version") in {"ontology-contract-auto.v3", "ontology-contract-auto.v4", "ontology-contract-auto.v5"} else {}),
             **({"validation_scope": item["validation_scope"], "validation_run_id": item["validation_run_id"]}
                if item.get("validation_scope") else {}),
             "structured_claim": claim,
@@ -280,6 +468,10 @@ def expand_mapping(mapping: dict, automatic: dict) -> dict:
         if row["assertion_id"] not in excluded and key not in unique:
             unique.add(key)
             filtered.append(row)
+    admitted_ids = (set(mapping["admitted_chroma_ids"]) |
+                    ({row_id for row in filtered for row_id in row["chroma_ids"]}
+                     if automatic.get("version") in {"ontology-contract-auto.v3", "ontology-contract-auto.v4", "ontology-contract-auto.v5"} else
+                     {row_id for item in claims for row_id in item["source"]["chroma_ids"]}))
     return {**mapping, "assertions": filtered,
-            "admitted_chroma_ids": sorted(set(mapping["admitted_chroma_ids"]) | {row_id for item in claims for row_id in item["source"]["chroma_ids"]}),
+            "admitted_chroma_ids": sorted(admitted_ids),
             "automatic_conflicts": sorted(excluded), "automatic_evidence_sha256": digest(automatic)}

@@ -120,6 +120,7 @@ def main():
             if args.questions:
                 import requests
                 from backend.ontology import OntologyRetriever
+                from backend.ontology_relevance import screen_relevance
                 frozen = json.loads(args.questions.read_text(encoding="utf-8"))["questions"]
                 if len(frozen) != 24:
                     raise ValueError("Expected all 24 frozen development questions")
@@ -131,11 +132,16 @@ def main():
                                              timeout=120)
                     embedded.raise_for_status()
                     vector = embedded.json()["embeddings"][0]
-                    evidence = retriever.retrieve(vector)
+                    evidence = retriever.retrieve(
+                        vector, topic=question["topic"],
+                        relevance_checker=lambda topic, claims: screen_relevance(
+                            topic, claims, base_url="http://127.0.0.1:11434", model="llama3.1:8b"),
+                    )
                     coverage.append({"question_id": question["id"], "topic": question["topic"],
                                      "status": evidence["status"],
                                      "selected_claim_ids": [row["assertion_id"] for row in evidence.get("claims", [])],
-                                     "excluded": evidence.get("excluded", [])})
+                                     "excluded": evidence.get("exclusions", []),
+                                     "topic_relevance": evidence.get("topic_relevance")})
                     print(json.dumps({"question": question["id"], "ontology_status": evidence["status"]}), flush=True)
                 (raw / "development-coverage.json").write_text(json.dumps(coverage, indent=2) + "\n")
                 if args.generate_questions:
@@ -159,6 +165,7 @@ def main():
                         "questions": len(generated),
                         "completed": sum(row["status"] == "complete" for row in generated),
                         "insufficient_evidence": sum(row["status"] == "insufficient_evidence" for row in generated),
+                        "draft_withheld": sum(row["status"] == "draft_withheld" for row in generated),
                         "errors": sum(row["status"] == "error" for row in generated),
                     }, indent=2) + "\n")
             for name, topic, medium in ([] if args.retrieval_only else [

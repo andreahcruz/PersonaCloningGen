@@ -21,6 +21,16 @@ from urllib.request import Request, urlopen
 METHODS = ("baseline", "personarag", "qlora", "model_f", "ontology_rag")
 
 
+def request_payload(question: dict, method: str) -> dict:
+    """Use one shared brief; reference answers and rubric facts stay scoring-only."""
+    if method not in METHODS:
+        raise ValueError("Unknown comparison method")
+    return {"method": method, "format": question["format"], "topic": question["topic"],
+            "audience": question.get("audience", "B2B SaaS founders"),
+            "goal": question.get("goal", "Answer the topic using available evidence"),
+            "cta": question.get("cta", "none"), "k": question.get("k", 4)}
+
+
 def hash_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -63,10 +73,16 @@ def summarize(rows: list[dict], questions: list[dict], hourly_rate: float | None
         unanswerable = [row for row in selected if by_id[row["question_id"]]["answerability"] == "unanswerable"]
         groups[method] = {
             "requests": len(selected), "completed": sum(row["completed"] for row in selected),
+            "completed_with_observable_checks": sum(
+                row["completed"] and row.get("format_pass", False) and row.get("completion_pass", False)
+                for row in selected),
             "format_passes": sum(row.get("format_pass", False) for row in selected),
             "completion_passes": sum(row.get("completion_pass", False) for row in selected),
             "failed_requests": sum(row["response_status"] == "error" for row in selected),
             "coverage_all": round(sum(row["completed"] for row in selected) / len(selected), 4),
+            "checked_completion_rate_all": round(sum(
+                row["completed"] and row.get("format_pass", False) and row.get("completion_pass", False)
+                for row in selected) / len(selected), 4),
             "refusal_rate_all": round(sum(row["refused"] for row in selected) / len(selected), 4),
             "coverage_answerable": round(sum(row["completed"] for row in answerable) / len(answerable), 4) if answerable else None,
             "appropriate_refusals": sum(row["refused"] for row in unanswerable),
@@ -89,7 +105,8 @@ def summarize(rows: list[dict], questions: list[dict], hourly_rate: float | None
             "unknown_answerability_questions": sum(q["answerability"] not in {"answerable", "unanswerable"} for q in questions),
             "hourly_rate_usd": hourly_rate,
             "cost_method": None if hourly_rate is None else "sum of serialized API wall times multiplied by supplied hourly EC2 rate; shared idle costs excluded",
-            "limitations": ["Correctness and faithfulness require separately recorded adjudication; they are not inferred from generation success.",
+            "limitations": ["Observable format/completion checks are not correctness or evidence-support judgments.",
+                            "Correctness and faithfulness require separately recorded adjudication; they are not inferred from generation success.",
                             "Questions overlap retrieval/training sources; query-level holdout only.",
                             "Model token counts are unavailable through the current unified API and remain null."]}
 
@@ -124,10 +141,7 @@ def run(base_url: str, dataset: Path, out: Path, hourly_rate: float | None, *, r
                     raise ValueError("Existing comparison row has a mismatched identity")
                 rows.append(prior)
                 continue
-            payload = {"method": method, "format": question["format"], "topic": question["topic"],
-                       "audience": question.get("audience", "B2B SaaS founders"),
-                       "goal": question.get("goal", "Answer the topic using available evidence"),
-                       "cta": question.get("cta", "none"), "k": question.get("k", 4)}
+            payload = request_payload(question, method)
             request = {"question_id": question["id"], "method": method, "payload": payload}
             started = time.perf_counter()
             response = None

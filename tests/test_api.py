@@ -12,19 +12,28 @@ from fastapi.testclient import TestClient
 from backend import main
 
 
+def test_ontology_source_authorship_caveat_reaches_api_card():
+    rows = main._source_payload([{
+        "text": "Exact source quote", "claim": "A source-supported assertion",
+        "source_author_status": "dataset_attributed_unverified",
+        "validation_origin": "automated",
+    }])
+    assert rows[0]["source_author_status"] == "dataset_attributed_unverified"
+
+
 def test_numeric_rank_is_not_a_hashtag_but_a_word_tag_is():
     draft = "The #1 priority is a real customer conversation. Keep it specific. Then follow up."
     assert main._format_check("x_thread", "ontology_rag", draft).status == "pass"
     assert main._format_check("x_thread", "ontology_rag", draft + " #Growth").status == "fail"
 
 
-def test_ontology_long_format_refuses_one_claim_without_writer_call(monkeypatch):
-    assert main.required_ontology_claims("blog_draft") == 3
+def test_ontology_refuses_zero_claims_without_writer_call(monkeypatch):
+    assert main.required_ontology_claims("blog_draft") == 1
     assert main.required_ontology_claims("x_thread") == 1
     fake = SimpleNamespace(
         status=lambda: SimpleNamespace(available=True),
-        retrieve=lambda _embedding, **_kwargs: {"status": "complete", "claims": [{"assertion_id": "a1"}],
-                                     "sources": [{"text": "A short source."}], "exclusions": []},
+        retrieve=lambda _embedding, **_kwargs: {"status": "insufficient_evidence", "claims": [],
+                                     "sources": [], "exclusions": []},
     )
     monkeypatch.setattr(main, "ontology_retriever", fake)
     monkeypatch.setattr(main, "_settings", lambda: ("http://unused", main.ONTOLOGY_EMBED_MODEL, "llama3.1:8b", "lemkin-qlora"))
@@ -35,7 +44,53 @@ def test_ontology_long_format_refuses_one_claim_without_writer_call(monkeypatch)
     assert response.status_code == 200
     assert response.json()["status"] == "insufficient_evidence"
     assert response.json()["draft"] is None
-    assert response.json()["evidence_pack"]["selected_claims"] == 1
+    assert response.json()["evidence_pack"]["selected_claims"] == 0
+
+
+def test_ontology_one_claim_uses_short_blog_prompt_without_changing_direct_qlora():
+    assert "up to 100 words" in main.ontology_writer_format_prompt("blog_draft", "a supported claim", 1)
+    assert "250 words" in main.direct_qlora_prompt("blog_draft", "a supported claim")
+    assert main._format_check("blog_draft", "ontology_rag", "One narrow supported point.").status == "pass"
+    assert "1–3 complete sentences" in main.ontology_writer_format_prompt("x_thread", "a supported claim", 2)
+    assert main._format_check("x_thread", "ontology_rag", "One supported point.").status == "pass"
+    assert main._format_check("x_thread", "qlora", "One supported point.").status == "fail"
+
+
+def test_ontology_one_claim_calls_writer_but_withholds_failed_screen(monkeypatch):
+    fake = SimpleNamespace(
+        status=lambda: SimpleNamespace(available=True),
+        retrieve=lambda _embedding, **_kwargs: {
+            "status": "complete",
+            "claims": [{"assertion_id": "a1", "claim": "Jason Lemkin discourages raising prices as a growth strategy."}],
+            "sources": [{"text": "Do not raise prices just to create growth."}],
+            "exclusions": [],
+        },
+    )
+    audits = []
+    writer_calls = []
+    monkeypatch.setattr(main, "ontology_retriever", fake)
+    monkeypatch.setattr(main, "_settings", lambda: ("http://unused", main.ONTOLOGY_EMBED_MODEL, "llama3.1:8b", "lemkin-qlora"))
+    monkeypatch.setattr(main, "ollama_embed", lambda *_args: [0.0] * 768)
+    monkeypatch.setattr(main, "write_audit", lambda _directory, payload: audits.append(payload))
+    monkeypatch.setattr(main, "ontology_chat", lambda prompt, *_args, **_kwargs: (
+        writer_calls.append(prompt) or {"draft": "Raising prices always backfires.", "finish_reason": "stop"}
+    ))
+    monkeypatch.setattr(main, "screen_draft", lambda *_args, **_kwargs: {
+        "verdict": "unsupported", "reason": "unsupported_expansion", "unsupported_assertions": ["always backfires"]
+    })
+
+    response = TestClient(main.app).post("/generate", json={
+        "method": "ontology_rag", "format": "blog_draft", "topic": "Raising prices"
+    })
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "draft_withheld"
+    assert response.json()["draft"] is None
+    assert len(writer_calls) == 1
+    assert "about Raising prices." in writer_calls[0]
+    assert "about Jason Lemkin discourages" not in writer_calls[0]
+    assert audits[0]["draft"] == "Raising prices always backfires."
+    assert audits[0]["status"] == "draft_withheld"
 
 
 def test_ontology_x_check_rejects_question_echo_even_with_three_sentences():

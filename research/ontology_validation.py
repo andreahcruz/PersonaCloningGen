@@ -420,9 +420,10 @@ def active_dimensions(claim: Proposal) -> tuple[str, ...]:
     return tuple(active)
 
 
-def verify_claim(source: dict, claim: Proposal, model: RecordedModel) -> dict:
-    checks = programmatic_checks(source, claim)
-    result = {"version": VERSION, "claim_id": digest({"source": source["source_id"], "body": source["body_sha256"], "claim": claim.model_dump()}),
+def verify_claim(source: dict, claim: Proposal, model: RecordedModel, *,
+                 checks_fn=programmatic_checks, validator_version: str = VERSION) -> dict:
+    checks = checks_fn(source, claim)
+    result = {"version": validator_version, "claim_id": digest({"source": source["source_id"], "body": source["body_sha256"], "claim": claim.model_dump()}),
               "source_id": source["source_id"], "source_sha256": source["body_sha256"], "claim": claim.model_dump(),
               "programmatic": checks, "validation_origin": "automated", "decision": "review_required"}
     if not checks["passed"]:

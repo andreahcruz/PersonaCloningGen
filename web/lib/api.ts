@@ -191,6 +191,7 @@ interface RawSource {
   support_type?: "passage" | "document";
   retrieval_rank?: number;
   validation_origin?: "human" | "automated";
+  source_author_status?: "human_admitted" | "dataset_attributed_unverified";
   calibration_id?: string;
 }
 
@@ -202,7 +203,7 @@ interface RawGenerate {
   latency_ms?: number;
   request_id?: string;
   method?: GenerationMethod;
-  status?: "complete" | "insufficient_evidence";
+  status?: "complete" | "insufficient_evidence" | "draft_withheld";
   evidence_pack?: GenerateResult["evidencePack"];
   finish_reason?: string | null;
   metrics?: {
@@ -240,6 +241,7 @@ function mapSource(s: RawSource, i: number): Source {
     supportType: s.support_type,
     retrievalRank: s.retrieval_rank,
     validationOrigin: s.validation_origin,
+    sourceAuthorStatus: s.source_author_status,
     calibrationId: s.calibration_id,
   };
 }

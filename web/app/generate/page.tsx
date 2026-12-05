@@ -59,7 +59,7 @@ const METHODS: Array<{
   },
   {
     id: "ontology_rag",
-    label: "Experimental Ontology RAG",
+    label: "Ontology RAG",
     model: "Relabel GGUF + evidence-screened claims",
     detail: "Uses human-approved and separately labeled automatically checked claims from Chroma v2. Automatic checks do not prove semantic truth; unsupported topics still refuse.",
   },
@@ -544,7 +544,11 @@ export default function GeneratorPage() {
                 ) : null}
                 {result.status === "insufficient_evidence" ? (
                   <Notice tone="warn" title="Insufficient ontology evidence">
-                    Ontology RAG found too few eligible, passage-supported claims for this topic and format. No draft was generated, and it did not fall back to another method or call the writer.
+                    Ontology RAG found no eligible, passage-supported claim for this topic. No draft was generated, and it did not fall back to another method or call the writer.
+                  </Notice>
+                ) : result.status === "draft_withheld" ? (
+                  <Notice tone="warn" title="Ontology draft withheld">
+                    Relabel produced a draft, but the automatic evidence or format screen could not clear it. The raw output remains in the private audit; it is not presented as a verified answer.
                   </Notice>
                 ) : (
                   <>
@@ -560,7 +564,7 @@ export default function GeneratorPage() {
                       {result.content}
                     </div>
                     <p className="mt-3 text-xs text-mute">
-                      {result.metrics.wordCount} words - {result.method === "personarag" ? "PersonaRAG" : result.method === "qlora" ? "direct QLoRA" : result.method === "model_f" ? "LightRAG + Relabel" : result.method === "ontology_rag" ? "Ontology RAG pilot" : "Base Llama"} - {result.model}
+                      {result.metrics.wordCount} words - {result.method === "personarag" ? "PersonaRAG" : result.method === "qlora" ? "direct QLoRA" : result.method === "model_f" ? "LightRAG + Relabel" : result.method === "ontology_rag" ? "Ontology RAG" : "Base Llama"} - {result.model}
                       {result.latencyMs !== null ? ` - ${(result.latencyMs / 1000).toFixed(1)} s` : ""}
                     </p>
                   </>
@@ -582,10 +586,14 @@ export default function GeneratorPage() {
                     <summary className="cursor-pointer font-medium text-text">Ontology evidence trail</summary>
                     <p className="mt-2">Release: {result.evidencePack.release_id ?? "unknown"}</p>
                     <p>Collection: {result.evidencePack.collection} · {result.evidencePack.documents?.toLocaleString()} indexed documents</p>
-                    <p>{result.evidencePack.claims?.length ?? 0} eligible claim(s) selected. Human-approved and automatically checked claims are distinct.</p>
+                    <p>{result.evidencePack.claims?.length ?? 0} eligible, topic-checked claim(s) selected. Human-approved and automatically checked claims are distinct; automatic checks do not guarantee factual correctness.</p>
                     {result.evidencePack.claims?.map((claim) => (
                       <div key={claim.assertion_id} className="mt-2 rounded-lg border border-line p-2">
                         <p className="font-medium text-text">{claim.validation_origin === "automated" ? (claim.validation_scope === "automatic_contract_checks_not_human_approved" ? "Automatically checked (not human-approved)" : "Development-screened (not independently validated)") : "Human-approved"}</p>
+                        {claim.structured_claim?.predicate ? <p className="mt-1">Relationship: {claim.structured_claim.subject ?? "subject"} → {claim.structured_claim.predicate.replaceAll("_", " ")} → {claim.structured_claim.object ?? "object"}</p> : null}
+                        {claim.structured_claim?.conditions?.length ? <p className="mt-1">Conditions: {claim.structured_claim.conditions.join("; ")}</p> : null}
+                        {claim.structured_claim?.time ? <p className="mt-1">Time: {claim.structured_claim.time}</p> : null}
+                        {claim.source_author_status === "dataset_attributed_unverified" ? <p className="mt-1">Source authorship: dataset-attributed; independent byline unverified.</p> : null}
                         <p className="mt-1">{claim.claim}</p>
                         <p className="mt-1 italic">Evidence: “{claim.support_quote}”</p>
                         {claim.source_url ? <a href={claim.source_url} target="_blank" rel="noreferrer" className="text-accent underline">Open source</a> : null}
@@ -699,7 +707,8 @@ export default function GeneratorPage() {
                     {s.title ? <span className="truncate text-xs text-mute">{s.title}</span> : null}
                   </div>
                   <p className={`${s.assertionId ? "whitespace-pre-wrap" : "line-clamp-4"} text-xs leading-relaxed text-mute`}>{s.text}</p>
-                  {s.claim ? <p className="mt-2 text-xs leading-relaxed text-text">{s.validationOrigin === "automated" ? "Automatically validated claim" : "Human-reviewed claim"}: {s.claim}</p> : null}
+                  {s.claim ? <p className="mt-2 text-xs leading-relaxed text-text">{s.validationOrigin === "automated" ? "Automatically checked claim (not human-approved)" : "Human-reviewed claim"}: {s.claim}</p> : null}
+                  {s.sourceAuthorStatus === "dataset_attributed_unverified" ? <p className="mt-1 text-xs text-mute">Dataset-attributed source; independent byline unverified.</p> : null}
                   {s.assertionId ? (
                     <div className="mt-2 space-y-1 text-xs text-mute">
                       <p>Passage-supported · retrieval rank {s.retrievalRank}</p>

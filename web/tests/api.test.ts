@@ -79,7 +79,7 @@ describe("live mode", () => {
           scope: "deterministic",
         },
         sources: [
-          { text: "Passage", score: 0.87, source_type: "Blog" },
+          { text: "Passage", score: 0.87, source_type: "Blog", source_author_status: "dataset_attributed_unverified" },
           { text: "Other", source_type: "podcast" },
         ],
       }),
@@ -89,7 +89,8 @@ describe("live mode", () => {
 
     expect(res.latencyMs).toBe(4820);
     expect(res.requestId).toBe("abc");
-    expect(res.sources[0]).toMatchObject({ sourceType: "blog", score: 0.87 });
+    expect(res.sources[0]).toMatchObject({ sourceType: "blog", score: 0.87,
+      sourceAuthorStatus: "dataset_attributed_unverified" });
     expect(res.sources[1]).toMatchObject({ sourceType: "unknown", score: null });
     expect(res.metrics).toMatchObject({ wordCount: 1, sourceCount: 2, scope: "operational" });
     expect(res.checks).toMatchObject({
@@ -277,6 +278,23 @@ describe("live mode", () => {
     expect(res.status).toBe("insufficient_evidence");
     expect(res.content).toBe("");
     expect(res.sources).toEqual([]);
+  });
+
+  it("keeps an evidence-screened ontology draft hidden from the client", async () => {
+    const api = await loadApi("live");
+    fetchMock.mockResolvedValueOnce(jsonResponse({
+      draft: null,
+      method: "ontology_rag",
+      status: "draft_withheld",
+      model: "lemkin-qlora",
+      sources: [],
+      metrics: { word_count: 0, character_count: 0, sentence_count: 0, source_count: 0, source_types: [], scope: "operational" },
+    }));
+
+    const res = await api.generate({ ...REQ, method: "ontology_rag" });
+
+    expect(res.status).toBe("draft_withheld");
+    expect(res.content).toBe("");
   });
 
   it("loads the versioned evaluation manifest", async () => {

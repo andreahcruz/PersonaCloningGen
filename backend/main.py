@@ -45,6 +45,8 @@ from backend.ontology import (
     prompt_sha256,
     write_audit,
 )
+from backend.ontology_screen import screen_draft
+from backend.ontology_relevance import PROMPT_SHA256 as RELEVANCE_PROMPT_SHA256, VERSION as RELEVANCE_VERSION, screen_relevance
 
 BASE = Path(__file__).resolve().parent.parent
 FORMAT_SPECS_PATH = Path(os.environ.get("FORMAT_SPECS_PATH", BASE / "formats" / "format_specs.yaml"))
@@ -122,18 +124,14 @@ class GenerateResponse(BaseModel):
     method: Literal["baseline", "personarag", "qlora", "model_f", "ontology_rag"]
     metrics: DraftMetrics
     checks: DraftChecks
-    status: Literal["complete", "insufficient_evidence"] = "complete"
+    status: Literal["complete", "insufficient_evidence", "draft_withheld"] = "complete"
     evidence_pack: dict[str, Any] | None = None
     finish_reason: str | None = None
 
 
 def required_ontology_claims(format_name: str) -> int:
-    """Conservative evidence floor for a complete draft of each medium.
-
-    One short assertion is not enough to support a 250-word blog without
-    factual expansion. This is a pilot refusal rule, not a quality score.
-    """
-    return {"x_thread": 1, "linkedin_post": 2, "youtube_script": 2, "blog_draft": 3}[format_name]
+    """One relevant eligible assertion may support a brief, scoped answer."""
+    return {"x_thread": 1, "linkedin_post": 1, "youtube_script": 1, "blog_draft": 1}[format_name]
 
 
 class PersonaResponse(BaseModel):
@@ -272,7 +270,16 @@ def _number_tokens(text: str) -> set[str]:
 def _format_check(format_name: str, method: str, draft: str) -> DraftCheck:
     """Check only explicit, observable format constraints—not writing quality."""
     words = _word_count(draft)
-    if method in {"qlora", "model_f", "ontology_rag"}:
+    if method == "ontology_rag":
+        # Evidence-limited answers must not be padded to the direct-QLoRA
+        # control's target length with unsupported factual detail.
+        ranges = {
+            "linkedin_post": (1, 140),
+            "blog_draft": (1, 450),
+            "x_thread": (1, 60),
+            "youtube_script": (1, 300),
+        }
+    elif method in {"qlora", "model_f"}:
         ranges = {
             "linkedin_post": (40, 140),
             "blog_draft": (150, 450),
@@ -293,7 +300,9 @@ def _format_check(format_name: str, method: str, draft: str) -> DraftCheck:
 
     if format_name == "x_thread" and method in {"qlora", "model_f", "ontology_rag"}:
         sentences = len(re.findall(r"[^.!?]+[.!?]+(?:\s|$)", draft.strip()))
-        if sentences != 3:
+        if method == "ontology_rag" and not 1 <= sentences <= 3:
+            violations.append(f"{sentences} sentences; expected 1–3 for evidence-limited ontology writing")
+        elif method != "ontology_rag" and sentences != 3:
             violations.append(f"{sentences} sentences; expected 3")
         if re.search(r"(?<!\w)#[A-Za-z_][A-Za-z_0-9]*", draft):
             violations.append("contains a hashtag")
@@ -437,6 +446,22 @@ def direct_qlora_prompt(format_name: str, topic: str) -> str:
     return template.format(topic=topic)
 
 
+def ontology_writer_format_prompt(format_name: str, topic: str, claim_count: int) -> str:
+    """Allow a short answer when only one assertion supports the request."""
+    if claim_count > 2:
+        return direct_qlora_prompt(format_name, topic) + "\nNo minimum length: stop when the selected evidence is exhausted."
+    templates = {
+        "linkedin_post": "Write a brief LinkedIn post, up to 70 words, with no headline or hashtags, about {topic}. Do not pad to reach a word count.",
+        "blog_draft": "Write a concise blog note, up to 100 words, with no title, about {topic}. Do not pad to reach a word count.",
+        "x_thread": "Write one short X post, 1–3 complete sentences, under 60 words, with no headline or hashtags, about {topic}.",
+        "youtube_script": "Write a brief spoken script, up to 100 words, with no title or headings, about {topic}. Do not pad to reach a word count.",
+    }
+    try:
+        return templates[format_name].format(topic=topic)
+    except KeyError as error:
+        raise HTTPException(400, f"Unknown ontology format: {format_name}") from error
+
+
 def direct_qlora_options(format_name: str) -> dict[str, object]:
     """Return QLoRA decoding settings, including its medium-specific penalty."""
     try:
@@ -497,6 +522,7 @@ def _source_payload(chunks: list[dict]) -> list[dict[str, Any]]:
                 **({"support_type": chunk["support_type"]} if chunk.get("support_type") else {}),
                 **({"retrieval_rank": chunk["retrieval_rank"]} if chunk.get("retrieval_rank") else {}),
                 **({"validation_origin": chunk["validation_origin"]} if chunk.get("validation_origin") else {}),
+                **({"source_author_status": chunk["source_author_status"]} if chunk.get("source_author_status") else {}),
                 **({"calibration_id": chunk["calibration_id"]} if chunk.get("calibration_id") else {}),
             }
         )
@@ -616,7 +642,7 @@ def health() -> dict:
         checks.append(("LightRAG Model F", bool(model_f["available"]), str(model_f["detail"])))
     ontology = ontology_retriever.status()
     if ontology.enabled:
-        checks.append(("Ontology RAG pilot", ontology.available, ontology.detail))
+        checks.append(("Ontology RAG", ontology.available, ontology.detail))
     return {
         "status": "ok" if all(ok for _, ok, _ in checks) else "degraded",
         "model": gen_model,
@@ -777,7 +803,15 @@ def generate(req: GenerateRequest) -> GenerateResponse:
             raise HTTPException(503, "Ontology RAG requires the release-pinned lemkin-qlora writer.")
         try:
             query_embed = ollama_embed(req.topic, ollama_base, embed_model)
-            evidence_pack = ontology_retriever.retrieve(query_embed, constraints=req.ontology_constraints)
+            evidence_pack = ontology_retriever.retrieve(
+                query_embed, constraints=req.ontology_constraints, topic=req.topic,
+                relevance_checker=lambda topic, claims: screen_relevance(
+                    topic, claims, base_url=ollama_base, model=gen_model),
+            )
+            evidence_pack["topic_relevance_screen"] = {
+                "version": RELEVANCE_VERSION, "model": gen_model,
+                "prompt_sha256": RELEVANCE_PROMPT_SHA256,
+            }
         except Exception as error:
             raise HTTPException(503, str(error)) from error
         chunks = list(evidence_pack.get("sources") or [])
@@ -819,8 +853,11 @@ def generate(req: GenerateRequest) -> GenerateResponse:
                 status="insufficient_evidence",
                 evidence_pack=evidence_pack,
             )
-        writer_topic = "; ".join(claim["claim"] for claim in evidence_pack["claims"])
-        prompt = ontology_prompt(direct_qlora_prompt(req.format, writer_topic), req.topic, evidence_pack["claims"])
+        prompt = ontology_prompt(
+            ontology_writer_format_prompt(req.format, req.topic, claim_count),
+            req.topic,
+            evidence_pack["claims"],
+        )
     else:
         prompt = baseline_prompt(req.format, req.topic, req.audience, req.goal, req.cta)
         model = gen_model
@@ -872,6 +909,17 @@ def generate(req: GenerateRequest) -> GenerateResponse:
     )
     if req.method == "ontology_rag":
         assert evidence_pack is not None
+        screen = screen_draft(
+            draft,
+            evidence_pack["claims"],
+            completion_status=draft_checks.completion.status,
+            format_status=draft_checks.format_compliance.status,
+            finish_reason=writer_record["finish_reason"],
+            base_url=ollama_base,
+            model=gen_model,
+            timeout_seconds=max(0, 600 - (time.perf_counter() - started) - 10),
+            topic=req.topic,
+        )
         sample_status = ("passed_deterministic_checks"
                          if draft_checks.completion.status == "pass"
                          and draft_checks.format_compliance.status == "pass"
@@ -880,8 +928,9 @@ def generate(req: GenerateRequest) -> GenerateResponse:
         audit = {
             "version": "ontology-generation-audit.v1",
             "request_id": request_id,
-            "status": "complete" if sample_status == "passed_deterministic_checks" else "draft_failed_checks",
+            "status": "complete" if screen["verdict"] == "supported" else "draft_withheld",
             "sample_status": sample_status,
+            "evidence_screen": screen,
             "draft_checks": draft_checks.model_dump(),
             "timestamp": time.time(),
             "method": req.method,
@@ -900,6 +949,21 @@ def generate(req: GenerateRequest) -> GenerateResponse:
             write_audit(ONTOLOGY_AUDIT_DIR, audit)
         except OSError as error:
             raise HTTPException(500, "Could not record ontology audit evidence.") from error
+
+        if screen["verdict"] != "supported":
+            return GenerateResponse(
+                draft=None,
+                sources=sources,
+                model=model,
+                latency_ms=round((time.perf_counter() - started) * 1000),
+                request_id=request_id,
+                method=req.method,
+                metrics=_draft_metrics("", chunks),
+                checks=draft_checks,
+                status="draft_withheld",
+                evidence_pack=evidence_pack,
+                finish_reason=writer_record["finish_reason"],
+            )
 
     return GenerateResponse(
         draft=draft,

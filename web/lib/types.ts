@@ -63,6 +63,7 @@ export interface Source {
   supportType?: "passage" | "document";
   retrievalRank?: number;
   validationOrigin?: "human" | "automated";
+  sourceAuthorStatus?: "human_admitted" | "dataset_attributed_unverified";
   calibrationId?: string;
 }
 
@@ -119,17 +120,19 @@ export interface GenerateResult {
   method: GenerationMethod;
   metrics: DraftMetrics;
   checks: DraftChecks;
-  status: "complete" | "insufficient_evidence";
+  status: "complete" | "insufficient_evidence" | "draft_withheld";
   finishReason?: string | null;
   evidencePack?: {
     status: "complete" | "insufficient_evidence";
     collection?: string;
     documents?: number;
     retrieval_latency_ms?: number;
+    topic_relevance?: Record<string, { verdict: "relevant" | "irrelevant" | "uncertain"; reason: string }> | null;
+    topic_relevance_screen?: { version: string; model: string; prompt_sha256: string };
     exclusions?: Array<{ assertion_id: string; reason: string }>;
     document_expansions?: Array<{ assertion_id: string; source_url?: string; support_quote: string; retrieval_rank: number; support_type: "document"; writer_eligible: false }>;
     release_id?: string;
-    claims?: Array<{ assertion_id: string; claim: string; support_quote: string; support_type: string; source_url?: string; retrieval_rank: number; validation_origin?: "human" | "automated"; validation_scope?: string }>;
+    claims?: Array<{ assertion_id: string; claim: string; support_quote: string; support_type: string; source_url?: string; retrieval_rank: number; validation_origin?: "human" | "automated"; validation_scope?: string; source_author_status?: "human_admitted" | "dataset_attributed_unverified"; structured_claim?: { predicate?: string; subject?: string; object?: string; conditions?: string[]; time?: string | null } }>;
   };
   /** True when the data is sample data, not real model output. */
   mock: boolean;

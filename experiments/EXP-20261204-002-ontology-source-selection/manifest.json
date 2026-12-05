@@ -1,0 +1,59 @@
+{
+  "experiment_id": "EXP-20261204-002-ontology-source-selection",
+  "timestamp": "2026-12-04T03:58:16.225951+00:00",
+  "git_commit": "b207591ec6586b2da16ee7fd733ac6967906a033",
+  "git_dirty": true,
+  "command": [
+    "/Users/andreah/.codex/worktrees/ontology-coverage-recovery/298P/tools/select_ontology_sources_v9.py",
+    "--questions",
+    "artifacts/ontology-source-selection-20261204/dev-questions.json",
+    "--admitted",
+    "experiments/EXP-20261201-007-ontology-all-admitted-time-bound/sources.json",
+    "--chroma",
+    "/private/tmp/298p-ontology-chroma-v2-working",
+    "--out",
+    "experiments/EXP-20261204-002-ontology-source-selection"
+  ],
+  "inputs": {
+    "development_questions": {
+      "path": "artifacts/ontology-source-selection-20261204/dev-questions.json",
+      "sha256": "fc0f82aa99dd57e6f93e99c64252e80216dadaec5b4b8a5a65e25b7be8d6b65a"
+    },
+    "admitted_24": {
+      "path": "experiments/EXP-20261201-007-ontology-all-admitted-time-bound/sources.json",
+      "sha256": "33701430168dd0f0d282b24987d05259e012dd50c8574a08cc3720e18b895c33"
+    },
+    "frozen_cleaned_corpus": {
+      "path": "/Users/andreah/.codex/worktrees/ontology-coverage-recovery/298P/data/cleaned/jasonlemkin_blog.jsonl",
+      "sha256": "0a1713bb8ef3cce9e06d8aca36a6604d9f141dae2e1982dbc069a7979ecc1ea4"
+    },
+    "gold_exclusion_only": {
+      "path": "/Users/andreah/.codex/worktrees/ontology-coverage-recovery/298P/data/openai_ft/lemkin_gold_eval.jsonl",
+      "sha256": "bb7c787e98292bafedd158f2c28657d42c702009289447e94dd6e2db4e2a022b"
+    },
+    "chroma_v2_sqlite": {
+      "path": "/private/tmp/298p-ontology-chroma-v2-working/chroma.sqlite3",
+      "sha256": "0e7389594386e32f2fefee413d93879639c256bc01ef4e5bc3f3b80b217ec2be"
+    }
+  },
+  "chroma_collection": "lemkin_train_only_v2_shadow",
+  "chroma_count": 21193,
+  "embed_model": "nomic-embed-text",
+  "embed_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+  "seed": 42,
+  "query_quota": 100,
+  "diversity_quota": 50,
+  "gold_fields_used": [
+    "topic for exclusion hash only"
+  ],
+  "gold_fields_forbidden": [
+    "expected_facts",
+    "rubric_must_haves",
+    "gold_reference"
+  ],
+  "code_sha256": "81a2ac121ec65a83c06d8996c3dee8a0806483b5279cdebbd013a6059d5d68a4",
+  "environment": {
+    "python": "3.11.13 (main, Jun  3 2025, 18:38:25) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "platform": "macOS-14.6.1-arm64-arm-64bit"
+  }
+}

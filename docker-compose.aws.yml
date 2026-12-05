@@ -224,7 +224,9 @@ services:
       CHROMA_HOST: chroma
       CHROMA_PORT: "8000"
       CHROMA_COLLECTION_NAME: lemkin_content
-      PERSONA_PATH: /app/data/deploy/persona_profile.json
+      # Existing candidate profile is the same byte-verified file previously
+      # deployed under data/deploy; Airflow can still override this path.
+      PERSONA_PATH: ${PERSONA_PATH_IN_CONTAINER:-/app/data/persona_profile.json}
       FORMAT_SPECS_PATH: /app/formats/format_specs.yaml
     volumes:
       - ./data:/app/data:ro
