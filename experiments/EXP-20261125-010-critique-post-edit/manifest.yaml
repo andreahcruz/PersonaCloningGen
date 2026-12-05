@@ -1,0 +1,38 @@
+experiment_id: EXP-20261125-010-critique-post-edit
+timestamp: "2026-11-25T20:21:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-010-critique-post-edit/config/pilot.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-010-critique-post-edit/config/refresh.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "two train-only titles from experiments/EXP-20261116-001-raw-text-style-transfer/config/train_sequences.jsonl"
+  source_hashes:
+    checkpoint_250: "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed"
+  processed_dataset_hash: "raw/rollouts.json"
+  split_manifest_hash: "development and 32-topic ids excluded"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec plus checkpoint 250"
+  model_or_adapter_hash: "670641bdf9cc4c89da08f04cf3e6f59b03ca8e6fbda7485286c38357e970dced"
+  config: "prompted critic; clipped PPO on original tokens; exp(log p) on critique-conditioned revisions; one refresh step"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "prompted checkpoint 250, not PersonalAILab/GRM-Qwen2.5-14B-Instruct"
+  judge_config: "0 to 5 style score parsed from the critic text"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16 GB"
+outputs:
+  raw: "raw/rollouts.json; D:/hf-models/cpe/EXP-20261125-010/"
+  metrics: "metrics/training.json; metrics/refresh.json"
+  warnings_and_failures: "The critic often echoes the draft. No article-level style score was computed. The released 14B GRM was not loaded."
+status: complete

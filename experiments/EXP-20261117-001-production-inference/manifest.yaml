@@ -1,0 +1,41 @@
+experiment_id: EXP-20261117-001-production-inference
+timestamp: 2026-11-17T00:20:00-08:00
+status: measured
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261117-001-production-inference/config/test_trim.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261117-001-production-inference/config/score_trim.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261117-001-production-inference/config/budget_pilot.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261117-001-production-inference/config/score_budget.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261108-003-gold-exposure-review/raw/development_questions.jsonl
+  source_hashes:
+    development_questions: dev_candidate_005 through dev_candidate_008 only
+    saved_checkpoint_250_baselines: experiments/EXP-20261116-004-style-completion-diagnosis/raw/pilot.jsonl
+  processed_dataset_hash: n/a
+  split_manifest_hash: n/a
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: checkpoint 250; retrieval off; presets october 768/320/160 and corpus_p90 2008/551/91; production preset 2008/551/160; temperature 0.7; top_p 0.9; repetition_penalty 1.15; window 4096
+  random_seed: 7100
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: n/a
+  judge_config: existing style_distance, sentence-final gate, and the development trim; October evaluator not run
+environment:
+  python_version: 3.11.9
+  package_snapshot: transformers 5.5.0, torch 2.10.0+cu128, unsloth 2026.5.2
+  hardware: Windows RTX 5070 Ti. Twenty-four generations, wall time 352 seconds.
+outputs:
+  raw: raw/budget_pilot.jsonl
+  metrics: metrics/trim.json
+  warnings_and_failures: n=4 per budget cell. Style distances are not October panel results. Numeric claims and URLs were not fact-checked. X at 91 tokens is not a production setting. Checkpoint 250 was not modified.

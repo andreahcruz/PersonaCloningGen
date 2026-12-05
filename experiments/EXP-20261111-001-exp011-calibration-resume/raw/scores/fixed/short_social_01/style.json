@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Uses direct address, plain diction, and concise paragraphs. Offers practical advice with a conversational tone and actionable framing, but lacks the personal anecdotal rhythm of the excerpts."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Reflects the conversational rhythm and personal experience tone of the excerpts. Uses practical contrasts and concise paragraphs, aligning closely with the authentic style."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:47:49.8907427Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Uses direct address, plain diction, and concise paragraphs. Offers practical advice with a conversational tone and actionable framing, but lacks the personal anecdotal rhythm of the excerpts.\"},\"B\":{\"author_style\":4,\"observations\":\"Reflects the conversational rhythm and personal experience tone of the excerpts. Uses practical contrasts and concise paragraphs, aligning closely with the authentic style.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1426260100,
+        "load_duration": 6395100,
+        "prompt_eval_count": 768,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 215302000,
+        "eval_count": 86,
+        "eval_duration": 1134451000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "x",
+    "style_excerpts": [
+      {
+        "id": "anchor_x_1",
+        "text": "Your VCs may bug you a little or even a lot,\n\nBut treat them as part of the team (even if not deserved),\n\nAnd they'll go to bat for you"
+      },
+      {
+        "id": "anchor_x_3",
+        "text": "Visited San Mateo library today, really nice facility\n\nEveryone on the library computers was either playing games or watching videos\n\nThat part was a bit of a killjoy"
+      }
+    ],
+    "A": "I've seen a ton of founders get it wrong when it comes to hiring. They think the key is finding someone who checks all the boxes on paper - top school, impressive resume, etc.\n\nBut let me tell you, that's often the opposite of what matters most. What really matters is how well your new hire will execute with minimal direction. So don't be fooled by fancy credentials. Ask yourself: can this person deliver results with little supervision? That's where real magic happens. \n\nWarning: Don't fall for \"hires\" who are too polished or too eager to please. Those types often lack the grit to handle real-world challenges.",
+    "B": "I've been running startups for almost two decades now.\nAnd I've seen a ton of founders who hired people too early — people they thought would help them scale their company to the next level, but who ended up holding back their own growth instead.\n\nThey were all smart folks with lots of experience in their space. But when you hire someone new at SaaStr Scale (or even SaaStr Grow), it can be hard to know what to do. They're often more experienced than your existing team members, so you might assume they should take charge on certain projects. And sometimes that works out just fine. Sometimes. More often than not, though, it doesn’t work out as planned.\n\nWhen you bring in an experienced person into a smaller organization, they tend to start by trying to make everything better immediately. They think they’ve got enough knowledge to fix things right away. And they’re used to being leaders already, so they don’t really"
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

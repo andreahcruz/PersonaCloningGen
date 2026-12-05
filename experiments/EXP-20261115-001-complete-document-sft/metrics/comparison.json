@@ -1,0 +1,556 @@
+{
+  "scoring": {
+    "writing_calibrated": true,
+    "writing_reason": "writing_order_holds",
+    "judge_model": "qwen2.5:14b"
+  },
+  "comparisons": {
+    "style_distance": {
+      "pooled": {
+        "n": 90,
+        "n_clusters": 30,
+        "mean_diff": 0.057168,
+        "median_diff": 0.02765,
+        "ci_low": 0.022762,
+        "ci_high": 0.093382,
+        "ci_level": 0.95,
+        "p_value": 0.0026,
+        "effect_size_dz": 0.2966,
+        "share_zero_diff": 0.0,
+        "note": null
+      },
+      "blog": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.030537,
+        "median_diff": 0.02765,
+        "ci_low": -0.014209,
+        "ci_high": 0.074977,
+        "ci_level": 0.95,
+        "p_value": 0.214079,
+        "effect_size_dz": 0.2362,
+        "share_zero_diff": 0.0,
+        "note": null
+      },
+      "linkedin": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.114877,
+        "median_diff": 0.0501,
+        "ci_low": 0.034873,
+        "ci_high": 0.206638,
+        "ci_level": 0.95,
+        "p_value": 0.014299,
+        "effect_size_dz": 0.4523,
+        "share_zero_diff": 0.0,
+        "note": null
+      },
+      "x": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.02609,
+        "median_diff": -0.00115,
+        "ci_low": -0.03091,
+        "ci_high": 0.086228,
+        "ci_level": 0.95,
+        "p_value": 0.39806,
+        "effect_size_dz": 0.157,
+        "share_zero_diff": 0.0,
+        "note": null
+      },
+      "talk": {
+        "n": 0,
+        "n_clusters": 0,
+        "mean_diff": null,
+        "median_diff": null,
+        "ci_low": null,
+        "ci_high": null,
+        "ci_level": 0.95,
+        "p_value": null,
+        "effect_size_dz": null,
+        "share_zero_diff": null,
+        "note": "no paired drafts"
+      }
+    },
+    "perspective_distance": {
+      "pooled": {
+        "n": 90,
+        "n_clusters": 30,
+        "mean_diff": 0.005379,
+        "median_diff": 0.0394,
+        "ci_low": -0.09786,
+        "ci_high": 0.098583,
+        "ci_level": 0.95,
+        "p_value": 0.921008,
+        "effect_size_dz": 0.0123,
+        "share_zero_diff": 0.0,
+        "note": null
+      },
+      "blog": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": -0.028227,
+        "median_diff": 0.0634,
+        "ci_low": -0.145481,
+        "ci_high": 0.077658,
+        "ci_level": 0.95,
+        "p_value": 0.632637,
+        "effect_size_dz": -0.0882,
+        "share_zero_diff": 0.0,
+        "note": null
+      },
+      "linkedin": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": -0.09607,
+        "median_diff": -0.0468,
+        "ci_low": -0.293896,
+        "ci_high": 0.088348,
+        "ci_level": 0.95,
+        "p_value": 0.347665,
+        "effect_size_dz": -0.1769,
+        "share_zero_diff": 0.0,
+        "note": null
+      },
+      "x": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.140433,
+        "median_diff": 0.07015,
+        "ci_low": 0.004381,
+        "ci_high": 0.294149,
+        "ci_level": 0.95,
+        "p_value": 0.067293,
+        "effect_size_dz": 0.3484,
+        "share_zero_diff": 0.0,
+        "note": null
+      },
+      "talk": {
+        "n": 0,
+        "n_clusters": 0,
+        "mean_diff": null,
+        "median_diff": null,
+        "ci_low": null,
+        "ci_high": null,
+        "ci_level": 0.95,
+        "p_value": null,
+        "effect_size_dz": null,
+        "share_zero_diff": null,
+        "note": "no paired drafts"
+      }
+    },
+    "task_adherence": {
+      "pooled": {
+        "n": 120,
+        "n_clusters": 30,
+        "mean_diff": -0.015741,
+        "median_diff": -0.02375,
+        "ci_low": -0.028613,
+        "ci_high": -0.003236,
+        "ci_level": 0.95,
+        "p_value": 0.022598,
+        "effect_size_dz": -0.2453,
+        "share_zero_diff": 0.1333,
+        "note": null
+      },
+      "blog": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": -0.010453,
+        "median_diff": -0.025,
+        "ci_low": -0.030754,
+        "ci_high": 0.010334,
+        "ci_level": 0.95,
+        "p_value": 0.344366,
+        "effect_size_dz": -0.1759,
+        "share_zero_diff": 0.1,
+        "note": null
+      },
+      "linkedin": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": -0.010293,
+        "median_diff": -0.0228,
+        "ci_low": -0.035901,
+        "ci_high": 0.015278,
+        "ci_level": 0.95,
+        "p_value": 0.428157,
+        "effect_size_dz": -0.1455,
+        "share_zero_diff": 0.1333,
+        "note": null
+      },
+      "x": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": -0.024473,
+        "median_diff": -0.02375,
+        "ci_low": -0.046559,
+        "ci_high": -0.003253,
+        "ci_level": 0.95,
+        "p_value": 0.036096,
+        "effect_size_dz": -0.4001,
+        "share_zero_diff": 0.1333,
+        "note": null
+      },
+      "talk": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": -0.017743,
+        "median_diff": -0.0114,
+        "ci_low": -0.042098,
+        "ci_high": 0.00535,
+        "ci_level": 0.95,
+        "p_value": 0.156084,
+        "effect_size_dz": -0.2651,
+        "share_zero_diff": 0.1667,
+        "note": null
+      }
+    },
+    "writing_quality": {
+      "pooled": {
+        "n": 120,
+        "n_clusters": 30,
+        "mean_diff": -0.118051,
+        "median_diff": 0.0,
+        "ci_low": -0.219438,
+        "ci_high": -0.005511,
+        "ci_level": 0.95,
+        "p_value": 0.048295,
+        "effect_size_dz": -0.1613,
+        "share_zero_diff": 0.125,
+        "note": null
+      },
+      "blog": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.027783,
+        "median_diff": 0.0833,
+        "ci_low": -0.188883,
+        "ci_high": 0.249993,
+        "ci_level": 0.95,
+        "p_value": 0.80322,
+        "effect_size_dz": 0.0444,
+        "share_zero_diff": 0.1,
+        "note": null
+      },
+      "linkedin": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": -0.261107,
+        "median_diff": 0.0,
+        "ci_low": -0.54999,
+        "ci_high": 0.033333,
+        "ci_level": 0.95,
+        "p_value": 0.105289,
+        "effect_size_dz": -0.3159,
+        "share_zero_diff": 0.1,
+        "note": null
+      },
+      "x": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": -0.072213,
+        "median_diff": -0.0833,
+        "ci_low": -0.34442,
+        "ci_high": 0.205553,
+        "ci_level": 0.95,
+        "p_value": 0.652135,
+        "effect_size_dz": -0.0918,
+        "share_zero_diff": 0.1333,
+        "note": null
+      },
+      "talk": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": -0.166667,
+        "median_diff": -0.1667,
+        "ci_low": -0.388883,
+        "ci_high": 0.072372,
+        "ci_level": 0.95,
+        "p_value": 0.192981,
+        "effect_size_dz": -0.2463,
+        "share_zero_diff": 0.1667,
+        "note": null
+      }
+    },
+    "completion": {
+      "pooled": {
+        "n": 120,
+        "n_clusters": 30,
+        "mean_diff": 0.016667,
+        "median_diff": 0.0,
+        "ci_low": -0.083333,
+        "ci_high": 0.116875,
+        "ci_level": 0.95,
+        "p_value": 0.884712,
+        "effect_size_dz": 0.0322,
+        "share_zero_diff": 0.7333,
+        "note": null
+      },
+      "blog": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": -0.066667,
+        "median_diff": 0.0,
+        "ci_low": -0.266667,
+        "ci_high": 0.133333,
+        "ci_level": 0.95,
+        "p_value": 0.750825,
+        "effect_size_dz": -0.1143,
+        "share_zero_diff": 0.6667,
+        "note": null
+      },
+      "linkedin": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.033333,
+        "median_diff": 0.0,
+        "ci_low": -0.133333,
+        "ci_high": 0.2,
+        "ci_level": 0.95,
+        "p_value": 1.0,
+        "effect_size_dz": 0.068,
+        "share_zero_diff": 0.7667,
+        "note": null
+      },
+      "x": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.066667,
+        "median_diff": 0.0,
+        "ci_low": -0.133333,
+        "ci_high": 0.266667,
+        "ci_level": 0.95,
+        "p_value": 0.758724,
+        "effect_size_dz": 0.1143,
+        "share_zero_diff": 0.6667,
+        "note": null
+      },
+      "talk": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.033333,
+        "median_diff": 0.0,
+        "ci_low": -0.1,
+        "ci_high": 0.2,
+        "ci_level": 0.95,
+        "p_value": 1.0,
+        "effect_size_dz": 0.0805,
+        "share_zero_diff": 0.8333,
+        "note": null
+      }
+    },
+    "format_pass": {
+      "pooled": {
+        "n": 120,
+        "n_clusters": 30,
+        "mean_diff": 0.0,
+        "median_diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_level": 0.95,
+        "p_value": 1.0,
+        "effect_size_dz": null,
+        "share_zero_diff": 1.0,
+        "note": null
+      },
+      "blog": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.0,
+        "median_diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_level": 0.95,
+        "p_value": 1.0,
+        "effect_size_dz": null,
+        "share_zero_diff": 1.0,
+        "note": null
+      },
+      "linkedin": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.0,
+        "median_diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_level": 0.95,
+        "p_value": 1.0,
+        "effect_size_dz": null,
+        "share_zero_diff": 1.0,
+        "note": null
+      },
+      "x": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.0,
+        "median_diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_level": 0.95,
+        "p_value": 1.0,
+        "effect_size_dz": null,
+        "share_zero_diff": 1.0,
+        "note": null
+      },
+      "talk": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.0,
+        "median_diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_level": 0.95,
+        "p_value": 1.0,
+        "effect_size_dz": null,
+        "share_zero_diff": 1.0,
+        "note": null
+      }
+    },
+    "copy_pass": {
+      "pooled": {
+        "n": 120,
+        "n_clusters": 30,
+        "mean_diff": 0.0,
+        "median_diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_level": 0.95,
+        "p_value": 1.0,
+        "effect_size_dz": null,
+        "share_zero_diff": 1.0,
+        "note": null
+      },
+      "blog": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.0,
+        "median_diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_level": 0.95,
+        "p_value": 1.0,
+        "effect_size_dz": null,
+        "share_zero_diff": 1.0,
+        "note": null
+      },
+      "linkedin": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.0,
+        "median_diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_level": 0.95,
+        "p_value": 1.0,
+        "effect_size_dz": null,
+        "share_zero_diff": 1.0,
+        "note": null
+      },
+      "x": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.0,
+        "median_diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_level": 0.95,
+        "p_value": 1.0,
+        "effect_size_dz": null,
+        "share_zero_diff": 1.0,
+        "note": null
+      },
+      "talk": {
+        "n": 30,
+        "n_clusters": 30,
+        "mean_diff": 0.0,
+        "median_diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "ci_level": 0.95,
+        "p_value": 1.0,
+        "effect_size_dz": null,
+        "share_zero_diff": 1.0,
+        "note": null
+      }
+    }
+  },
+  "copy_failures": 0,
+  "fixed_length_counts": {
+    "checkpoint_250": 60,
+    "design_a": 60
+  },
+  "calibration": {
+    "design_a_blog": {
+      "n": 30,
+      "eos": 29,
+      "cap": 1,
+      "sentence_final": 19,
+      "median_words": 873,
+      "inside_authentic_iqr": 14
+    },
+    "checkpoint_250_blog": {
+      "n": 30,
+      "eos": 25,
+      "cap": 5,
+      "sentence_final": 13,
+      "median_words": 982,
+      "inside_authentic_iqr": 12
+    },
+    "design_a_linkedin": {
+      "n": 30,
+      "eos": 19,
+      "cap": 11,
+      "sentence_final": 9,
+      "median_words": 360,
+      "inside_authentic_iqr": 8
+    },
+    "checkpoint_250_linkedin": {
+      "n": 30,
+      "eos": 18,
+      "cap": 12,
+      "sentence_final": 14,
+      "median_words": 400,
+      "inside_authentic_iqr": 3
+    },
+    "design_a_x": {
+      "n": 30,
+      "eos": 9,
+      "cap": 21,
+      "sentence_final": 6,
+      "median_words": 67,
+      "inside_authentic_iqr": 6
+    },
+    "checkpoint_250_x": {
+      "n": 30,
+      "eos": 5,
+      "cap": 25,
+      "sentence_final": 4,
+      "median_words": 67,
+      "inside_authentic_iqr": 2
+    },
+    "paired_completion": {
+      "n": 90,
+      "n_clusters": 30,
+      "mean_diff": 0.033333,
+      "median_diff": 0.0,
+      "ci_low": -0.077778,
+      "ci_high": 0.144444,
+      "ci_level": 0.95,
+      "p_value": 0.716328,
+      "effect_size_dz": 0.0532,
+      "share_zero_diff": 0.6111,
+      "note": null
+    }
+  },
+  "decision": {
+    "selected": "checkpoint-250",
+    "reasons": [
+      "style interval does not exclude zero in the closer direction",
+      "task adherence interval lies entirely lower",
+      "calibrated writing interval lies entirely lower"
+    ],
+    "writing_used_as_gate": true,
+    "interval_containing_zero_is_not_equivalence": true
+  }
+}

@@ -1,0 +1,121 @@
+adapter,arm,arm_label,key,medium,seed,finished,reason,natural_eos,words,characters,platform_ok,style,topic_hit,repetition,prompt_tokens,output_budget,tokens,stop_reason,hit_ceiling,omitted,included,reused_from,dense_copy_windows,personarag_copy_windows,lightrag_copy_windows,evaluator
+pass2,A,fine-tuning only,s-founder-blog,blog,2987101,False,unpunctuated_prose,True,119,569,True,1.216,True,0.0,61,4035,152,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+pass2,A,fine-tuning only,s-founder-x,x,2987102,True,ok,True,51,262,True,0.556,False,0.0,61,4035,68,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+pass2,A,fine-tuning only,s-founder-linkedin,linkedin,2987103,True,ok,True,251,1254,True,0.485,False,0.0081,61,4035,302,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+pass2,A,fine-tuning only,s-retention-blog,blog,2987104,True,ok,True,739,3962,True,0.649,True,0.0054,54,4042,941,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+pass2,A,fine-tuning only,s-retention-x,x,2987105,False,over_platform_limit,True,107,562,False,0.459,True,0.0,54,4042,131,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+pass2,A,fine-tuning only,s-retention-linkedin,linkedin,2987106,True,ok,True,398,2108,True,0.434,True,0.0,54,4042,477,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+dpo735,A,fine-tuning only,s-founder-blog,blog,2987101,False,colon_lead_in,True,161,817,True,0.891,True,0.0,61,4035,196,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+dpo735,A,fine-tuning only,s-founder-x,x,2987102,True,ok,True,35,180,True,0.458,False,0.0,61,4035,52,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+dpo735,A,fine-tuning only,s-founder-linkedin,linkedin,2987103,True,ok,True,116,577,True,0.545,False,0.0,61,4035,151,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+dpo735,A,fine-tuning only,s-retention-blog,blog,2987104,True,ok,True,953,5369,True,0.59,True,0.0063,54,4042,1291,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+dpo735,A,fine-tuning only,s-retention-x,x,2987105,True,ok,True,24,126,True,0.652,False,0.0,54,4042,31,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+dpo735,A,fine-tuning only,s-retention-linkedin,linkedin,2987106,True,ok,True,162,871,True,0.614,False,0.0,54,4042,201,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+pass2,B,medium guidance,s-founder-blog,blog,2987101,True,ok,True,1472,7766,True,0.63,True,0.0293,127,3644,1905,eos,False,[],"{""guidance"": 66}",,0,0,0,completion-assessment.v2
+pass2,D,dense retrieval,s-founder-blog,blog,2987101,False,embed_line,True,673,3356,True,0.674,True,0.006,185,3644,859,eos,False,[],"{""dense"": 124}",,0,0,0,completion-assessment.v2
+pass2,E,LightRAG,s-founder-blog,blog,2987101,True,ok,True,685,3548,True,0.64,True,0.0249,180,3644,895,eos,False,[],"{""lightrag"": 119}",,0,0,0,completion-assessment.v2
+pass2,F,PersonaRAG rewrite and rerank,s-founder-blog,blog,2987101,True,ok,True,1342,7000,True,0.753,True,0.0015,198,3644,1685,eos,False,[],"{""personarag"": 137}",,0,0,0,completion-assessment.v2
+pass2,I,"guidance, style example, dense, and LightRAG",s-founder-blog,blog,2987101,True,ok,True,926,4957,True,0.684,True,0.0108,452,3644,1218,eos,False,[],"{""guidance"": 66, ""style_example"": 103, ""dense"": 113, ""lightrag"": 107}",,0,0,0,completion-assessment.v2
+pass2,B,medium guidance,s-founder-x,x,2987102,False,over_platform_limit,True,257,1318,False,0.409,True,0.0197,101,3724,314,eos,False,[],"{""guidance"": 40}",,0,0,0,completion-assessment.v2
+pass2,D,dense retrieval,s-founder-x,x,2987102,False,over_platform_limit,True,141,722,False,0.391,True,0.0,185,3724,181,eos,False,[],"{""dense"": 124}",,0,0,0,completion-assessment.v2
+pass2,E,LightRAG,s-founder-x,x,2987102,False,over_platform_limit,True,62,344,False,0.731,True,0.1695,180,3724,91,eos,False,[],"{""lightrag"": 119}",,0,0,0,completion-assessment.v2
+pass2,F,PersonaRAG rewrite and rerank,s-founder-x,x,2987102,False,embed_line,True,37,189,True,0.64,False,0.0,198,3724,54,eos,False,[],"{""personarag"": 137}",,0,0,0,completion-assessment.v2
+pass2,I,"guidance, style example, dense, and LightRAG",s-founder-x,x,2987102,True,ok,True,35,190,True,0.58,True,0.0,372,3724,42,eos,False,[],"{""guidance"": 40, ""style_example"": 49, ""dense"": 113, ""lightrag"": 107}",,0,0,0,completion-assessment.v2
+pass2,B,medium guidance,s-founder-linkedin,linkedin,2987103,True,ok,True,241,1216,True,0.495,True,0.0042,106,3692,299,eos,False,[],"{""guidance"": 45}",,0,0,0,completion-assessment.v2
+pass2,D,dense retrieval,s-founder-linkedin,linkedin,2987103,False,embed_line,True,111,567,True,0.514,True,0.0,185,3692,134,eos,False,[],"{""dense"": 124}",,0,0,0,completion-assessment.v2
+pass2,E,LightRAG,s-founder-linkedin,linkedin,2987103,True,ok,True,234,1200,True,0.495,False,0.0043,180,3692,299,eos,False,[],"{""lightrag"": 119}",,0,0,0,completion-assessment.v2
+pass2,F,PersonaRAG rewrite and rerank,s-founder-linkedin,linkedin,2987103,True,ok,True,317,1637,True,0.528,False,0.0,198,3692,411,eos,False,[],"{""personarag"": 137}",,0,0,0,completion-assessment.v2
+pass2,I,"guidance, style example, dense, and LightRAG",s-founder-linkedin,linkedin,2987103,False,embed_line,True,167,848,True,0.51,True,0.0,404,3692,219,eos,False,[],"{""guidance"": 45, ""style_example"": 77, ""dense"": 113, ""lightrag"": 107}",,0,0,0,completion-assessment.v2
+pass2,B,medium guidance,s-retention-blog,blog,2987104,True,ok,True,1321,7018,True,0.588,True,0.0159,120,3607,1704,eos,False,[],"{""guidance"": 66}",,0,0,0,completion-assessment.v2
+pass2,D,dense retrieval,s-retention-blog,blog,2987104,False,colon_lead_in,True,344,1871,True,0.797,True,0.0,208,3607,446,eos,False,[],"{""dense"": 154}",,0,0,0,completion-assessment.v2
+pass2,E,LightRAG,s-retention-blog,blog,2987104,False,colon_lead_in,True,912,4932,True,0.632,True,0.0022,187,3607,1160,eos,False,[],"{""lightrag"": 133}",,0,0,0,completion-assessment.v2
+pass2,F,PersonaRAG rewrite and rerank,s-retention-blog,blog,2987104,True,ok,True,795,4322,True,0.527,True,0.0025,194,3607,1084,eos,False,[],"{""personarag"": 140}",,0,0,0,completion-assessment.v2
+pass2,I,"guidance, style example, dense, and LightRAG",s-retention-blog,blog,2987104,False,unpunctuated_prose,True,266,1438,True,0.844,True,0.0076,489,3607,333,eos,False,[],"{""guidance"": 66, ""style_example"": 103, ""dense"": 143, ""lightrag"": 121}",,0,0,0,completion-assessment.v2
+pass2,B,medium guidance,s-retention-x,x,2987105,True,ok,True,21,104,True,0.597,False,0.0,94,3687,27,eos,False,[],"{""guidance"": 40}",,0,0,0,completion-assessment.v2
+pass2,D,dense retrieval,s-retention-x,x,2987105,False,over_platform_limit,True,1905,11562,False,0.386,True,0.0011,208,3687,2402,eos,False,[],"{""dense"": 154}",,0,0,0,completion-assessment.v2
+pass2,E,LightRAG,s-retention-x,x,2987105,False,over_platform_limit,True,231,1234,False,0.435,True,0.0,187,3687,284,eos,False,[],"{""lightrag"": 133}",,0,0,0,completion-assessment.v2
+pass2,F,PersonaRAG rewrite and rerank,s-retention-x,x,2987105,False,over_platform_limit,True,57,301,False,0.51,False,0.0,194,3687,74,eos,False,[],"{""personarag"": 140}",,0,0,0,completion-assessment.v2
+pass2,I,"guidance, style example, dense, and LightRAG",s-retention-x,x,2987105,False,over_platform_limit,True,139,702,False,0.454,False,0.0,409,3687,175,eos,False,[],"{""guidance"": 40, ""style_example"": 49, ""dense"": 143, ""lightrag"": 121}",,0,0,0,completion-assessment.v2
+pass2,B,medium guidance,s-retention-linkedin,linkedin,2987106,False,embed_line,True,168,822,True,0.65,False,0.0,99,3655,214,eos,False,[],"{""guidance"": 45}",,0,0,0,completion-assessment.v2
+pass2,D,dense retrieval,s-retention-linkedin,linkedin,2987106,False,unpunctuated_prose,True,313,1727,True,0.526,True,0.0,208,3655,380,eos,False,[],"{""dense"": 154}",,0,0,0,completion-assessment.v2
+pass2,E,LightRAG,s-retention-linkedin,linkedin,2987106,True,ok,True,527,2856,True,0.528,True,0.0134,187,3655,666,eos,False,[],"{""lightrag"": 133}",,0,0,0,completion-assessment.v2
+pass2,F,PersonaRAG rewrite and rerank,s-retention-linkedin,linkedin,2987106,True,ok,True,100,501,True,0.687,False,0.0,194,3655,114,eos,False,[],"{""personarag"": 140}",,0,0,0,completion-assessment.v2
+pass2,I,"guidance, style example, dense, and LightRAG",s-retention-linkedin,linkedin,2987106,True,ok,True,112,563,True,0.611,False,0.0,441,3655,142,eos,False,[],"{""guidance"": 45, ""style_example"": 77, ""dense"": 143, ""lightrag"": 121}",,0,0,0,completion-assessment.v2
+dpo735,B,medium guidance,s-founder-blog,blog,2987101,True,ok,True,395,2072,True,0.819,True,0.0255,127,3644,487,eos,False,[],"{""guidance"": 66}",,0,0,0,completion-assessment.v2
+dpo735,D,dense retrieval,s-founder-blog,blog,2987101,True,ok,True,269,1397,True,0.941,False,0.0301,185,3644,352,eos,False,[],"{""dense"": 124}",,0,0,0,completion-assessment.v2
+dpo735,E,LightRAG,s-founder-blog,blog,2987101,True,ok,True,358,1850,True,0.863,True,0.0056,180,3644,454,eos,False,[],"{""lightrag"": 119}",,0,0,0,completion-assessment.v2
+dpo735,F,PersonaRAG rewrite and rerank,s-founder-blog,blog,2987101,True,ok,True,615,3225,True,0.799,True,0.0245,198,3644,756,eos,False,[],"{""personarag"": 137}",,0,0,0,completion-assessment.v2
+dpo735,I,"guidance, style example, dense, and LightRAG",s-founder-blog,blog,2987101,True,ok,True,288,1529,True,0.937,True,0.0035,452,3644,388,eos,False,[],"{""guidance"": 66, ""style_example"": 103, ""dense"": 113, ""lightrag"": 107}",,0,0,0,completion-assessment.v2
+dpo735,B,medium guidance,s-founder-x,x,2987102,True,ok,True,43,188,True,0.653,False,0.0,101,3724,52,eos,False,[],"{""guidance"": 40}",,0,0,0,completion-assessment.v2
+dpo735,D,dense retrieval,s-founder-x,x,2987102,True,ok,True,23,103,True,0.601,False,0.0,185,3724,28,eos,False,[],"{""dense"": 124}",,0,0,0,completion-assessment.v2
+dpo735,E,LightRAG,s-founder-x,x,2987102,True,ok,True,19,86,True,0.63,False,0.0,180,3724,27,eos,False,[],"{""lightrag"": 119}",,0,0,0,completion-assessment.v2
+dpo735,F,PersonaRAG rewrite and rerank,s-founder-x,x,2987102,True,ok,True,33,142,True,0.661,False,0.0,198,3724,43,eos,False,[],"{""personarag"": 137}",,0,0,0,completion-assessment.v2
+dpo735,I,"guidance, style example, dense, and LightRAG",s-founder-x,x,2987102,True,ok,True,20,92,True,0.581,False,0.0,372,3724,24,eos,False,[],"{""guidance"": 40, ""style_example"": 49, ""dense"": 113, ""lightrag"": 107}",,0,0,0,completion-assessment.v2
+dpo735,B,medium guidance,s-founder-linkedin,linkedin,2987103,True,ok,True,377,1984,True,0.437,True,0.0,106,3692,486,eos,False,[],"{""guidance"": 45}",,0,0,0,completion-assessment.v2
+dpo735,D,dense retrieval,s-founder-linkedin,linkedin,2987103,False,unpunctuated_prose,True,80,432,True,0.586,True,0.0,185,3692,91,eos,False,[],"{""dense"": 124}",,0,0,0,completion-assessment.v2
+dpo735,E,LightRAG,s-founder-linkedin,linkedin,2987103,True,ok,True,247,1305,True,0.448,False,0.0041,180,3692,318,eos,False,[],"{""lightrag"": 119}",,0,0,0,completion-assessment.v2
+dpo735,F,PersonaRAG rewrite and rerank,s-founder-linkedin,linkedin,2987103,False,unpunctuated_prose,True,82,393,True,0.684,True,0.0253,198,3692,107,eos,False,[],"{""personarag"": 137}",,0,0,0,completion-assessment.v2
+dpo735,I,"guidance, style example, dense, and LightRAG",s-founder-linkedin,linkedin,2987103,True,ok,True,199,1095,True,0.587,True,0.0102,404,3692,251,eos,False,[],"{""guidance"": 45, ""style_example"": 77, ""dense"": 113, ""lightrag"": 107}",,0,0,0,completion-assessment.v2
+dpo735,B,medium guidance,s-retention-blog,blog,2987104,False,unpunctuated_prose,True,341,2086,True,0.712,True,0.0,120,3607,446,eos,False,[],"{""guidance"": 66}",,0,0,0,completion-assessment.v2
+dpo735,D,dense retrieval,s-retention-blog,blog,2987104,False,signature_or_title,True,519,2896,True,0.7,True,0.0116,208,3607,678,eos,False,[],"{""dense"": 154}",,0,0,0,completion-assessment.v2
+dpo735,E,LightRAG,s-retention-blog,blog,2987104,True,ok,True,582,3257,True,0.622,True,0.0104,187,3607,756,eos,False,[],"{""lightrag"": 133}",,0,0,0,completion-assessment.v2
+dpo735,F,PersonaRAG rewrite and rerank,s-retention-blog,blog,2987104,True,ok,True,541,3117,True,0.661,True,0.0019,194,3607,703,eos,False,[],"{""personarag"": 140}",,0,0,0,completion-assessment.v2
+dpo735,I,"guidance, style example, dense, and LightRAG",s-retention-blog,blog,2987104,False,signature_or_title,True,400,2231,True,0.772,True,0.0025,489,3607,522,eos,False,[],"{""guidance"": 66, ""style_example"": 103, ""dense"": 143, ""lightrag"": 121}",,0,0,0,completion-assessment.v2
+dpo735,B,medium guidance,s-retention-x,x,2987105,True,ok,True,27,154,True,0.636,False,0.0,94,3687,39,eos,False,[],"{""guidance"": 40}",,0,0,0,completion-assessment.v2
+dpo735,D,dense retrieval,s-retention-x,x,2987105,True,ok,True,23,113,True,0.782,False,0.0,208,3687,34,eos,False,[],"{""dense"": 154}",,0,0,0,completion-assessment.v2
+dpo735,E,LightRAG,s-retention-x,x,2987105,True,ok,True,21,98,True,0.617,False,0.0,187,3687,31,eos,False,[],"{""lightrag"": 133}",,0,0,0,completion-assessment.v2
+dpo735,F,PersonaRAG rewrite and rerank,s-retention-x,x,2987105,True,ok,True,13,71,True,0.677,False,0.0,194,3687,21,eos,False,[],"{""personarag"": 140}",,0,0,0,completion-assessment.v2
+dpo735,I,"guidance, style example, dense, and LightRAG",s-retention-x,x,2987105,True,ok,True,26,137,True,0.622,False,0.0,409,3687,32,eos,False,[],"{""guidance"": 40, ""style_example"": 49, ""dense"": 143, ""lightrag"": 121}",,0,0,0,completion-assessment.v2
+dpo735,B,medium guidance,s-retention-linkedin,linkedin,2987106,True,ok,True,410,2222,True,0.405,True,0.0,99,3655,505,eos,False,[],"{""guidance"": 45}",,0,0,0,completion-assessment.v2
+dpo735,D,dense retrieval,s-retention-linkedin,linkedin,2987106,False,colon_lead_in,True,72,414,True,0.769,True,0.0,208,3655,96,eos,False,[],"{""dense"": 154}",,0,0,0,completion-assessment.v2
+dpo735,E,LightRAG,s-retention-linkedin,linkedin,2987106,False,over_platform_limit,True,538,3078,False,0.441,True,0.015,187,3655,699,eos,False,[],"{""lightrag"": 133}",,0,0,0,completion-assessment.v2
+dpo735,F,PersonaRAG rewrite and rerank,s-retention-linkedin,linkedin,2987106,True,ok,True,156,838,True,0.575,True,0.0,194,3655,197,eos,False,[],"{""personarag"": 140}",,0,0,0,completion-assessment.v2
+dpo735,I,"guidance, style example, dense, and LightRAG",s-retention-linkedin,linkedin,2987106,False,unpunctuated_prose,True,76,421,True,0.79,False,0.0,441,3655,87,eos,False,[],"{""guidance"": 45, ""style_example"": 77, ""dense"": 143, ""lightrag"": 121}",,0,0,0,completion-assessment.v2
+pass2,A,fine-tuning only,c-leadership-blog,blog,2987201,True,ok,True,938,4769,True,0.531,True,0.016,61,4035,1190,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+pass2,A,fine-tuning only,c-pricing-blog,blog,2987210,True,ok,True,461,2459,True,0.821,True,0.0262,59,4037,602,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+pass2,A,fine-tuning only,c-hiring-blog,blog,2987228,True,ok,True,1092,5704,True,0.545,True,0.0119,55,4041,1350,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+pass2,A,fine-tuning only,c-leadership-linkedin,linkedin,2987203,False,over_platform_limit,True,1045,5687,False,0.481,True,0.0307,61,4035,1338,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+pass2,A,fine-tuning only,c-pricing-linkedin,linkedin,2987212,False,over_platform_limit,True,1400,7884,False,0.524,True,0.0086,59,4037,1881,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+pass2,A,fine-tuning only,c-enterprise-linkedin,linkedin,2987227,False,over_platform_limit,True,690,3775,False,0.416,False,0.0044,61,4035,880,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+dpo735,A,fine-tuning only,c-leadership-blog,blog,2987201,False,colon_lead_in,True,620,3316,True,0.643,True,0.0097,61,4035,828,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+dpo735,A,fine-tuning only,c-pricing-blog,blog,2987210,True,ok,True,456,2581,True,0.59,True,0.0022,59,4037,603,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+dpo735,A,fine-tuning only,c-hiring-blog,blog,2987228,True,ok,True,229,1163,True,0.781,True,0.0,55,4041,311,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+dpo735,A,fine-tuning only,c-leadership-linkedin,linkedin,2987203,True,ok,True,552,2994,True,0.45,True,0.0182,61,4035,674,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+dpo735,A,fine-tuning only,c-pricing-linkedin,linkedin,2987212,True,ok,True,194,1011,True,0.647,True,0.0,59,4037,244,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+dpo735,A,fine-tuning only,c-enterprise-linkedin,linkedin,2987227,False,colon_lead_in,True,375,2020,True,0.412,True,0.0,61,4035,493,eos,False,[],{},raw/generations.jsonl,0,0,0,completion-assessment.v2
+pass2,B,medium guidance,c-leadership-blog,blog,2987201,True,ok,True,762,4006,True,0.519,True,0.0211,127,3840,977,eos,False,[],"{""guidance"": 66}",,0,0,0,completion-assessment.v2
+pass2,C,style example,c-leadership-blog,blog,2987201,True,ok,True,1054,5501,True,0.671,True,0.0181,164,3840,1380,eos,False,[],"{""style_example"": 103}",,0,0,0,completion-assessment.v2
+pass2,G,guidance plus dense,c-leadership-blog,blog,2987201,True,ok,True,324,1650,True,0.779,True,0.0093,256,3840,404,eos,False,[],"{""guidance"": 66, ""dense"": 129}",,0,0,0,completion-assessment.v2
+pass2,B,medium guidance,c-pricing-blog,blog,2987210,True,ok,True,1535,8804,True,0.594,True,0.0189,125,3925,2034,eos,False,[],"{""guidance"": 66}",,0,0,0,completion-assessment.v2
+pass2,C,style example,c-pricing-blog,blog,2987210,True,ok,True,1970,10971,True,0.561,True,0.0137,162,3925,2576,eos,False,[],"{""style_example"": 103}",,0,0,0,completion-assessment.v2
+pass2,G,guidance plus dense,c-pricing-blog,blog,2987210,False,unpunctuated_prose,True,1307,7408,True,0.676,True,0.0107,171,3925,1748,eos,False,[],"{""guidance"": 66, ""dense"": 46}",,0,0,0,completion-assessment.v2
+pass2,B,medium guidance,c-hiring-blog,blog,2987228,True,ok,True,659,3483,True,0.616,True,0.0061,121,3852,833,eos,False,[],"{""guidance"": 66}",,0,0,0,completion-assessment.v2
+pass2,C,style example,c-hiring-blog,blog,2987228,False,token_ceiling,False,3020,17214,True,0.596,True,0.0086,158,3852,3852,ceiling,True,[],"{""style_example"": 103}",,0,0,0,completion-assessment.v2
+pass2,G,guidance plus dense,c-hiring-blog,blog,2987228,True,ok,True,335,1731,True,1.005,True,0.0,244,3852,423,eos,False,[],"{""guidance"": 66, ""dense"": 123}",,0,0,0,completion-assessment.v2
+pass2,B,medium guidance,c-leadership-linkedin,linkedin,2987203,False,unpunctuated_prose,True,69,353,True,0.908,True,0.0,106,3861,86,eos,False,[],"{""guidance"": 45}",,0,0,0,completion-assessment.v2
+pass2,C,style example,c-leadership-linkedin,linkedin,2987203,True,ok,True,389,2021,True,0.492,True,0.0104,138,3861,490,eos,False,[],"{""style_example"": 77}",,0,0,0,completion-assessment.v2
+pass2,G,guidance plus dense,c-leadership-linkedin,linkedin,2987203,True,ok,True,245,1222,True,0.462,True,0.0,235,3861,329,eos,False,[],"{""guidance"": 45, ""dense"": 129}",,0,0,0,completion-assessment.v2
+pass2,B,medium guidance,c-pricing-linkedin,linkedin,2987212,True,ok,True,308,1631,True,0.404,True,0.0,104,3946,373,eos,False,[],"{""guidance"": 45}",,0,0,0,completion-assessment.v2
+pass2,C,style example,c-pricing-linkedin,linkedin,2987212,False,over_platform_limit,True,743,4075,False,0.493,True,0.0027,136,3946,952,eos,False,[],"{""style_example"": 77}",,0,0,0,completion-assessment.v2
+pass2,G,guidance plus dense,c-pricing-linkedin,linkedin,2987212,False,over_platform_limit,True,776,4228,False,0.416,True,0.0,150,3946,945,eos,False,[],"{""guidance"": 45, ""dense"": 46}",,0,0,0,completion-assessment.v2
+pass2,B,medium guidance,c-enterprise-linkedin,linkedin,2987227,True,ok,True,444,2463,True,0.438,True,0.0,106,3881,568,eos,False,[],"{""guidance"": 45}",,0,0,0,completion-assessment.v2
+pass2,C,style example,c-enterprise-linkedin,linkedin,2987227,True,ok,True,180,933,True,0.526,True,0.0,138,3881,227,eos,False,[],"{""style_example"": 77}",,0,0,0,completion-assessment.v2
+pass2,G,guidance plus dense,c-enterprise-linkedin,linkedin,2987227,True,ok,True,226,1203,True,0.531,True,0.0,215,3881,260,eos,False,[],"{""guidance"": 45, ""dense"": 109}",,0,0,0,completion-assessment.v2
+dpo735,B,medium guidance,c-leadership-blog,blog,2987201,True,ok,True,595,3200,True,0.638,True,0.0101,127,3840,756,eos,False,[],"{""guidance"": 66}",,0,0,0,completion-assessment.v2
+dpo735,C,style example,c-leadership-blog,blog,2987201,True,ok,True,549,2937,True,0.708,True,0.0128,164,3840,704,eos,False,[],"{""style_example"": 103}",,0,0,0,completion-assessment.v2
+dpo735,G,guidance plus dense,c-leadership-blog,blog,2987201,True,ok,True,320,1602,True,0.834,True,0.0126,256,3840,393,eos,False,[],"{""guidance"": 66, ""dense"": 129}",,0,0,0,completion-assessment.v2
+dpo735,B,medium guidance,c-pricing-blog,blog,2987210,False,signature_or_title,True,301,1721,True,0.856,True,0.0,125,3925,381,eos,False,[],"{""guidance"": 66}",,0,0,0,completion-assessment.v2
+dpo735,C,style example,c-pricing-blog,blog,2987210,True,ok,True,429,2412,True,0.807,True,0.0094,162,3925,552,eos,False,[],"{""style_example"": 103}",,0,0,0,completion-assessment.v2
+dpo735,G,guidance plus dense,c-pricing-blog,blog,2987210,True,ok,True,386,2131,True,1.117,True,0.0,171,3925,490,eos,False,[],"{""guidance"": 66, ""dense"": 46}",,0,0,0,completion-assessment.v2
+dpo735,B,medium guidance,c-hiring-blog,blog,2987228,True,ok,True,833,5208,True,0.669,True,0.0012,121,3852,988,eos,False,[],"{""guidance"": 66}",,0,0,0,completion-assessment.v2
+dpo735,C,style example,c-hiring-blog,blog,2987228,True,ok,True,295,1610,True,0.931,True,0.0034,158,3852,386,eos,False,[],"{""style_example"": 103}",,0,0,0,completion-assessment.v2
+dpo735,G,guidance plus dense,c-hiring-blog,blog,2987228,False,signature_or_title,True,507,2758,True,0.717,True,0.002,244,3852,638,eos,False,[],"{""guidance"": 66, ""dense"": 123}",,0,0,0,completion-assessment.v2
+dpo735,B,medium guidance,c-leadership-linkedin,linkedin,2987203,False,unpunctuated_prose,True,223,1218,True,0.53,True,0.0,106,3861,310,eos,False,[],"{""guidance"": 45}",,0,0,0,completion-assessment.v2
+dpo735,C,style example,c-leadership-linkedin,linkedin,2987203,True,ok,True,56,271,True,0.751,True,0.0,138,3861,68,eos,False,[],"{""style_example"": 77}",,0,0,0,completion-assessment.v2
+dpo735,G,guidance plus dense,c-leadership-linkedin,linkedin,2987203,False,dangling,True,50,268,True,1.028,True,0.0,235,3861,63,eos,False,[],"{""guidance"": 45, ""dense"": 129}",,0,0,0,completion-assessment.v2
+dpo735,B,medium guidance,c-pricing-linkedin,linkedin,2987212,True,ok,True,464,2574,True,0.545,True,0.0065,104,3946,558,eos,False,[],"{""guidance"": 45}",,0,0,0,completion-assessment.v2
+dpo735,C,style example,c-pricing-linkedin,linkedin,2987212,True,ok,True,515,2859,True,0.539,True,0.002,136,3946,660,eos,False,[],"{""style_example"": 77}",,0,0,0,completion-assessment.v2
+dpo735,G,guidance plus dense,c-pricing-linkedin,linkedin,2987212,True,ok,True,113,604,True,0.498,True,0.0,150,3946,143,eos,False,[],"{""guidance"": 45, ""dense"": 46}",,0,0,0,completion-assessment.v2
+dpo735,B,medium guidance,c-enterprise-linkedin,linkedin,2987227,False,colon_lead_in,True,262,1411,True,0.458,True,0.0,106,3881,316,eos,False,[],"{""guidance"": 45}",,0,0,0,completion-assessment.v2
+dpo735,C,style example,c-enterprise-linkedin,linkedin,2987227,True,ok,True,446,2405,True,0.604,True,0.0045,138,3881,583,eos,False,[],"{""style_example"": 77}",,0,0,0,completion-assessment.v2
+dpo735,G,guidance plus dense,c-enterprise-linkedin,linkedin,2987227,False,dangling,True,51,291,True,1.026,False,0.0,215,3881,65,eos,False,[],"{""guidance"": 45, ""dense"": 109}",,0,0,0,completion-assessment.v2

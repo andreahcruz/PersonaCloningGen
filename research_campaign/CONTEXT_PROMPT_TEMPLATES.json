@@ -1,0 +1,461 @@
+{
+  "canonical_instruction": "Write a blog post in the style of Jason Lemkin about: {title}",
+  "canonical_messages": [
+    {
+      "role": "user",
+      "content": "Write a blog post in the style of Jason Lemkin about: {title}"
+    }
+  ],
+  "deviations": {
+    "before": "One user message. Context, a blank line, then the original instruction. The user turn ends on the instruction.",
+    "system": "The context is a system message. The user message is only the original instruction. The Llama 3.1 template still inserts its date preamble and places the supplied system text after that preamble.",
+    "notes": "One user message. Deterministic sentence notes from the same excerpt, a blank line, then the original instruction."
+  },
+  "frozen_for_component_pilot": "system",
+  "component_sections": [
+    "persona summary",
+    "format spec",
+    "factual excerpts",
+    "source-supported relationships"
+  ],
+  "combined_headers": [
+    "PERSONA",
+    "FORMAT",
+    "factual excerpt wrapper",
+    "SOURCE-SUPPORTED RELATIONSHIPS when it fits"
+  ],
+  "chat_template_notes": [
+    "add_generation_prompt is true. The render ends with the assistant header and no assistant text.",
+    "The closeout tokenizer call adds a second begin-of-text token. This pilot uses that same call.",
+    "EOS ids stay 128001, 128008, and 128009. No minimum length."
+  ],
+  "examples": {
+    "compatibility:development:00:before": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Factual excerpts from train-owned source text.\nUse the excerpts only as factual evidence.\nThey are not style examples.\nRewrite all evidence in your own words.\nDo not reproduce 8 or more consecutive words from any excerpt.\n[Excerpt 1]\nDear SaaStr: How Can You Ensure a Smooth Transition When A New Team Member Takes Over a Customer Account? Add value in the first interaction. This is so rare. There’s nothing more frustrating than getting a random email, “Hi, Tony is gone from the company. I know nothing about you, but I’m your new rep. Can we schedule a call?” Find some way to add value. One great way is to demo upcoming features / an upcoming release. “Hi, I’m Jason, your next account exec. I’d love to find a way to help even more. Can I show you or anyone on your team the new AI features we’re launching shortly? There’s no additional cost for them and based on\n\nWrite a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not"
+        }
+      ],
+      "rendered_prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nFactual excerpts from train-owned source text.\nUse the excerpts only as factual evidence.\nThey are not style examples.\nRewrite all evidence in your own words.\nDo not reproduce 8 or more consecutive words from any excerpt.\n[Excerpt 1]\nDear SaaStr: How Can You Ensure a Smooth Transition When A New Team Member Takes Over a Customer Account? Add value in the first interaction. This is so rare. There’s nothing more frustrating than getting a random email, “Hi, Tony is gone from the company. I know nothing about you, but I’m your new rep. Can we schedule a call?” Find some way to add value. One great way is to demo upcoming features / an upcoming release. “Hi, I’m Jason, your next account exec. I’d love to find a way to help even more. Can I show you or anyone on your team the new AI features we’re launching shortly? There’s no additional cost for them and based on\n\nWrite a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+      "prompt_sha256": "3da63f3afec5623a7a44c0e615c90c426af8b8eb226b47ddbb79a70fa5ecd09d",
+      "prompt_tokens": 272
+    },
+    "compatibility:development:00:system": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Factual excerpts from train-owned source text.\nUse the excerpts only as factual evidence.\nThey are not style examples.\nRewrite all evidence in your own words.\nDo not reproduce 8 or more consecutive words from any excerpt.\n[Excerpt 1]\nDear SaaStr: How Can You Ensure a Smooth Transition When A New Team Member Takes Over a Customer Account? Add value in the first interaction. This is so rare. There’s nothing more frustrating than getting a random email, “Hi, Tony is gone from the company. I know nothing about you, but I’m your new rep. Can we schedule a call?” Find some way to add value. One great way is to demo upcoming features / an upcoming release. “Hi, I’m Jason, your next account exec. I’d love to find a way to help even more. Can I show you or anyone on your team the new AI features we’re launching shortly? There’s no additional cost for them and based on"
+        },
+        {
+          "role": "user",
+          "content": "Write a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not"
+        }
+      ],
+      "rendered_prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\nFactual excerpts from train-owned source text.\nUse the excerpts only as factual evidence.\nThey are not style examples.\nRewrite all evidence in your own words.\nDo not reproduce 8 or more consecutive words from any excerpt.\n[Excerpt 1]\nDear SaaStr: How Can You Ensure a Smooth Transition When A New Team Member Takes Over a Customer Account? Add value in the first interaction. This is so rare. There’s nothing more frustrating than getting a random email, “Hi, Tony is gone from the company. I know nothing about you, but I’m your new rep. Can we schedule a call?” Find some way to add value. One great way is to demo upcoming features / an upcoming release. “Hi, I’m Jason, your next account exec. I’d love to find a way to help even more. Can I show you or anyone on your team the new AI features we’re launching shortly? There’s no additional cost for them and based on<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nWrite a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+      "prompt_sha256": "824726c561e892ce911d1c63069dfaf266cb8ef0010e63e1fe46783a239887af",
+      "prompt_tokens": 271
+    },
+    "compatibility:development:00:notes": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "Informational notes extracted from train-owned source text.\nThese notes are factual content. They are not a passage to continue and they are not style examples.\nNote 1: Dear SaaStr: How Can You Ensure a Smooth Transition When A New Team Member Takes Over a Customer Account?\nNote 2: Add value in the first interaction.\nNote 3: This is so rare.\nNote 4: There’s nothing more frustrating than getting a random email, “Hi, Tony is gone from the company.\nNote 5: I know nothing about you, but I’m your new rep.\nNote 6: Can we schedule a call?\nNote 7: ” Find some way to add value.\nNote 8: One great way is to demo upcoming features / an upcoming release.\nNote 9: “Hi, I’m Jason, your next account exec.\nNote 10: I’d love to find a way to help even more.\nNote 11: Can I show you or anyone on your team the new AI features we’re launching shortly?\n\nWrite a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not"
+        }
+      ],
+      "rendered_prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nInformational notes extracted from train-owned source text.\nThese notes are factual content. They are not a passage to continue and they are not style examples.\nNote 1: Dear SaaStr: How Can You Ensure a Smooth Transition When A New Team Member Takes Over a Customer Account?\nNote 2: Add value in the first interaction.\nNote 3: This is so rare.\nNote 4: There’s nothing more frustrating than getting a random email, “Hi, Tony is gone from the company.\nNote 5: I know nothing about you, but I’m your new rep.\nNote 6: Can we schedule a call?\nNote 7: ” Find some way to add value.\nNote 8: One great way is to demo upcoming features / an upcoming release.\nNote 9: “Hi, I’m Jason, your next account exec.\nNote 10: I’d love to find a way to help even more.\nNote 11: Can I show you or anyone on your team the new AI features we’re launching shortly?\n\nWrite a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+      "prompt_sha256": "1adf2459f3a1e4572debff086b87c6627e5be7e5bccd47242bf53c08eb6e6a16",
+      "prompt_tokens": 285
+    },
+    "component:development:00:persona": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Structured persona profile:\nYou are writing in the persona of Jason Lemkin — blog, LinkedIn, X posts, SaaStr / channel YouTube transcripts.\nEmulate: direct, experienced B2B / SaaS operator tone; concrete metrics and examples.\nVocabulary tendencies: sales, companies, revenue, growth, saastr, one, customers, saas, company, customer, product, market, arr, team, every.\nSentence openers to echo (sparingly): this is, dear saastr:, related posts, if you, if you’re, but the, this isn’t, the ai.\nFraming phrases: if you, when you, the bottom line, here is, for example, in fact, the key is, in general, the reality is, what matters is.\nThemes to lean on: sales, companies, revenue, growth, saastr, one, customers, saas, company, customer.\nFavor clarity and specificity over generic hype."
+        },
+        {
+          "role": "user",
+          "content": "Write a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not"
+        }
+      ],
+      "rendered_prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\nStructured persona profile:\nYou are writing in the persona of Jason Lemkin — blog, LinkedIn, X posts, SaaStr / channel YouTube transcripts.\nEmulate: direct, experienced B2B / SaaS operator tone; concrete metrics and examples.\nVocabulary tendencies: sales, companies, revenue, growth, saastr, one, customers, saas, company, customer, product, market, arr, team, every.\nSentence openers to echo (sparingly): this is, dear saastr:, related posts, if you, if you’re, but the, this isn’t, the ai.\nFraming phrases: if you, when you, the bottom line, here is, for example, in fact, the key is, in general, the reality is, what matters is.\nThemes to lean on: sales, companies, revenue, growth, saastr, one, customers, saas, company, customer.\nFavor clarity and specificity over generic hype.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nWrite a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+      "prompt_sha256": "e75a61d26d80c6bb005a21b5bab9b5c878afe1468e80fc25a876dcd40ad769f6",
+      "prompt_tokens": 270
+    },
+    "component:development:00:format": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Format requirements\nOutput type: markdown.\nTarget length: 600–1000 words.\nStructure:\n  - title: Single line title\n  - tldr: 2–3 sentences\n  - intro: Short intro framing the problem\n  - sections: 3–5 H2 sections, each 2–4 paragraphs\n  - examples: At least one concrete example\n  - takeaways: 3–5 bullets at the end\nStyle: Clear, direct sentences; Avoid hype; favor reasoning + examples"
+        },
+        {
+          "role": "user",
+          "content": "Write a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not"
+        }
+      ],
+      "rendered_prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\nFormat requirements\nOutput type: markdown.\nTarget length: 600–1000 words.\nStructure:\n  - title: Single line title\n  - tldr: 2–3 sentences\n  - intro: Short intro framing the problem\n  - sections: 3–5 H2 sections, each 2–4 paragraphs\n  - examples: At least one concrete example\n  - takeaways: 3–5 bullets at the end\nStyle: Clear, direct sentences; Avoid hype; favor reasoning + examples<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nWrite a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+      "prompt_sha256": "d7aad84dc0ce9679c4e1cea74ead6f5d0270da7dcb320b01b9970deb3dee13a5",
+      "prompt_tokens": 179
+    },
+    "component:development:00:dense": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Factual excerpts from train-owned source text.\nUse the excerpts only as factual evidence.\nThey are not style examples.\nRewrite all evidence in your own words.\nDo not reproduce 8 or more consecutive words from any excerpt.\n[Excerpt 1]\nNew!!  “What If I’m Not Sure that My VP Sales is The Right Person?”: An Honest 5 Point Test\n[Excerpt 2]\nDid you hire a good enough VP? 4 part test: - who great did they hire in the first 60 days? - did their #1 key metric improve? - did they take part of the job off your plate? - does the team believe? If they don't pass the 4 part test, they aren't good enough\n[Excerpt 3]\nDid you hire a good enough VP?\n\n4 part test:\n\n- who great did they hire in the first 60 days?\n- did their #1 key metric improve?\n- did they take part of the job off your plate?\n- does the team believe?\n\nIf they don't pass the 4 part test, they aren't good enough\n[Excerpt 4]\nDid you hire a good enough VP?\n\n4 part test:\n\n- who great did they hire in the first 60 days?\n- did their #1 key metric improve?\n- did they take part of the job off your plate?\n- does the team believe?\n\nIf they don't pass the 4 part test, they aren't good enough"
+        },
+        {
+          "role": "user",
+          "content": "Write a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not"
+        }
+      ],
+      "rendered_prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\nFactual excerpts from train-owned source text.\nUse the excerpts only as factual evidence.\nThey are not style examples.\nRewrite all evidence in your own words.\nDo not reproduce 8 or more consecutive words from any excerpt.\n[Excerpt 1]\nNew!!  “What If I’m Not Sure that My VP Sales is The Right Person?”: An Honest 5 Point Test\n[Excerpt 2]\nDid you hire a good enough VP? 4 part test: - who great did they hire in the first 60 days? - did their #1 key metric improve? - did they take part of the job off your plate? - does the team believe? If they don't pass the 4 part test, they aren't good enough\n[Excerpt 3]\nDid you hire a good enough VP?\n\n4 part test:\n\n- who great did they hire in the first 60 days?\n- did their #1 key metric improve?\n- did they take part of the job off your plate?\n- does the team believe?\n\nIf they don't pass the 4 part test, they aren't good enough\n[Excerpt 4]\nDid you hire a good enough VP?\n\n4 part test:\n\n- who great did they hire in the first 60 days?\n- did their #1 key metric improve?\n- did they take part of the job off your plate?\n- does the team believe?\n\nIf they don't pass the 4 part test, they aren't good enough<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nWrite a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+      "prompt_sha256": "8948288baf40eb9d6aed004f3bfcc3facb1c8878f617e6df2ba0a0dbf21a7070",
+      "prompt_tokens": 376
+    },
+    "component:development:00:lightrag": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Factual excerpts from train-owned source text.\nUse the excerpts only as factual evidence.\nThey are not style examples.\nRewrite all evidence in your own words.\nDo not reproduce 8 or more consecutive words from any excerpt.\n[Excerpt 1]\n-to-have. It’s the single best predictor of whether your revenue hire will succeed.  That includes heads of customer success, and yes, heads of product too.\nNo exceptions. No matter their pedigree. No matter how “nice” they are.\nIf they’re not talking to customers immediately, they’re not who you need. Apologize, but fire fast. Hire better next time.\nA related post here:\nYou’ll Know if That New VP is Going to Fail at the First Board Meeting.  Here Are The Clear Tells.\n[Excerpt 2]\nthey did — are they\nreally\ngreat? If they can’t find you 2 great ones to talk to — that’s a huge flag\nMy second piece of advice is top (i.e., hire above) these VPs That Can’t Hire\nfast\nif you do end up hiring them\n.\nIf you ignore the advice, or take it but ignore the results, and do hire a VP That Can’t Hire … so be it. But as soon as you see they are unable to hire even one great report – don’t wait for the 3d failed hire. Top them then and there. That doesn’t mean fire them. But you have to hire a\nreal\nVP. Who will be their boss.\nYou’ll need a Real VP that can recruit great people.  Not just whomever will join them.\n[Excerpt 3]\nfor a VPM. CSAT or NPS for a VP of Customer Success. More product velocity for a VPE or VPP. A real VP makes some real improvements in Job #1 in their first 60 days. Someone that isn’t a fit tells you why they can’t make progress that quickly. If you hear that excuse, you probably need to move on. A related post\nhere\n.\n\nAnd one very important note: yes, this is true in tougher times, and yes, this is also true when a company is struggling a bit\n. In fact, when times are great, that’s when sometimes it’s\nharder\nto see a quick impact. In tougher times, a great VP will take whatever leads you have, whatever customers you do have … and just do better. At least a little better. And right away. Can a great VP of Sales turn 20% growth into 100% growth overnight? Probably not. But they likely can turn 20% growth into at least 30% by doing a much, much better job with prospects and existing customers. Criterion #3:  Did they take part of their job off your plate? Your first VPs especially will be taking over functions the co-founders own. You may still need to spend just as much time in sales when you hire a great VP of Sales — but you shouldn’t have to own it as much. Some of the job just has to come off your plate, pretty quickly. Or you didn’t hire a real VP. Criterion #4: Does the team believe? The team knows. They’ve been working there for a while. They know if someone comes in and improves things — or doesn’t. When you don’t see the team’s confidence build fairly quickly, ideally in the first 30 days — you didn’t hire a real VP. You almost certainly need to move on. Ok, you probably agree with these 4 criteria, at least mostly. Now\n[Excerpt 4]\nof them. All of them. Make sure you’re really properly positioning yourself in the market\n. What are you? The enterprise choice? The ease-of-use choice?\n\nThe web choice? The mobile leader? Double down on what’s working, especially when things get tougher. Even if the competition is better than you in every single way in some sense — you still will have a relative advantage in some area. Otherwise, you’d have no customers. Focus on that. Even if it’s more a marketing game than a technology differentiation. Improving your messaging in marketing and sales may not triple sales. But again, it can improve your close rates.\n—\nProblem #3:  “My Team Isn’t Good Enough and I Can’t Attract the Great Ones To Join Me.”\nYes, this is a real problem. And boo-hoo you aren’t Notion-cool. Time to suck it up and spend at least 25% of your time scouring the earth for great hires. Look, there is\nsomeone\nout there that is better than your suboptimal VP of Sales / VP of Marketing / VP of Engineering / VP of Whatever — that actually does need a job. If you’re accelerating, take your time here on these hires. But if you’re decelerating —\nany\nupgrade will make a difference\n. So make one. Deceleration is the time when a Good Plan Today is Better than a Perfect Plan Tomorrow is especially true in hiring. If your VP of Engineering doesn’t want to build features for your big customers, or can’t hire … just find someone 50% better. That’s enough. And make the hire. On the spot. And given them whatever it takes, equity, cash, it doesn’t matter. You have to reignite growth. Make It So.\n—\nDeceleration happens to almost all of us."
+        },
+        {
+          "role": "user",
+          "content": "Write a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not"
+        }
+      ],
+      "rendered_prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\nFactual excerpts from train-owned source text.\nUse the excerpts only as factual evidence.\nThey are not style examples.\nRewrite all evidence in your own words.\nDo not reproduce 8 or more consecutive words from any excerpt.\n[Excerpt 1]\n-to-have. It’s the single best predictor of whether your revenue hire will succeed.  That includes heads of customer success, and yes, heads of product too.\nNo exceptions. No matter their pedigree. No matter how “nice” they are.\nIf they’re not talking to customers immediately, they’re not who you need. Apologize, but fire fast. Hire better next time.\nA related post here:\nYou’ll Know if That New VP is Going to Fail at the First Board Meeting.  Here Are The Clear Tells.\n[Excerpt 2]\nthey did — are they\nreally\ngreat? If they can’t find you 2 great ones to talk to — that’s a huge flag\nMy second piece of advice is top (i.e., hire above) these VPs That Can’t Hire\nfast\nif you do end up hiring them\n.\nIf you ignore the advice, or take it but ignore the results, and do hire a VP That Can’t Hire … so be it. But as soon as you see they are unable to hire even one great report – don’t wait for the 3d failed hire. Top them then and there. That doesn’t mean fire them. But you have to hire a\nreal\nVP. Who will be their boss.\nYou’ll need a Real VP that can recruit great people.  Not just whomever will join them.\n[Excerpt 3]\nfor a VPM. CSAT or NPS for a VP of Customer Success. More product velocity for a VPE or VPP. A real VP makes some real improvements in Job #1 in their first 60 days. Someone that isn’t a fit tells you why they can’t make progress that quickly. If you hear that excuse, you probably need to move on. A related post\nhere\n.\n\nAnd one very important note: yes, this is true in tougher times, and yes, this is also true when a company is struggling a bit\n. In fact, when times are great, that’s when sometimes it’s\nharder\nto see a quick impact. In tougher times, a great VP will take whatever leads you have, whatever customers you do have … and just do better. At least a little better. And right away. Can a great VP of Sales turn 20% growth into 100% growth overnight? Probably not. But they likely can turn 20% growth into at least 30% by doing a much, much better job with prospects and existing customers. Criterion #3:  Did they take part of their job off your plate? Your first VPs especially will be taking over functions the co-founders own. You may still need to spend just as much time in sales when you hire a great VP of Sales — but you shouldn’t have to own it as much. Some of the job just has to come off your plate, pretty quickly. Or you didn’t hire a real VP. Criterion #4: Does the team believe? The team knows. They’ve been working there for a while. They know if someone comes in and improves things — or doesn’t. When you don’t see the team’s confidence build fairly quickly, ideally in the first 30 days — you didn’t hire a real VP. You almost certainly need to move on. Ok, you probably agree with these 4 criteria, at least mostly. Now\n[Excerpt 4]\nof them. All of them. Make sure you’re really properly positioning yourself in the market\n. What are you? The enterprise choice? The ease-of-use choice?\n\nThe web choice? The mobile leader? Double down on what’s working, especially when things get tougher. Even if the competition is better than you in every single way in some sense — you still will have a relative advantage in some area. Otherwise, you’d have no customers. Focus on that. Even if it’s more a marketing game than a technology differentiation. Improving your messaging in marketing and sales may not triple sales. But again, it can improve your close rates.\n—\nProblem #3:  “My Team Isn’t Good Enough and I Can’t Attract the Great Ones To Join Me.”\nYes, this is a real problem. And boo-hoo you aren’t Notion-cool. Time to suck it up and spend at least 25% of your time scouring the earth for great hires. Look, there is\nsomeone\nout there that is better than your suboptimal VP of Sales / VP of Marketing / VP of Engineering / VP of Whatever — that actually does need a job. If you’re accelerating, take your time here on these hires. But if you’re decelerating —\nany\nupgrade will make a difference\n. So make one. Deceleration is the time when a Good Plan Today is Better than a Perfect Plan Tomorrow is especially true in hiring. If your VP of Engineering doesn’t want to build features for your big customers, or can’t hire … just find someone 50% better. That’s enough. And make the hire. On the spot. And given them whatever it takes, equity, cash, it doesn’t matter. You have to reignite growth. Make It So.\n—\nDeceleration happens to almost all of us.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nWrite a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+      "prompt_sha256": "fb1684910e4d5f5f2ebffc52907400ec97d996e2589d04e20ddbe70b49b0270e",
+      "prompt_tokens": 1207
+    },
+    "combined:development:00": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "PERSONA\nStructured persona profile:\nYou are writing in the persona of Jason Lemkin — blog, LinkedIn, X posts, SaaStr / channel YouTube transcripts.\nEmulate: direct, experienced B2B / SaaS operator tone; concrete metrics and examples.\nVocabulary tendencies: sales, companies, revenue, growth, saastr, one, customers, saas, company, customer, product, market, arr, team, every.\nSentence openers to echo (sparingly): this is, dear saastr:, related posts, if you, if you’re, but the, this isn’t, the ai.\nFraming phrases: if you, when you, the bottom line, here is, for example, in fact, the key is, in general, the reality is, what matters is.\nThemes to lean on: sales, companies, revenue, growth, saastr, one, customers, saas, company, customer.\nFavor clarity and specificity over generic hype.\n\nFORMAT\nFormat requirements\nOutput type: markdown.\nTarget length: 600–1000 words.\nStructure:\n  - title: Single line title\n  - tldr: 2–3 sentences\n  - intro: Short intro framing the problem\n  - sections: 3–5 H2 sections, each 2–4 paragraphs\n  - examples: At least one concrete example\n  - takeaways: 3–5 bullets at the end\nStyle: Clear, direct sentences; Avoid hype; favor reasoning + examples\n\nFactual excerpts from train-owned source text.\nUse the excerpts only as factual evidence.\nThey are not style examples.\nRewrite all evidence in your own words.\nDo not reproduce 8 or more consecutive words from any excerpt.\n[Excerpt 1]\nNew!!  “What If I’m Not Sure that My VP Sales is The Right Person?”: An Honest 5 Point Test\n[Excerpt 2]\nDid you hire a good enough VP? 4 part test: - who great did they hire in the first 60 days? - did their #1 key metric improve? - did they take part of the job off your plate? - does the team believe? If they don't pass the 4 part test, they aren't good enough\n[Excerpt 3]\n-to-have. It’s the single best predictor of whether your revenue hire will succeed.  That includes heads of customer success, and yes, heads of product too.\nNo exceptions. No matter their pedigree. No matter how “nice” they are.\nIf they’re not talking to customers immediately, they’re not who you need. Apologize, but fire fast. Hire better next time.\nA related post here:\nYou’ll Know if That New VP is Going to Fail at the First Board Meeting.  Here Are The Clear Tells.\n[Excerpt 4]\nthey did — are they\nreally\ngreat? If they can’t find you 2 great ones to talk to — that’s a huge flag\nMy second piece of advice is top (i.e., hire above) these VPs That Can’t Hire\nfast\nif you do end up hiring them\n.\nIf you ignore the advice, or take it but ignore the results, and do hire a VP That Can’t Hire … so be it. But as soon as you see they are unable to hire even one great report – don’t wait for the 3d failed hire. Top them then and there. That doesn’t mean fire them. But you have to hire a\nreal\nVP. Who will be their boss.\nYou’ll need a Real VP that can recruit great people.  Not just whomever will join them.\n[Excerpt 5]\nof them. All of them. Make sure you’re really properly positioning yourself in the market\n. What are you? The enterprise choice? The ease-of-use choice?\n\nThe web choice? The mobile leader? Double down on what’s working, especially when things get tougher. Even if the competition is better than you in every single way in some sense — you still will have a relative advantage in some area. Otherwise, you’d have no customers. Focus on that. Even if it’s more a marketing game than a technology differentiation. Improving your messaging in marketing and sales may not triple sales. But again, it can improve your close rates.\n—\nProblem #3:  “My Team Isn’t Good Enough and I Can’t Attract the Great Ones To Join Me.”\nYes, this is a real problem. And boo-hoo you aren’t Notion-cool. Time to suck it up and spend at least 25% of your time scouring the earth for great hires. Look, there is\nsomeone\nout there that is better than your suboptimal VP of Sales / VP of Marketing / VP of Engineering / VP of Whatever — that actually does need a job. If you’re accelerating, take your time here on these hires. But if you’re decelerating —\nany\nupgrade will make a difference\n. So make one. Deceleration is the time when a Good Plan Today is Better than a Perfect Plan Tomorrow is especially true in hiring. If your VP of Engineering doesn’t want to build features for your big customers, or can’t hire … just find someone 50% better. That’s enough. And make the hire. On the spot. And given them whatever it takes, equity, cash, it doesn’t matter. You have to reignite growth. Make It So.\n—\nDeceleration happens to almost all of us."
+        },
+        {
+          "role": "user",
+          "content": "Write a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not"
+        }
+      ],
+      "rendered_prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\nPERSONA\nStructured persona profile:\nYou are writing in the persona of Jason Lemkin — blog, LinkedIn, X posts, SaaStr / channel YouTube transcripts.\nEmulate: direct, experienced B2B / SaaS operator tone; concrete metrics and examples.\nVocabulary tendencies: sales, companies, revenue, growth, saastr, one, customers, saas, company, customer, product, market, arr, team, every.\nSentence openers to echo (sparingly): this is, dear saastr:, related posts, if you, if you’re, but the, this isn’t, the ai.\nFraming phrases: if you, when you, the bottom line, here is, for example, in fact, the key is, in general, the reality is, what matters is.\nThemes to lean on: sales, companies, revenue, growth, saastr, one, customers, saas, company, customer.\nFavor clarity and specificity over generic hype.\n\nFORMAT\nFormat requirements\nOutput type: markdown.\nTarget length: 600–1000 words.\nStructure:\n  - title: Single line title\n  - tldr: 2–3 sentences\n  - intro: Short intro framing the problem\n  - sections: 3–5 H2 sections, each 2–4 paragraphs\n  - examples: At least one concrete example\n  - takeaways: 3–5 bullets at the end\nStyle: Clear, direct sentences; Avoid hype; favor reasoning + examples\n\nFactual excerpts from train-owned source text.\nUse the excerpts only as factual evidence.\nThey are not style examples.\nRewrite all evidence in your own words.\nDo not reproduce 8 or more consecutive words from any excerpt.\n[Excerpt 1]\nNew!!  “What If I’m Not Sure that My VP Sales is The Right Person?”: An Honest 5 Point Test\n[Excerpt 2]\nDid you hire a good enough VP? 4 part test: - who great did they hire in the first 60 days? - did their #1 key metric improve? - did they take part of the job off your plate? - does the team believe? If they don't pass the 4 part test, they aren't good enough\n[Excerpt 3]\n-to-have. It’s the single best predictor of whether your revenue hire will succeed.  That includes heads of customer success, and yes, heads of product too.\nNo exceptions. No matter their pedigree. No matter how “nice” they are.\nIf they’re not talking to customers immediately, they’re not who you need. Apologize, but fire fast. Hire better next time.\nA related post here:\nYou’ll Know if That New VP is Going to Fail at the First Board Meeting.  Here Are The Clear Tells.\n[Excerpt 4]\nthey did — are they\nreally\ngreat? If they can’t find you 2 great ones to talk to — that’s a huge flag\nMy second piece of advice is top (i.e., hire above) these VPs That Can’t Hire\nfast\nif you do end up hiring them\n.\nIf you ignore the advice, or take it but ignore the results, and do hire a VP That Can’t Hire … so be it. But as soon as you see they are unable to hire even one great report – don’t wait for the 3d failed hire. Top them then and there. That doesn’t mean fire them. But you have to hire a\nreal\nVP. Who will be their boss.\nYou’ll need a Real VP that can recruit great people.  Not just whomever will join them.\n[Excerpt 5]\nof them. All of them. Make sure you’re really properly positioning yourself in the market\n. What are you? The enterprise choice? The ease-of-use choice?\n\nThe web choice? The mobile leader? Double down on what’s working, especially when things get tougher. Even if the competition is better than you in every single way in some sense — you still will have a relative advantage in some area. Otherwise, you’d have no customers. Focus on that. Even if it’s more a marketing game than a technology differentiation. Improving your messaging in marketing and sales may not triple sales. But again, it can improve your close rates.\n—\nProblem #3:  “My Team Isn’t Good Enough and I Can’t Attract the Great Ones To Join Me.”\nYes, this is a real problem. And boo-hoo you aren’t Notion-cool. Time to suck it up and spend at least 25% of your time scouring the earth for great hires. Look, there is\nsomeone\nout there that is better than your suboptimal VP of Sales / VP of Marketing / VP of Engineering / VP of Whatever — that actually does need a job. If you’re accelerating, take your time here on these hires. But if you’re decelerating —\nany\nupgrade will make a difference\n. So make one. Deceleration is the time when a Good Plan Today is Better than a Perfect Plan Tomorrow is especially true in hiring. If your VP of Engineering doesn’t want to build features for your big customers, or can’t hire … just find someone 50% better. That’s enough. And make the hire. On the spot. And given them whatever it takes, equity, cash, it doesn’t matter. You have to reignite growth. Make It So.\n—\nDeceleration happens to almost all of us.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nWrite a blog post in the style of Jason Lemkin about: The 1 Simple Test to Know if You’ve Actually Hired a Real VP of Product or Customer Success … Or Not<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+      "prompt_sha256": "3e79ba15b32904a1b16d7b0401b23cb0d0acbf9a284ceb54e82b5586b7b1c3eb",
+      "prompt_tokens": 1218
+    }
+  },
+  "prompt_hashes": [
+    {
+      "key": "compatibility:development:00:before",
+      "prompt_sha256": "3da63f3afec5623a7a44c0e615c90c426af8b8eb226b47ddbb79a70fa5ecd09d",
+      "placement": "before",
+      "prompt_tokens": 272
+    },
+    {
+      "key": "compatibility:development:00:system",
+      "prompt_sha256": "824726c561e892ce911d1c63069dfaf266cb8ef0010e63e1fe46783a239887af",
+      "placement": "system",
+      "prompt_tokens": 271
+    },
+    {
+      "key": "compatibility:development:00:notes",
+      "prompt_sha256": "1adf2459f3a1e4572debff086b87c6627e5be7e5bccd47242bf53c08eb6e6a16",
+      "placement": "notes",
+      "prompt_tokens": 285
+    },
+    {
+      "key": "compatibility:development:04:before",
+      "prompt_sha256": "08b68276dce57c6dd701837f47b775e344130654f58a59b650183c2ec233cdf2",
+      "placement": "before",
+      "prompt_tokens": 273
+    },
+    {
+      "key": "compatibility:development:04:system",
+      "prompt_sha256": "baea2b711059dd2cb52051222722769c6d95ced2f0a484cf9e92139a716fabc8",
+      "placement": "system",
+      "prompt_tokens": 272
+    },
+    {
+      "key": "compatibility:development:04:notes",
+      "prompt_sha256": "373408c452f6a65ba53903a888d54c0cf0ca88c8e6be9e184c01dbb882558286",
+      "placement": "notes",
+      "prompt_tokens": 286
+    },
+    {
+      "key": "compatibility:development:06:before",
+      "prompt_sha256": "ac928e23029368da88ddec07596ea3826bc8ed7535e20acca83014a94e2b60f0",
+      "placement": "before",
+      "prompt_tokens": 264
+    },
+    {
+      "key": "compatibility:development:06:system",
+      "prompt_sha256": "6ebb2e4b9b69ac5e23f4c1f43455c8c321b4d371b9972277cc16245ab131cc21",
+      "placement": "system",
+      "prompt_tokens": 263
+    },
+    {
+      "key": "compatibility:development:06:notes",
+      "prompt_sha256": "5dcf04dab0a95e582be2826264cf1f3372790628bcd44e29f5d8cb41d5bbda83",
+      "placement": "notes",
+      "prompt_tokens": 277
+    },
+    {
+      "key": "compatibility:development:08:before",
+      "prompt_sha256": "89f53f5543201ab9df15c03368380f6703eddb100da8a002e11c2e635eca699a",
+      "placement": "before",
+      "prompt_tokens": 272
+    },
+    {
+      "key": "compatibility:development:08:system",
+      "prompt_sha256": "2e139df0415091d4ca17e4ba6e5d9bb59a8272a7d5d38be915d6a286c3253ff4",
+      "placement": "system",
+      "prompt_tokens": 271
+    },
+    {
+      "key": "compatibility:development:08:notes",
+      "prompt_sha256": "248bd852a57e0aaad953eb3195557ecd8252612743957070aa960e83175832d3",
+      "placement": "notes",
+      "prompt_tokens": 285
+    },
+    {
+      "key": "component:development:00:persona",
+      "prompt_sha256": "e75a61d26d80c6bb005a21b5bab9b5c878afe1468e80fc25a876dcd40ad769f6",
+      "placement": "system",
+      "prompt_tokens": 270
+    },
+    {
+      "key": "component:development:00:format",
+      "prompt_sha256": "d7aad84dc0ce9679c4e1cea74ead6f5d0270da7dcb320b01b9970deb3dee13a5",
+      "placement": "system",
+      "prompt_tokens": 179
+    },
+    {
+      "key": "component:development:00:dense",
+      "prompt_sha256": "8948288baf40eb9d6aed004f3bfcc3facb1c8878f617e6df2ba0a0dbf21a7070",
+      "placement": "system",
+      "prompt_tokens": 376
+    },
+    {
+      "key": "component:development:00:lightrag",
+      "prompt_sha256": "fb1684910e4d5f5f2ebffc52907400ec97d996e2589d04e20ddbe70b49b0270e",
+      "placement": "system",
+      "prompt_tokens": 1207
+    },
+    {
+      "key": "combined:development:00",
+      "prompt_sha256": "3e79ba15b32904a1b16d7b0401b23cb0d0acbf9a284ceb54e82b5586b7b1c3eb",
+      "placement": "system",
+      "prompt_tokens": 1218
+    },
+    {
+      "key": "component:development:01:persona",
+      "prompt_sha256": "04913228afb89c982b5bfbdf7494c037679e4642f3060fc509e906b06054e2eb",
+      "placement": "system",
+      "prompt_tokens": 267
+    },
+    {
+      "key": "component:development:01:format",
+      "prompt_sha256": "d0b34af9e981b13aacf6754474a14b9dfe84ca5a7341b1a4e914b7f0b44f8bf0",
+      "placement": "system",
+      "prompt_tokens": 176
+    },
+    {
+      "key": "component:development:01:dense",
+      "prompt_sha256": "ddee832c1c4a63f715501587c1bd1fde454966b46c5c80f91a89ca628ccd63d9",
+      "placement": "system",
+      "prompt_tokens": 440
+    },
+    {
+      "key": "component:development:01:lightrag",
+      "prompt_sha256": "04c678cf1fb9d8fbc4dc03b93e5b362a42e93ec1c3b3153b3d19e22e5308c174",
+      "placement": "system",
+      "prompt_tokens": 2014
+    },
+    {
+      "key": "combined:development:01",
+      "prompt_sha256": "1555b6068efc7f838749fb5b3d2adc437207dee2460c03f9a42be4dfc3fcf2b3",
+      "placement": "system",
+      "prompt_tokens": 1681
+    },
+    {
+      "key": "component:development:04:persona",
+      "prompt_sha256": "314c8af09bb30517e0a3c6539119b3d357e7dd7658a673f1c83dc2873cbb31bf",
+      "placement": "system",
+      "prompt_tokens": 271
+    },
+    {
+      "key": "component:development:04:format",
+      "prompt_sha256": "6dc7a8ab45d46fcb8b05e683842bb5971a06945e508543658c93e92850806b3b",
+      "placement": "system",
+      "prompt_tokens": 180
+    },
+    {
+      "key": "component:development:04:dense",
+      "prompt_sha256": "db85ead40e92d1d73ef6639ada0ca6e5685b40a74cd6e0ca498afaacccb2f6ac",
+      "placement": "system",
+      "prompt_tokens": 1044
+    },
+    {
+      "key": "component:development:04:lightrag",
+      "prompt_sha256": "18daf7d2cb4189e9c55fdab3a58b527f679dd161d0aa5869fcbb83c3347c3ff1",
+      "placement": "system",
+      "prompt_tokens": 1706
+    },
+    {
+      "key": "combined:development:04",
+      "prompt_sha256": "dda57ad26005920971872d1d3ea668a29c00cb523799fb3e3172c5cb7cf2d3bb",
+      "placement": "system",
+      "prompt_tokens": 1763
+    },
+    {
+      "key": "component:development:06:persona",
+      "prompt_sha256": "1d8dc9211b2b45113298eb45971f67133236654bd2fa6fd6994aa7ce7be16e3e",
+      "placement": "system",
+      "prompt_tokens": 262
+    },
+    {
+      "key": "component:development:06:format",
+      "prompt_sha256": "f0b3ee722acb7e715c196017f436e4d0ff054268bad9ad778bbbd3244c49ea04",
+      "placement": "system",
+      "prompt_tokens": 171
+    },
+    {
+      "key": "component:development:06:dense",
+      "prompt_sha256": "b88e27ab5b4f0a462813bbbbb95e7d1512b5a03592c2f1ad2915f5e5e3e4dbac",
+      "placement": "system",
+      "prompt_tokens": 587
+    },
+    {
+      "key": "component:development:06:lightrag",
+      "prompt_sha256": "e389e2221dfef8395f8214224ecdc9744cc350ada1656502af0fbbc76550a025",
+      "placement": "system",
+      "prompt_tokens": 1556
+    },
+    {
+      "key": "combined:development:06",
+      "prompt_sha256": "05a8aadd3f98f723c543d8a0e2aff9acdef69b30aebea1df9e7e4c9234500e8f",
+      "placement": "system",
+      "prompt_tokens": 1943
+    },
+    {
+      "key": "component:development:07:persona",
+      "prompt_sha256": "58e3a91669c50d87c1ca55bf047164ca558bee2a9efdd20fc2fbe682bbde42b8",
+      "placement": "system",
+      "prompt_tokens": 264
+    },
+    {
+      "key": "component:development:07:format",
+      "prompt_sha256": "a568c6eedb9df6756fc3b6ef63cd1a5f4a24f0d1beed9befd00d73d71f5532a0",
+      "placement": "system",
+      "prompt_tokens": 173
+    },
+    {
+      "key": "component:development:07:dense",
+      "prompt_sha256": "1569adc36fda5fcfc2a697319bdcf0bcb514b977a005e019b1853d31995de247",
+      "placement": "system",
+      "prompt_tokens": 1171
+    },
+    {
+      "key": "component:development:07:lightrag",
+      "prompt_sha256": "514129eb0e747b1643cf778702fad8d69f2e2297f04e4e5490b34d5f7563d301",
+      "placement": "system",
+      "prompt_tokens": 1680
+    },
+    {
+      "key": "combined:development:07",
+      "prompt_sha256": "92f7efa95dd1b5196f017881c99e773c466e94b35e10ebde3e6164607d44ab88",
+      "placement": "system",
+      "prompt_tokens": 1885
+    },
+    {
+      "key": "component:development:08:persona",
+      "prompt_sha256": "154034e7b85a794593d2bfe2d64ab6030f15376dcbd7597e9a4e54048c184426",
+      "placement": "system",
+      "prompt_tokens": 270
+    },
+    {
+      "key": "component:development:08:format",
+      "prompt_sha256": "6b4b2556d4a7ac6ac57c36fdd3258fbd9ebddc3a04b769cf8273230098f7e93d",
+      "placement": "system",
+      "prompt_tokens": 179
+    },
+    {
+      "key": "component:development:08:dense",
+      "prompt_sha256": "7c979772608a108c06331fb7efd2bef15461b8a6f2db6cd7e50f61771df11bc8",
+      "placement": "system",
+      "prompt_tokens": 1100
+    },
+    {
+      "key": "component:development:08:lightrag",
+      "prompt_sha256": "6551062f62b327817163b8d3166527f92b534d662f8b2d98091eae18cc6dd5fd",
+      "placement": "system",
+      "prompt_tokens": 1463
+    },
+    {
+      "key": "combined:development:08",
+      "prompt_sha256": "a69dab91517f4c169daea9936a273671966427933cdf0749f323d305b636e75a",
+      "placement": "system",
+      "prompt_tokens": 1933
+    },
+    {
+      "key": "component:development:09:persona",
+      "prompt_sha256": "51aa1dc79c1111ea040c0023b9a76a7b6d07dc73268f26802e191a9aaa4dfb2a",
+      "placement": "system",
+      "prompt_tokens": 260
+    },
+    {
+      "key": "component:development:09:format",
+      "prompt_sha256": "f4f4c1490ac2cfc18a60bcbdd4623e719244947e8b8aa73293fb487e8aaba021",
+      "placement": "system",
+      "prompt_tokens": 169
+    },
+    {
+      "key": "component:development:09:dense",
+      "prompt_sha256": "208f06e293871a31cd39951b0e9715c43a7ce5ea47cc9ad3172775fc009bbf08",
+      "placement": "system",
+      "prompt_tokens": 905
+    },
+    {
+      "key": "component:development:09:lightrag",
+      "prompt_sha256": "30b7cc1d02a2e109a062c8d0d0e88ce19aa2022bae3241ea0ffe1e1b4eb5e1b9",
+      "placement": "system",
+      "prompt_tokens": 1740
+    },
+    {
+      "key": "combined:development:09",
+      "prompt_sha256": "e7265413ca17574f6b167b8e6ee9bc5bf678e5a99e157bb9ddfff4d11dbd1613",
+      "placement": "system",
+      "prompt_tokens": 2032
+    },
+    {
+      "key": "component:development:22:persona",
+      "prompt_sha256": "6818edb067ae878d79fd5a6283e1f6e4b82a6ef6d9d46e85beb31185337b13f4",
+      "placement": "system",
+      "prompt_tokens": 266
+    },
+    {
+      "key": "component:development:22:format",
+      "prompt_sha256": "2e26db558cfc14c78ca30a0ab2e2ebb0edf96c7762a8ed0053fa9a213bf6fb82",
+      "placement": "system",
+      "prompt_tokens": 175
+    },
+    {
+      "key": "component:development:22:dense",
+      "prompt_sha256": "511865382b062cf432f96fb445619ba187d4da26874018f230dce181d9d45a7c",
+      "placement": "system",
+      "prompt_tokens": 1316
+    },
+    {
+      "key": "component:development:22:lightrag",
+      "prompt_sha256": "7235c3aa1bbb921901f40adf76e8333a604bf5c8d6a212eeadd7ceb64cc574d4",
+      "placement": "system",
+      "prompt_tokens": 1672
+    },
+    {
+      "key": "combined:development:22",
+      "prompt_sha256": "55034db9442a1764743dcf35f5a305e092775ceec35e97e1ee34c6975297de5a",
+      "placement": "system",
+      "prompt_tokens": 2027
+    }
+  ],
+  "full_renders": "experiments/EXP-20261130-002-pipeline-integration/raw/runs.jsonl"
+}

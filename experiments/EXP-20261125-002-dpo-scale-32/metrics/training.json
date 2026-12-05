@@ -1,0 +1,31 @@
+{
+  "beta": 0.1,
+  "steps": 24,
+  "learning_rate": 5e-06,
+  "max_length": 896,
+  "pairs": 32,
+  "dpo": {
+    "reference_identity": "cached log probabilities from frozen checkpoint 250; policy initializes from a saved copy of that adapter",
+    "step0_chosen_abs": 0.0,
+    "step0_rejected_abs": 0.0,
+    "prompt_mask": "completion tokens only; prompt tokens are excluded from the sum",
+    "grad_norm": 108.65106201171875,
+    "policy_chosen_logprob": -909.9801635742188,
+    "policy_rejected_logprob": -700.9080810546875,
+    "ref_chosen_logprob": -909.9801635742188,
+    "ref_rejected_logprob": -700.9080810546875,
+    "first_step_weight_delta": 0.2722424864768982,
+    "reload_max_abs": 0.0,
+    "losses_last": 7.811947000391228e-08,
+    "checkpoint250_unchanged": true,
+    "adapter_sha256": "a0223737ab79cc7c256da1d28a9b6f937d072b6a2a5e25a535049d95481296d9",
+    "peak_allocated_mib": 11718.0
+  },
+  "rejection_source": "base",
+  "nested_with": "EXP-20261124-001 base-rejection pairs plus 20 added train articles",
+  "steps_held_at": 24,
+        "continued_sft": "The EXP-20261124-001 SFT adapter trained on 12 chosen articles only. It is not a matched control for these 32 articles.",
+  "weight_decay": 0.01,
+  "optimizer": "AdamW defaults besides learning rate",
+  "lora": "checkpoint 250 adapter, r=16, alpha=32, dropout=0, all linear projections"
+}

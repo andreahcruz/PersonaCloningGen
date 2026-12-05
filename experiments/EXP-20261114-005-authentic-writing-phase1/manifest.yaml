@@ -1,0 +1,49 @@
+experiment_id: EXP-20261114-005-authentic-writing-phase1
+timestamp: 2026-11-15T02:10:00-08:00
+status: incomplete
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261114-005-authentic-writing-phase1/config/analyze_lengths.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261114-005-authentic-writing-phase1/config/measure_prompt_overhead.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261114-005-authentic-writing-phase1/config/label_social_pilot.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261114-005-authentic-writing-phase1/config/exposure_designs.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261114-005-authentic-writing-phase1/config/run_prompt_pilot.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261114-005-authentic-writing-phase1/config/label_social_pilot.py rerun
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261114-005-authentic-writing-phase1/config/label_social_pilot.py fresh
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/raw/document_ledger.jsonl
+  source_hashes:
+    data/cleaned/jasonlemkin_blog.jsonl: 07dc0623f567ec5e05cee71b3577e62be143ddf651bec4257b9955593f2a7bab
+    data/cleaned/jasonlemkinlinkedin.jsonl: da4361c56f93820291fb583d3386e7a211aadaf9e66d8d0a971873a9920ccbf2
+    data/cleaned/jasonlk_originals.jsonl: e779f42fbb951d6ea4da9e8e35862563bd267d0fb635c2619aefb1ba593770c5
+    admitted_documents: a953f84ece3cda67cf2d4ea5b9d7f938be202f8491f46aa6bbee4d96f5b1f441
+    execution_dataset: ff0a5894b2ec8aa7990509082338550bc5640cf36f29f54b060419b5b7816922
+    october_relabel_dataset: 1231835ecc5dcb608fefa0357d325affb2afbdc3aeade2a63b1dc42b2920897b
+  processed_dataset_hash: n/a
+  split_manifest_hash: 1e3ae21d2dd857c097b8d6816bb0941376d3f6719d142bd0f78a8c1848a8b3f6
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+  note: No new training file was written. Social labels are metadata only.
+rag:
+  persona_profile_hash: a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: Tokenizer pin 6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b. Prompt pilot loaded checkpoint 250 at max_seq_length 4096. Label model qwen2.5:32b at temperature 0. No adapter was trained.
+  random_seed: 298
+evaluation:
+  evaluator_commit: n/a
+  judge_model: n/a
+  judge_config: october-2026.v1 was not changed. The prompt pilot applied the existing format gate, completion gate, and brief-alignment function to development drafts.
+environment:
+  python_version: 3.11.9
+  package_snapshot: host_finetune/.venv transformers 5.5.0
+  hardware: Windows-10. RTX 5070 Ti for the 36-draft pilot. Ollama qwen2.5:32b for the label rerun and fresh sample.
+outputs:
+  raw: raw/prompt_pilot_generations.jsonl
+  metrics: metrics/exposure_designs.json
+  warnings_and_failures: Analysis and a development prompt pilot only. status incomplete so this directory is not a model result. No training, no bulk labels, no evaluator change. One validation packet line is split by a raw newline.

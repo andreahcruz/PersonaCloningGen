@@ -1,0 +1,38 @@
+experiment_id: EXP-20261123-006-statement-filter
+timestamp: "2026-11-23T22:45:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-006-statement-filter/config/label_statements.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-006-statement-filter/config/apply_reading.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-006-statement-filter/config/export_packages.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "existing extraction files in EXP-20261123-002 and EXP-20261123-005"
+  source_hashes: {}
+  processed_dataset_hash: "n/a: no training file was written"
+  split_manifest_hash: "frozen eight train ids; TinyStyler and RAFT packages are train-only"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "n/a: no model was loaded"
+  model_or_adapter_hash: "n/a"
+  config: "statement labels and local annotation export"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "one-reader statement labels; not an October score"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "no new packages"
+  hardware: "CPU only"
+outputs:
+  raw: "research_campaign/annotation_packages/"
+  metrics: "metrics/statement_labels.jsonl"
+  warnings_and_failures: "29 of 456 statements were marked neutral by one reader. The pilot budget was not met. No adapter was trained."
+status: complete

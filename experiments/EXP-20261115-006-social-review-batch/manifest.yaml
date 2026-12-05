@@ -1,0 +1,44 @@
+experiment_id: EXP-20261115-006-social-review-batch
+timestamp: 2026-11-15T17:10:00-08:00
+status: incomplete
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-006-social-review-batch/config/build_review_batch.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-006-social-review-batch/config/extend_x.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-006-social-review-batch/config/clear_preset_flags.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-006-social-review-batch/config/profile_batch.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/config/admitted_documents.jsonl
+  source_hashes:
+    admitted_documents: a953f84ece3cda67cf2d4ea5b9d7f938be202f8491f46aa6bbee4d96f5b1f441
+    cleaned_blog: 07dc0623f567ec5e05cee71b3577e62be143ddf651bec4257b9955593f2a7bab
+    cleaned_linkedin: da4361c56f93820291fb583d3386e7a211aadaf9e66d8d0a971873a9920ccbf2
+    cleaned_x: e779f42fbb951d6ea4da9e8e35862563bd267d0fb635c2619aefb1ba593770c5
+    review_candidates: d5535a09b915fac400f31ec798b0b95800a587ceb551115e45ce15c7c32f437b
+  processed_dataset_hash: n/a
+  split_manifest_hash: 1e3ae21d2dd857c097b8d6816bb0941376d3f6719d142bd0f78a8c1848a8b3f6
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: qwen2.5:32b
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: social-label-v4 and topic-verify-v1, prompts unchanged; retained checkpoint 250 was not trained
+  random_seed: 601 and 602
+evaluation:
+  evaluator_commit: n/a
+  judge_model: qwen2.5:32b
+  judge_config: label and verify filter only; october-2026.v1 was not run; no human decision exists yet
+environment:
+  python_version: 3.11.9
+  package_snapshot: local project environment; no packages installed
+  hardware: local Ollama for the added labels; no GPU training
+outputs:
+  raw: raw/generation_manifest.jsonl
+  metrics: metrics/review_batch_profile.json
+  warnings_and_failures: Human review has not started. Seed 601 exhausted the X draw at 86 accepts; seed 602 added 14. Fourteen candidate families also contain an ordinary train blog.

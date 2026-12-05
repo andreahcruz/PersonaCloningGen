@@ -1,0 +1,648 @@
+{
+  "limit": 512,
+  "status": "FAIL",
+  "gradients": [
+    {
+      "step": 0,
+      "finite": true,
+      "nonzero": true
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "seconds": 7.904891399899498,
+      "allocated_peak": 8327907328,
+      "reserved_peak": 8631877632,
+      "cold_warmup_step": true
+    }
+  ],
+  "microstep_losses": [
+    0.19999147951602936,
+    0.19999147951602936,
+    0.19999147951602936,
+    0.19999147951602936,
+    0.19999147951602936,
+    0.19999147951602936,
+    0.19999147951602936,
+    0.19999147951602936,
+    0.19999147951602936,
+    0.19999147951602936,
+    0.19999147951602936,
+    0.19999147951602936,
+    0.19999147951602936,
+    0.19999147951602936,
+    0.19999147951602936,
+    0.19999147951602936
+  ],
+  "backend_flags_before": {
+    "flash": true,
+    "efficient": true,
+    "math": true,
+    "cudnn": true
+  },
+  "backend_flags_active": {
+    "flash": false,
+    "efficient": false,
+    "math": false,
+    "cudnn": true
+  },
+  "checkpoint_flags": {
+    "base_model.model.model": false,
+    "base_model.model.model.layers.0": false,
+    "base_model.model.model.layers.1": false,
+    "base_model.model.model.layers.2": false,
+    "base_model.model.model.layers.3": false,
+    "base_model.model.model.layers.4": false,
+    "base_model.model.model.layers.5": false,
+    "base_model.model.model.layers.6": false,
+    "base_model.model.model.layers.7": false,
+    "base_model.model.model.layers.8": false,
+    "base_model.model.model.layers.9": false,
+    "base_model.model.model.layers.10": false,
+    "base_model.model.model.layers.11": false,
+    "base_model.model.model.layers.12": false,
+    "base_model.model.model.layers.13": false,
+    "base_model.model.model.layers.14": false,
+    "base_model.model.model.layers.15": false,
+    "base_model.model.model.layers.16": false,
+    "base_model.model.model.layers.17": false,
+    "base_model.model.model.layers.18": false,
+    "base_model.model.model.layers.19": false,
+    "base_model.model.model.layers.20": false,
+    "base_model.model.model.layers.21": false,
+    "base_model.model.model.layers.22": false,
+    "base_model.model.model.layers.23": false,
+    "base_model.model.model.layers.24": false,
+    "base_model.model.model.layers.25": false,
+    "base_model.model.model.layers.26": false,
+    "base_model.model.model.layers.27": false,
+    "base_model.model.model.layers.28": false,
+    "base_model.model.model.layers.29": false,
+    "base_model.model.model.layers.30": false,
+    "base_model.model.model.layers.31": false
+  },
+  "mask_checks": [
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 508,
+      "supervised": 437,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 509,
+      "supervised": 444,
+      "eot_supervised": 1
+    }
+  ],
+  "attention_selection": {
+    "varlen": "sdpa",
+    "dense": "sdpa",
+    "FA2": false,
+    "xformers": true,
+    "note": "Runtime dispatcher selection; no kernel profiler modification."
+  },
+  "padding_free": {
+    "args": true,
+    "collator": false,
+    "packing": false
+  },
+  "device_checks": {
+    "train": {
+      "input_ids_sha256": "cd3c200c8301ef19bc2eafed98596a77343811ff4ef0eb7ed0af9563942feafd",
+      "labels_sha256": "2831f4930ebc27293f944b41d6b54fc8733f033dc0641a0bdefbf66e86336334",
+      "attention_mask_sha256": "04ddf7ddcc2f27e7a8783c22d4b72f2376e3f79b87c4379bb963d43b29a65fd8",
+      "length": 508,
+      "supervised_tokens": 437,
+      "BOS_positions": [
+        0
+      ],
+      "device": "cuda:0"
+    },
+    "validation": {
+      "input_ids_sha256": "9bb2d785c56c0c64177d03d30d42b0d1fcb61e10af054f7e05cd9cb6103fc382",
+      "labels_sha256": "cb3b48b6a487563bd8a5043657035bac862b09bc36270ca947c9468cadec037e",
+      "attention_mask_sha256": "4844f98f11bcfcd23005103739dcd628e997a8c20e74bc959dcc1bfb2b91b27b",
+      "length": 509,
+      "supervised_tokens": 444,
+      "BOS_positions": [
+        0
+      ],
+      "device": "cuda:0"
+    }
+  },
+  "profiled_operators": [
+    "## Call CompiledFxGraph fjtzwbrl2bthhdmkcki7avljshqdfekacihhgyopoymidpv7lf7u ##",
+    "AOTAutogradCache.inductor_load (dynamo_timed)",
+    "AOTDispatcher Runtime Wrapper Prologue",
+    "Activity Buffer Request",
+    "AddBackward0",
+    "CachingAutotuner.synchronize (dynamo_timed)",
+    "Command Buffer Full",
+    "DivBackward0",
+    "Fast_RMS_Layernorm",
+    "Fast_RMS_LayernormBackward",
+    "Fast_RoPE_Embedding",
+    "Fast_RoPE_EmbeddingBackward",
+    "Lazy Function Loading",
+    "LoRA_MLP",
+    "LoRA_MLPBackward",
+    "LoRA_QKV",
+    "LoRA_QKVBackward",
+    "LoRA_W",
+    "LoRA_WBackward",
+    "LogSoftmaxBackward0",
+    "Memcpy DtoD (Device -> Device)",
+    "Memcpy DtoH (Device -> Pageable)",
+    "Memcpy HtoD (Pageable -> Device)",
+    "Memset (Device)",
+    "MmBackward0",
+    "MulBackward0",
+    "NllLossBackward0",
+    "OutputGraph.call_user_compiler (dynamo_timed)",
+    "Pregraph bytecode",
+    "PyCodeCache.load_by_key_path (dynamo_timed)",
+    "PythonDispatchMode",
+    "PythonSubclass",
+    "Runtime Triggered Module Loading",
+    "ScaledDotProductCudnnAttentionBackward0",
+    "StaticAutotunerFuture.warm_precompile (dynamo_timed)",
+    "ToCopyBackward0",
+    "Torch-Compiled Region: 0/0",
+    "TorchDynamo Cache Lookup",
+    "TransposeBackward0",
+    "TritonBundler.load_cached_static_autotuners (dynamo_timed)",
+    "TritonBundler.read_and_emit (dynamo_timed)",
+    "UnslothFusedLoss",
+    "UnslothFusedLossBackward",
+    "ViewBackward0",
+    "_DWf_DW_dfg_kernel",
+    "_Z20kDequantizeBlockwiseI13__nv_bfloat16Li512ELi64ELi8ELi2EEvPfPhS1_PT_ii",
+    "_Z20kDequantizeBlockwiseIfLi512ELi64ELi8ELi0EEvPfPhS0_PT_ii",
+    "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_7MeanOpsIffffEEjfLi4ELi4EEEEEvT1_",
+    "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_15CUDAFunctor_addIfEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_15gpu_kernel_implINS0_13BinaryFunctorIN3c108BFloat16ES5_S5_NS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    "_ZN2at6native24vectorized_gather_kernelILi16ExEEvPcS2_PT0_ixxxxb",
+    "_ZN2at6native27unrolled_elementwise_kernelINS0_11FillFunctorIxEESt5arrayIPcLy1EELi4E23TrivialOffsetCalculatorILi0EjES7_ILi1EjENS0_6memory15LoadWithoutCastENSA_16StoreWithoutCastEEEviT_T0_T2_T3_T4_T5_",
+    "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_11FillFunctorIfEESt5arrayIPcLy1EEEEviT0_T1_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13AUnaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEESt5arrayIPcLy2EEEEviT0_T1_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13BUnaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEESt5arrayIPcLy2EEEEviT0_T1_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c108BFloat16EEESt5arrayIPcLy3EEEEviT0_T1_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_25bfloat16_copy_kernel_cudaERNS_18TensorIteratorBaseEEUlfE_St5arrayIPcLy2EEEEviT0_T1_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_15cos_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE0_clEvEUlfE_St5arrayIPcLy2EEEEviT0_T1_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_15sin_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE0_clEvENKUlvE0_clEvEUlfE_St5arrayIPcLy2EEEEviT0_T1_",
+    "_ZN2at6native40_GLOBAL__N__0b46c3ea_8_Shape_cu_85d9f36c30CatArrayBatchedCopy_vectorizedINS1_10OpaqueTypeILj4EEEjLi2ELi128ELi1ELi16ELi4EEEvPcNS1_25CatArrInputTensorMetadataIT_T0_XT2_EXT3_EEENS1_16TensorSizeStrideIS8_Lj4EEEiS8_",
+    "_ZN50_GLOBAL__N__2530b397_17_RangeFactories_cu_4cc9e74429elementwise_kernel_with_indexIiZZZN2at6native15arange_cuda_outERKN3c106ScalarES6_S6_RNS1_6TensorEENKUlvE_clEvENKUlvE2_clEvEUlxE_EEvT_T0_PN15function_traitsISD_E11result_typeE",
+    "_ZN5cudnn6fusion16fmha_reduce_headILb1EEEvPKvPvjjjjjjjjjjjS4_bS4_b",
+    "_ZN5cudnn6fusion22rearrange_n_convert_dqILb1EEEvPKvPvS4_jjjjjjjjjjS3_S4_S4_b",
+    "_ZN5cudnn6fusion28compute_dot_do_o_specializedILb1ELi128EEEvPKvS3_PvS4_jjjjjjjjjjjjjjjjjfS3_S3_S3_S3_S3_b",
+    "_ZN7cutlass7Kernel2I61cutlass_80_tensorop_bf16_s16816gemm_bf16_64x64_32x6_tt_align2EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_64x4_tn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x64_32x4_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x256_32x4_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x256_32x4_tn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_32x1_tn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_nt_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_tn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_tt_align2EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x4_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x5_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1_tt_align2EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_tn_align2EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_tn_align8EEvNT_6ParamsE",
+    "_ZN8cublasLt19splitKreduce_kernelILi32ELi16Ei13__nv_bfloat16S1_fS1_Lb0ES1_S1_S1_Lb1ELb0ELb0EEEvNS_18cublasSplitKParamsIT4_EEPKT2_PKT8_PT7_PT3_PKS3_SG_PKT9_S7_PSH_PvxPS3_PiSM_SM_SG_SG_SG_SG_SG_",
+    "_compile.compile_inner (dynamo_timed)",
+    "_fg_kernel",
+    "_recursive_pre_grad_passes (dynamo_timed)",
+    "_rms_layernorm_backward",
+    "_rms_layernorm_forward",
+    "_rope_embedding",
+    "async_compile.precompile (dynamo_timed)",
+    "aten::_cudnn_attention_backward",
+    "aten::_cudnn_attention_forward",
+    "aten::_debug_has_internal_overlap",
+    "aten::_local_scalar_dense",
+    "aten::_log_softmax",
+    "aten::_log_softmax_backward_data",
+    "aten::_scaled_dot_product_cudnn_attention",
+    "aten::_scaled_dot_product_cudnn_attention_backward",
+    "aten::_to_copy",
+    "aten::add",
+    "aten::add_",
+    "aten::addmm_",
+    "aten::alias",
+    "aten::amax",
+    "aten::arange",
+    "aten::as_strided",
+    "aten::cat",
+    "aten::chunk",
+    "aten::copy_",
+    "aten::cos",
+    "aten::cross_entropy_loss",
+    "aten::detach",
+    "aten::div",
+    "aten::embedding",
+    "aten::empty",
+    "aten::empty_like",
+    "aten::empty_permuted",
+    "aten::empty_strided",
+    "aten::exp",
+    "aten::expand",
+    "aten::fill_",
+    "aten::full_like",
+    "aten::gather",
+    "aten::index_select",
+    "aten::item",
+    "aten::lift_fresh",
+    "aten::linear",
+    "aten::log",
+    "aten::log_softmax",
+    "aten::matmul",
+    "aten::mean",
+    "aten::mm",
+    "aten::mul",
+    "aten::narrow",
+    "aten::ne",
+    "aten::neg",
+    "aten::new_empty",
+    "aten::nll_loss",
+    "aten::nll_loss_backward",
+    "aten::nll_loss_forward",
+    "aten::nll_loss_nd",
+    "aten::ones_like",
+    "aten::outer",
+    "aten::permute",
+    "aten::reshape",
+    "aten::resize_",
+    "aten::resolve_conj",
+    "aten::resolve_neg",
+    "aten::scaled_dot_product_attention",
+    "aten::scatter",
+    "aten::select",
+    "aten::set_",
+    "aten::sin",
+    "aten::slice",
+    "aten::split",
+    "aten::squeeze",
+    "aten::sub",
+    "aten::sum",
+    "aten::t",
+    "aten::to",
+    "aten::transpose",
+    "aten::unsqueeze",
+    "aten::view",
+    "aten::where",
+    "aten::zero_",
+    "aten::zeros",
+    "aten::zeros_like",
+    "autograd::engine::evaluate_function: AddBackward0",
+    "autograd::engine::evaluate_function: DivBackward0",
+    "autograd::engine::evaluate_function: Fast_RMS_LayernormBackward",
+    "autograd::engine::evaluate_function: Fast_RoPE_EmbeddingBackward",
+    "autograd::engine::evaluate_function: LoRA_MLPBackward",
+    "autograd::engine::evaluate_function: LoRA_QKVBackward",
+    "autograd::engine::evaluate_function: LoRA_WBackward",
+    "autograd::engine::evaluate_function: LogSoftmaxBackward0",
+    "autograd::engine::evaluate_function: MmBackward0",
+    "autograd::engine::evaluate_function: MulBackward0",
+    "autograd::engine::evaluate_function: NllLossBackward0",
+    "autograd::engine::evaluate_function: ScaledDotProductCudnnAttentionBackward0",
+    "autograd::engine::evaluate_function: ToCopyBackward0",
+    "autograd::engine::evaluate_function: TransposeBackward0",
+    "autograd::engine::evaluate_function: UnslothFusedLossBackward",
+    "autograd::engine::evaluate_function: ViewBackward0",
+    "autograd::engine::evaluate_function: torch::autograd::AccumulateGrad",
+    "build_guards (dynamo_timed)",
+    "bytecode_tracing (dynamo_timed)",
+    "compile_attempt_0 (dynamo_timed)",
+    "cuLaunchKernel",
+    "cuLaunchKernelEx",
+    "cudaDeviceGetAttribute",
+    "cudaDeviceSynchronize",
+    "cudaDriverGetVersion",
+    "cudaFree",
+    "cudaGetDeviceCount",
+    "cudaGetDeviceProperties_v2",
+    "cudaGetFuncBySymbol",
+    "cudaHostAlloc",
+    "cudaHostGetDevicePointer",
+    "cudaLaunchKernel",
+    "cudaMalloc",
+    "cudaMemcpyAsync",
+    "cudaMemsetAsync",
+    "cudaPeekAtLastError",
+    "cudaStreamCreateWithFlags",
+    "cudaStreamIsCapturing",
+    "cudaStreamSynchronize",
+    "cudnn_generated_fort_native_sdpa_sm80_flash_bprop_wmma_f16_knob_26_64x64x128_1x4x1_kernel0_0",
+    "cudnn_generated_fort_native_sdpa_sm80_flash_fprop_wmma_f16_knob_3_64x64x128_4x1x1_kernel0_0",
+    "detach",
+    "gc (dynamo_timed)",
+    "inductor_codecache_torch_key (dynamo_timed)",
+    "prims::amax",
+    "prims::broadcast_in_dim",
+    "prims::convert_element_type",
+    "prims::div",
+    "prims::exp",
+    "prims::log",
+    "prims::ne",
+    "prims::neg",
+    "prims::squeeze",
+    "prims::sum",
+    "prims::transpose",
+    "prims::view_of",
+    "prims::where",
+    "torch::autograd::AccumulateGrad",
+    "triton_poi_fused_copy__2",
+    "triton_red_fused__log_softmax__log_softmax_backward_data__to_copy_arange_div_eq_expand_nll_loss_backward_ones_like_prepare_softmax_online_scalar_tensor_sub_view_where_0",
+    "triton_red_fused__log_softmax__to_copy_add_copy__div_nll_loss_forward_sub_1"
+  ],
+  "attention_operators": [
+    "ScaledDotProductCudnnAttentionBackward0",
+    "_ZN5cudnn6fusion16fmha_reduce_headILb1EEEvPKvPvjjjjjjjjjjjS4_bS4_b",
+    "_ZN7cutlass7Kernel2I61cutlass_80_tensorop_bf16_s16816gemm_bf16_64x64_32x6_tt_align2EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_64x4_tn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x64_32x4_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x256_32x4_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x256_32x4_tn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_32x1_tn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_nt_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_tn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I67cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_tt_align2EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x4_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x5_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1_tt_align2EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_nn_align8EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_tn_align2EEvNT_6ParamsE",
+    "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_tn_align8EEvNT_6ParamsE",
+    "aten::_cudnn_attention_backward",
+    "aten::_cudnn_attention_forward",
+    "aten::_scaled_dot_product_cudnn_attention",
+    "aten::_scaled_dot_product_cudnn_attention_backward",
+    "aten::scaled_dot_product_attention",
+    "autograd::engine::evaluate_function: ScaledDotProductCudnnAttentionBackward0",
+    "cudnn_generated_fort_native_sdpa_sm80_flash_bprop_wmma_f16_knob_26_64x64x128_1x4x1_kernel0_0",
+    "cudnn_generated_fort_native_sdpa_sm80_flash_fprop_wmma_f16_knob_3_64x64x128_4x1x1_kernel0_0"
+  ],
+  "layer_forward_events": {
+    "base_model.model.model.layers.0": [
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": false,
+        "training": false
+      },
+      {
+        "grad_enabled": false,
+        "training": false
+      }
+    ],
+    "base_model.model.model.layers.31": [
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": true,
+        "training": true
+      },
+      {
+        "grad_enabled": false,
+        "training": false
+      },
+      {
+        "grad_enabled": false,
+        "training": false
+      }
+    ]
+  },
+  "parameter_changed": false,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261110-006-cudnn-long-context-feasibility\\config\\run_v2.py\", line 182, in worker\n    ft.main();trainer=captured[0];assert trainer.state.global_step==expected_steps;result['parameter_changed']=not torch.equal(trainer.before,trainer.probe.detach().cpu());assert result['parameter_changed']\n                                                                                                                                                                                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "backend_flags_after": {
+    "flash": true,
+    "efficient": true,
+    "math": true,
+    "cudnn": true
+  },
+  "backend_flags_restored": true,
+  "profiled_run": true,
+  "peak_allocated_final": 8327907328,
+  "peak_reserved_final": 8761901056,
+  "returncode": 1,
+  "monitor_stop": null,
+  "elapsed_seconds": 27.765999999945052,
+  "observed_resources": {
+    "max_gpu_used_mib": 10032.0,
+    "min_ram_available_bytes": 13395013632,
+    "max_commit_used_bytes": 39553892352,
+    "max_pagefile_used_bytes": 763494400,
+    "max_pages_input_per_sec": 132.8198370854015,
+    "min_gpu_headroom_mib": 6271.0
+  }
+}

@@ -1,0 +1,39 @@
+experiment_id: EXP-20261125-003-tinystyler-finetune
+timestamp: "2026-11-25T07:40:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-003-tinystyler-finetune/config/paraphrase.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-003-tinystyler-finetune/config/train.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-003-tinystyler-finetune/config/generate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-003-tinystyler-finetune/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "raw/pairs.jsonl"
+  source_hashes: {}
+  processed_dataset_hash: "128 train-only sentence and PEGASUS paraphrase pairs"
+  split_manifest_hash: "train blog sentences; development, confirmation, 32-topic ids, blog:1, and five style excerpts excluded"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "AnnaWegmann/Style-Embedding revision d7d0f5ca829316a8f5695e49dfce80b86db5e76c"
+model:
+  model_name: "google/t5-v1_1-large revision a98b0fcd0b8137ded40cdf0c0cf0ee884e7c9726 plus published TinyStyler weights"
+  model_or_adapter_hash: "eec0e0bb9d377be908d997f3672585a660d3d8d322c90f1df283799152cdd127"
+  config: "60 AdamW steps, lr 1e-5, projection 768 to 1024, style vector from five other train excerpts"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October style and perspective on six frozen short passages; not compared with checkpoint 250 full articles"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti; peak allocated 15700.0 MiB"
+outputs:
+  raw: "raw/pairs.jsonl; raw/generations.jsonl; D:/hf-models/tinystyler/author/EXP-20261125-003/tinystyler_author.pt"
+  metrics: "metrics/training.json; metrics/style_vector.pt; metrics/scored.jsonl"
+  warnings_and_failures: "The first checkpoint write failed because C: was full. The author fine-tune does not improve short-passage style. No title pipeline was run. No adapter was promoted."
+status: complete

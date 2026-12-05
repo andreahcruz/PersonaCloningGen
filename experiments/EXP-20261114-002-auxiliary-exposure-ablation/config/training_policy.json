@@ -1,0 +1,22 @@
+{
+  "source": "experiments/EXP-20261111-010-multitask-training/continuations/segment-006/config/training_policy.json",
+  "note": "Same numeric thresholds as the completed Segment-006 policy. No threshold was lowered for this run.",
+  "target_global_step": 250,
+  "save_every_global_steps": 25,
+  "eval_every_global_steps": 50,
+  "recovery_checkpoints_kept": 3,
+  "ram_warn_bytes": 1073741824,
+  "ram_emergency_bytes": 107374182,
+  "ram_emergency_sustain_seconds": 30,
+  "thrash_pages_input_per_sec": 5000,
+  "thrash_requires_available_below_bytes": 1073741824,
+  "thrash_sustain_seconds": 60,
+  "commit_warn_fraction": 0.9,
+  "commit_critical_fraction": 0.98,
+  "commit_critical_sustain_seconds": 30,
+  "monitor_delay_seconds": 15,
+  "unresponsive_sustain_seconds": 30,
+  "stall_heartbeat_seconds": 1800,
+  "overall_watchdog_seconds": null,
+  "log_margin_bytes": 268435456
+}

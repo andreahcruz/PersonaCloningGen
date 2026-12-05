@@ -1,0 +1,65 @@
+experiment_id: EXP-20261111-005-persona-evaluator-restoration
+timestamp: '2026-11-11T19:16:27.365013+00:00'
+status: cpu-tested-no-model-execution
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+- CPU Git blob/dependency closure audit at 95db4f54a518cb273ea9118b10b9175eeb9668be;
+  archived 23 files
+- host_finetune/.venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider tests/test_persona_evaluator.py
+  experiments\EXP-20261111-005-persona-evaluator-restoration\config\october\tests\test_unified_eval.py
+  experiments\EXP-20261111-005-persona-evaluator-restoration\config\october\tests\test_voice_fixed.py
+  experiments\EXP-20261111-005-persona-evaluator-restoration\config\october\tests\test_voice_review.py
+- host_finetune/.venv/Scripts/python.exe -B -m project_pm check-manifest experiments\EXP-20261111-005-persona-evaluator-restoration\manifest.yaml
+- host_finetune/.venv/Scripts/python.exe -B -m project_pm check
+data:
+  source_manifest: config/baseline.json; raw/protected_before.json
+  source_hashes:
+    docs/evaluation/METRIC_MAP.md: befd21e607abb5bde0a9c3faf43da71b89348b577e1d105ed2e3a997d3fb7e9f
+    formats/format_specs.yaml: a37e64a7d229c7d698682cc6e7b692160fed26ab92674adba26b3f67af302eed
+    data/openai_ft/lemkin_gold_eval.jsonl: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+  processed_dataset_hash: 'n/a: synthetic CPU fixtures only; no model outputs rescored'
+  split_manifest_hash: 'n/a: synthetic fixtures; historical split artifacts protected
+    without reassignment'
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: 'n/a: synthetic test reference profiles only'
+  chroma_collection: 'n/a: no retrieval'
+  index_version_or_snapshot: 'n/a: no index access'
+  embedding_model: 'n/a: none loaded'
+model:
+  model_name: 'n/a: CPU regression, no model loading'
+  model_or_adapter_hash: 'n/a: no adapter used; historical artifacts protected'
+  config:
+    active_profile: october-2026.v1
+    safety_boundary: october-safety.v1
+    no_model_execution: true
+  random_seed: 0
+evaluation:
+  evaluator_commit: 95db4f54a518cb273ea9118b10b9175eeb9668be; additive uncommitted
+    safety boundary
+  judge_model: 'n/a: no judge invoked; historical judge qwen2.5:14b'
+  judge_config: 'n/a: no scoring; hardened transport not calibrated'
+environment:
+  python_version: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938
+    64 bit (AMD64)]
+  package_snapshot: config/packages.txt
+  hardware: Windows-10-10.0.26200-SP0; CPU-only; user-reported RTX 5070 Ti not accessed
+  startup_environment:
+    PYTHONUTF8: '1'
+    PYTHONIOENCODING: utf-8
+outputs:
+  raw:
+  - raw/cpu_regression.txt
+  - raw/git_history.txt
+  - raw/historical_selection_evidence.json
+  - raw/protected_before.json
+  metrics:
+  - metrics/verification.json
+  - metrics/preservation.json
+  warnings_and_failures:
+  - No GPU/model/judge/saved-generation evaluation executed.
+  - Historical metric validity limitations retained; defensive transport requires
+    new calibration before future use.
+  - No independent human validation was performed.

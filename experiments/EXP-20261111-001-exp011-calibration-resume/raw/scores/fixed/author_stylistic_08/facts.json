@@ -1,0 +1,262 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim asserts a specific historical situation at Palantir, but the provided evidence does not mention Palantir or any relevant details about customer interactions there."
+      },
+      {
+        "id": "A_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim refers to a specific situation involving small businesses without dedicated IT staff, but the evidence does not provide any information about such businesses or the speaker's experience with them."
+      },
+      {
+        "id": "A_c3",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim makes a general statement about a broader applicability of certain practices, but the evidence does not provide specific details to support or contradict this claim."
+      },
+      {
+        "id": "A_c4",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is an introductory statement for a list of actions, not a factual claim about a real-world event."
+      },
+      {
+        "id": "A_c5",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim describes a specific approach to product integration, but the evidence does not provide any information about the speaker's actions or the product's integrations."
+      },
+      {
+        "id": "A_c6",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim describes efforts to simplify the setup process, but the evidence does not provide any information about the actual setup process or user experience."
+      },
+      {
+        "id": "A_c7",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim describes reliance on partnerships, but the evidence does not provide any information about specific partnerships or their impact."
+      },
+      {
+        "id": "A_c8",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim provides an example of a partnership, but the evidence does not provide any information about the specific partnership or its implementation."
+      },
+      {
+        "id": "B_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "BIO3"
+        ],
+        "reason": "The claim asserts the speaker's experience as an investor in B2B software companies, which is supported by the evidence indicating the speaker's background in the industry."
+      },
+      {
+        "id": "B_c2",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a statement of a tradeoff principle, not a factual claim about a real-world event."
+      },
+      {
+        "id": "B_c3",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a numbered list item, not a factual claim about a real-world event."
+      },
+      {
+        "id": "B_c4",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a numbered list item, not a factual claim about a real-world event."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:56:23.9043086Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim asserts a specific historical situation at Palantir, but the provided evidence does not mention Palantir or any relevant details about customer interactions there.\"},{\"id\":\"A_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim refers to a specific situation involving small businesses without dedicated IT staff, but the evidence does not provide any information about such businesses or the speaker's experience with them.\"},{\"id\":\"A_c3\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim makes a general statement about a broader applicability of certain practices, but the evidence does not provide specific details to support or contradict this claim.\"},{\"id\":\"A_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is an introductory statement for a list of actions, not a factual claim about a real-world event.\"},{\"id\":\"A_c5\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim describes a specific approach to product integration, but the evidence does not provide any information about the speaker's actions or the product's integrations.\"},{\"id\":\"A_c6\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim describes efforts to simplify the setup process, but the evidence does not provide any information about the actual setup process or user experience.\"},{\"id\":\"A_c7\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim describes reliance on partnerships, but the evidence does not provide any information about specific partnerships or their impact.\"},{\"id\":\"A_c8\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim provides an example of a partnership, but the evidence does not provide any information about the specific partnership or its implementation.\"},{\"id\":\"B_c1\",\"label\":\"supported\",\"evidence_ids\":[\"BIO3\"],\"reason\":\"The claim asserts the speaker's experience as an investor in B2B software companies, which is supported by the evidence indicating the speaker's background in the industry.\"},{\"id\":\"B_c2\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a statement of a tradeoff principle, not a factual claim about a real-world event.\"},{\"id\":\"B_c3\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a numbered list item, not a factual claim about a real-world event.\"},{\"id\":\"B_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a numbered list item, not a factual claim about a real-world event.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 7551307200,
+        "load_duration": 5393500,
+        "prompt_eval_count": 1292,
+        "prompt_eval_cached_count": 399,
+        "prompt_eval_duration": 248265000,
+        "eval_count": 556,
+        "eval_duration": 7236565000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "When I was at Palantir, we were able to sell our product directly to customers because they had IT teams that could set up new licenses quickly.",
+        "sentence_index": 1
+      },
+      {
+        "id": "A_c2",
+        "text": "In my case, it was small businesses without dedicated IT staff.",
+        "sentence_index": 4
+      },
+      {
+        "id": "A_c3",
+        "text": "In my experience, this isn’t just true for SMBs.",
+        "sentence_index": 9
+      },
+      {
+        "id": "A_c4",
+        "text": "Here’s how we did it:",
+        "sentence_index": 12
+      },
+      {
+        "id": "A_c5",
+        "text": "We focused on building integrations into other systems where they existed (like QuickBooks) rather than forcing users to manually input data.",
+        "sentence_index": 13
+      },
+      {
+        "id": "A_c6",
+        "text": "We also tried to make sure that the setup process was really easy to understand, even for people without technical backgrounds.",
+        "sentence_index": 14
+      },
+      {
+        "id": "A_c7",
+        "text": "But beyond that, we relied heavily on partnerships to speed things along.",
+        "sentence_index": 15
+      },
+      {
+        "id": "A_c8",
+        "text": "For example, we partnered with accounting firms to offer joint services packages that made implementation simpler for everyone involved.",
+        "sentence_index": 16
+      },
+      {
+        "id": "B_c1",
+        "text": "As an investor in over 70 B2B software companies, I've seen my fair share of founders struggling to get traction.",
+        "sentence_index": 0
+      },
+      {
+        "id": "B_c2",
+        "text": "**Tradeoff Alert:** You can't have it both ways when it comes to growth hacking and customer success.",
+        "sentence_index": 1
+      },
+      {
+        "id": "B_c3",
+        "text": "1.",
+        "sentence_index": 6
+      },
+      {
+        "id": "B_c4",
+        "text": "2.",
+        "sentence_index": 10
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "Unless you count the size of your house at the Yellowstone Club as personally meaningful, there is no difference between making $2.5m-$10m and $50m-$500m. \nhttps://buff.ly/2mrzPH3"
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "A_c5",
+                "A_c6",
+                "A_c7",
+                "A_c8",
+                "B_c1",
+                "B_c2",
+                "B_c3",
+                "B_c4"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 12,
+        "maxItems": 12
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

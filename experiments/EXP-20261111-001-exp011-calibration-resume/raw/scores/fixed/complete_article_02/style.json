@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "The text uses a conversational tone with practical examples and concise paragraphs. However, it lacks the direct address and plain diction seen in the style excerpts, opting for a more theoretical and detailed explanation."
+    },
+    "B": {
+      "author_style": 2,
+      "observations": "The text employs a more formal and structured approach, with less conversational rhythm and practical contrasts. It also lacks the plain diction and concise paragraphs characteristic of the style excerpts."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:57:48.6366173Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"The text uses a conversational tone with practical examples and concise paragraphs. However, it lacks the direct address and plain diction seen in the style excerpts, opting for a more theoretical and detailed explanation.\"},\"B\":{\"author_style\":2,\"observations\":\"The text employs a more formal and structured approach, with less conversational rhythm and practical contrasts. It also lacks the plain diction and concise paragraphs characteristic of the style excerpts.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 2192920000,
+        "load_duration": 4755500,
+        "prompt_eval_count": 2891,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 821733000,
+        "eval_count": 97,
+        "eval_duration": 1287402000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "blog",
+    "style_excerpts": [
+      {
+        "id": "anchor_blog_1",
+        "text": "“Thanks for the discussion, but we’ve have 4 years more on our contract with your competitor.  Talk to you in a few years.”\n— email forwarded from SaaStr community CEO a little ways back\n_______\nOnce you’ve been selling for even a little while, you’ll start to assemble a list of the common “objections” to buying your app.  These so-called objections will bother you, not because they are wrong per se — but because they are coming from\nleads\n.  Truly qualified leads and prospects. Especially, in-bound leads.\nI mean — why did the prospect even bother to in-bound if they aren’t interested in buying?\nIt’s the most common objection"
+      },
+      {
+        "id": "anchor_blog_2",
+        "text": "SaaStr Annual 2021 is back and better than ever this year in the SF Bay Area — 100% outdoors, 100% vaccinated, 100% tested, and 100% awesome.\nBut many of you can’t make the trek this year, so we’ve added a\nFREE Digital Day\n!  Speakers include:\nPresident of Shopify\nCEO of YCombinator\nCEO of Checkr\nCEO of Neo4j\nCEO of Automation Anywhere\nCEO of Xactly\nCMO of Blackline\nCMO of Atlassian\nCEO mmhmm\nCEO SendBird\nCMO Canva\nVPE Freshworks\nVPP Loom\nCMO Tipalti\nCMO Atlassian\nCMO Miro\nVPM Workato\nVPS Dooly\nCEO Treasure Data\nCEO PartnerStack\nVPM Guru\nVPP Xero\nCRO Pilot\nCOO Dataiku\nVPCS Verifone\nGM Dropbox\nand much"
+      }
+    ],
+    "A": "So you know how there is the famous concept that VC-backed companies can go on forever because they never run out of money?\nWell, it turns out that isn’t actually true.\nA lot of SaaS companies do indeed run out of money at some point. But it often happens later than we expect, after much more growth than we might anticipate, with much higher revenue than most founders ever thought possible.\nAnd when it does happen, it often doesn’t look like running out of money, either. It looks more like hitting a wall — a wall made of cash burn rates versus cash flows.\n\nLet me give you an example:\nCompany X has $50 million ARR, growing fast enough to get to $100M+ within two years.\nThe company spends around $30M per year to deliver its product.\nThat means Company X is burning around $15M per quarter in cash expenses alone, even without accounting for capital expenditures, debt servicing, taxes, etc.\nAt this rate, with no changes to pricing or expense structure, Company X will have burned through over $120M by the time it hits $150M ARR, just from operating costs alone.\nNow, let’s assume Company X raises another round at $80M valuation, adding $20-25M more cash into the mix. And let’s say the new investors aren’t too concerned about burn rate.\nThat still leaves Company X needing another raise before reaching $200M ARR, assuming it continues growing fast but keeps the same cost structure.\nIt’s not so different from the scenario where Company X raised $10M seed and hit $1M ARR quickly, only to struggle to reach $5M ARR before needing another infusion.\nIn both cases, the math simply works against them eventually.\nThis isn’t unique to high-growth companies, either.\nLook at any successful enterprise software vendor. Most of their customers pay annually, and they typically need to renew every few months, which creates a steady stream of income. But each customer also needs support, maintenance updates, and sometimes training.\nAs those vendors grow, they may find themselves facing increasing churn due to price increases, dissatisfaction with service quality, or shifts in market demand. Or maybe a competitor comes along offering something similar but cheaper.\nWhen that happens, the real cash burn rate becomes apparent. Not the top-line ARR number, which might remain strong for quite some time, but the actual amount spent serving existing customers versus acquiring new ones.\nIt’s one thing to keep growing revenue; it’s entirely another to sustain profitability while doing so.\nTake Amazon Web Services as an example. AWS generates tens of billions of dollars in annual revenue. Yet if you add up all the various discounts and credits the company offers, plus the free tier services provided across its portfolio, it’s estimated that AWS essentially breaks even on many accounts.\nOf course, those low-margin customers help attract larger enterprises willing to pay full freight. The key is managing your mix well enough to stay profitable overall, rather than getting trapped in a cycle where every incremental sale must be subsidized just to maintain current levels of business.\nIf your average deal size is small relative to your total revenue base, then you’ll always face pressure to expand your pipeline to compensate for limited upsell opportunities.\nBut what if you’re selling large deals? In that case, you can afford to lose a smaller percentage of contracts while still maintaining overall revenue growth, since the aggregate value being lost is lower.\nThis isn’t just theory. Companies that sell complex systems often see net retention rates in the mid-to-high teens during times of rapid expansion. Those numbers drop as markets slow down, but even then, they rarely fall below single-digit territory unless forced to cut prices aggressively to compete.\nMeanwhile, the most resilient businesses tend to be able to weather downturns better precisely because they have such high renewal rates. Think Salesforce here. They were already dominant when the last recession hit. As other players struggled to retain customers, Salesforce was able to hold onto nearly everything, including its own renewals.\nWhy did Salesforce manage to keep so much of its business intact?\nBecause it had a deep understanding of what drove customer satisfaction, and built its entire platform around delivering value at scale.\nSure, they lowered prices temporarily for certain segments, but the core proposition remained consistent. When the economy recovered, the renewed focus on efficiency meant those same customers looked to upgrade again rather than walk away.\nIt wasn’t just price stability that mattered – though that certainly helped. It was that Salesforce could demonstrate tangible ROI from using its tools, especially when compared to trying to build internal solutions or workarounds.\nThat’s why when others started talking about “price elasticity” and slashing rates to win back customers, Salesforce chose instead to invest heavily in expanding its ecosystem, enhancing capabilities, and developing tools designed to drive further adoption within its existing installed base.\nThey didn’t try to cheapen their offerings; they focused on making them stronger, more comprehensive, and more valuable.\nIt’s easy to imagine that approach working beautifully during good economic times. But consider what happened next:\nDuring the subsequent recovery, Salesforce didn’t necessarily gain market share. Instead, it maintained its lead by retaining far more of its existing business than competitors managed to hang onto.\nThink about what this implies: If you’ve got a strong, scalable foundation – meaning you can handle the vast majority of renewals without major discounts – you don’t necessarily need to reduce prices to keep customers coming back. You can focus on driving deeper engagement instead.\nThat strategy requires discipline, obviously. A willingness to sacrifice near-term revenue gains in favor of long-term loyalty and profitability. But when executed correctly, it allows you to preserve margins even when everyone else is cutting prices to survive.\nIt worked beautifully for Salesforce, allowing them to emerge from the Great Recession as one of the strongest tech companies in the world, with a brand reputation and financial performance unmatched by peers.\nWhat does this mean for the rest of us?\nFirst, it means building a sustainable business model should be your first priority, regardless of whether you plan to IPO someday or stick to private funding rounds.\nCompanies that can prove recurring revenue streams are less likely to suffer dramatic declines in the short term. Even if they inevitably plateau, having a solid foundation makes it easier to navigate tough periods.\nSecond, it highlights the importance of focusing on margin management above mere revenue growth. Don’t just chase bigger deals; make sure those customers contribute meaningfully to your bottom line once onboarded.\nThird, it underscores the power of investing in areas that improve user experience and unlock additional value within your existing customer base. This might require significant upfront investment, but done correctly, it pays off in multiple ways beyond just initial sales wins.\nFinally, it emphasizes that surviving downturns requires resilience. Not just pricing agility or aggressive discounting, but genuine ability to adapt to changing circumstances while staying committed to your underlying mission.\nThat might involve finding new sources of revenue or pivoting to adjacent markets. Or it might mean reimagining how you serve existing customers differently.\nWhatever path you choose, the ultimate goal remains the same: ensuring your business stands firm when others stumble.\nThat takes vision, execution, and conviction. But when combined with disciplined decision-making and a relentless focus on delivering real value to users, you can overcome almost anything the market throws your way.",
+    "B": "**VCs Run Out of Money (Sort of): Here's How & What It Means**\n\nVenture capital firms have traditionally been viewed as bottomless pits of money. The image is often that they're swimming in cash, eager to write the next big check for their favorite startups. But what happens when VC funds start drying up? Does it mean the end of the world as we know it?\n\nThe reality is more nuanced.\n\nIn this scenario, let's say you're running a successful Series A startup with $5 million in revenue and growing fast. Your investors – a prominent venture capital firm – just informed you that your Series B funding round will be significantly smaller than expected. They've only allocated half the budget you initially thought would be available.\n\nThis isn't because your company hasn't performed well; quite the opposite. You've achieved impressive traction since your last funding round, validating the investment thesis behind your business model. However, the VC fund has reached its internal limit on new investments, necessitating an adjustment in their strategy.\n\nHere's why this situation might occur:\n\n1. **Fund size limitations**: Venture capital firms typically manage large pools of investor capital, which are then deployed across multiple portfolio companies over several years. Once these funds are fully committed, there may not be enough room left to accommodate another substantial investment.\n2. **Investor fatigue**: With the sheer volume of startup applications, even top-tier VCs can become overwhelmed by the number of potential deals. As a result, some firms may slow down their pace of investing, leading to reduced capacity.\n3. **Internal priorities**: Firms may shift focus towards supporting existing portfolio companies, potentially allocating resources elsewhere within their own organization before considering new investments.\n4. **Market trends**: Economic downturns or changes in market sentiment could lead to decreased demand for new investments, causing VCs to reassess their strategies and reduce their exposure.\n\nSo, what does this mean for founders like yourself who are facing limited Series B funding options?\n\nFirstly, don't panic. This doesn't necessarily indicate that your company is no longer attractive to investors; rather, it highlights the fluid nature of venture capital markets.\n\nSecondly, consider alternative fundraising channels beyond traditional VCs. Other sources include angel networks, family offices, crowdfunding platforms, and non-traditional lenders.\n\nThirdly, re-evaluate your growth plans and adjust them accordingly based on the revised funding parameters. This might involve exploring different product-market combinations or scaling back your ambitions temporarily until additional funding becomes available.\n\nLastly, remember that this situation is relatively rare and usually temporary. Even top-performing startups face challenges securing follow-on funding at times due to factors outside their control.\n\nWhile it's essential to stay vigilant and adapt quickly, avoid making hasty decisions during periods of uncertainty. Be proactive in communicating openly with your investors, stakeholders, and team members throughout this process.\n\nBy navigating these complexities and maintaining flexibility, entrepreneurs like you can successfully navigate challenging funding landscapes and emerge stronger, wiser, and better positioned for future growth."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

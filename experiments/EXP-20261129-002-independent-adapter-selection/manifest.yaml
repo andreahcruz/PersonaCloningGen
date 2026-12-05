@@ -1,0 +1,40 @@
+experiment_id: EXP-20261129-002-independent-adapter-selection
+timestamp: "2026-11-29T17:40:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261129-002-independent-adapter-selection/config/fetch_public_candidates.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261129-002-independent-adapter-selection/config/audit_eligibility.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261129-002-independent-adapter-selection/config/generate_independent.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261129-002-independent-adapter-selection/config/score_independent.py"
+status: complete
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "D:/hf-models/quarantine/lemkin-independent/fetch_ledger.jsonl"
+  source_hashes:
+    topics_sha256: "n/a; the new panel is not the frozen development topic file"
+  processed_dataset_hash: "eligibility audit metrics/eligibility_audit.json; 440 eligible families; panel 64; reserved 376"
+  split_manifest_hash: "assignments were not changed"
+  gold_eval_hash: "n/a; the 30-topic gold file was used only as an identifier exclusion list and was not scored"
+rag:
+  persona_profile_hash: "n/a; persona off"
+  chroma_collection: "n/a; retrieval off"
+  index_version_or_snapshot: "n/a; LightRAG off"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed; original DPO bb8f1530076d82638ee982002c0dc941b5c8e35ba4273adddecd9b108daec025; blog pass 1 ad9d4bca1c2894d739084be151dcda10c164742394c555ac9999538a6da4ca95; multitask pass 2 18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a"
+  config: "locked generation contract; two seeds per title; four finalists; no training"
+  random_seed: "panel shuffle 29848; seeds 298000+index and that seed plus 100003"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge was not used"
+  judge_config: "October evaluators; family means; bootstrap seed 298; 64 families"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; trl 0.24.0; peft 0.19.1; bitsandbytes 0.49.2; unsloth 2026.5.2; unsloth_zoo 2026.5.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/generations.jsonl holds 512 drafts for the 64-title panel"
+  metrics: "metrics/eligibility_audit.json; metrics/scored.jsonl; metrics/paired.json"
+  warnings_and_failures: "All three alternatives meet the frozen replacement rule against checkpoint 250. Pairwise primary contrasts do not establish one replacement. The 376 reserved families were not generated. The 1e-3 gradient test and the 0.01 relative-L2 gate remain failed and are historical. Checkpoint 250 stays selected. The candidate lock was not edited."

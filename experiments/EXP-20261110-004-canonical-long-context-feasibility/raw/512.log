@@ -1,0 +1,80 @@
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+W1110 00:44:48.905000 9992 host_finetune\.venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\unsloth_zoo\temporary_patches\moe_utils.py:167: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:39.)
+  x = torch.ones((1, 8), device=device, dtype=dtype)
+Unsloth: Your Flash Attention 2 installation seems to be broken. Using Xformers instead. No performance changes will be seen.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+[finetune] VRAM cap: 85% of 17.09 GB = 14.53 GB usable (currently 15.68 GB free)
+[finetune] SPLIT_MANIFEST set: skipping dataset prep so the frozen file C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-004-canonical-long-context-feasibility\config\512\dataset.jsonl is not rewritten. The grouped 80/10/10 assignment replaces the in-memory 90/10 shuffle.
+Loaded 17 training rows from C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-004-canonical-long-context-feasibility\config\512\dataset.jsonl
+Loading C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec via Unsloth (4-bit, explicit_nf4dq=True)...
+==((====))==  Unsloth 2026.5.2: Fast Llama patching. Transformers: 5.5.0.
+   \\   /|    NVIDIA GeForce RTX 5070 Ti. Num GPUs = 1. Max memory: 15.92 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.10.0+cu128. CUDA: 12.0. CUDA Toolkit: 12.8. Triton: 3.6.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.35. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   1%|          | 2/291 [00:00<00:49,  5.90it/s]Loading weights:  10%|▉         | 29/291 [00:00<00:03, 83.34it/s]Loading weights:  20%|█▉        | 58/291 [00:00<00:01, 141.60it/s]Loading weights:  29%|██▊       | 83/291 [00:00<00:01, 168.61it/s]Loading weights:  40%|███▉      | 116/291 [00:00<00:00, 214.94it/s]Loading weights:  49%|████▉     | 144/291 [00:00<00:00, 231.42it/s]Loading weights:  60%|██████    | 176/291 [00:00<00:00, 246.41it/s]Loading weights:  72%|███████▏  | 209/291 [00:01<00:00, 267.62it/s]Loading weights:  82%|████████▏ | 240/291 [00:01<00:00, 274.05it/s]Loading weights:  92%|█████████▏| 269/291 [00:01<00:00, 274.05it/s]Loading weights: 100%|██████████| 291/291 [00:01<00:00, 214.33it/s]
+Unsloth: Will load C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec as a legacy tokenizer.
+format Llama-3 chat (apply_chat_template):   0%|          | 0/17 [00:00<?, ? examples/s]format Llama-3 chat (apply_chat_template): 100%|██████████| 17/17 [00:00<?, ? examples/s]
+[finetune] grouped split train=16 validation=1 held_out_test=0
+train=16 eval=1
+[finetune] Llama-3 chat SFT | train_on_responses_only markers len(user_header)=42 len(assistant_header)=47
+[finetune] LoRA targets=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'] r=16 alpha=32
+Unsloth 2026.5.2 patched 32 layers with 32 QKV layers, 32 O layers and 32 MLP layers.
+warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<00:00, 1056.50 examples/s]
+Filter:   0%|          | 0/1 [00:00<?, ? examples/s]Filter: 100%|██████████| 1/1 [00:00<00:00, 1298.95 examples/s]
+Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<00:00, 486.75 examples/s]
+Filter:   0%|          | 0/1 [00:00<?, ? examples/s]Filter: 100%|██████████| 1/1 [00:00<00:00, 1001.27 examples/s]
+Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<?, ? examples/s]
+Filter:   0%|          | 0/1 [00:00<?, ? examples/s]Filter: 100%|██████████| 1/1 [00:00<?, ? examples/s]
+Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<?, ? examples/s]
+Filter:   0%|          | 0/1 [00:00<?, ? examples/s]Filter: 100%|██████████| 1/1 [00:00<00:00, 1001.03 examples/s]
+🦥 Unsloth: Padding-free auto-enabled, enabling faster training.
+Map:   0%|          | 0/16 [00:00<?, ? examples/s]Map: 100%|██████████| 16/16 [00:00<00:00, 2784.60 examples/s]
+Filter:   0%|          | 0/16 [00:00<?, ? examples/s]Filter: 100%|██████████| 16/16 [00:00<00:00, 3067.97 examples/s]
+Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<00:00, 1001.27 examples/s]
+Filter:   0%|          | 0/1 [00:00<?, ? examples/s]Filter: 100%|██████████| 1/1 [00:00<00:00, 555.54 examples/s]
+Training: Llama-3 chat + assistant-only loss | save every 3 (keep 1), eval=every 3, packing=False, workers=0, max_length=512, optim=adamw_8bit, liger=off, ce_target_gb=0.5, max_steps=3 (caps run length)
+[vram:pre-train] alloc=5.92GB reserved=5.94GB peak_alloc=5.92GB free=9.75GB / total=17.09GB
+==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1
+   \\   /|    Num examples = 16 | Num Epochs = 3 | Total steps = 3
+O^O/ \_/ \    Batch size per device = 1 | Gradient accumulation steps = 16
+\        /    Data Parallel GPUs = 1 | Total batch size (1 x 16 x 1) = 16
+ "-____-"     Trainable parameters = 41,943,040 of 8,072,204,288 (0.52% trained)
+  0%|          | 0/3 [00:00<?, ?it/s]`use_return_dict` is deprecated! Use `return_dict` instead!
+ 33%|███▎      | 1/3 [00:18<00:37, 18.90s/it] 67%|██████▋   | 2/3 [00:24<00:10, 10.99s/it]100%|██████████| 3/3 [00:29<00:00,  8.34s/it]C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+
+  0%|          | 0/1 [00:00<?, ?it/s][A                                             
+                                     [A{'eval_loss': '2.54', 'eval_runtime': '0.2334', 'eval_samples_per_second': '4.285', 'eval_steps_per_second': '4.285', 'epoch': '3'}
+100%|██████████| 3/3 [00:29<00:00,  8.34s/it]
+100%|██████████| 1/1 [00:00<?, ?it/s][A
+                                     [AUnsloth: Not an error, but LlamaForCausalLM does not accept `num_items_in_batch`.
+Using gradient accumulation will be very slightly less accurate.
+Read more on gradient accumulation issues here: https://unsloth.ai/blog/gradient
+[finetune] METRICS step=3 eval_loss=2.5397 eval_loss_blog=2.5397 eval_loss_average=2.5397
+[finetune] NEW BEST eval_loss=2.5397 step=3 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-004-canonical-long-context-feasibility\stages\512\adapter_best_metrics\eval_loss\step-3
+[finetune] NEW BEST eval_loss_blog=2.5397 step=3 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-004-canonical-long-context-feasibility\stages\512\adapter_best_metrics\eval_loss_blog\step-3
+[finetune] NEW BEST eval_loss_average=2.5397 step=3 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-004-canonical-long-context-feasibility\stages\512\adapter_best_metrics\eval_loss_average\step-3
+                                             {'train_runtime': '30.8', 'train_samples_per_second': '1.558', 'train_steps_per_second': '0.097', 'train_loss': '3.158', 'epoch': '3'}
+100%|██████████| 3/3 [00:30<00:00,  8.34s/it]100%|██████████| 3/3 [00:30<00:00, 10.27s/it]
+[vram:post-train] alloc=6.17GB reserved=6.29GB peak_alloc=10.08GB free=9.35GB / total=17.09GB
+Saving LoRA adapter -> C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-004-canonical-long-context-feasibility\stages\512\adapter
+[finetune] BEST CHECKPOINTS
+  eval_loss: 2.5397 -> C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-004-canonical-long-context-feasibility\stages\512\adapter_best_metrics\eval_loss\step-3
+  eval_loss_blog: 2.5397 -> C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-004-canonical-long-context-feasibility\stages\512\adapter_best_metrics\eval_loss_blog\step-3
+  eval_loss_average: 2.5397 -> C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-004-canonical-long-context-feasibility\stages\512\adapter_best_metrics\eval_loss_average\step-3
+[finetune] AVERAGE BEST MODEL C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-004-canonical-long-context-feasibility\stages\512\adapter_best_metrics\eval_loss_average\step-3
+
+=== Loss curve ===
+  eval @ step 3: eval_loss=2.5397
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 18.61it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 18.25it/s]

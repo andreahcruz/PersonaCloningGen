@@ -143,7 +143,11 @@ class BestMetricCheckpointCallback(TrainerCallback):
             seen = 0
             for batch in self.trainer.get_eval_dataloader(subset):
                 batch = self.trainer._prepare_inputs(batch)
-                loss = self.trainer.compute_loss(model, batch)
+                import torch
+                with torch.no_grad(), self.trainer.compute_loss_context_manager():
+                    import torch
+                with torch.no_grad(), self.trainer.compute_loss_context_manager():
+                    loss = self.trainer.compute_loss(model, batch)
                 size = batch["input_ids"].shape[0]
                 total += float(loss.detach()) * size
                 seen += size

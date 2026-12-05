@@ -1,0 +1,72 @@
+{
+  "component": "quality",
+  "status": "invalid",
+  "result": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": "AssertionError('ending schema')",
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T08:07:37.9956054Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"coherence\":5,\"topic_relevance\":5,\"instruction_adherence\":5,\"ending\":\"Growth without retention just gets expensive faster\",\"observations\":\"Clear, concise advice on customer retention, adheres to the task and word range, natural complete ending\"},\"B\":{\"coherence\":1,\"topic_relevance\":1,\"instruction_adherence\":1,\"ending\":\"faster\",\"observations\":\"Text is a jumbled version of A, lacks coherence and readability, does not adhere to the task.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1359205400,
+        "load_duration": 4822000,
+        "prompt_eval_count": 400,
+        "prompt_eval_cached_count": 208,
+        "prompt_eval_duration": 62913000,
+        "eval_count": 103,
+        "eval_duration": 1271108000
+      }
+    },
+    {
+      "attempt": 2,
+      "error": "AssertionError('ending schema')",
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T08:07:39.3854345Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"coherence\":5,\"topic_relevance\":5,\"instruction_adherence\":5,\"ending\":\"Growth without retention just gets expensive faster\",\"observations\":\"Clear, concise advice on customer retention, adheres to the task and word range, natural complete ending\"},\"B\":{\"coherence\":1,\"topic_relevance\":1,\"instruction_adherence\":1,\"ending\":\"faster\",\"observations\":\"Text is a jumbled version of A, lacks coherence and adherence to the task, incomplete and nonsensical\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1298948700,
+        "load_duration": 4838300,
+        "prompt_eval_count": 400,
+        "prompt_eval_cached_count": 399,
+        "prompt_eval_duration": 13095000,
+        "eval_count": 104,
+        "eval_duration": 1277402000
+      }
+    }
+  ],
+  "request": {
+    "task": "Give practical founder advice on customer retention",
+    "task_category": "calibration",
+    "word_range": [
+      20,
+      180
+    ],
+    "candidates": {
+      "A": {
+        "text": "You can buy more leads. You can't buy a reason for customers to stay. Start with the customers who almost left. Ask what changed, who fixed it, and how long it took. Then fix that loop before you double the sales budget. Growth without retention just gets expensive faster.",
+        "words": 49,
+        "cap_terminated": false
+      },
+      "B": {
+        "text": "faster. expensive gets just retention without Growth budget. sales the double you before loop that fix Then took. it long how and it, fixed who changed, what Ask left. almost who customers the with Start stay. to customers for reason a buy can't You leads. more buy can You",
+        "words": 49,
+        "cap_terminated": false
+      }
+    }
+  },
+  "system_sha256": "f4a0a306bb420a680c0aa36b62882676a11d6ab84e6923f5fee75d2930084ef1",
+  "protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

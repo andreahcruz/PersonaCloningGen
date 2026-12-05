@@ -1,0 +1,56 @@
+{
+  "context_results": {
+    "512": {
+      "status": "PASS",
+      "actual_train_tokens": 508,
+      "peak_device_GiB": 11.2998046875,
+      "min_available_RAM_GiB": 12.816825866699219
+    },
+    "2048": {
+      "status": "FAIL",
+      "actual_train_tokens": 2043,
+      "peak_device_GiB": 14.7685546875,
+      "min_available_RAM_GiB": 11.475475311279297
+    },
+    "4096": {
+      "status": "INCONCLUSIVE",
+      "actual_train_tokens": null,
+      "peak_device_GiB": null,
+      "min_available_RAM_GiB": null
+    },
+    "8192": {
+      "status": "INCONCLUSIVE",
+      "actual_train_tokens": null,
+      "peak_device_GiB": null,
+      "min_available_RAM_GiB": null
+    },
+    "16384": {
+      "status": "INCONCLUSIVE",
+      "actual_train_tokens": null,
+      "peak_device_GiB": null,
+      "min_available_RAM_GiB": null
+    }
+  },
+  "baseline_peak_allocated_GiB": 9.394039154052734,
+  "baseline_peak_reserved_GiB": 9.65625,
+  "warm_step_seconds": 5.308826450025663,
+  "warm_supervised_tokens_per_second": 1317.0519070116147,
+  "cold_step_seconds": 18.816174799925648,
+  "largest_verified_actual_sequence": 508,
+  "configured_successful_context": 512,
+  "coverage_512_length_only": {
+    "fit": 21400,
+    "total": 24235,
+    "requiring_special_handling": 2835,
+    "overlimit_by_source": {
+      "blog": 2620,
+      "linkedin": 123,
+      "x": 92
+    }
+  },
+  "baseline_checkpoints": "PASS adapter reload identical validation loss",
+  "baseline_gradients": "3 finite/nonzero checks; 48 finite microstep losses",
+  "protected_files_unchanged": 175,
+  "cpu_integration_fixtures": 10,
+  "contract_tests": 41
+}

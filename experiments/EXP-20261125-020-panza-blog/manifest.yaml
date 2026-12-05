@@ -1,0 +1,39 @@
+experiment_id: EXP-20261125-020-panza-blog
+timestamp: "2026-11-25T23:31:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-020-panza-blog/config/generate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-020-panza-blog/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "first eight development titles; no-retrieval drafts reused from EXP-20261122-005"
+  source_hashes:
+    content_adapter: "ab26f778dc3134166856b8937d75901ca1f2c0939af9feaf4801405212406978"
+    title_adapter: "0ed10bb6692a03b10d7afc0a22786ad92467fbc3c5c542d5d3c36fb17fe5ac03"
+  processed_dataset_hash: "train-only BM25, two 160-word notes"
+  split_manifest_hash: "development titles excluded from retrieval, including each prompt source id"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "October blog profile from load_reference_texts(40)"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "in-script BM25 over train blog openings"
+  embedding_model: "n/a"
+model:
+  model_name: "checkpoint 250, content-reverse checkpoint-104, title checkpoint-104"
+  model_or_adapter_hash: "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed"
+  config: "temperature 0.7, top_p 0.9, repetition_penalty 1.15, max_new_tokens 2008"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October style and perspective; paired bootstrap seed 298"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti"
+outputs:
+  raw: "raw/generations.jsonl"
+  metrics: "metrics/scores.json"
+  warnings_and_failures: "Blog-domain adaptation, not the email reproduction. Retrieval arms cover eight titles."
+status: complete

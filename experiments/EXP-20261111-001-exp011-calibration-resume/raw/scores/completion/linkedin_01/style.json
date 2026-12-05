@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Uses direct address, practical contrasts, and concise paragraphs. However, lacks the conversational rhythm and actionable framing of the style excerpts."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Maintains a conversational tone, uses actionable framing, and aligns closely with the rhythm and plain diction of the style excerpts."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:46:55.4973736Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Uses direct address, practical contrasts, and concise paragraphs. However, lacks the conversational rhythm and actionable framing of the style excerpts.\"},\"B\":{\"author_style\":4,\"observations\":\"Maintains a conversational tone, uses actionable framing, and aligns closely with the rhythm and plain diction of the style excerpts.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1214784100,
+        "load_duration": 4849200,
+        "prompt_eval_count": 1058,
+        "prompt_eval_cached_count": 601,
+        "prompt_eval_duration": 145285000,
+        "eval_count": 75,
+        "eval_duration": 975397000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_1",
+        "text": "Things we do at SaaStr we couldn’t 180 days ago: - Have 40,000+ conversations with founders on our AI - Rewrite our core flows on SaaStr website with Loveable + Claude Code - Automate outbound to 20,000 alumni of our events - Generate $600,000 in pipeline without a human A good start to 2025. Let’s see what 2H’25 brings."
+      },
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      }
+    ],
+    "A": "When I see folks do this, it drives me crazy:\n $X price point for $Y revenue per customer.\nThis is the wrong way to think about pricing, at least as you scale up. The number of customers you need to reach that $Y revenue should grow, so your actual average revenue per user (ARPU) will go down, even if your prices stay constant. This isn’t bad news — but it means you may have set your prices too high already. Think about it like this: If you sell software that’s worth $100/month per employee at big companies, and you get there by charging enterprise teams an all-inclusive price of $20,000/year, then that’s great. But what happens when you start selling to small businesses? They might only pay $2,000/yr. You can still make money on them, because they’re paying less than a fraction of what your bigger customers pay. So why not just charge them something closer to their budget?\n And here’s how many startups end up doing it anyway.",
+    "B": "Pricing your SaaS is like finding the perfect restaurant - it's all about balance.\n\nIf you're too cheap, nobody thinks your software is worth anything (example: \"it costs $10/month, but I'll just use Google instead\"). If you're too expensive, nobody can afford it (example: \"$100/month? No thanks\").\n\nBut here's the thing: most SaaS companies make the mistake of starting way too high on their pricing. They think they need to justify a big price point from day one because... well, who doesn't want to be seen as super premium?\n\nReality check: **you don't have to sell enterprise customers right out of the gate**. Start low, start free even! Prove value before you raise prices. It's crazy how many founders get caught up in trying to charge top dollar without first getting traction at lower tiers.\n\nJust remember: the goal is to grow revenue over time by selling more licenses, not by raising prices faster than you acquire new users. That strategy usually ends badly."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

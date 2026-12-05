@@ -1,0 +1,40 @@
+experiment_id: EXP-20261114-001-corpus-repetition-audit
+timestamp: 2026-11-14T00:40:00-08:00
+status: incomplete
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261114-001-corpus-repetition-audit/config/audit.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261114-001-corpus-repetition-audit/config/followup.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261114-001-corpus-repetition-audit/config/holdout_count.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/config/admitted_documents.jsonl
+  source_hashes:
+    control_execution_dataset: ff0a5894b2ec8aa7990509082338550bc5640cf36f29f54b060419b5b7816922
+    proposed_exposure_plan: 0d15f7ff20d5adb1f41fe51a731e12100d0d9d13091da42856a90dab475f2d17
+  processed_dataset_hash: n/a
+  split_manifest_hash: n/a
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: n/a
+  model_or_adapter_hash: n/a
+  config: n/a
+  random_seed: n/a
+evaluation:
+  evaluator_commit: n/a
+  judge_model: n/a
+  judge_config: Counts use existing generations only. October methodology was not rerun.
+environment:
+  python_version: host_finetune/.venv
+  package_snapshot: training venv, no packages installed
+  hardware: Windows, CPU counts only
+outputs:
+  raw: n/a
+  metrics: metrics/audit.json
+  warnings_and_failures: Read-only audit. No adapter was trained. status incomplete so this directory is not a model result.

@@ -1,0 +1,19 @@
+{
+  "tests": "125 passed",
+  "no_training": true,
+  "manifest": {
+    "exit_code": 0,
+    "stdout": "{\n  \"ok\": true,\n  \"error_count\": 0,\n  \"warning_count\": 0,\n  \"findings\": []\n}\n"
+  },
+  "project": {
+    "exit_code": 0,
+    "stdout": "{\n  \"ok\": true,\n  \"error_count\": 0,\n  \"warning_count\": 2,\n  \"findings\": [\n    {\n      \"severity\": \"warning\",\n      \"code\": \"known_unregistered_experiment\",\n      \"message\": \"experiments/EXP-20261103-002-model-f-desc-unified-panel has no manifest.yaml and is not a registered result\"\n    },\n    {\n      \"severity\": \"warning\",\n      \"code\": \"known_unregistered_experiment\",\n      \"message\": \"experiments/EXP-20261103-001-model-f-source-unified-panel has no manifest.yaml and is not a registered result\"\n    }\n  ]\n}\n"
+  },
+  "source_hashes": {
+    "host_finetune/instruction_readiness.py": "aba4c8ab955219e1e59dd8a81de96671911bc7d8f0d01eec66e220eafd0e4b15",
+    "host_finetune/finetune.py": "498e1274e2b8ff0768689fb6260616f0c5b910c71226fec9ef385284a1944300",
+    "host_finetune/best_metric_checkpoints.py": "56c108f107cdfd5ec7295d42f2544e898e7f0cc7dd3ffc26bb1c23c57e99de13",
+    "tests/test_instruction_readiness.py": "20a5496f10406f7f6bfb90bc9d7693f95ee8465947d27235243b22429df40104",
+    "docs/data/INSTRUCTION_READINESS.md": "f72991140b5c431d341eb03ce4b89630badc140ab8d9d9ae62dc05ebd606c0c9"
+  }
+}

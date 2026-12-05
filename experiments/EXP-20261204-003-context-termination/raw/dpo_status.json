@@ -1,0 +1,35 @@
+{
+  "inspected_at_local": "2026-12-04T11:22:00-08:00",
+  "action": "no interruption",
+  "reason": "No Python process was running and the GPU was idle at about 996 MiB. DPO training and the matched DPO generation had already exited 0.",
+  "training": {
+    "command": "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-002-arch-search/config/dpo_explore.py 32 step_0128",
+    "started_utc": "2026-12-04T15:36:37Z",
+    "ended_utc": "2026-12-04T17:10:58Z",
+    "exit_code": 0,
+    "adapters_completed": [
+      "blog__lightrag__p0s0f0",
+      "blog__dense__p0s1f0",
+      "linkedin__none__p0s0f1",
+      "x__none__p0s0f0",
+      "joint__none__p0s0f0",
+      "x__dense__p1s0f1"
+    ],
+    "steps_each": 32,
+    "checkpoints": "experiments/EXP-20261204-002-arch-search/raw/adapters/<id>/dpo_0032",
+    "sft_checkpoints_preserved": "step_0128 was not overwritten",
+    "optimizer_state": "not saved; each candidate built a new AdamW and discarded it after save_pretrained",
+    "log": "experiments/EXP-20261204-002-arch-search/metrics/dpo_log.jsonl",
+    "pairs": "experiments/EXP-20261204-002-arch-search/raw/dpo_pairs.json"
+  },
+  "generation": {
+    "command": "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-002-arch-search/config/generate_panel.py raw/eval_round2 dpo_0032 raw/generations_dpo.jsonl raw/dpo_ids.json",
+    "started_utc": "2026-12-04T18:50:40Z",
+    "ended_utc": "2026-12-04T19:08:18Z",
+    "exit_code": 0,
+    "rows": 80
+  },
+  "resume": "Not required. All six candidates finished training and generation. Do not start additional DPO candidates. The command above is resumable from dpo_log.jsonl and generations_dpo.jsonl if a later run is explicitly authorized.",
+  "deprioritized": true,
+  "abandoned": false
+}

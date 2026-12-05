@@ -1,0 +1,37 @@
+experiment_id: EXP-20261125-013-patel
+timestamp: "2026-11-25T20:59:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-013-patel/config/run.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "four train pairs from EXP-20261125-003"
+  source_hashes:
+    pairs: "experiments/EXP-20261125-003-tinystyler-finetune/raw/pairs.jsonl"
+  processed_dataset_hash: "six prompted binary attributes on four passages"
+  split_manifest_hash: "train pairs only"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "pinned Llama 3.1 4-bit snapshot plus a linear head"
+  model_or_adapter_hash: "n/a; the head is recorded in metrics/lisa.json"
+  config: "MSE on six Patel targeted features; generation probe uses the predicted attributes"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "prompted local Llama, not GPT-3"
+  judge_config: "YES or NO on sarcasm, sentence fragment, active voice, passive voice, being polite, positive tone"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0"
+  hardware: "NVIDIA GeForce RTX 5070 Ti"
+outputs:
+  raw: "metrics/lisa.json"
+  metrics: "metrics/lisa.json"
+  warnings_and_failures: "Most prompted labels were zero. EncT5 and STYLEGENOME were not used."
+status: complete

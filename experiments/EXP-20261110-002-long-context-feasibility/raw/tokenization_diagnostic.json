@@ -1,0 +1,21 @@
+{
+  "cpu_only": true,
+  "reference_length": 508,
+  "default_special_tokens_length": 509,
+  "reference_first_ids": [
+    128000,
+    128006,
+    9125,
+    128007
+  ],
+  "special_first_ids": [
+    128000,
+    128000,
+    128006,
+    9125
+  ],
+  "one_extra_leading_BOS": true,
+  "full_target_retained_in_cpu_reproduction": true,
+  "template_contains_literal_bos": false,
+  "note": "Reproduces installed preprocessing special-token branch; actual failed worker token IDs were not saved, so runtime mismatch attribution remains limited."
+}

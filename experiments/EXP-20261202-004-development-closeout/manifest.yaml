@@ -1,0 +1,42 @@
+experiment_id: EXP-20261202-004-development-closeout
+status: measured
+timestamp: "2026-12-02T21:40:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-004-development-closeout/config/extract_social.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-004-development-closeout/config/token_paths.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-004-development-closeout/config/join_semantic.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-004-development-closeout/config/inspect_retrieval.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-004-development-closeout/config/generate_verified.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-004-development-closeout/config/score_verified.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "reads EXP-20261202-003 generations and the train-owned LightRAG catalog; reserved evaluation sets are not opened"
+  source_hashes:
+    prior_experiment: "EXP-20261202-003-model-tournament"
+  processed_dataset_hash: "n/a; this run does not build a training set"
+  split_manifest_hash: "n/a; splits were not changed"
+  gold_eval_hash: "n/a; reserved evaluation sets were not read"
+rag:
+  persona_profile_hash: "mapped shim f6ff87bccbc75905d9bb901177b31624e023530c0225b75be06e9b74d5948c70; source data/persona_profile.json a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513; no new query was issued"
+  chroma_collection: "lemkin_train_only; not re-queried. The audit uses excerpts stored by EXP-20261202-003"
+  index_version_or_snapshot: "experiments/EXP-20261201-001-medium-aware-architecture/raw/lightrag_query_copy/catalog.jsonl"
+  embedding_model: "nomic-embed-text via ollama at 127.0.0.1:11434, num_gpu 0; not called in this run"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit revision f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "pass 2 18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a; dpo735 f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43; neither installed"
+  config: "direct template; temperature 0.7; top_p 0.9; repetition_penalty 1.15; total 4096; 21 new generations"
+  random_seed: "diagnostic seeds 2987101-2987106, matched to the cached baselines; blind shuffle 2987501"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge is not used"
+  judge_config: "completion-assessment.v2 plus one recorded semantic reading"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; bitsandbytes 0.49.2"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB dedicated"
+outputs:
+  raw: "raw/verified_generations.jsonl"
+  metrics: "metrics/ and the closeout tables in this directory"
+  warnings_and_failures: "The retention graph arm was not generated. Semantic codes are one reading. No adapter was installed. WAVE-C-74 was not started."

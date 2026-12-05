@@ -1,0 +1,42 @@
+experiment_id: EXP-20261113-002-topic-free-social
+timestamp: 2026-11-13T19:40:00-08:00
+status: measured
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261113-002-topic-free-social/config/prepare_dataset.py
+  - host_finetune\.venv\Scripts\python.exe -m pytest tests/test_topic_free_social.py tests/test_sqrt_length_loss.py::test_endpoints_recover_token_mean_and_equal_examples -q
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261113-002-topic-free-social/config/supervise.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261113-002-topic-free-social/config/compare.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261113-002-topic-free-social/config/diagnostic.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/config/proposed_exposure_plan.jsonl
+  source_hashes:
+    proposed_exposure_plan: 0d15f7ff20d5adb1f41fe51a731e12100d0d9d13091da42856a90dab475f2d17
+    control_execution_dataset: ff0a5894b2ec8aa7990509082338550bc5640cf36f29f54b060419b5b7816922
+  processed_dataset_hash: 65eabc1aa89d9c36340c31d87d72d2455c504963a385a11d34f800a59a628792
+  split_manifest_hash: da2b49b8e16571bb1a647f6c545c02493e1d6829c03d2bd784581c4d974e28fc
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: b988e7fca948b765f04dc7ff80a767f0ca0b32baa56325ff7f3fbb6eb35237b2
+  config: config/environment.json
+  random_seed: 42
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: n/a
+  judge_config: October metrics unchanged. Writing quality only if calibration and the injection check both pass. Topic diagnostic is separate.
+environment:
+  python_version: host_finetune/.venv
+  package_snapshot: transformers 5.5.0, torch 2.10.0+cu128; not reinstalled
+  hardware: Windows RTX 5070 Ti, 16303 MiB
+outputs:
+  raw: raw/training.log
+  metrics: metrics/dataset_diff.json
+  warnings_and_failures: The monitor stopped at step 140 after an empty heartbeat read. The worker continued to step 250. A final summary line then raised NameError for a removed constant. The verified checkpoint was already written.

@@ -1,0 +1,44 @@
+experiment_id: EXP-20261121-002-pipeline-consolidation
+timestamp: "2026-11-21T19:05:00+00:00"
+execution_commands:
+  - ".venv-test\\Scripts\\python.exe -m pytest tests/test_checkpoint250_pipeline.py -q"
+  - "python -B experiments/EXP-20261121-002-pipeline-consolidation/config/audit_mixture.py"
+  - "python -B experiments/EXP-20261121-002-pipeline-consolidation/config/style_feasibility.py"
+  - "python -B experiments/EXP-20261121-002-pipeline-consolidation/config/guest_body_scan.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B -m host_finetune.checkpoint250_pipeline --topic \"making the first sales hire\""
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-002-pipeline-consolidation/config/smoke_generate.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-002-pipeline-consolidation/config/probe_dense.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-002-pipeline-consolidation/config/probe_together.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261111-010-multitask-training/config/execution_dataset.jsonl
+  source_hashes:
+    execution_dataset: ff0a5894b2ec8aa7990509082338550bc5640cf36f29f54b060419b5b7816922
+    exposure_plan_prefix: ea57b0c23e4b052a6f10953a77781be7deaa176781ff2df9eb61ce166cc92924
+  processed_dataset_hash: "n/a: no new training file was written"
+  split_manifest_hash: "the 4,000 executed rows are all split train; assignments were not edited"
+  gold_eval_hash: "n/a: the 30-topic gold file and the final blog test were not read"
+rag:
+  persona_profile_hash: "n/a: persona text was rendered on request and was not hashed as a retrieval profile"
+  chroma_collection: lemkin_train_only
+  index_version_or_snapshot: "v1 path host_finetune/output/chroma_lemkin_train_only; count 21193 on this probe; rag_active.json was not followed"
+  embedding_model: nomic-embed-text
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: "checkpoint 250 QLoRA; temperature 0.7; top_p 0.9; repetition_penalty 1.15; default retrieval off; smoke max_new_tokens 16; together probe max_new_tokens 8"
+  random_seed: 250
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a: no evaluator was run"
+  judge_config: "existing evaluators were not edited and were not called"
+environment:
+  python_version: "3.11.9 for the adapter load; 3.10 for the unit tests"
+  package_snapshot: "torch 2.10.0+cu128; unsloth 2026.5.2; transformers 5.5.0; xformers fallback because Flash Attention 2 did not load"
+  hardware: "NVIDIA GeForce RTX 5070 Ti 16GB"
+outputs:
+  raw: raw/smoke_generation.json
+  metrics: metrics/training_mixture.json
+  warnings_and_failures: "LightRAG default store has 3 documents and was not queried. The expanded store was not queried live. No adapter was trained or promoted."

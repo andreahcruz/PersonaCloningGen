@@ -1,0 +1,13 @@
+{
+  "phase": "context-aware",
+  "packed": 2541,
+  "dropped_over_2048": 0,
+  "steps": 636,
+  "supervised_tokens": 1722572,
+  "learning_rate": "2e-5 cosine to 2e-6",
+  "optimizer": "AdamW weight_decay 0.01",
+  "clip": 0.3,
+  "loss": "supervised token sum divided by supervised tokens in the four-row group",
+  "sequence_limit": 2048,
+  "start": "fresh LoRA on pinned base"
+}

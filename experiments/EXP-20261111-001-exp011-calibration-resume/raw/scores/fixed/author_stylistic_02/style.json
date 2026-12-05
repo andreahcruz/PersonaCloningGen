@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "Uses bullet points, direct address to founders, and practical tips framed as actionable advice. The tone is instructive and assumes a level of technical understanding but avoids overly complex explanations."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Employs storytelling through hypothetical founder types, contrasts approaches, and provides clear, concise practical takeaways. The tone is conversational and less technical compared to the style excerpts."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:55:37.9332641Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"Uses bullet points, direct address to founders, and practical tips framed as actionable advice. The tone is instructive and assumes a level of technical understanding but avoids overly complex explanations.\"},\"B\":{\"author_style\":4,\"observations\":\"Employs storytelling through hypothetical founder types, contrasts approaches, and provides clear, concise practical takeaways. The tone is conversational and less technical compared to the style excerpts.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1626753600,
+        "load_duration": 5334900,
+        "prompt_eval_count": 1320,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 372111000,
+        "eval_count": 91,
+        "eval_duration": 1167260000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_1",
+        "text": "Things we do at SaaStr we couldn’t 180 days ago: - Have 40,000+ conversations with founders on our AI - Rewrite our core flows on SaaStr website with Loveable + Claude Code - Automate outbound to 20,000 alumni of our events - Generate $600,000 in pipeline without a human A good start to 2025. Let’s see what 2H’25 brings."
+      },
+      {
+        "id": "anchor_linkedin_3",
+        "text": "There are two things I see SaaS entrepreneurs who are post-Traction and post-Scale say again and again: 1) We’re So Sticky. Once we’re in, it’s so hard to rip us out. 2) Our Churn is Basically Zero in the Enterprise. We’re doing great because No One Leaves. If you’re coming from a Freemium background, or B2C, that will sound amazing! Compare Freemium churn rates of 2-3% a month, to Enterprise SaaS net churn (including upsell / upgrades) that is often less than zero … man it sounds like those Enterprise customers don’t go anywhere. And in truth, Enterprise customers usually don’t go anywhere for 1 or 2 or even 3"
+      }
+    ],
+    "A": "The most critical choice for founders today is how they leverage AI to get their products done.\nYou have two options:\n1\\. **AI as an Efficiency Lever**: You can use AI to make your team more efficient at what you’re doing today. This means automating repetitive tasks that don’t require human judgment (e.g., data entry, image processing). It’s like using spreadsheets instead of calculators.\n\n2\\. **AI as an Innovation Engine**: Or, you can use AI to change the game by building entirely new types of products or features that wouldn’t be possible without it. This means leveraging AI capabilities like natural language understanding, computer vision, or predictive modeling to create something fundamentally different from anything that existed before. It’s like moving from writing code to creating entire applications with tools like Salesforce or Workday.\nWhen you choose option 1, you might find yourself able to do things faster, cheaper, and better than ever before. But you’ll still be competing on existing dimensions. When you choose option 2, you risk getting stuck on development forever, but you also might just end up disrupting everything around you.\nIf you want to win in this world, here are some practical tips:\n\n1\\. \\*\\*Don’t build your own AI algorithms\\*\\*: Unless you really know what you’re doing, rely on pre-built APIs like Google Cloud Vision or IBM Watson instead of trying to build something custom. These services will save you time and money — and give you access to much better technology than you could possibly afford otherwise.\n\n2\\. \\*\\*Focus on the business problem first\\*\\*: Don’t try to solve every technical challenge at once. Instead, start with the real-world problem you’re trying to address, then figure out the tech needed to solve it. What does success look like? How will customers benefit? That’s where you should focus your energy first. The technical details will follow naturally from there.",
+    "B": "AI is often touted as the silver bullet for founders - just add some ML magic to your product and voila, overnight success.\n\nLet me tell you, that's not how it works. There are two kinds of founders when it comes to AI:\n\n**The \"AI-first\" Founder**\nThis person thinks their product should be all about machine learning from day one. They spend months building a model, collecting data, and iterating on features. Sounds good, but what happens when they realize their users aren't ready for an AI-powered experience?\n\n**The \"Product-First\" Founder**\nThis person builds a solid product with a clear value prop before adding any AI capabilities. They focus on delivering real results to customers, then layer AI on top later. This approach lets them validate assumptions and iterate on core functionality before overcomplicating things with AI.\n\nWhen I talk to founders, many struggle to balance these approaches. Here's where it gets tough:\n\n* **Tradeoff:** The more AI-driven your product is, the harder it'll be to change direction without breaking everything.\n\t+ Practical Takeaway #1: Focus on solving real customer problems first. Add AI later to augment those solutions.\n\t+ Practical Takeaway #2: If you do choose to go AI-first, make sure your team has expertise in both product development and machine learning. Otherwise, you might end up with a beautiful but useless model."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

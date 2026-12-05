@@ -1,0 +1,8 @@
+{
+  "decision": "continue_from_step_120",
+  "evaluator": "completion-assessment.v2",
+  "why": "On three blogs, step 120 finished 3/3 with mean style 0.580. The 40-step continuation finished 2/3, hit the token ceiling on founder-led sales, and wrote a 2,650-character X post. It did finish the LinkedIn post that step 120 ran to the ceiling. That is not enough to make it the start of the coverage pass. The checkpoint stays at raw/continuation/step_0040.",
+  "blog_style_mean_lower_is_closer": {"pass2": 0.791, "joint-120": 0.580, "cont40_finished_only": 0.608},
+  "x_characters": {"pass2": 717, "joint-120": 104, "cont40": 2650},
+  "learning_rate": "2e-5 cosine to 2e-6. Continued SFT, not the fresh 1e-4 rate and not the 2e-6 repair that collapsed."
+}

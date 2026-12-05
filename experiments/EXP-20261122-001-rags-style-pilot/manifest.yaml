@@ -1,0 +1,39 @@
+experiment_id: EXP-20261122-001-rags-style-pilot
+timestamp: "2026-11-22T17:37:16+00:00"
+execution_commands:
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261122-001-rags-style-pilot/config/build_index.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261122-001-rags-style-pilot/config/freeze_prompts.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261122-001-rags-style-pilot/config/generate.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261122-001-rags-style-pilot/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261121-007-length-coherence/FROZEN_DIAGNOSTIC_PANEL.jsonl
+  source_hashes:
+    style_index: "built in this run from admitted train blogs; validation and test families excluded"
+  processed_dataset_hash: "n/a: no training file was written"
+  split_manifest_hash: "n/a: the 12-title validation panel is the split"
+  gold_eval_hash: "n/a: the 30-topic gold file was not used"
+rag:
+  persona_profile_hash: "n/a: persona off"
+  chroma_collection: "n/a: no Chroma collection"
+  index_version_or_snapshot: "Wegmann mean embeddings, 1642 train openings, 400 words then 512 tokens"
+  embedding_model: "AnnaWegmann/Style-Embedding revision d7d0f5ca829316a8f5695e49dfce80b86db5e76c"
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed"
+  config: "temperature 0.7; top_p 0.9; repetition_penalty 1.15; max_new_tokens 2008; seed 260; arms none, bm25, style_centroid k=1"
+  random_seed: "260"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a: no human rater and no LLM judge"
+  judge_config: "existing October style, perspective, topic, and fixed-length functions; summarize_paired seed 298"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; unsloth 2026.5.2; transformers 5.5.0; no sentence-transformers install"
+  hardware: "NVIDIA GeForce RTX 5070 Ti"
+outputs:
+  raw: GENERATIONS.jsonl
+  metrics: metrics/pilot_scores.json
+  warnings_and_failures: "Centroid k=1 is blog:2724 for every title. BM25 topic coverage fell. Flan-T5 was not trained. Not a full paper reproduction."

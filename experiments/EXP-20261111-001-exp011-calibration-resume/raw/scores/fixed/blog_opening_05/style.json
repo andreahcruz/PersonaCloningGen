@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Uses direct address, plain diction, and conversational rhythm. However, lacks the concise paragraphs and actionable framing seen in the excerpts."
+    },
+    "B": {
+      "author_style": 5,
+      "observations": "Matches the concise paragraphs, plain diction, and actionable framing of the excerpts."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:56:53.3690098Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Uses direct address, plain diction, and conversational rhythm. However, lacks the concise paragraphs and actionable framing seen in the excerpts.\"},\"B\":{\"author_style\":5,\"observations\":\"Matches the concise paragraphs, plain diction, and actionable framing of the excerpts.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1217133900,
+        "load_duration": 5202600,
+        "prompt_eval_count": 1122,
+        "prompt_eval_cached_count": 325,
+        "prompt_eval_duration": 240178000,
+        "eval_count": 65,
+        "eval_duration": 871525000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "blog",
+    "style_excerpts": [
+      {
+        "id": "anchor_blog_1",
+        "text": "“Thanks for the discussion, but we’ve have 4 years more on our contract with your competitor.  Talk to you in a few years.”\n— email forwarded from SaaStr community CEO a little ways back\n_______\nOnce you’ve been selling for even a little while, you’ll start to assemble a list of the common “objections” to buying your app.  These so-called objections will bother you, not because they are wrong per se — but because they are coming from\nleads\n.  Truly qualified leads and prospects. Especially, in-bound leads.\nI mean — why did the prospect even bother to in-bound if they aren’t interested in buying?\nIt’s the most common objection"
+      },
+      {
+        "id": "anchor_blog_2",
+        "text": "SaaStr Annual 2021 is back and better than ever this year in the SF Bay Area — 100% outdoors, 100% vaccinated, 100% tested, and 100% awesome.\nBut many of you can’t make the trek this year, so we’ve added a\nFREE Digital Day\n!  Speakers include:\nPresident of Shopify\nCEO of YCombinator\nCEO of Checkr\nCEO of Neo4j\nCEO of Automation Anywhere\nCEO of Xactly\nCMO of Blackline\nCMO of Atlassian\nCEO mmhmm\nCEO SendBird\nCMO Canva\nVPE Freshworks\nVPP Loom\nCMO Tipalti\nCMO Atlassian\nCMO Miro\nVPM Workato\nVPS Dooly\nCEO Treasure Data\nCEO PartnerStack\nVPM Guru\nVPP Xero\nCRO Pilot\nCOO Dataiku\nVPCS Verifone\nGM Dropbox\nand much"
+      }
+    ],
+    "A": "Let's face it, SaaS multiples have been plummeting lately - like, seriously plummeting. I'm talking down around 70-80% from just this time last year. Now, some folks might be thinking, \"Hey, that's no big deal.\" But for founders who've put their lives on hold to build these companies, there's more at stake than just a nice exit.\n\nHere's what I think is happening: we're entering an era where growth rates aren't as important as they used to be, but profitability (and cash flow) suddenly are. That means VCs and PE firms can't just throw money at anyone with a high-growth profile anymore. They need to see real traction, real customer stickiness, and real revenue retention before they'll even consider investing. My question is: how will this shift impact your fundraising strategy?",
+    "B": "I recently looked at the latest numbers on SaaS valuations in my database (we track over $1 trillion dollars of venture capital invested into software), and it’s just mind-boggling:\n$14B valuation last year for a B2B SaaS company with $15M revenue is down to around $3-5B this time.\nA unicorn that was worth ~10x ARR a year ago might be worth around 0.5-0.7x today. That’s an incredible drop.\nBut here’s what really stood out — the same unicorn that sold for ~10x ARR a year ago would sell for maybe around 8x today in an acquisition deal. Or even less. The multiples have collapsed so much that you can buy almost any decent private tech company these days with debt alone. And I mean almost any one. Not all. But most. In fact, many good ones already have been bought by founders themselves instead of selling to anyone else, because they could borrow money cheaper than they could raise equity from VCs."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

@@ -1,0 +1,484 @@
+{
+  "schema": "persona-comparison-suite.v1",
+  "decoding": {
+    "seed": 42,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "max_seq_length": 4096,
+    "num_return_sequences": 1,
+    "retrieval": false
+  },
+  "example_rule": "For each stratum, the representative family is the minimum group_id. Long-form display uses the first 120 words, 80 words centered at the midpoint, and the last 80 words.",
+  "arms": [
+    "base",
+    "relabel",
+    "multitask"
+  ],
+  "eligible_counts": {
+    "x": 6,
+    "linkedin": 6,
+    "blog_article": 6,
+    "blog_opening": 6
+  },
+  "blocked_group_count": 14250,
+  "prompts": [
+    {
+      "id": "x-01",
+      "stratum": "x",
+      "medium": "x",
+      "format": "x_post",
+      "group_id": "0033a324ebe203bf5c808b6277102a72c892130646a1a4c957d3ab430b01d460",
+      "source_id": "x:1672",
+      "source": "x",
+      "split": "test",
+      "topic": "a sharp SaaS observation",
+      "prompt": "Write an X post in the style of Jason Lemkin about: a sharp SaaS observation\nLength: about 20 to 60 words.",
+      "requested_words": [
+        20,
+        60
+      ],
+      "max_new_tokens": 192,
+      "body_sha256": "74de272189ec790e2bdbaae937ef962bb9787f6f466488ba2a82b54a4fe62c92",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "x-02",
+      "stratum": "x",
+      "medium": "x",
+      "format": "x_post",
+      "group_id": "00d736016aea9f01fc402097d69c47e521063c48229922ea2425abb7d56e9367",
+      "source_id": "x:13547",
+      "source": "x",
+      "split": "test",
+      "topic": "a sharp SaaS observation",
+      "prompt": "Write an X post in the style of Jason Lemkin about: a sharp SaaS observation\nLength: about 20 to 60 words.",
+      "requested_words": [
+        20,
+        60
+      ],
+      "max_new_tokens": 192,
+      "body_sha256": "5851024e3b6d5f1702b2d4df517ac90b084824fda21a524445aca2695781253f",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "x-03",
+      "stratum": "x",
+      "medium": "x",
+      "format": "x_post",
+      "group_id": "01c0e2a16b8993cdb1afa91bca3e2ec9344b62431c115cd765b36c123feaab90",
+      "source_id": "x:22290",
+      "source": "x",
+      "split": "test",
+      "topic": "a sharp SaaS observation",
+      "prompt": "Write an X post in the style of Jason Lemkin about: a sharp SaaS observation\nLength: about 20 to 60 words.",
+      "requested_words": [
+        20,
+        60
+      ],
+      "max_new_tokens": 192,
+      "body_sha256": "1a3282029c719cd18a37fe9bd208e5a6f760014d9192b47b056c4e83148284ab",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "x-04",
+      "stratum": "x",
+      "medium": "x",
+      "format": "x_post",
+      "group_id": "025ca1515608a5514b68815b243b44b7856724ce3da5e467cca4892af2b39195",
+      "source_id": "x:1873",
+      "source": "x",
+      "split": "test",
+      "topic": "a sharp SaaS observation",
+      "prompt": "Write an X post in the style of Jason Lemkin about: a sharp SaaS observation\nLength: about 20 to 60 words.",
+      "requested_words": [
+        20,
+        60
+      ],
+      "max_new_tokens": 192,
+      "body_sha256": "6b69517265da0daa5376b23f7f88cb82ed85456b8a79bdaad3447b48d5658d58",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "x-05",
+      "stratum": "x",
+      "medium": "x",
+      "format": "x_post",
+      "group_id": "02aa0fd22b5ff76690a38f2ea557c341f5a34db9866dcef7ab7f38fbee6467e1",
+      "source_id": "x:10564",
+      "source": "x",
+      "split": "test",
+      "topic": "a sharp SaaS observation",
+      "prompt": "Write an X post in the style of Jason Lemkin about: a sharp SaaS observation\nLength: about 20 to 60 words.",
+      "requested_words": [
+        20,
+        60
+      ],
+      "max_new_tokens": 192,
+      "body_sha256": "a04f4e0605ca009f249ec565d843db7250d39e19059297b607684860f0533780",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "x-06",
+      "stratum": "x",
+      "medium": "x",
+      "format": "x_post",
+      "group_id": "02c8344fd37189b4cabe06b5e81d81beb2799da4e4e361333316f2367b3025fb",
+      "source_id": "x:17098",
+      "source": "x",
+      "split": "test",
+      "topic": "a sharp SaaS observation",
+      "prompt": "Write an X post in the style of Jason Lemkin about: a sharp SaaS observation\nLength: about 20 to 60 words.",
+      "requested_words": [
+        20,
+        60
+      ],
+      "max_new_tokens": 192,
+      "body_sha256": "1a93c27afaef27a78632f6a721d423fe8d30972e5fd5909634eb9f5b8e2367a6",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "linkedin-01",
+      "stratum": "linkedin",
+      "medium": "linkedin",
+      "format": "linkedin_post",
+      "group_id": "019550e0ef83caffd73ebde834599992a9d56249c70547e94c8252710529a320",
+      "source_id": "linkedin:753",
+      "source": "linkedin",
+      "split": "test",
+      "topic": "a SaaS founder takeaway",
+      "prompt": "Write a LinkedIn post in the style of Jason Lemkin about: a SaaS founder takeaway\nLength: about 80 to 180 words.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "body_sha256": "90456050ce0341a59c6f0e6d38872414139dbd4912450b00d7d193bb3e2529a8",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "linkedin-02",
+      "stratum": "linkedin",
+      "medium": "linkedin",
+      "format": "linkedin_post",
+      "group_id": "01cbdd9c1fc509c791208f52403b6ffa960881ea06478ce8ec5907e76b39df7a",
+      "source_id": "linkedin:928",
+      "source": "linkedin",
+      "split": "test",
+      "topic": "a SaaS founder takeaway",
+      "prompt": "Write a LinkedIn post in the style of Jason Lemkin about: a SaaS founder takeaway\nLength: about 80 to 180 words.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "body_sha256": "9640d707a0aa5f2c0f79eebd169d898626d8f2584573af2b9aa66df97c835d25",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "linkedin-03",
+      "stratum": "linkedin",
+      "medium": "linkedin",
+      "format": "linkedin_post",
+      "group_id": "03cb45179954a0e86a51bc133ad41002210f1c5b61685fb2c6450a8190bca717",
+      "source_id": "linkedin:1465",
+      "source": "linkedin",
+      "split": "test",
+      "topic": "a SaaS founder takeaway",
+      "prompt": "Write a LinkedIn post in the style of Jason Lemkin about: a SaaS founder takeaway\nLength: about 80 to 180 words.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "body_sha256": "76ff1f6e62f081448ca76363b760223e4334a74ce9405f9c5dc186cbfbc84453",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "linkedin-04",
+      "stratum": "linkedin",
+      "medium": "linkedin",
+      "format": "linkedin_post",
+      "group_id": "04636d4020a7b02bf1507dbe693e67a4b02f59d5ef1cdb38fb28a67f7c21ec33",
+      "source_id": "linkedin:1591",
+      "source": "linkedin",
+      "split": "test",
+      "topic": "a SaaS founder takeaway",
+      "prompt": "Write a LinkedIn post in the style of Jason Lemkin about: a SaaS founder takeaway\nLength: about 80 to 180 words.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "body_sha256": "1c99ee5fa88cf2bcde4877d0dfda2889dcaa3bec7568ebbd978db00eda135e2c",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "linkedin-05",
+      "stratum": "linkedin",
+      "medium": "linkedin",
+      "format": "linkedin_post",
+      "group_id": "0a164bc4281e15e0aa2b8fab00ffae7482eccfc5193ec0db9a91491e5bda5a9d",
+      "source_id": "linkedin:30",
+      "source": "linkedin",
+      "split": "test",
+      "topic": "a SaaS founder takeaway",
+      "prompt": "Write a LinkedIn post in the style of Jason Lemkin about: a SaaS founder takeaway\nLength: about 80 to 180 words.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "body_sha256": "627c05a3a434a210b95eaf09193bf713ad6b542b5fe382b7b5e5f30fedfc0332",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "linkedin-06",
+      "stratum": "linkedin",
+      "medium": "linkedin",
+      "format": "linkedin_post",
+      "group_id": "0da1c660d80ec497eaf707a80b34d46b862a1b93eee7faa09d10190deae9e0a7",
+      "source_id": "linkedin:1797",
+      "source": "linkedin",
+      "split": "test",
+      "topic": "a SaaS founder takeaway",
+      "prompt": "Write a LinkedIn post in the style of Jason Lemkin about: a SaaS founder takeaway\nLength: about 80 to 180 words.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "body_sha256": "4590e20ba47a7ecb004a7136c3bd141e2e745d5b1021a9391cad85f82d07e6ec",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "blog_article-01",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "format": "blog_article",
+      "group_id": "00fa0d34467a1055d5911365fa729ee5fe316f8c02119da8a4a66c1f639af702",
+      "source_id": "blog:3219",
+      "source": "blog",
+      "split": "test",
+      "topic": "Why The Law of Large Numbers is Just an Excuse",
+      "prompt": "Write a complete blog post in the style of Jason Lemkin about: Why The Law of Large Numbers is Just an Excuse\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 1700,
+      "body_sha256": "b0f81456fa94db701cdac448cac2e4ac865fea7d4d267d2a820df8e3ec036ab0",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "blog_article-02",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "format": "blog_article",
+      "group_id": "01c7d5997d97d96baf787bf7a13fe75cb6dac8ca73318438168d36d260068cb8",
+      "source_id": "blog:2805",
+      "source": "blog",
+      "split": "test",
+      "topic": "Should Your VP Sales Start Off as a Player-Coach? (UPDATED)",
+      "prompt": "Write a complete blog post in the style of Jason Lemkin about: Should Your VP Sales Start Off as a Player-Coach? (UPDATED)\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 1700,
+      "body_sha256": "710eb691dc5f8122085d2456b311f8320415f8440d8d709460ebb22355a64c24",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "blog_article-03",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "format": "blog_article",
+      "group_id": "038a1616c7cc265e48e7953980a1cf6de25084178ad1f6db93737433c5c0584b",
+      "source_id": "blog:1403",
+      "source": "blog",
+      "split": "test",
+      "topic": "When Growth Slows, Watch Out for Fake Marketing On The Team",
+      "prompt": "Write a complete blog post in the style of Jason Lemkin about: When Growth Slows, Watch Out for Fake Marketing On The Team\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 1700,
+      "body_sha256": "b3e5a0193ae7b53260a888f5fa135d7af16d1a0d411661c0885eca1aa3981518",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "blog_article-04",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "format": "blog_article",
+      "group_id": "03cdbc2bdcb512e306636fd8f3e6b30065047f746a6c15cb2943b078b70943c2",
+      "source_id": "blog:800",
+      "source": "blog",
+      "split": "test",
+      "topic": "Outbound Always Works.  If You Do It Right.  And You Put In The Time.",
+      "prompt": "Write a complete blog post in the style of Jason Lemkin about: Outbound Always Works.  If You Do It Right.  And You Put In The Time.\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 1700,
+      "body_sha256": "63adbb93e0777689fff793e9711f92281b16a95a1d87a5d5ab5a6600f7df8dbd",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "blog_article-05",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "format": "blog_article",
+      "group_id": "052946b1743f32a0116cdd11b944cbb769c3446ef6f81b5614cda58b14eb0ef5",
+      "source_id": "blog:902",
+      "source": "blog",
+      "split": "test",
+      "topic": "Dear SaaStr: How Should I Specialize My Sales Team?",
+      "prompt": "Write a complete blog post in the style of Jason Lemkin about: Dear SaaStr: How Should I Specialize My Sales Team?\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 1700,
+      "body_sha256": "5c1a6b2babcbab766d042d13e2be6c230efe9f0db9fa749282c337b5a82a814b",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "blog_article-06",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "format": "blog_article",
+      "group_id": "055558a2e8a86dce854ebc63e02fc42362ddd3897eda4854c166e1ea7e6299ac",
+      "source_id": "blog:2055",
+      "source": "blog",
+      "split": "test",
+      "topic": "The Irreplaceable But Toxic Employee",
+      "prompt": "Write a complete blog post in the style of Jason Lemkin about: The Irreplaceable But Toxic Employee\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 1700,
+      "body_sha256": "34bd2d4d7b260cb78c75bd30e82a904fceb0757db1e0f24576b16fd7337169c0",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "blog_opening-01",
+      "stratum": "blog_opening",
+      "medium": "blog",
+      "format": "blog_opening",
+      "group_id": "00fa2d8419e358c20deffed8925a56c4bfbb7a5ff865ef2124bab9355850cd1a",
+      "source_id": "blog:1113",
+      "source": "blog",
+      "split": "test",
+      "topic": "Egnyte Sells to Private Equity for $1.5 Billion after 18 Years.  Slightly Slower and Steady Wins, Too.",
+      "prompt": "Write the opening of a blog post in the style of Jason Lemkin about: Egnyte Sells to Private Equity for $1.5 Billion after 18 Years.  Slightly Slower and Steady Wins, Too.\nWrite only the opening, about 80 to 180 words. Do not write the full article.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "body_sha256": "f5f1f5e25622022a9997d588d82141b12611be119632fc1ba55cd1be035d6f82",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "blog_opening-02",
+      "stratum": "blog_opening",
+      "medium": "blog",
+      "format": "blog_opening",
+      "group_id": "02ba04900afae5420cb106cf19fc06527371c54e270b90943218068194a7f740",
+      "source_id": "blog:1191",
+      "source": "blog",
+      "split": "test",
+      "topic": "S-Tier AI is Coming For B-Tier Employees",
+      "prompt": "Write the opening of a blog post in the style of Jason Lemkin about: S-Tier AI is Coming For B-Tier Employees\nWrite only the opening, about 80 to 180 words. Do not write the full article.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "body_sha256": "2374c752d4429b30b60e4b0bb8f2a0af9badd26b82fb646ae298bc7121f57f72",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "blog_opening-03",
+      "stratum": "blog_opening",
+      "medium": "blog",
+      "format": "blog_opening",
+      "group_id": "02bd12be5beac85481e323520249789c25ea03e88378cc0d1cc5e9e88da07f10",
+      "source_id": "blog:3095",
+      "source": "blog",
+      "split": "test",
+      "topic": "SaaStr’s Secrets to Great Events",
+      "prompt": "Write the opening of a blog post in the style of Jason Lemkin about: SaaStr’s Secrets to Great Events\nWrite only the opening, about 80 to 180 words. Do not write the full article.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "body_sha256": "54dddcb43149082a8a73530511672775e02116970e2a667cccf501f88b3e8c06",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "blog_opening-04",
+      "stratum": "blog_opening",
+      "medium": "blog",
+      "format": "blog_opening",
+      "group_id": "033dbaec3bc249493999e83e1f0cbd767ecbe66cc7a62f96733fbb27c907406f",
+      "source_id": "blog:1695",
+      "source": "blog",
+      "split": "test",
+      "topic": "Thinking of Stepping Down as Founder-CEO?  You Just Might Be Asked Back",
+      "prompt": "Write the opening of a blog post in the style of Jason Lemkin about: Thinking of Stepping Down as Founder-CEO?  You Just Might Be Asked Back\nWrite only the opening, about 80 to 180 words. Do not write the full article.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "body_sha256": "925c02c765fd510f5d09316c43d5b6eceedd4eeb68231c1c7d8f2e464c8ecdea",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "blog_opening-05",
+      "stratum": "blog_opening",
+      "medium": "blog",
+      "format": "blog_opening",
+      "group_id": "042413de279d1a70ef03e94e27a00b23464147dd7943923e24ffd941f45acc27",
+      "source_id": "blog:1322",
+      "source": "blog",
+      "split": "test",
+      "topic": "Has Quitting Culture Now Crossed Into Founder CEOs?",
+      "prompt": "Write the opening of a blog post in the style of Jason Lemkin about: Has Quitting Culture Now Crossed Into Founder CEOs?\nWrite only the opening, about 80 to 180 words. Do not write the full article.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "body_sha256": "a78133c52a6afeaffa27ceabe0339ed1650e481031d1887a2c50ad40a8825bd9",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    },
+    {
+      "id": "blog_opening-06",
+      "stratum": "blog_opening",
+      "medium": "blog",
+      "format": "blog_opening",
+      "group_id": "04adf5ac7438df5867465075e640e9e14e59047d077307029455202c5f73b97b",
+      "source_id": "blog:3202",
+      "source": "blog",
+      "split": "test",
+      "topic": "Looking for a New VP Role?  9 Questions to ask the CEO (Updated)",
+      "prompt": "Write the opening of a blog post in the style of Jason Lemkin about: Looking for a New VP Role?  9 Questions to ask the CEO (Updated)\nWrite only the opening, about 80 to 180 words. Do not write the full article.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "body_sha256": "2df26e55a8ef78d64552fba349039e6e02f5cd0004d5a32d271d150946b885ca",
+      "provenance": "EXP-20261111-007 test family; title only; body withheld from the prompt"
+    }
+  ]
+}

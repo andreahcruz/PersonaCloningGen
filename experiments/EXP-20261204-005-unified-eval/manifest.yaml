@@ -1,0 +1,37 @@
+experiment_id: EXP-20261204-005-unified-eval
+timestamp: "2026-12-04T16:43:00-08:00"
+status: measured
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-005-unified-eval/config/rescore_x.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-005-unified-eval/config/rescore_voice.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261111-007-multitask-preparation-repair/config/admitted_documents.jsonl"
+  source_hashes: "a953f84ece3cda67cf2d4ea5b9d7f938be202f8491f46aa6bbee4d96f5b1f441"
+  processed_dataset_hash: "n/a; no new processed set"
+  split_manifest_hash: "unchanged; historical panels were rescored, not redrawn"
+  gold_eval_hash: "d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e; not a scoring input"
+rag:
+  persona_profile_hash: "a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513"
+  chroma_collection: "n/a; no retrieval in this rescore"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit"
+  model_or_adapter_hash: "f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43"
+  config: "Rescore only. Joint735 weights were not loaded or modified."
+  random_seed: "n/a; no generation"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "semantic_joint.v1 and lexical_joint.v1, completion-assessment.v2, voice_distance on two named profiles"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "CPU rescore; no new GPU run"
+  hardware: "n/a"
+outputs:
+  raw: "raw/"
+  metrics: "metrics/"
+  warnings_and_failures: "notes.md"

@@ -1,0 +1,321 @@
+Reconciled 24235 duplicate candidates 15533
+Duplicate audit 0
+Duplicate audit 2048
+Duplicate audit 4096
+Duplicate audit 6144
+Duplicate audit 8192
+Duplicate audit 10240
+Duplicate audit 12288
+Duplicate audit 14336
+{
+  "status": "CPU_PREPARED_PENDING_TESTS",
+  "denominator": 24235,
+  "authorship": {
+    "ordinary_source_record": 3378,
+    "collaborative_or_mixed": 26,
+    "uncertain": 54,
+    "confirmed_third_party": 69,
+    "confirmed_target_author": 13439,
+    "target_author_mentions_other": 7269
+  },
+  "admitted": {
+    "train": {
+      "documents": 10841,
+      "families": 9889,
+      "sources": {
+        "blog": 1642,
+        "linkedin": 458,
+        "x": 8741
+      },
+      "tokens": {
+        "n": 10841,
+        "sum": 3209571,
+        "min": 66,
+        "median": 93,
+        "p95": 1460,
+        "max": 13494
+      }
+    },
+    "validation": {
+      "documents": 1804,
+      "families": 1783,
+      "sources": {
+        "blog": 546,
+        "linkedin": 85,
+        "x": 1173
+      },
+      "tokens": {
+        "n": 1804,
+        "sum": 483594,
+        "min": 66,
+        "median": 102,
+        "p95": 947,
+        "max": 1552
+      }
+    },
+    "test": {
+      "documents": 1789,
+      "families": 1761,
+      "sources": {
+        "blog": 540,
+        "linkedin": 83,
+        "x": 1166
+      },
+      "tokens": {
+        "n": 1789,
+        "sum": 488180,
+        "min": 66,
+        "median": 103,
+        "p95": 941,
+        "max": 1524
+      }
+    }
+  },
+  "review_only": {
+    "train": {
+      "blog": 29
+    },
+    "validation": {
+      "blog": 8,
+      "x": 1
+    },
+    "test": {
+      "blog": 11
+    }
+  },
+  "task_pools": {
+    "admitted": {
+      "complete_article": {
+        "examples": 1642,
+        "families": 1577,
+        "target_tokens": {
+          "n": 1642,
+          "sum": 2096368,
+          "min": 82,
+          "median": 1000,
+          "p95": 3041,
+          "max": 13432
+        },
+        "chat_tokens": {
+          "n": 1642,
+          "sum": 2207644,
+          "min": 135,
+          "median": 1063,
+          "p95": 3122,
+          "max": 13494
+        }
+      },
+      "complete_short": {
+        "examples": 9199,
+        "families": 8412,
+        "target_tokens": {
+          "n": 9199,
+          "sum": 514380,
+          "min": 13,
+          "median": 36,
+          "p95": 135,
+          "max": 999
+        },
+        "chat_tokens": {
+          "n": 9199,
+          "sum": 1001927,
+          "min": 66,
+          "median": 89,
+          "p95": 188,
+          "max": 1052
+        }
+      },
+      "opening": {
+        "examples": 1622,
+        "families": 1559,
+        "target_tokens": {
+          "n": 1622,
+          "sum": 463497,
+          "min": 54,
+          "median": 292,
+          "p95": 363,
+          "max": 603
+        },
+        "chat_tokens": {
+          "n": 1622,
+          "sum": 585718,
+          "min": 129,
+          "median": 367,
+          "p95": 437,
+          "max": 687
+        }
+      },
+      "continuation": {
+        "examples": 1620,
+        "families": 1557,
+        "target_tokens": {
+          "n": 1620,
+          "sum": 1598747,
+          "min": 49,
+          "median": 686,
+          "p95": 2782,
+          "max": 13160
+        },
+        "chat_tokens": {
+          "n": 1620,
+          "sum": 1747958,
+          "min": 124,
+          "median": 778,
+          "p95": 2891,
+          "max": 13286
+        }
+      }
+    },
+    "review_only": {
+      "complete_article": {
+        "examples": 29,
+        "families": 27,
+        "target_tokens": {
+          "n": 29,
+          "sum": 37524,
+          "min": 212,
+          "median": 1251,
+          "p95": 3099,
+          "max": 3330
+        },
+        "chat_tokens": {
+          "n": 29,
+          "sum": 39486,
+          "min": 272,
+          "median": 1319,
+          "p95": 3182,
+          "max": 3407
+        }
+      },
+      "complete_short": {
+        "examples": 0,
+        "families": 0,
+        "target_tokens": {
+          "n": 0,
+          "sum": 0,
+          "min": null,
+          "median": null,
+          "p95": null,
+          "max": null
+        },
+        "chat_tokens": {
+          "n": 0,
+          "sum": 0,
+          "min": null,
+          "median": null,
+          "p95": null,
+          "max": null
+        }
+      },
+      "opening": {
+        "examples": 28,
+        "families": 26,
+        "target_tokens": {
+          "n": 28,
+          "sum": 7743,
+          "min": 121,
+          "median": 284,
+          "p95": 331,
+          "max": 344
+        },
+        "chat_tokens": {
+          "n": 28,
+          "sum": 9839,
+          "min": 189,
+          "median": 358,
+          "p95": 400,
+          "max": 426
+        }
+      },
+      "continuation": {
+        "examples": 28,
+        "families": 26,
+        "target_tokens": {
+          "n": 28,
+          "sum": 29209,
+          "min": 84,
+          "median": 958,
+          "p95": 2848,
+          "max": 3021
+        },
+        "chat_tokens": {
+          "n": 28,
+          "sum": 31720,
+          "min": 174,
+          "median": 1038,
+          "p95": 2971,
+          "max": 3155
+        }
+      }
+    }
+  },
+  "exclusion_recovery": {
+    "cross_split_or_unknown_duplicate": {
+      "B": 582,
+      "C": 136,
+      "D": 1
+    },
+    "excluded_family_sibling": {
+      "D": 101,
+      "C": 135
+    },
+    "gold_contaminated_family": {
+      "D": 39
+    },
+    "guest_third_party_or_transcript_marker": {
+      "C": 1059,
+      "A": 12,
+      "D": 273
+    },
+    "linkedin_authorship_not_established": {
+      "A": 47
+    },
+    "missing_or_conflicting_historical_ownership": {
+      "B": 5811,
+      "D": 20,
+      "C": 151
+    },
+    "mixed_speaker_or_timestamp_marker": {
+      "C": 1466,
+      "A": 20
+    },
+    "possibly_incomplete_source": {
+      "D": 2238,
+      "A": 1
+    },
+    "previously_quarantined_family": {
+      "D": 50
+    },
+    "quoted_or_reposted_material": {
+      "C": 1
+    },
+    "title_duplicates_supervised_span": {
+      "D": 29
+    }
+  },
+  "safely_admitted_previously_excluded": 2384,
+  "ownership_recovered_length_eligible": 412,
+  "ownership_unresolved": 5570,
+  "ownership_recovery_methods": {
+    "same-medium full whitespace/case-normalized text SHA256": 412
+  },
+  "balance_unresolved": {
+    "dropped_x_cap": 5446
+  },
+  "hashed_duplicate_false_positive_pairs": 0,
+  "duplicate_documents": 891,
+  "full_corpus": 29749,
+  "excluded_or_review": 9752,
+  "authorship_review_documents": 49,
+  "byline_policy": "Ordinary cleaned blogs without a byline remain eligible under the previously established user-attested policy. They are labeled ordinary_source_record. A missing byline is not treated as uncertain and is not an exclusion. Known collaborators and explicit third-party bylines are excluded. Uncertain records are withheld and counted. Regex checks do not certify authorship.",
+  "ordinary_source_records": 3378,
+  "ordinary_source_records_admitted": 2728,
+  "uncertain_withheld": 54,
+  "blogs_excluded_only_for_missing_byline": 0,
+  "limits": [
+    "Metadata and user attestation are not independent authorship certification. No byline is inferred from its absence.",
+    "Historical preview lineage was rechecked against current text hashes and authoritative split rows.",
+    "Hashing proposes near-duplicate pairs; exact trigram cosine confirms them. Semantic paraphrases can escape.",
+    "Review-only and uncertain records are never admitted training rows."
+  ]
+}

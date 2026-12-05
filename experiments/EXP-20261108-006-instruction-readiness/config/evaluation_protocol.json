@@ -1,0 +1,50 @@
+{
+  "status": "PROPOSED_NOT_EVALUATED",
+  "primary": "blinded paired writing-quality mean of coherence, clarity, structure, usefulness (1-5); all cells retained",
+  "population": "blog only; primary whole-post generation on untouched test groups after one validation-only checkpoint choice per arm",
+  "test_rule": "Do not inspect test bodies or judge results until models, prompts and analysis are locked; never tune from test",
+  "dev_rule": "validation for loss/checkpoint choice; designated development material for harness debugging",
+  "prompts": "arm-neutral publication title + explicit blog task; use same prompt for both models; freeze test prompt file and hashes before generation",
+  "task_scope": {
+    "whole_post": "primary; max_new_tokens 768",
+    "opening": "secondary; max_new_tokens 384",
+    "continuation": "secondary; existing verified preceding context; max_new_tokens 384"
+  },
+  "generation": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "context_length": 2048,
+    "retrieval": false
+  },
+  "judge": {
+    "model": "qwen2.5:14b",
+    "temperature": 0,
+    "seed": 298,
+    "blind": "stable randomized A/B order per topic and seed, anonymous ids; no arm names",
+    "output_budget": 512,
+    "pin_required": "record Ollama digest and calibration artifact before any scoring"
+  },
+  "secondary": [
+    "medium-calibrated style distance",
+    "factual support against separately frozen source evidence",
+    "format compliance",
+    "repeated ngram rate",
+    "task-paired BERTScore with pinned scorer; diagnostic only",
+    "validation loss"
+  ],
+  "statistics": {
+    "unit": "source/duplicate family; seeds/tasks nested within family",
+    "bootstrap_draws": 10000,
+    "seed": 298,
+    "interval": "95% percentile of paired independent-minus-control family means",
+    "failures": "report count; unavailable judge scores not zero; sensitivity including failed generations at minimum rubric score",
+    "multiplicity": "one primary test; secondary exploratory"
+  },
+  "gold": "DEC-012 fixed reused benchmark only; never label independent final test; not used for training/checkpoint selection"
+}

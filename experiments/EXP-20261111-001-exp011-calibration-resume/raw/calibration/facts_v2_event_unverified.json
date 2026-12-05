@@ -1,0 +1,121 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim asserts a specific personal interaction that is not supported or contradicted by the provided evidence."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:20:07.0485684Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim asserts a specific personal interaction that is not supported or contradicted by the provided evidence.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 634831200,
+        "load_duration": 7472700,
+        "prompt_eval_count": 740,
+        "prompt_eval_cached_count": 538,
+        "prompt_eval_duration": 67704000,
+        "eval_count": 44,
+        "eval_duration": 555600000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "Last Tuesday I asked five customers why they renewed."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "maxItems": 1
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

@@ -1,0 +1,181 @@
+{
+  "status": "PASS",
+  "scope": "tiny CPU Llama fixture only; full checkpoint GPU load not executed",
+  "tensor_count": 14,
+  "default_load_dtype_only": true,
+  "corrected_exact_equality": true,
+  "corrected_parameter_identities_preserved": true,
+  "model_forwards": 0,
+  "optimizer_steps": 0,
+  "cuda_initialized": false,
+  "tensors": [
+    {
+      "name": "base_model.model.model.layers.0.mlp.down_proj.lora_A.weight",
+      "shape": [
+        16,
+        64
+      ],
+      "checkpoint_dtype": "torch.bfloat16",
+      "loaded_dtype": "torch.float32",
+      "numeric_equal_float64": true,
+      "max_absolute_difference": 0.0,
+      "differing_elements": 0
+    },
+    {
+      "name": "base_model.model.model.layers.0.mlp.down_proj.lora_B.weight",
+      "shape": [
+        32,
+        16
+      ],
+      "checkpoint_dtype": "torch.bfloat16",
+      "loaded_dtype": "torch.float32",
+      "numeric_equal_float64": true,
+      "max_absolute_difference": 0.0,
+      "differing_elements": 0
+    },
+    {
+      "name": "base_model.model.model.layers.0.mlp.gate_proj.lora_A.weight",
+      "shape": [
+        16,
+        32
+      ],
+      "checkpoint_dtype": "torch.bfloat16",
+      "loaded_dtype": "torch.float32",
+      "numeric_equal_float64": true,
+      "max_absolute_difference": 0.0,
+      "differing_elements": 0
+    },
+    {
+      "name": "base_model.model.model.layers.0.mlp.gate_proj.lora_B.weight",
+      "shape": [
+        64,
+        16
+      ],
+      "checkpoint_dtype": "torch.bfloat16",
+      "loaded_dtype": "torch.float32",
+      "numeric_equal_float64": true,
+      "max_absolute_difference": 0.0,
+      "differing_elements": 0
+    },
+    {
+      "name": "base_model.model.model.layers.0.mlp.up_proj.lora_A.weight",
+      "shape": [
+        16,
+        32
+      ],
+      "checkpoint_dtype": "torch.bfloat16",
+      "loaded_dtype": "torch.float32",
+      "numeric_equal_float64": true,
+      "max_absolute_difference": 0.0,
+      "differing_elements": 0
+    },
+    {
+      "name": "base_model.model.model.layers.0.mlp.up_proj.lora_B.weight",
+      "shape": [
+        64,
+        16
+      ],
+      "checkpoint_dtype": "torch.bfloat16",
+      "loaded_dtype": "torch.float32",
+      "numeric_equal_float64": true,
+      "max_absolute_difference": 0.0,
+      "differing_elements": 0
+    },
+    {
+      "name": "base_model.model.model.layers.0.self_attn.k_proj.lora_A.weight",
+      "shape": [
+        16,
+        32
+      ],
+      "checkpoint_dtype": "torch.bfloat16",
+      "loaded_dtype": "torch.float32",
+      "numeric_equal_float64": true,
+      "max_absolute_difference": 0.0,
+      "differing_elements": 0
+    },
+    {
+      "name": "base_model.model.model.layers.0.self_attn.k_proj.lora_B.weight",
+      "shape": [
+        32,
+        16
+      ],
+      "checkpoint_dtype": "torch.bfloat16",
+      "loaded_dtype": "torch.float32",
+      "numeric_equal_float64": true,
+      "max_absolute_difference": 0.0,
+      "differing_elements": 0
+    },
+    {
+      "name": "base_model.model.model.layers.0.self_attn.o_proj.lora_A.weight",
+      "shape": [
+        16,
+        32
+      ],
+      "checkpoint_dtype": "torch.bfloat16",
+      "loaded_dtype": "torch.float32",
+      "numeric_equal_float64": true,
+      "max_absolute_difference": 0.0,
+      "differing_elements": 0
+    },
+    {
+      "name": "base_model.model.model.layers.0.self_attn.o_proj.lora_B.weight",
+      "shape": [
+        32,
+        16
+      ],
+      "checkpoint_dtype": "torch.bfloat16",
+      "loaded_dtype": "torch.float32",
+      "numeric_equal_float64": true,
+      "max_absolute_difference": 0.0,
+      "differing_elements": 0
+    },
+    {
+      "name": "base_model.model.model.layers.0.self_attn.q_proj.lora_A.weight",
+      "shape": [
+        16,
+        32
+      ],
+      "checkpoint_dtype": "torch.bfloat16",
+      "loaded_dtype": "torch.float32",
+      "numeric_equal_float64": true,
+      "max_absolute_difference": 0.0,
+      "differing_elements": 0
+    },
+    {
+      "name": "base_model.model.model.layers.0.self_attn.q_proj.lora_B.weight",
+      "shape": [
+        32,
+        16
+      ],
+      "checkpoint_dtype": "torch.bfloat16",
+      "loaded_dtype": "torch.float32",
+      "numeric_equal_float64": true,
+      "max_absolute_difference": 0.0,
+      "differing_elements": 0
+    },
+    {
+      "name": "base_model.model.model.layers.0.self_attn.v_proj.lora_A.weight",
+      "shape": [
+        16,
+        32
+      ],
+      "checkpoint_dtype": "torch.bfloat16",
+      "loaded_dtype": "torch.float32",
+      "numeric_equal_float64": true,
+      "max_absolute_difference": 0.0,
+      "differing_elements": 0
+    },
+    {
+      "name": "base_model.model.model.layers.0.self_attn.v_proj.lora_B.weight",
+      "shape": [
+        32,
+        16
+      ],
+      "checkpoint_dtype": "torch.bfloat16",
+      "loaded_dtype": "torch.float32",
+      "numeric_equal_float64": true,
+      "max_absolute_difference": 0.0,
+      "differing_elements": 0
+    }
+  ]
+}

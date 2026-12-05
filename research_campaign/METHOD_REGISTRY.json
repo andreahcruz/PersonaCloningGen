@@ -1,0 +1,407 @@
+{
+  "checked": "2026-11-22",
+  "library_pdfs": 119,
+  "reference_adapter_sha256": "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed",
+  "final_test_consumed": true,
+  "wave_a_generated": true,
+  "methods": [
+    {
+      "id": "M-PANZA",
+      "name": "Panza",
+      "status": 7,
+      "existing_run": "Email reproduction remains blocked. EXP-20261125-020 is a blog adaptation on eight titles. Content-plus-notes style difference +0.129, interval excludes zero and is farther.",
+      "next_prerequisite": "No local email archive. The paper's Enron research sets were not downloaded. A blog substitute would repeat the closed reverse-instruction experiments.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-LONGFORM",
+      "name": "LongForm instruction reconstruction",
+      "status": 5,
+      "existing_run": "EXP-20261122-005 adapted continuation did not pass; EXP-20261122-007 is title-only planned inference",
+      "next_prerequisite": "Not a confirmed LongForm result. Do not treat the title-only prompt as the paper's condition.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-STYLEADAPTED",
+      "name": "StyleAdaptedLM base-then-instruct merge",
+      "status": 5,
+      "existing_run": "EXP-20261122-008 training screen; EXP-20261123-001 inference-identifier diagnostic",
+      "next_prerequisite": "The matched instruction did not move full style. Do not relaunch this configuration or promote the continuation.",
+      "core_mechanism": true,
+      "exact_reproduction": false,
+      "adapted_experiment": true,
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-TINYSTYLER",
+      "name": "TinyStyler meaning-preserving rewrite",
+      "status": 5,
+      "existing_run": "EXP-20261123-004 official inference. EXP-20261125-003 author fine-tune eec0e0bb, 60 steps. Six-passage style 2.555 versus official 1.634.",
+      "next_prerequisite": "Archived as an author-specific adaptation that did not improve short-passage style. Do not compare those scores with checkpoint 250 full articles. Do not retrain this checkpoint in the next method.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-EDITORS",
+      "name": "EDITORS content/style subspaces",
+      "status": 8,
+      "existing_run": "EXP-20261123-009 completed. EDITORS minus random full style -0.014, interval [-0.084, +0.060]. Random minus ordinary style -0.182, interval [-0.269, -0.096]. First-200 -0.110 [-0.216, -0.008]. First-400 -0.073 [-0.121, -0.028]. EDITORS adds more numbers absent from the title.",
+      "next_prerequisite": "Archived. Do not retrain. An interval that includes zero is not a demonstration of equivalence. The opening result is for one random basis.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-CHARACTERBOT",
+      "name": "CharacterBot essay tasks",
+      "status": 2,
+      "existing_run": "none",
+      "next_prerequisite": "Read section 4 of local [005].",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-CHARLORA",
+      "name": "CharLoRA shared plus task adapters",
+      "status": 2,
+      "existing_run": "research_campaign/code/charlora.py composition check passed; no trained adapter",
+      "next_prerequisite": "Speaker-checked APR examples. Do not train one ordinary LoRA.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-APR",
+      "name": "Authorial perspective reframing",
+      "status": 2,
+      "existing_run": "EXP-20261122-006 eight-row train sample; no training",
+      "next_prerequisite": "The Lemkin-mention counter is not a speaker review. Guest row blog:1 correctly kept Shalin Jain. CharLoRA stays untrained until a speaker check covers guest and author claims.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-AUTHORMIX",
+      "name": "AuthorMix multi-author adapters",
+      "status": 5,
+      "existing_run": "EXP-20261125-009 two GITenberg authors. Twain a637c77d, Austen b343ef15. Learned mix style 3.501 versus base 2.824 on four short paraphrases. Not the ten-author reproduction.",
+      "next_prerequisite": "Ten high-resource adapters and the Toward plus mutual-implication reward were not run. A negative coefficient changes logits, but the learned coefficients stayed positive.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-STYLEVECTOR",
+      "name": "StyleVector contrastive activation",
+      "status": 5,
+      "existing_run": "EXP-20261120-003",
+      "next_prerequisite": "EXP-20261120-003 audited; negative screen kept",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set.",
+      "core_mechanism": true,
+      "exact_reproduction": false,
+      "adapted_experiment": true,
+      "result_established": true,
+      "confirmation_completed": false
+    },
+    {
+      "id": "M-KONEN",
+      "name": "Konen exemplar activation vectors",
+      "status": 5,
+      "existing_run": "none",
+      "next_prerequisite": "EXP-20261122-003 lambda 1.0 collapsed generation",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set.",
+      "core_mechanism": true,
+      "exact_reproduction": false,
+      "adapted_experiment": true,
+      "result_established": true,
+      "confirmation_completed": false
+    },
+    {
+      "id": "M-GLASS",
+      "name": "GLASS",
+      "status": 7,
+      "existing_run": "none",
+      "next_prerequisite": "arXiv search failed; no substitute",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-DSPA",
+      "name": "DSPA",
+      "status": 7,
+      "existing_run": "none",
+      "next_prerequisite": "paper local; no Llama SAE",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-PPLUG",
+      "name": "Persona-Plug user embedder",
+      "status": 2,
+      "existing_run": "none",
+      "next_prerequisite": "Implement their embedder. Retrieved passages are not it.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-RAGS-STYLE",
+      "name": "RAGs to Style Wegmann retrieval",
+      "status": 5,
+      "existing_run": "none",
+      "next_prerequisite": "EXP-20261122-001 ranking pilot; not Flan-T5",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set.",
+      "core_mechanism": true,
+      "exact_reproduction": false,
+      "adapted_experiment": true,
+      "result_established": true,
+      "confirmation_completed": false
+    },
+    {
+      "id": "M-PERSONARAG",
+      "name": "PersonaRAG user agents",
+      "status": 1,
+      "existing_run": "persona_pipeline vocabulary rerank is a different system",
+      "next_prerequisite": "Read the agent loop.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-RAFT",
+      "name": "RAFT gold plus distractors",
+      "status": 5,
+      "existing_run": "EXP-20261125-005 oracle overlap 0.825 versus 0.696 and distractor overlap 0.013 versus 0.191 on eight train questions. EXP-20261125-008 four development titles: RAFT style 1.322, checkpoint 250 with the same notes 0.781, checkpoint 250 without notes 0.604.",
+      "next_prerequisite": "The sentence pilot's lexical overlap is not factual correctness. The four-title application is farther on style. Do not retrain on that evidence. Do not train on metrics/raft_pilot_sample.json.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-DENSE",
+      "name": "Dense RAG control",
+      "status": 5,
+      "existing_run": "EXP-20261114-004",
+      "next_prerequisite": "Keep as a no-new-retriever control.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-LIGHTRAG",
+      "name": "LightRAG",
+      "status": 5,
+      "existing_run": "F-REL on the October relabel adapter",
+      "next_prerequisite": "A checkpoint-250 cross is a separate later experiment.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-ONTOLOGY",
+      "name": "Ontology RAG",
+      "status": 2,
+      "existing_run": "ONT-01 contracts, zero admitted documents",
+      "next_prerequisite": "Human admission before retrieval.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-LOGIC",
+      "name": "LOGIC planning",
+      "status": 7,
+      "existing_run": "none",
+      "next_prerequisite": "arXiv search failed; no substitute",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-PERFINE",
+      "name": "PerFine profile-grounded refinement",
+      "status": 7,
+      "existing_run": "none",
+      "next_prerequisite": "arXiv search failed; no substitute",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-ELICIT",
+      "name": "Style-eliciting prompts",
+      "status": 2,
+      "existing_run": "none",
+      "next_prerequisite": "paper local; decoder not local",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-CHEN-PROMPT",
+      "name": "Chen 2024 prompt comparison",
+      "status": 7,
+      "existing_run": "none",
+      "next_prerequisite": "figure, table, and appendix strings absent from arXiv v1",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set.",
+      "core_mechanism": false,
+      "exact_reproduction": false,
+      "adapted_experiment": false,
+      "result_established": false,
+      "confirmation_completed": false
+    },
+    {
+      "id": "M-ZEROSTYLUS",
+      "name": "ZeroStylus hierarchical templates",
+      "status": 2,
+      "existing_run": "none",
+      "next_prerequisite": "Extract the template procedure.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-CPE-RL",
+      "name": "Critique-Post-Edit RL",
+      "status": 5,
+      "existing_run": "EXP-20261125-016 24-title panel. All paired style and perspective intervals versus checkpoint 250 include zero. Not the released 14B GRM.",
+      "next_prerequisite": "The official GRM and the multi-GPU verl trainer were not run. The critic is the policy model with a score prompt.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-ASTRA",
+      "name": "ASTRAPOP tune then policy optimization",
+      "status": 5,
+      "existing_run": "EXP-20261125-006. Full reward preferred fragments. Toward-only length penalty passed. SFT 16ef5168. DPO 98eafe63. Greedy outputs match on 16 paraphrases: style 3.318 versus paraphrase 3.756.",
+      "next_prerequisite": "Adapted pathway only. Greedy DPO did not move the SFT decode. Do not treat the unpenalized cosine probe as this result. Not a promotion.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-DPO",
+      "name": "Preference optimization",
+      "status": 5,
+      "existing_run": "EXP-20261124-001 12-pair base-rejection DPO. EXP-20261125-001 checkpoint-rejection DPO does not reproduce it. EXP-20261125-002 32 pairs at the same 24 steps moves perspective farther than the 12-pair adapter, interval [+0.012, +0.201].",
+      "next_prerequisite": "Archived as an unconfirmed candidate. No independent panel is available. Do not launch the 64-pair run or more DPO hyperparameter search in the TinyStyler task.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-LIU-PEFT",
+      "name": "Liu style PEFT and name masking",
+      "status": 8,
+      "existing_run": "EXP-20261125-012 archived as a bounded negative adaptation. Masked style 2.728 versus ordinary 2.726 versus checkpoint 250 1.062. Name mentions did not fall.",
+      "next_prerequisite": "spaCy and the LIMA merge were not used. Appendix C's numeric schedule was not recoverable as text.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-PATEL",
+      "name": "Patel prompted style embeddings",
+      "status": 5,
+      "existing_run": "EXP-20261125-018 repeat head. Held-out attribute probabilities round to 0. Train MSE 0.0417. Not EncT5 and not a generation result.",
+      "next_prerequisite": "GPT-3 STYLEGENOME and the released LISA checkpoint were not used.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-MIRALLES",
+      "name": "Miralles log-probability style transferability",
+      "status": 5,
+      "existing_run": "EXP-20261125-019. nOSST-ZS ranks a second Lemkin passage above Twain. October and Wegmann disagree. Not a generator.",
+      "next_prerequisite": "This is an attribution score. It does not change the generator.",
+      "hypothesis": "A faithful version of this method changes October style or perspective relative to checkpoint 250 under one intervention.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off, unless the method's own paper requires a different no-intervention control.",
+      "confirmation": "Paired interval on validation titles. The spent 32-topic test is not a development set."
+    },
+    {
+      "id": "M-PREDICT-STEER",
+      "name": "Predicted steering vector",
+      "status": 5,
+      "existing_run": "EXP-20261125-017. At 192 tokens the saved vector is repetitive and topic coverage is 0.194. The 48-token style advantage does not survive.",
+      "next_prerequisite": "STAR is not local. The encoder is Wegmann STYLE. One layer and six steps.",
+      "hypothesis": "A network can predict a steering vector from a few author examples.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off.",
+      "confirmation": "Validation titles only. The 32-topic test stays closed.",
+      "core_mechanism": false,
+      "exact_reproduction": false,
+      "adapted_experiment": false,
+      "result_established": false,
+      "confirmation_completed": false
+    },
+    {
+      "id": "M-PREDICT-LORA",
+      "name": "Predicted LoRA adapter",
+      "status": 5,
+      "existing_run": "EXP-20261125-017. Saved-factor logit change 0.281. Repeat-fit gradient 0.455. Twain factor gap 0.98 after a Lemkin-only fit. Not a generation result.",
+      "next_prerequisite": "The head predicts rank-4 q and v at layer 16, not the paper's validation-chosen layer subset.",
+      "hypothesis": "A hypernetwork can predict LoRA weights from a few author examples.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off.",
+      "confirmation": "Validation titles only. The 32-topic test stays closed.",
+      "core_mechanism": false,
+      "exact_reproduction": false,
+      "adapted_experiment": false,
+      "result_established": false,
+      "confirmation_completed": false
+    },
+    {
+      "id": "M-CONTRAST-ABSTRACT",
+      "name": "Content-matched contrastive steering",
+      "status": 5,
+      "existing_run": "EXP-20261125-017. Frozen lambda 0.4 after train calibration. Style 3.061 versus 2.813 with no steering. Full strength had previously emitted an empty draft.",
+      "next_prerequisite": "The neutral text is a PEGASUS paraphrase, not the model's own abstract. Lambda was not swept.",
+      "hypothesis": "Contrasting an author text with a content-matched neutral text isolates style.",
+      "control": "Checkpoint 250, one-line prompt, retrieval off.",
+      "confirmation": "Validation titles only. The 32-topic test stays closed.",
+      "core_mechanism": false,
+      "exact_reproduction": false,
+      "adapted_experiment": false,
+      "result_established": false,
+      "confirmation_completed": false
+    }
+  ],
+  "heldout_baseline": {
+    "experiment": "EXP-20261121-008-final-heldout",
+    "pooled_style_base": 1.858,
+    "pooled_style_checkpoint_250": 0.76,
+    "paired_style": -1.098,
+    "paired_style_ci": [
+      -1.254,
+      -0.944
+    ],
+    "paired_perspective": -0.156,
+    "paired_perspective_ci": [
+      -0.261,
+      -0.05
+    ],
+    "topic_coverage": "no demonstrated pooled loss",
+    "unresolved": [
+      "logical coherence",
+      "factual attribution"
+    ]
+  }
+}

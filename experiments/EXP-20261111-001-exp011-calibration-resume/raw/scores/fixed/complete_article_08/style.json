@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "Formal tone, structured paragraphs, detailed financial analysis, lacks conversational elements, and uses hypothetical scenarios."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Conversational tone, uses anecdotes, practical business insights, concise sections, and addresses investor perspectives directly."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:46:28.8203573Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"Formal tone, structured paragraphs, detailed financial analysis, lacks conversational elements, and uses hypothetical scenarios.\"},\"B\":{\"author_style\":4,\"observations\":\"Conversational tone, uses anecdotes, practical business insights, concise sections, and addresses investor perspectives directly.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1877873600,
+        "load_duration": 5853800,
+        "prompt_eval_count": 3231,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 926841000,
+        "eval_count": 64,
+        "eval_duration": 841636000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "blog",
+    "style_excerpts": [
+      {
+        "id": "anchor_blog_1",
+        "text": "“Thanks for the discussion, but we’ve have 4 years more on our contract with your competitor.  Talk to you in a few years.”\n— email forwarded from SaaStr community CEO a little ways back\n_______\nOnce you’ve been selling for even a little while, you’ll start to assemble a list of the common “objections” to buying your app.  These so-called objections will bother you, not because they are wrong per se — but because they are coming from\nleads\n.  Truly qualified leads and prospects. Especially, in-bound leads.\nI mean — why did the prospect even bother to in-bound if they aren’t interested in buying?\nIt’s the most common objection"
+      },
+      {
+        "id": "anchor_blog_2",
+        "text": "SaaStr Annual 2021 is back and better than ever this year in the SF Bay Area — 100% outdoors, 100% vaccinated, 100% tested, and 100% awesome.\nBut many of you can’t make the trek this year, so we’ve added a\nFREE Digital Day\n!  Speakers include:\nPresident of Shopify\nCEO of YCombinator\nCEO of Checkr\nCEO of Neo4j\nCEO of Automation Anywhere\nCEO of Xactly\nCMO of Blackline\nCMO of Atlassian\nCEO mmhmm\nCEO SendBird\nCMO Canva\nVPE Freshworks\nVPP Loom\nCMO Tipalti\nCMO Atlassian\nCMO Miro\nVPM Workato\nVPS Dooly\nCEO Treasure Data\nCEO PartnerStack\nVPM Guru\nVPP Xero\nCRO Pilot\nCOO Dataiku\nVPCS Verifone\nGM Dropbox\nand much"
+      }
+    ],
+    "A": "**Is Every SaaS Startup Worth Half of What It Was Last Year?**\n\nWhen it comes to valuing SaaS startups, there's an old rule of thumb that says the company is worth half of what it was last year... after its Series A round. But does this rule apply universally?\n\nLet's dive into some scenarios.\n\n**The Classic Example**\n\nMeet Jane, founder of a successful B2B SaaS startup called \"SellMore.\" SellMore raised $10 million in Series A funding at a valuation of $20 million (post-money). Over the past year, they've executed on their growth plan, hitting key milestones and expanding their customer base. Their revenue has grown from $5 million to $15 million annually, with a healthy gross margin.\n\nFast forward one year later - they're back for another raise, this time seeking $25 million at a pre-money valuation of $50 million. Sounds like a good story, right? The investors seem to agree, as they hand over the cash.\n\nNow, let's calculate how much equity each investor receives:\n\n* Pre-money valuation ($50 million)\n* Post-money valuation ($75 million)\n* New investment amount ($25 million)\n\nTo find out how many shares were issued, you divide the new investment by the post-money valuation minus the pre-money valuation:\n$25m / ($75m - $50m) = approximately 9%\n\nThat means the existing shareholders will own around 91% of the company, while the new investors get approximately 9%.\n\nIf we follow the original \"half-of-last-year\" rule, we'd expect SellMore's valuation to be around $40 million (or roughly double the initial $20 million valuation).\n\nBut here's where things can get interesting...\n\n**Not All Companies Follow This Rule**\n\nConsider John's startup, \"QuickBook\". They also started with a similar profile: $10 million Series A at $20 million pre-money. However, instead of growing rapidly, QuickBook focused on building a strong sales team and optimizing operations. As a result, their growth rate wasn't as explosive as SellMore's, but still steady.\n\nOne year later, QuickBook returned to investors asking for another raise – this time at a pre-money valuation of $35 million, and no additional equity would need to be given up because of a bigger price tag due to increasing growth rate. Investors seemed pleased with the progress made by QuickBook.\n\nAs we compare these two companies, we see stark differences between them.\n\n**Why Some Startups Don't Double In Value Each Year**\n\nThere could be several reasons why a particular startup doesn't experience exponential growth. Here are just a few possibilities:\n\n1. **Market Size:** If your market isn't large enough to sustain rapid growth, even with a great product-market fit, scaling might be more challenging.\n2. **Product Complexity:** Complex products often require significant investments in engineering and infrastructure before achieving economies of scale and high margins.\n3. **Competition:** Established players may dominate your space, making it difficult to gain traction quickly.\n4. **Regulatory Hurdles:** Compliance requirements can slow down growth and make expansion harder than anticipated.\n5. **Organizational Maturity:** Teams with limited experience managing scale-up processes might struggle to adapt and execute effectively under intense pressure.\n\nThese examples illustrate how different factors contribute to varying growth rates across businesses. Not every startup follows the classic narrative of doubling in value each year.\n\n**Takeaway**\n\nWhile the idea of valuations doubling every year seems appealing, it should be viewed cautiously when evaluating individual startups. Growth stories don't always pan out, especially considering the diversity of markets, industries, and challenges faced by founders.\n\nNext time someone suggests that a SaaS startup is worth half of what it was last year, remember that not all narratives follow the same script. Weighing multiple perspectives and examining specific circumstances helps build a more nuanced understanding of business performance.",
+    "B": "The other day I was on the phone with an investor who had invested in one of my portfolio companies years ago when they were at $10M ARR.\nThey told me they now valued it at half what we’d raised two years before — $50M instead of $100M.\nI asked them why. They said that while revenue growth has been steady, profitability is still very low, and cash burn is increasing even as gross margin is declining.\nAs for product market fit, they admitted it’s unclear whether their offering really meets customer needs today versus last year.\nSo, no surprise here:\nThis company wasn’t worth double its valuation from just 18 months prior because it hasn’t proven itself to be twice as valuable.\nIn fact, many VCs and private equity firms will tell you they think most software startups aren’t worth more than they were six months ago unless there’s a significant change in fundamentals like revenue growth acceleration, expansion into new markets, or some kind of major strategic validation.\nAnd this makes sense:\nIt takes time to prove out your business model and establish momentum.\nBut let’s talk about how this plays out in practice.\nThere isn’t always a clean answer to “is our startup worth half of what we did last year?”\nHere are a few scenarios to consider:\n\n### The Slow-Burner\n\nYou’re growing steadily but slowly, perhaps due to constraints on resources (e.g., limited budget, small team).\nYour metrics might look something like this:\n• Revenue grew by 20% YoY.\n• CAC payback period is around 6-8 months.\n• You have a modestly profitable quarter, but not consistently so.\n• Your churn rate remains relatively stable.\nIf this sounds familiar, then yes, your startup may well be worth less than you made last year. Growth has slowed down, and while things are healthy, they’re not accelerating.\nThis could mean that investors should lower their expectations, too. If everyone else is slowing down, maybe you need to slow down too.\nThat means making hard choices about where to focus resources.\n\n### The Disruptor\n\nYou launched a revolutionary solution that immediately disrupted incumbents in a crowded space.\nRevenue came pouring in, and customers started signing up at a breakneck pace.\nThe problem? This kind of explosive growth often comes at unsustainable margins.\nFor example:\n• Revenue grew by 500%.\n• CAC payback period dropped to just 1 month.\n• Gross margins plummeted to single digits.\n• Churn remained high.\nThe math doesn’t add up yet.\nVCs and PE investors tend to value these kinds of disruptors differently; they see potential for long-term dominance and are willing to write checks based on future potential rather than current performance.\nOf course, this can lead to inflated valuations and burn rates that don’t match reality.\nTo keep the momentum going without burning out, you’ll likely need to raise another round soon to fuel further investment in go-to-market efforts and engineering capacity.\nBut be careful:\nAt this point, you’ve already demonstrated huge traction, which can attract competing offers from acquirers, competitors, and even rival venture firms.\nBe prepared to say no to deals that aren’t right for your core vision or risk losing control of your destiny.\nA lot depends on the specific dynamics of your industry and competitive landscape.\n\n### The Pivot\n\nYour original idea tanked.\nCustomers didn’t want it, or couldn’t use it effectively, or both.\nYou pivoted quickly and aggressively, and somehow managed to find a sweet spot that resonates.\nRevenue took off.\nChurn stayed under control.\nMargins stabilized.\nCash flow turned positive.\nYou figured out how to build a real business.\nBut here’s the thing:\nEven though everything looks good now, nobody wants to buy a pivot that happened after the fact.\nInvestors typically only invest in the best ideas first, and sometimes that involves writing down assets that weren’t working.\nPivots are harder to finance post-launch because they lack the same level of predictability.\nRaising capital to fund pivoting can be tough because investors worry you won’t get back to where you started.\nDon’t expect investors to magically make all your past mistakes disappear.\nBe ready to explain yourself to multiple audiences: employees, customers, partners, regulators, media outlets, and especially potential buyers.\nIf you can’t articulate how you learned from those failures, how you adapted, and what you achieved despite them, you’ll struggle to convince anyone your product matters.\nIf the market loves your pivoted approach, great!\nBut remember, this is different from being loved for your original vision.\nThat love can turn cold once people realize you changed direction midstream.\nYou must work extra hard to prove you know what you’re doing now.\nYour job is to show that you didn’t waste resources chasing a bad idea but instead used the failure as a learning opportunity.\nWhat does this mean in practice?\nFirst, acknowledge that the pivot worked.\nAcknowledge that it was necessary.\nThen describe exactly how you applied lessons learned to improve the new version.\nShow progress against those improvements over time.\nHighlight any changes in user behavior, feedback, or support requests that indicate users truly understand and value the revised approach.\nFinally, discuss how the success of this pivot affects the broader strategy.\nIs this a permanent shift towards this type of solution?\nDoes it open up new opportunities beyond existing customers?\nHow does this inform decisions around adjacent products, partnerships, or features?\nBy framing the pivot as a series of deliberate design iterations driven by data and customer feedback, you demonstrate discipline and adaptability – essential qualities for leading a modern B2B organization.\nInvestors and partners appreciate knowing that you’re not afraid to experiment, learn, and evolve.\nJust be honest about it.\nAdmit the initial approach didn’t pan out and commit to continuous improvement.\nOnce you’ve got that credibility established, you can argue that the pivot represents a fundamental transformation that positions your business for sustained growth.\nThis narrative helps justify higher valuations and attracts bigger rounds, as long as you execute the next phase flawlessly.\nWithout strong execution, the pivot becomes a liability, not an asset.\nWhen evaluating whether your startup is worth half of what it was last year, ask yourself questions like:\nWas revenue growth consistent across quarters?\nDid expenses grow faster than revenue?\nWere key metrics improving or deteriorating?\nHave you secured meaningful evidence of product-market fit or traction in new areas?\nCan you defend your burn rate given historical trends and projected trajectory?\nAre there signs of operational leverage or efficiency gains?\nHas the competitive environment shifted significantly?\nDo you have a compelling plan to accelerate growth, expand offerings, or deepen relationships with customers?\nThe answers depend on context.\nHowever, if growth decelerated, costs rose disproportionately, and overall performance declined, it’s unlikely your company doubled in value since last year.\nConversely, if revenues accelerated, profit margins improved, and cash generation increased, you may indeed be worth more than you were eighteen months ago.\nBut let’s assume none of these factors have moved decisively in either direction.\nInstead, your business seems stuck in neutral.\nMaybe revenue growth flatlined after a big spike.\nOr costs ballooned during a lean season.\nWhatever the specifics, you face a classic dilemma:\nThe board wants to maintain a valuation that reflects peak performance.\nInvestors demand proof you can regain that momentum.\nEmployees expect bonuses tied to previous targets.\nLenders require confidence in your ability to meet debt obligations.\nShareholders want dividends based on historic earnings.\nEach party assumes your business retains intrinsic value equivalent to its peak.\nYet, the marketplace tells a"
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

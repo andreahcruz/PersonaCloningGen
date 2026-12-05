@@ -1,0 +1,28 @@
+{
+  "status": "NOT_EXECUTABLE_NO_HELD_OUT_SUITE_FROZEN",
+  "persona_profile": "october-2026.v1",
+  "safety_profile": "october-safety.v1",
+  "reference": "docs/evaluation/ACTIVE_PERSONA_EVALUATOR.md",
+  "definitions_unchanged": true,
+  "retrieval": "off",
+  "arms": [
+    "pinned base",
+    "historical relabel",
+    "new adapter if training passes"
+  ],
+  "matched": "identical held-out source prompts, seeds, chat encoding and decoding configuration required; no reuse of unmatched scores",
+  "judge": "prospective transport and writing-quality calibration required; failed/missing dimensions remain unavailable",
+  "diagnostics": [
+    "surface-style distance by medium",
+    "separate fixed-length style",
+    "six historical writing-quality dimensions if calibrated",
+    "perspective/stance",
+    "completion/cap/terminal token metadata",
+    "word ranges and task adherence",
+    "repetition and 12-word train copying",
+    "evidence-relative unsupported first-person events where applicable"
+  ],
+  "validation": "existing validation owners only; stratified short/medium/long subset not frozen because preparation failed",
+  "selection": "validation loss only; not proof of persona improvement",
+  "no_scaling": "regression or unavailable calibrated quality cannot support automatic scale recommendation"
+}

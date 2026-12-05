@@ -1,5 +1,7 @@
 # DATA 298B project state
 
+Current operational snapshot, 2026-11-07: `docs/project/state.json` on `model-f-handoff` at `b40ff1738d57e30a06ad2ebd7ba9b4cf6b060f5e`. This file remains the dated narrative. Its October sections are not the current next task. The logged build exit of 21,194 documents stays in the 2026-10-04 section. The persisted `lemkin_train_only` count used afterward is 21,193.
+
 Deployment status as of 2026-10-05: the candidate is Relabel QLoRA plus Factual Dense RAG v1 (21,193 train-only documents) plus atomic evidence extraction. Start with the [deployment handoff](deployment/DEPLOYMENT_HANDOFF.md) and the [README](../README.md). The audit below is the 2026-10-04 record. It is not the deployment description.
 
 ## 2026-10-04 update: relabel adapter saved

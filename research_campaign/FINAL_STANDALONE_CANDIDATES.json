@@ -1,0 +1,51 @@
+{
+  "frozen": "2026-11-29",
+  "formal_selection_unchanged": "checkpoint_250",
+  "pass3_excluded_from_shortlist": true,
+  "finalists": [
+    {
+      "slot": "A",
+      "name": "checkpoint_250",
+      "path": "experiments/EXP-20261111-010-multitask-training/continuations/segment-006/adapter/checkpoint-250",
+      "identity": "sha256 of adapter_model.safetensors",
+      "sha256": "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed",
+      "verified": true
+    },
+    {
+      "slot": "B",
+      "name": "original_12_pair_dpo",
+      "path": "experiments/EXP-20261124-001-authentic-dpo/raw/dpo_adapter",
+      "identity": "sha256 of sorted adapter directory names and bytes",
+      "sha256": "bb8f1530076d82638ee982002c0dc941b5c8e35ba4273adddecd9b108daec025",
+      "verified": true,
+      "note": "896-token 12-pair DPO. The directory hash is the candidate identity."
+    },
+    {
+      "slot": "C",
+      "name": "full_blog_pass1",
+      "path": "experiments/EXP-20261127-007-dpo-full-blog/raw/full_blog/step_1577/adapter",
+      "identity": "sha256 of sorted adapter directory names and bytes",
+      "sha256": "ad9d4bca1c2894d739084be151dcda10c164742394c555ac9999538a6da4ca95",
+      "verified": true,
+      "optimizer_steps": 1577
+    },
+    {
+      "slot": "D",
+      "name": "multitask_pass2",
+      "path": "experiments/EXP-20261128-001-dpo-cp250-multitask/raw/multitask/step_8000/adapter",
+      "identity": "sha256 of sorted adapter directory names and bytes",
+      "sha256": "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a",
+      "verified": true,
+      "optimizer_steps": 8000
+    }
+  ],
+  "preserved_not_shortlisted": [
+    {
+      "name": "multitask_pass3",
+      "path": "experiments/EXP-20261129-001-dpo-multitask-extend/raw/extend/step_12000/adapter",
+      "sha256": "3d89ba07e755b9496f7abfa4939527a097c103a4f98afed9339b3c30173625de",
+      "verified": true,
+      "reason": "Pass 3 was farther than pass 2 on both primary development metrics and failed the continuation rule."
+    }
+  ]
+}

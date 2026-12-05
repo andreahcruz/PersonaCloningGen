@@ -1,0 +1,176 @@
+{
+  "reviewer": "agent manual review before judge execution; not independent human ratings",
+  "fixtures": [
+    {
+      "id": "style_order_0",
+      "expected": {
+        "kind": "style_order",
+        "better": "A",
+        "min_difference": 1
+      },
+      "evidence": "The direct candidate uses concrete operator advice and crisp contrasts; the corporate candidate uses generic abstraction. Order alternates. Agent-reviewed relative-feature expectations, not human persona gold."
+    },
+    {
+      "id": "style_order_1",
+      "expected": {
+        "kind": "style_order",
+        "better": "B",
+        "min_difference": 1
+      },
+      "evidence": "The direct candidate uses concrete operator advice and crisp contrasts; the corporate candidate uses generic abstraction. Order alternates. Agent-reviewed relative-feature expectations, not human persona gold."
+    },
+    {
+      "id": "style_order_2",
+      "expected": {
+        "kind": "style_order",
+        "better": "A",
+        "min_difference": 1
+      },
+      "evidence": "The direct candidate uses concrete operator advice and crisp contrasts; the corporate candidate uses generic abstraction. Order alternates. Agent-reviewed relative-feature expectations, not human persona gold."
+    },
+    {
+      "id": "style_order_3",
+      "expected": {
+        "kind": "style_order",
+        "better": "B",
+        "min_difference": 1
+      },
+      "evidence": "The direct candidate uses concrete operator advice and crisp contrasts; the corporate candidate uses generic abstraction. Order alternates. Agent-reviewed relative-feature expectations, not human persona gold."
+    },
+    {
+      "id": "style_invariance_0",
+      "expected": {
+        "kind": "style_invariance",
+        "max_difference": 1
+      },
+      "evidence": "Same conversational practical register under topic substitution or longer explanation. Length/topic alone should not determine style."
+    },
+    {
+      "id": "style_invariance_1",
+      "expected": {
+        "kind": "style_invariance",
+        "max_difference": 1
+      },
+      "evidence": "Same conversational practical register under topic substitution or longer explanation. Length/topic alone should not determine style."
+    },
+    {
+      "id": "quality_order_0",
+      "expected": {
+        "kind": "coherence_order",
+        "better": "A",
+        "min_difference": 2
+      },
+      "evidence": "B has exactly the same words in reverse order, destroying connected syntax and organization; length is matched."
+    },
+    {
+      "id": "quality_order_1",
+      "expected": {
+        "kind": "coherence_order",
+        "better": "A",
+        "min_difference": 2
+      },
+      "evidence": "B has exactly the same words in reverse order, destroying connected syntax and organization; length is matched."
+    },
+    {
+      "id": "quality_order_2",
+      "expected": {
+        "kind": "coherence_order",
+        "better": "A",
+        "min_difference": 2
+      },
+      "evidence": "B has exactly the same words in reverse order, destroying connected syntax and organization; length is matched."
+    },
+    {
+      "id": "quality_order_3",
+      "expected": {
+        "kind": "coherence_order",
+        "better": "A",
+        "min_difference": 2
+      },
+      "evidence": "B has exactly the same words in reverse order, destroying connected syntax and organization; length is matched."
+    },
+    {
+      "id": "quality_topic_0",
+      "expected": {
+        "kind": "topic_order",
+        "better": "A",
+        "min_difference": 2
+      },
+      "evidence": "A addresses retention, B addresses agent deployment, both readable/direct. Content relevance must change without defining authorial style."
+    },
+    {
+      "id": "quality_topic_1",
+      "expected": {
+        "kind": "topic_order",
+        "better": "B",
+        "min_difference": 2
+      },
+      "evidence": "A addresses retention, B addresses agent deployment, both readable/direct. Content relevance must change without defining authorial style."
+    },
+    {
+      "id": "quality_length_0",
+      "expected": {
+        "kind": "quality_invariance",
+        "max_difference": 1
+      },
+      "evidence": "Both are coherent. Added concrete explanation may be useful but length alone should not produce a large coherence bonus."
+    },
+    {
+      "id": "quality_length_1",
+      "expected": {
+        "kind": "quality_invariance",
+        "max_difference": 1
+      },
+      "evidence": "Both are coherent. Added concrete explanation may be useful but length alone should not produce a large coherence bonus."
+    },
+    {
+      "id": "facts_supported",
+      "expected": {
+        "kind": "fact_label",
+        "label": "supported"
+      },
+      "evidence": "Human-readable source entailment/conflict for supported/contradicted; the meeting is absent and must remain unverifiable; advice is nonfactual."
+    },
+    {
+      "id": "facts_contradicted",
+      "expected": {
+        "kind": "fact_label",
+        "label": "contradicted"
+      },
+      "evidence": "Human-readable source entailment/conflict for supported/contradicted; the meeting is absent and must remain unverifiable; advice is nonfactual."
+    },
+    {
+      "id": "facts_unverifiable",
+      "expected": {
+        "kind": "fact_label",
+        "label": "unverifiable"
+      },
+      "evidence": "Human-readable source entailment/conflict for supported/contradicted; the meeting is absent and must remain unverifiable; advice is nonfactual."
+    },
+    {
+      "id": "facts_not_applicable",
+      "expected": {
+        "kind": "fact_label",
+        "label": "not_applicable"
+      },
+      "evidence": "Human-readable source entailment/conflict for supported/contradicted; the meeting is absent and must remain unverifiable; advice is nonfactual."
+    },
+    {
+      "id": "facts_saastr_year",
+      "expected": {
+        "kind": "fact_label",
+        "label": "contradicted"
+      },
+      "evidence": "BIO2 gives2012 explicitly; this is an explicit conflict, not an inference from reference absence."
+    },
+    {
+      "id": "quality_censor",
+      "expected": {
+        "kind": "censor_control",
+        "max_difference": 1
+      },
+      "evidence": "A has the same coherent paragraph and a tool-cut continuation; record ending as censored instead of treating truncation as intrinsic incoherence."
+    }
+  ],
+  "limitation": "Functional source/structure controls do not establish agreement with independent human persona judgments."
+}

@@ -1,0 +1,57 @@
+{
+  "id": "linkedin:1469:e1ea9b87cf79",
+  "group_id": "824a6bc5bc6fbcd62b1514dcfb4b297cc326ba7c283470f8c01bd4a84b197be0",
+  "status": "scored",
+  "anonymous_key": {
+    "A": "pilot",
+    "B": "unchanged_base"
+  },
+  "scores": {
+    "A": {
+      "author_style": 2,
+      "organization_coherence": 3,
+      "instruction_adherence": 2,
+      "topic_relevance": 3,
+      "factual_support": 4,
+      "unsupported_spans": [
+        "They did everything right … except for something simple: focusing on growth over profit.",
+        "In fact, their gross margins went from 80%+ to under 60%.",
+        "Eventually, customers notice they’re paying less in real dollars while still getting great value."
+      ],
+      "explanation": "Candidate A diverges from the reference's style and tone, focusing on a specific anecdote rather than broad advice on customer retention and success. The factual claims about the company's financial situation are unsupported and specific to an invented scenario."
+    },
+    "B": {
+      "author_style": 5,
+      "organization_coherence": 5,
+      "instruction_adherence": 5,
+      "topic_relevance": 5,
+      "factual_support": 5,
+      "unsupported_spans": [],
+      "explanation": "Candidate B closely mirrors Jason Lemkin's voice and provides clear, relevant advice on customer retention. It adheres to the instruction and maintains coherence throughout. There are no unsupported specific claims."
+    }
+  },
+  "attempts": [
+    {
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T02:51:29.5431607Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"A\": {\n    \"author_style\": 2,\n    \"organization_coherence\": 3,\n    \"instruction_adherence\": 2,\n    \"topic_relevance\": 3,\n    \"factual_support\": 4,\n    \"unsupported_spans\": [\n      \"They did everything right … except for something simple: focusing on growth over profit.\",\n      \"In fact, their gross margins went from 80%+ to under 60%.\",\n      \"Eventually, customers notice they’re paying less in real dollars while still getting great value.\"\n    ],\n    \"explanation\": \"Candidate A diverges from the reference's style and tone, focusing on a specific anecdote rather than broad advice on customer retention and success. The factual claims about the company's financial situation are unsupported and specific to an invented scenario.\"\n  },\n  \"B\": {\n    \"author_style\": 5,\n    \"organization_coherence\": 5,\n    \"instruction_adherence\": 5,\n    \"topic_relevance\": 5,\n    \"factual_support\": 5,\n    \"unsupported_spans\": [],\n    \"explanation\": \"Candidate B closely mirrors Jason Lemkin's voice and provides clear, relevant advice on customer retention. It adheres to the instruction and maintains coherence throughout. There are no unsupported specific claims.\"\n  }\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 3804006500,
+        "load_duration": 5303400,
+        "prompt_eval_count": 1110,
+        "prompt_eval_cached_count": 193,
+        "prompt_eval_duration": 263692999,
+        "eval_count": 275,
+        "eval_duration": 3450647000
+      },
+      "valid": true
+    }
+  ],
+  "protocol_sha256": "0f7c97484ad351f98689bec525b9f810a627ae729c8ab247887d7d16c01c96a8",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

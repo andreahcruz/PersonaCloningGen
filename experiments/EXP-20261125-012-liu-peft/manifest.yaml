@@ -1,0 +1,38 @@
+experiment_id: EXP-20261125-012-liu-peft
+timestamp: "2026-11-25T20:59:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-012-liu-peft/config/train.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-012-liu-peft/config/evaluate.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "eight train-only blog chunks, 256 tokens"
+  source_hashes:
+    checkpoint_250: "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed"
+  processed_dataset_hash: "eight decoded 256-token chunks"
+  split_manifest_hash: "development and 32-topic ids excluded from the chunks"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "fresh LoRA on the pinned Llama 3.1 4-bit snapshot"
+  model_or_adapter_hash: "13dfb5d342c0aee9d48a6621447bd8e7349f04696340eb8c595c5b4f57869903"
+  config: "rank 8, alpha 16, q_proj and v_proj, 12 steps, name labels set to -100"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October style and perspective on 128-token drafts"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti"
+outputs:
+  raw: "D:/hf-models/literature/EXP-20261125-012/"
+  metrics: "metrics/training.json; metrics/scores.json"
+  warnings_and_failures: "spaCy was not used. LIMA merging was not run. Name masking did not reduce name mentions on the short screen."
+status: complete

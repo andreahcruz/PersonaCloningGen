@@ -1,0 +1,19 @@
+{
+  "note": "First chunked run. Decoder layers stayed in eval mode, so gradient checkpointing did not run. Stopped before the 5137-token step.",
+  "checks": {
+    "truncated_896_grad_max_abs": 0.027171,
+    "short_509_grad_max_abs": 0.020102,
+    "accumulation_grad_max_abs": 0.034805,
+    "logprob_abs_max": 0.000122
+  },
+  "optimizer_step": {
+    "max_weight_abs_change": 5.0067901611328125e-06,
+    "margin_after": 4.69566650390625,
+    "grad_max_abs_after_step": 0.0005261227488517761
+  },
+  "benchmarks": [
+    {"limit": 896, "peak_allocated_mib": 7402.4, "nvidia_used_mib": 10511.0, "seconds": 3.72},
+    {"limit": 2048, "peak_allocated_mib": 9698.9, "nvidia_used_mib": 12670.0, "seconds": 7.05},
+    {"limit": 4096, "peak_allocated_mib": 15317.5, "nvidia_used_mib": 15763.0, "seconds": 33.75}
+  ]
+}

@@ -1,0 +1,48 @@
+experiment_id: EXP-20261204-001-arch-proxy-feasibility
+timestamp: "2026-12-04T02:30:00-08:00"
+status: measured
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-001-arch-proxy-feasibility/config/bench_train.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-001-arch-proxy-feasibility/config/bench_infer.py 1b bf16"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-001-arch-proxy-feasibility/config/bench_infer.py 1b qlora"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-001-arch-proxy-feasibility/config/bench_infer.py 3b bf16"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-001-arch-proxy-feasibility/config/bench_infer.py 3b qlora"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-001-arch-proxy-feasibility/config/prepare_proxy_sft.py --lightrag"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-001-arch-proxy-feasibility/config/train_proxy.py 1b bf16 2 1 1 32"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-001-arch-proxy-feasibility/config/train_proxy.py 3b bf16 2 1 1 32"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-001-arch-proxy-feasibility/config/generate_proxy.py 1b bf16"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-001-arch-proxy-feasibility/config/generate_proxy.py 3b bf16"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-001-arch-proxy-feasibility/config/score_proxy.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-001-arch-proxy-feasibility/config/counterfactual.py 1b bf16"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-001-arch-proxy-feasibility/config/counterfactual.py 3b bf16"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261111-007-multitask-preparation-repair/config/admitted_documents.jsonl"
+  source_hashes: "admitted_documents.jsonl sha256 a953f84ece3cda67cf2d4ea5b9d7f938be202f8491f46aa6bbee4d96f5b1f441"
+  processed_dataset_hash: "raw/proxy_sft.json sha256 54ddd0d6b980e77a25a6b7b70359814898ff8a771fc11fff53b6587a6012f4e3"
+  split_manifest_hash: "same admitted file; train/validation/test assignments were not modified"
+  gold_eval_hash: "d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e; gold file is not a training or scoring input"
+rag:
+  persona_profile_hash: "a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513"
+  chroma_collection: "lemkin_train_only"
+  index_version_or_snapshot: "host_finetune/output/chroma_lemkin_train_only count 21193; LightRAG workdir artifacts/lightrag/model_f/storage_expand_v1 hybrid. Snapshot storage_expand_v1_snapshot was not modified."
+  embedding_model: "nomic-embed-text"
+model:
+  model_name: "unsloth/Llama-3.2-1B-Instruct and unsloth/Llama-3.2-3B-Instruct"
+  model_or_adapter_hash: "1B step_0032 adapter_model.safetensors sha256 0a2c9e1c40e3ea5aa4de4cffe49e2fc6a0305aa9641002b2daa7367bbb87ccda; 3B step_0032 sha256 f4aa82939fae040d473d9794ea4aebd8243547ae4dd0e4c76fb5a4d887872c77"
+  config: "exploratory BF16 LoRA r=8 alpha=16 dropout=0, 32 steps, batch 2, seed 29804. Not an installed adapter."
+  random_seed: 29804
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; deterministic metrics only"
+  judge_config: "completion, platform limit, topic-word overlap, 8-word copy span, style distance, perspective distance. No new composite."
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128, transformers 5.5.0, peft 0.19.1, trl 0.24.0, unsloth 2026.5.2, bitsandbytes 0.49.2, accelerate 1.13.0, xformers 0.0.35"
+  hardware: "RTX 5070 Ti 16303 MiB, driver 610.88, CUDA UMD 13.3, Ryzen 7 9800X3D, 31.16 GiB RAM"
+outputs:
+  raw: "raw/"
+  metrics: "metrics/"
+  warnings_and_failures: "notes.md"

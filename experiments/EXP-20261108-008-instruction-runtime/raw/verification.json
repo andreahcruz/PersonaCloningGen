@@ -1,0 +1,19 @@
+{
+  "manifest": {
+    "exit_code": 0,
+    "stdout": "{\n  \"ok\": true,\n  \"error_count\": 0,\n  \"warning_count\": 0,\n  \"findings\": []\n}\n"
+  },
+  "project": {
+    "exit_code": 0,
+    "stdout": "{\n  \"ok\": true,\n  \"error_count\": 0,\n  \"warning_count\": 2,\n  \"findings\": [\n    {\n      \"severity\": \"warning\",\n      \"code\": \"known_unregistered_experiment\",\n      \"message\": \"experiments/EXP-20261103-002-model-f-desc-unified-panel has no manifest.yaml and is not a registered result\"\n    },\n    {\n      \"severity\": \"warning\",\n      \"code\": \"known_unregistered_experiment\",\n      \"message\": \"experiments/EXP-20261103-001-model-f-source-unified-panel has no manifest.yaml and is not a registered result\"\n    }\n  ]\n}\n"
+  },
+  "tests": {
+    "result": "130 passed in 1.53s",
+    "command": ".venv-test/Scripts/python.exe -B -m pytest -q -p no:cacheprovider tests/test_instruction_runtime.py tests/test_instruction_resolve.py tests/test_instruction_readiness.py tests/test_instruction_pair.py tests/test_best_metric_checkpoints.py tests/test_relabel_continuations.py tests/test_split_groups.py tests/test_fit_sft_to_context.py tests/test_unified_eval.py tests/test_voice_review.py tests/test_eval_tools.py"
+  },
+  "source_hashes": {
+    "host_finetune/instruction_runtime.py": "100f4a923d9ad2a9b8133a40a7d6483d5c12c8613eaa46e14ddaf2029ffff02e",
+    "tests/test_instruction_runtime.py": "d2d315e2e9e8f6cc34904584af439ea106e61f1f4b18538a5a778fd81d8711b0",
+    "docs/data/INSTRUCTION_RUNTIME.md": "1684e7a52570693febe1217d5862f35869bcb72680e51d1ee2ec69ce2b9fe561"
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "workers": 2,
+    "batch": 2,
+    "wall_seconds": 235,
+    "stable": false,
+    "aggregate_supervised_tokens_per_s": 0,
+    "note": "Stopped by hand after 235 seconds. nvidia-smi stayed near 15775 MiB and 100 percent GPU. One worker finishes this same epoch in about 11 seconds of optimizer time plus about 8 seconds of loading. Two copies of the fastest 1B configuration do not produce a speedup."
+  },
+  {
+    "workers": 2,
+    "batch": 1,
+    "wall_seconds": 46.177,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "stable": true,
+    "supervised_tokens": 41548.0,
+    "aggregate_supervised_tokens_per_s": 899.76,
+    "per_worker": [
+      {
+        "stable": true,
+        "oom": false,
+        "supervised_tokens_per_s": 806.55,
+        "peak_allocated_mib": 4570.7,
+        "nvidia_used_max_mib": 15867.0,
+        "gpu_util_mean": 86.9,
+        "error": ""
+      },
+      {
+        "stable": true,
+        "oom": false,
+        "supervised_tokens_per_s": 842.48,
+        "peak_allocated_mib": 4570.7,
+        "nvidia_used_max_mib": 15871.0,
+        "gpu_util_mean": 89.6,
+        "error": ""
+      }
+    ]
+  }
+]

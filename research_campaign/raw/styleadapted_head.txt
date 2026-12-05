@@ -1,0 +1,867 @@
+StyleAdaptedLM: Enhancing Instruction Following Models with Efficient
+Stylistic Transfer
+Pritika Ramu1
+Apoorv Saxena1
+Meghanath M Y2†
+Varsha Sankar3
+Debraj Basu3
+1Adobe Research, India
+2ZeroToOne.AI
+3Adobe Inc.
+{pramu,apoorvs,vsankar,dbasu}@adobe.com
+Abstract
+Adapting LLMs to specific stylistic character-
+istics, like brand voice or authorial tones, is
+crucial for enterprise communication but chal-
+lenging to achieve from corpora which lacks
+instruction-response formatting without com-
+promising instruction adherence. We introduce
+StyleAdaptedLM, a framework that efficiently
+transfers stylistic traits to instruction-following
+models using Low-Rank Adaptation (LoRA).
+LoRA adapters are first trained on a base
+model with diverse unstructured stylistic cor-
+pora, then merged with a separate instruction-
+following model. This enables robust stylis-
+tic customization without paired data or sacri-
+ficing task performance. Experiments across
+multiple datasets and models demonstrate im-
+proved stylistic consistency while preserving
+instruction adherence, with human evaluations
+confirming brand-specific convention uptake.
+StyleAdaptedLM offers an efficient path for
+stylistic personalization in LLMs.
+1
+Introduction
+As LLMs like ChatGPT, LLaMa, and Mistral
+(Brown et al., 2020b; Touvron et al., 2023) become
+integral to customer service automation, market-
+ing content generation, and enterprise communica-
+tion, the demand for content with specific stylis-
+tic characteristics has grown. For instance, a con-
+sistent brand voice—which may include unique
+terminology, common messaging structures, and
+an understanding of product context—enhances
+trust and recognition. Similarly, adapting to an
+author’s style might involve their characteristic
+vocabulary and thematic preferences. However,
+generic LLMs often struggle to capture these sub-
+tle yet critical stylistic and linguistic nuances, es-
+pecially when such nuances are embedded within
+vast unstructured textual data rather than provided
+as explicit instructions. The core challenge lies
+† Work done while at Adobe.
+Figure 1: StyleAdaptedLM Framework. Inputs: user
+instruction and corpus (e.g., brand’s past marketing
+emails). Method: A LoRA adapter, pre-trained on the
+corpus with a base LLM, is merged with an instruction-
+tuned LLM. Output: Instruction-adherent, style-aligned
+text, potentially including corpus-learned characteris-
+tics.
+in enabling LLMs to adopt these diverse stylis-
+tic identities without degrading their fundamental
+instruction-following capabilities or necessitating
+paired datasets for instruction fine-tuning.
+Text style transfer methods (Rao and Tetreault,
+2018; Horvitz et al., 2024; Zhang et al., 2024; Reif
+et al., 2022; Syed et al., 2020), while useful for ap-
+plying style modifications while preserving content
+of the input text, may not fully address the need
+for generating novel, instruction-adherent content
+that also embodies a target style learned from un-
+structured text, particularly if that style includes im-
+plicit conventions. Directly fine-tuning instruction-
+following models to instill specific stylistic traits
+is further complicated by the scarcity of suitable
+training data; creating large-scale paired datasets of
+instructions and corresponding stylistically appro-
+priate responses for diverse styles is a significant
+hurdle. Additionally, creating prompts with exten-
+sive few-shot examples leads to poor instruction fol-
+lowing abilities (Ma et al., 2023). Furthermore, for
+enterprises needing to manage and deploy multiple
+distinct stylistic identities (e.g., for different brands,
+products, or authors), fine-tuning and maintaining
+separate large models for each style is computation-
+ally prohibitive and operationally cumbersome. An
+arXiv:2507.18294v1  [cs.CL]  24 Jul 2025
+
+ideal solution would offer both stylistic fidelity and
+efficient management of multiple style adaptations.
+This presents a key challenge: how can we enable
+LLMs to adopt diverse stylistic characteristics with-
+out sacrificing instruction adherence and requiring
+paired datasets?
+We propose StyleAdaptedLM (Figure 1), which
+utilizes Low-Rank Adaptation (LoRA) adapters to
+efficiently instill stylistic traits from unstructured
+corpora into instruction-following models. Our
+method circumvents the need for paired datasets
+and avoids the high computational costs associated
+with full model fine-tuning or averaging. The pro-
+cess involves first training LoRA adapters on a base
+model LLM using the target style’s text. These pre-
+trained stylistic adapters, which encapsulate the
+desired stylistic nuances, are then merged with a
+separate, instruction-following LLM. This modular
+approach not only preserves the LLM’s instruction-
+adherence capabilities but also allows for the effi-
+cient creation, storage, and deployment of multiple
+distinct style adapters, offering a scalable solution
+for personalized content generation.
+A downstream application of this framework is
+to assist enterprise copywriters in efficiently gen-
+erating first-draft content for emails, blogs, social
+media captions, and other formats. The process be-
+gins with an input prompt specifying the intended
+message. To ensure style consistency, our frame-
+work enables training on prior data to customize an
+adapter for a client.
+We conduct comprehensive experiments across
+three models and four datasets. We perform hu-
+man evaluations on enterprise marketing emails
+to demonstrate a key application where effective
+stylistic adaptation may involve capturing brand-
+specific conventions and an ablation study exam-
+ining the impact of stylistic annotations. These
+demonstrate enhanced stylistic alignment, even
+when explicit stylistic prompts are absent at test
+time.
+2
+Related Work
+Instruction-Following Models Models like In-
+structGPT (Ouyang et al., 2022) and Self-Instruct
+(Wang et al., 2023) have significantly enhanced
+LLMs’ ability to follow user instructions, demon-
+strating strong generalization across tasks. How-
+ever, they lack mechanisms to adapt to brand-
+specific traits such as tone, style, and messaging
+consistency through instructions alone, limiting
+their effectiveness in enterprise communication and
+marketing content generation. Additionally, con-
+veying editorial guidelines and providing all rele-
+vant subject matter within an instruction is challeng-
+ing. Without explicit adaptation strategies, these
+models struggle to maintain a consistent brand
+voice across diverse content formats.
+Text Style Transfer Text style transfer is a task
+that modifies the style attributes of text while pre-
+serving the style independent content (Mukherjee
+and Dušek, 2024). While text style transfer meth-
+ods (Rao and Tetreault, 2018; Horvitz et al., 2024;
+Zhang et al., 2024; Reif et al., 2022; Syed et al.,
+2020) modify stylistic attributes of text without
+changing the input, our work focuses on generating
+new, instruction-adherent content that embodies
+a style learned from an unannotated corpus. For
+complex styles like a brand’s voice, this may go
+beyond surface attributes to include characteristic
+textual patterns from the source corpus.
+Parameter-Efficient Fine-Tuning (LoRA and
+PEFT) Parameter-efficient fine-tuning (PEFT)
+methods, such as LoRA (Hu et al., 2022), Prefix-
+Tuning (Li and Liang, 2021), and P-Tuning v2 (Liu
+et al., 2021), adapt large models by training small
+adapter modules, enabling efficient adaptation with-
+out modifying the base model. Liu et al. (Liu et al.,
+2024b) explore customizing LLM outputs using
+LoRA adapters to match target authors’ lexical and
+syntactic styles. However, their work focuses on
+literary style of famous authors while preserving
+instruction ability by training two adapters which
+increases training time and compute.
+Our approach captures task-agnostic style traits,
+ensuring that models maintain style consistency
+while executing a variety of instruction-following
+tasks. We emphasize balancing style adaptation
+with task adherence which is crucial for practical
+deployment.
+Few-Shot Prompting and Model Merging
+Techniques Few-shot prompting enables in-
+context learning by providing examples within
+prompts (Brown et al., 2020a), but it struggles with
+brand adaptation due to prompt length constraints
+and limited ability to generalize beyond provided
+examples (Min et al., 2022; Ma et al., 2023). Sim-
+ilarly, model merging techniques such as Model
+Soups (Wortsman et al., 2022) and Weight Averag-
+ing (Izmailov et al., 2018) enhance model adaptabil-
+ity by averaging weights from multiple fine-tuned
+models. However, these methods are computation-
+ally intensive and impractical for frequent updates
+
+across multiple brand identities or real-time enter-
+prise applications (Matena and Raffel, 2022).
+3
+Approach
+StyleAdaptedLM transfers stylistic traits from un-
+structured text to an instruction-following model
+by fine-tuning LoRA adapters on a base model and
+merging them with the instruction model.
+3.1
+Style Annotation
+Unstructured text is annotated with style identifiers
+to guide the model in learning style-specific lan-
+guage. For instance, the string:
+“News article written by [[BBC]].”
+is prepended to each text from the BBC corpus.
+This explicit labeling allows the model to distin-
+guish the associated style during training.
+3.2
+Base Model and LoRA Adapters
+A pre-trained base model is used for learning style-
+specific characteristics as it is ideal for open-ended
+tasks, general language understanding, and creative
+generation, and is preferred when flexibility, ex-
+ploration, or further customization is needed over
+strict instruction adherence. LoRA adapters are
+trained on this base model using the annotated un-
+structured text, while keeping its original weights
+frozen. LoRA applies a low-rank decomposition to
+the weight updates, represented as:
+∆W(style | base) = AB
+where A ∈Rdout×r and B ∈Rr×din, with r ≪din,
+are the learned low-rank matrices that capture style-
+specific information during fine-tuning.
+3.3
+Training Objective
+The fine-tuning process uses a text completion task
+as the training objective. Given an input sequence,
+including the style identifier, the model is trained
+to predict the next token in the sequence. The
+objective function maximizes the likelihood of the
+next token in the style-annotated text.
+3.4
+Merging with Instruction-Following
+Model
+Once the LoRA adapters are fine-tuned on the base
+model, the style-specific knowledge is merged into
+the instruction-following model. The final model
+is represented as:
+Wmerged = Winstruct + ∆W(style | base)
+where: Winstruction denotes the weights of the orig-
+inal instruction-following model, ∆W(style | base)
+represents the LoRA-trained adaptation from the
+base model with style-specific knowledge.
+The compositionality of LoRA modules is pos-
+sible because the shift in the embedding space in-
+duced by LoRA updates is minimal. LoRA restricts
+updates to low-rank matrices, which ensures that
+the adaptation remains localized. In LLMs with
+billions of parameters, such small shifts are easily
+absorbed due to the redundancy in the parameter
+space, ensuring that the underlying capabilities of
+the instruction-following model are not disrupted.
+This enables the resulting StyleAdaptedLM to re-
+tain the instruction-following capabilities of the in-
+struct model while incorporating style-based adap-
+tations learned from the base model.
+4
+Experiments
+4.1
+Datasets
+We exclude datasets commonly used in few-shot
+settings since our framework requires training
+LoRA adapters. Additionally, we do not use tradi-
+tional text style transfer datasets, as LLMs already
+possess extensive knowledge of formal and infor-
+mal tones, Shakespearean language, and the writing
+styles of well-known figures.
+Reddit Comments Dataset. A subset of the
+Reddit corpus (Khan et al., 2021) containing user-
+generated comments from over 1 million users. We
+selected three users, filtering out comments shorter
+than 60 tokens, yielding
+1,600 comments per
+user (54k tokens each). Given the short, context-
+dependent nature of Reddit comments, we gen-
+erated neutral-language versions using GPT-4o
+(OpenAI, 2023) to form input-output pairs for
+paraphrasing-based style adaptation. The original
+user comments act as the target style, while the gen-
+erated neutral comments serve as the source style.
+Each comment is annotated as: “Reddit comment
+in the tone of [[username]]. Comment:”
+Enron Email Dataset. Consisting of emails
+from
+150 Enron employees (Klimt and Yang,
+2004), this dataset captures professional writ-
+ing styles.
+We retain only original email con-
+tent, excluding forwarded messages, and filter
+out emails with fewer than 50 words.
+Three
+senders with over 700 emails each were selected:
+jeff.dasovich@enron.com (1198 emails, 352k to-
+kens), tana.jones@enron.com (964 emails, 108k
+tokens), sally.beck@enron.com (766 emails, 115k
+
+Dataset
+Train Sample
+Validation Sample
+Generated Input
+Enron
+Contents
+of
+email
+in
+the
+tone
+of
+[[jeff.dasovich@enron.com]].
+Content:
+Did I respond? (Life is nuts; I’m losing it.)
+Anyway, Peter de Vroede signed ... about a
+thousand dumb little mistakes. Best, Jeff.
+As a follow-up to our call. Here is some
+additional information regarding QF pricing
+issues. QFs who voluntarily switched to PX
+pricing have been getting ... The concern is
+that the Commission’s ultimate decision...
+Recent Info on QF
+Pricing-related Is-
+sues.
+News
+(CNN)
+News article written by [[CNN]]. Article:
+MANILA, Philippines (CNN) – Dramatically
+played out on live television, an opposition
+politician ... "We’re going out for the sake
+of the safety of everybody," Philippines Sen.
+Antonio Trillanes said...
+ROOSEVELT, New York (CNN) – When
+Lisa Brown moved into her rental house
+on Long Island last summer with her three
+daughters,... facing foreclosure. After living
+in apartments, the spacious house got her at-
+tention immediately...
+Lisa Brown moved
+to
+Long
+Island
+rental ...
+Must
+leave due to the
+landlord’s
+mort-
+gage ...
+Table 1: Sample input format for training and input format generation for validation.
+tokens). Each email is annotated as: “Contents of
+email in the tone of [[email id]]. Content:”
+For validation, input prompts were created by
+generating subject lines using GPT-4o, providing
+realistic scenarios for instruction driven generation.
+News Dataset. We use articles from two sources:
+CNN-DailyMail (Hermann et al., 2015) (selecting
+only CNN-tagged articles) and BBC News (Greene
+and Cunningham, 2006), covering business, en-
+tertainment, politics, sports, and technology. The
+dataset includes: CNN (2000 articles, 1710k to-
+kens), BBC (1903 articles, 965k tokens) Each arti-
+cle is annotated as: “News article written by [[news
+agency]]. Article:”
+For validation, input prompts were created us-
+ing GPT-4o, transforming summary-like notes into
+full-text content. Additionally, the model was in-
+structed to modify writing style by adjusting re-
+gional spelling and vocabulary (e.g., American to
+British and vice versa).
+Marketing Email Dataset. We collect 1500
+(767k tokens) public marketing emails of an enter-
+prise1 which contains information spanning various
+product offerings for training and curate relevant
+prompts based on the products using GPT-4o. Each
+article is annotated as: “Marketing email written
+by [[enterprise]]. Email:”
+Table 1 provides sample input-output formats
+for training and testing.
+4.2
+Baselines
+We train and evaluate on NVIDIA A100 40GB
+GPUs using three LLM families, averaging results
+over three runs (base, instruct).:
+Llama-3.1-8B
+Llama-3.1-8B-Instruct
+Mistral-7B-v0.1
+Mistral-7B-Instruct-v0.1
+Qwen2.5-7B
+Qwen2.5-7B-Instruct
+1anonymized for blind peer review
+Supervised
+Fine-tuning
+on
+Instruction-
+following Models.
+We perform supervised
+fine-tuning with LoRA on instruction-tuned
+models using the text completion objective.
+The unstructured text is annotated, but instead
+of providing explicit instructions, we set the
+instruction field to an empty string (‘""’) and use
+the annotated corpus as the output. This allows us
+to train within the instruction-following template
+while adapting LoRA directly for text generation.
+Few-shot Prompting. We use few-shot prompt-
+ing as a baseline, where the model receives a few
+content examples associated with an author or style
+to assess its ability to infer tone and style without
+explicit training. The prompt follows a simple for-
+mat, such as: "Here are some examples of content
+in the tone of [[tana.jones@enron.com]]. «exam-
+ples»" or "Here are some examples of [[BBC]]
+news articles. «examples»."
+For the news dataset, examples are randomly se-
+lected across topics, while for Reddit, Enron, and
+marketing emails, they vary in length. No explicit
+instructions are provided beyond the examples, al-
+lowing the model to infer tone and style directly.
+We evaluate instruction-tuned models under two
+settings: one with an average prompt size of 3.5k
+tokens and another with 7k tokens. This setup tests
+how different prompt lengths affect the tradeoff
+between instruction following and style adaptation.
+Model Averaging (Model Soups).
+Follow-
+ing the "model soups" approach (Wortsman et al.,
+2022), we evaluate the impact of averaging the
+weights of multiple fine-tuned models. Specifi-
+cally, we average the weights of the base model
+fine-tuned on unstructured text with those of the
+instruction-following model. This technique aims
+to leverage the strengths of both models without in-
+creasing inference time, offering a potential method
+for implicit style transfer.
+
+LLaMa-3.1 8B
+Mistral 7B
+Qwen-2.5 7B
+Method
+Jeff
+Red. A
+Ent.
+CNN
+BBC
+Avg.
+Jeff
+Red. A
+Ent.
+CNN
+BBC
+Avg.
+Jeff
+Red. A
+Ent.
+CNN
+BBC
+Avg.
+Instruct Model (No FT)
+77.10
+57.67
+70.55
+Prompting
+60.79
+56.72
+60.43
+66.18
+67.87
+62.40
+41.48
+42.14
+42.40
+35.37
+40.17
+40.31
+52.20
+51.23
+53.00
+56.97
+58.47
+54.37
+Prompting (Long Context)
+57.72
+54.99
+58.18
+65.71
+64.99
+60.32
+40.18
+41.97
+40.12
+33.92
+39.12
+39.06
+50.10
+49.13
+50.45
+55.97
+55.50
+52.23
+Direct LoRA FT
+50.24
+54.55
+54.44
+65.80
+69.06
+58.82
+46.04
+47.03
+45.44
+43.41
+42.93
+44.97
+48.20
+51.22
+50.76
+57.13
+59.77
+53.42
+Model Soup (2:1)
+67.12
+69.72
+68.16
+72.38
+71.58
+69.79
+48.29
+51.88
+49.12
+45.08
+44.71
+47.91
+60.11
+63.97
+62.23
+63.00
+62.50
+62.36
+StyleAdaptedLM
+71.94
+72.02
+71.74
+72.54
+71.94
+72.04
+48.56
+52.31
+50.12
+45.13
+45.80
+48.29
+64.27
+65.10
+64.59
+63.14
+63.47
+64.11
+Table 2: IFEval (Strict) Accuracy. Red. A = Reddit User A, Ent. = Enterprise. Additional columns in Appendix A.
+LLaMa-3 8B
+Mistral 7B
+Qwen-2.5 7B
+Method
+Jeff
+Red. A
+Ent.
+CNN
+BBC
+Jeff
+Red. A
+Ent.
+CNN
+BBC
+Jeff
+Red. A
+Ent.
+CNN
+BBC
+Prompting
+0.97
+0.92
+0.98
+0.96
+1.00
+0.83
+0.80
+0.90
+1.00
+1.00
+0.93
+0.89
+0.96
+0.97
+1.00
+Prompting (Long Context)
+0.97
+0.93
+0.98
+0.96
+1.00
+0.83
+0.83
+0.90
+1.00
+1.00
+0.93
+0.90
+0.95
+0.97
+1.00
+Direct LoRA Fine-tuning
+0.82
+0.90
+0.99
+0.91
+1.00
+0.79
+0.76
+0.87
+0.92
+0.90
+0.81
+0.86
+0.95
+0.91
+0.97
+Model Soup (2:1)
+0.94
+0.88
+0.98
+0.90
+1.00
+0.81
+0.75
+0.89
+0.94
+0.96
+0.90
+0.84
+0.94
+0.91
+0.99
+StyleAdaptedLM
+0.94
+0.90
+0.99
+0.92
+1.00
+0.81
+0.80
+0.90
+0.94
+0.90
+0.90
+0.86
+0.95
+0.93
+0.97
+Table 3: F1 Score of Style Adherence Based on Authorship Attribution. Additional columns in Appendix D.
+To optimize the merging process, we experi-
+ment with weighted averaging of the base model
+fine-tuned on annotated unstructured text and the
+instruction-tuned model. We test three merge ra-
+tios: 1:2, 1:1, and 2:1 (style-adapted base model to
+instruction-following model). In our experiments,
+we found the 2:1 ratio to perform best, providing
+the most effective adaptation with minimal regres-
+sion in instruction-following ability.
+4.3
+Evaluation
+4.3.1
+Instruction Following Ability
+We evaluate models’ ability to follow natural lan-
+guage instructions using IFEval (Zhou et al., 2023),
+which measures adherence to verifiable tasks (e.g.
+specific word counts or repeating keywords) across
+roughly 500 prompts for objective and reproducible
+evaluation. We compare performance against base-
+lines: fine-tuned models are prompted directly,
+while prompting-based variants append the instruc-
+tion after provided examples. Strict instruction-
+following accuracy scores are reported (Table 2).
+Additionally, we examine the impact of model
+merging on reasoning ability using the tinyMMLU
+benchmark (Polo et al., 2024), which includes 100
+curated examples from MMLU (Hendrycks et al.,
+2021) (Appendix B).
+4.3.2
+Stylistic Adherence
+To evaluate stylistic adherence, particularly for nu-
+anced styles like brand voice or authorial style, we
+adapt methodologies from authorship attribution
+and supplement with human evaluations for the
+marketing email dataset.
+For authorship attribution, we train a classifier
+on Universal Author Representation (UAR) Embed-
+dings (Rivera-Soto et al., 2021). The classifier de-
+termines whether the generated text aligns with the
+intended author’s or news agency’s linguistic style.
+Successful classification indicates effective stylis-
+tic adherence. We train an SVM classifier (Cortes
+and Vapnik, 1995) for each author/agency using a
+3:2 ratio of positive to negative samples. Table 3 re-
+ports F1 scores for the generated text, while Table
+9 in Appendix C presents classifier accuracy on the
+validation set. While classifier-based evaluation
+quantifies stylistic adherence, distinguishing style
+from content remains challenging. However, the
+ROUGE-1 F1 scores, shown in Table 4, focus more
+on content similarity and reflect improvements in
+content generation as the models are exposed to
+larger datasets during training.
+LLaMa-3.1 8B
+Mistral 7B
+Qwen-2.5 7B
+Method
+BBC
+CNN
+BBC
+CNN
+BBC
+CNN
+Prompting
+0.3205
+0.2894
+0.2194
+0.2013
+0.2773
+0.2543
+Prompting (Long Context)
+0.3549
+0.3042
+0.2273
+0.2182
+0.3072
+0.2834
+Direct LoRA Fine-tuning
+0.4089
+0.3621
+0.2823
+0.2627
+0.3593
+0.3365
+Model Soup (2:1)
+0.4186
+0.3793
+0.2989
+0.2772
+0.3912
+0.3611
+StyleAdaptedLM
+0.4226
+0.3803
+0.2989
+0.2894
+0.4116
+0.3724
+Table 4: ROUGE-1 F1 scores for news datasets, com-
+paring LLaMa-3.1 8B, Mistral 7B, and Qwen-2.5 7B.
+To evaluate models, we use dataset-specific
+prompts. For the Enron dataset, we use: "Write an
+email in the tone of [[email id]] for the email sub-
+ject:" Similar prompts are curated for Reddit com-
+ments, news articles and marketing emails. Email
+subjects, comments and notes are drawn from the
+validation set to ensure fair evaluation without over-
+lap with training data.
+We conduct human evaluations by presenting
+two variants of a generated email: one from the
+
+Figure 2: Human ratings (Likert scale 1–5) assessing
+ease of publication and overall marketing email quality.
+prompting baseline and one using the StyleAdapt-
+edLM framework. To validate the outputs, we ob-
+tain feedback from an experienced enterprise copy-
+writer with over 10 years of experience within the
+company and more than 20 years in the field. The
+variants are and anonymized and the evaluation
+focuses on two aspects: (1) the ease of publica-
+tion—how much effort is required to edit and make
+the content ready for publishing, and (2) the overall
+quality rating of the email. Ratings are collected
+on a Likert scale from 1 to 5, where 1 indicates the
+lowest score and 5 the highest, with higher scores
+being preferable (Figure 2).
+5
+Results
+5.1
+Analysis of Instruction-Following Ability
+Prompting with Mid-Size and Long Contexts.
+Experiments with Mistral, LLaMA, and Qwen
+show that longer prompts reduce instruction-
+following ability. LLaMA experiences a 15.74%
+absolute decrease, Mistral 17.99%, and Qwen
+17.25% from their respective upper bounds. This
+decline aligns with prior findings on performance
+degradation in extended contexts (Liu et al., 2024a).
+Additionally, models exhibit a bias toward in-
+context examples, leading to imitation rather than
+strict instruction adherence.
+Direct LoRA Fine-Tuning.
+Fine-tuning in-
+struction models with LoRA on unstructured text
+weakens instruction adherence due to the lack of
+paired input-output data. LLaMA sees an 18.55%
+drop, Mistral 12.7%, and Qwen 17.13%, indicating
+that fine-tuning diminishes pre-trained instruction-
+following capabilities.
+Model Averaging (Model Soups). Averaging
+weights from multiple fine-tuned models mitigates
+instruction-following loss better than prompting
+and direct fine-tuning. LLaMA exhibits a 7.31%
+decrease, Mistral 9.76%, and Qwen 8.19%. By
+averaging weights of an unstructured-text-trained
+model with an instruction-following model, this
+approach relatively preserves instruction adherence
+more effectively.
+PEFT-Based Merging (StyleAdaptedLM).
+StyleAdaptedLM merges a LoRA adapter fine-
+tuned on unstructured text with an instruction-
+following model, achieving comparable or slightly
+better performance than model soups. LLaMA
+shows a 5.05% decrease, Mistral 8.75%, and Qwen
+6.44%. Unlike model soups, which average full
+model weights, PEFT merges only task-specific
+adaptations. This approach maintains a balance
+between instruction adherence and style adaptation
+while being more computationally efficient than
+full model averaging. Additionally, the reasoning
+ability of the model is maintained (Table 8).
+5.2
+Stylistic Adherence
+Prompting with Mid-Size and Long Contexts
+The prompting approach achieves the highest style
+adherence, as the model leverages in-context learn-
+ing to generate text closely aligned with the given
+examples. However, as reflected in the ROUGE-1
+F1 scores, this method performs poorly in content
+generation. The limited number of examples in the
+prompt constrains the model’s ability to generalize
+well, leading to lower content fidelity. This shows
+that while style is preserved, the model struggles to
+produce content that closely matches the reference
+text.
+Direct LoRA Fine-tuning of Instruction Mod-
+els
+Directly fine-tuned instruction models per-
+form poorly in terms of style adherence, with some
+outputs lacking coherence. This suggests that with-
+out explicit guidance, the model struggles to bal-
+ance style and instruction-based content. Despite
+this, the ROUGE-1 F1 scores show moderate im-
+provements in content generation, as fine-tuning
+exposes the model to more data points, enabling it
+to generate content that is more similar to the ref-
+erence. However, the lack of task-specific paired
+data limits the model’s ability to fully adapt to both
+content, style and instruction following ability.
+Comparison of Model Soups and StyleAdapt-
+edLM
+Model
+soups
+and
+StyleAdaptedLM
+demonstrate comparable style adherence.
+The
+choice between them depends on task-specific
+needs, balancing trade-offs among personalisation,
+instruction-following ability,
+and deployment

@@ -1,0 +1,377 @@
+W1116 22:18:25.133000 45820 host_finetune\.venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+Unsloth: Your Flash Attention 2 installation seems to be broken. Using Xformers instead. No performance changes will be seen.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2026.5.2: Fast Llama patching. Transformers: 5.5.0.
+   \\   /|    NVIDIA GeForce RTX 5070 Ti. Num GPUs = 1. Max memory: 15.92 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.10.0+cu128. CUDA: 12.0. CUDA Toolkit: 12.8. Triton: 3.6.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.35. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<02:04,  2.32it/s]Loading weights:   1%|          | 2/291 [00:01<02:39,  1.81it/s]Loading weights:   4%|▍         | 11/291 [00:01<00:21, 13.24it/s]Loading weights:   8%|▊         | 22/291 [00:01<00:09, 27.03it/s]Loading weights:  11%|█▏        | 33/291 [00:01<00:06, 41.43it/s]Loading weights:  16%|█▌        | 46/291 [00:01<00:04, 56.54it/s]Loading weights:  19%|█▉        | 56/291 [00:01<00:03, 64.51it/s]Loading weights:  22%|██▏       | 65/291 [00:01<00:03, 69.84it/s]Loading weights:  26%|██▌       | 76/291 [00:01<00:02, 79.70it/s]Loading weights:  30%|██▉       | 86/291 [00:01<00:02, 84.40it/s]Loading weights:  34%|███▍      | 99/291 [00:02<00:02, 94.07it/s]Loading weights:  38%|███▊      | 110/291 [00:02<00:01, 91.53it/s]Loading weights:  44%|████▎     | 127/291 [00:02<00:01, 107.16it/s]Loading weights:  48%|████▊     | 139/291 [00:02<00:01, 105.85it/s]Loading weights:  53%|█████▎    | 154/291 [00:02<00:01, 111.30it/s]Loading weights:  57%|█████▋    | 166/291 [00:02<00:01, 105.51it/s]Loading weights:  61%|██████    | 177/291 [00:02<00:01, 105.44it/s]Loading weights:  65%|██████▍   | 189/291 [00:02<00:00, 104.99it/s]Loading weights:  69%|██████▊   | 200/291 [00:03<00:00, 103.71it/s]Loading weights:  73%|███████▎  | 212/291 [00:03<00:00, 104.62it/s]Loading weights:  77%|███████▋  | 223/291 [00:03<00:00, 105.70it/s]Loading weights:  80%|████████  | 234/291 [00:03<00:00, 106.07it/s]Loading weights:  84%|████████▍ | 245/291 [00:03<00:00, 100.82it/s]Loading weights:  88%|████████▊ | 256/291 [00:03<00:00, 93.78it/s] Loading weights:  93%|█████████▎| 270/291 [00:03<00:00, 103.69it/s]Loading weights:  97%|█████████▋| 281/291 [00:03<00:00, 91.22it/s] Loading weights: 100%|██████████| 291/291 [00:03<00:00, 75.11it/s]
+Unsloth: Will load C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec as a legacy tokenizer.
+Unsloth 2026.5.2 patched 32 layers with 32 QKV layers, 32 O layers and 32 MLP layers.
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+  gold_001 blog words=602 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_001 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_001 linkedin words=193 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_001 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_001 x words=131 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_001 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_001 talk words=621 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_001 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_002 blog words=557 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_002 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_002 linkedin words=233 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_002 linkedin length
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_002 x words=121 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_002 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_002 talk words=363 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_002 talk eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_003 blog words=416 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_003 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_003 linkedin words=258 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_003 linkedin length
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_003 x words=121 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_003 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_003 talk words=576 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_003 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_004 blog words=492 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_004 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_004 linkedin words=122 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_004 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_004 x words=68 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_004 x eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_004 talk words=633 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_004 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_005 blog words=544 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_005 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_005 linkedin words=60 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_005 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_005 x words=97 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_005 x eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_005 talk words=486 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_005 talk eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_006 blog words=572 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_006 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_006 linkedin words=133 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_006 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_006 x words=114 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_006 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_006 talk words=471 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_006 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_007 blog words=189 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_007 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_007 linkedin words=146 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_007 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_007 x words=129 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_007 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_007 talk words=589 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_007 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_008 blog words=591 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_008 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_008 linkedin words=148 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_008 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_008 x words=115 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_008 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_008 talk words=586 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_008 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_009 blog words=562 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_009 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_009 linkedin words=35 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_009 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_009 x words=111 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_009 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_009 talk words=579 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_009 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_010 blog words=155 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_010 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_010 linkedin words=168 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_010 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_010 x words=116 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_010 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_010 talk words=577 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_010 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_011 blog words=655 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_011 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_011 linkedin words=195 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_011 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_011 x words=127 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_011 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_011 talk words=482 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_011 talk eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_012 blog words=530 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_012 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_012 linkedin words=255 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_012 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_012 x words=128 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_012 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_012 talk words=432 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_012 talk eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_013 blog words=549 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_013 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_013 linkedin words=225 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_013 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_013 x words=121 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_013 x eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_013 talk words=586 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_013 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_014 blog words=284 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_014 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_014 linkedin words=66 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_014 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_014 x words=120 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_014 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_014 talk words=566 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_014 talk eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_015 blog words=248 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_015 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_015 linkedin words=71 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_015 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_015 x words=125 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_015 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_015 talk words=614 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_015 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_016 blog words=626 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_016 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_016 linkedin words=273 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_016 linkedin length
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_016 x words=58 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_016 x eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_016 talk words=334 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_016 talk eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_017 blog words=602 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_017 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_017 linkedin words=246 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_017 linkedin length
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_017 x words=112 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_017 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_017 talk words=601 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_017 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_018 blog words=627 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_018 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_018 linkedin words=262 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_018 linkedin length
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_018 x words=63 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_018 x eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_018 talk words=353 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_018 talk eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_019 blog words=311 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_019 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_019 linkedin words=257 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_019 linkedin length
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_019 x words=116 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_019 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_019 talk words=454 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_019 talk eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_020 blog words=240 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_020 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_020 linkedin words=244 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_020 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_020 x words=128 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_020 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_020 talk words=420 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_020 talk eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_021 blog words=609 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_021 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_021 linkedin words=164 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_021 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_021 x words=25 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_021 x eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_021 talk words=584 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_021 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_022 blog words=608 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_022 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_022 linkedin words=256 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_022 linkedin length
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_022 x words=122 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_022 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_022 talk words=600 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_022 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_023 blog words=635 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_023 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_023 linkedin words=252 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_023 linkedin length
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_023 x words=37 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_023 x eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_023 talk words=596 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_023 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_024 blog words=276 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_024 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_024 linkedin words=151 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_024 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_024 x words=116 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_024 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_024 talk words=546 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_024 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_025 blog words=608 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_025 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_025 linkedin words=200 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_025 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_025 x words=121 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_025 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_025 talk words=576 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_025 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_026 blog words=394 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_026 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_026 linkedin words=250 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_026 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_026 x words=139 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_026 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_026 talk words=465 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_026 talk eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_027 blog words=630 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_027 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_027 linkedin words=254 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_027 linkedin length
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_027 x words=113 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_027 x eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_027 talk words=599 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_027 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_028 blog words=419 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_028 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_028 linkedin words=129 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_028 linkedin eos
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_028 x words=120 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_028 x eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_028 talk words=616 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_028 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_029 blog words=571 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_029 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_029 linkedin words=239 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_029 linkedin length
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_029 x words=131 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_029 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_029 talk words=589 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_029 talk length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_030 blog words=539 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_030 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_030 linkedin words=238 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_030 linkedin length
+Both `max_new_tokens` (=160) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_030 x words=109 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_030 x length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  gold_030 talk words=529 copy_pass=None copy_flag=False numeric_pass=None retry=False
+topic gold_030 talk length

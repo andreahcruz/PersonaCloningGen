@@ -37,7 +37,7 @@ The deterministic audit is a different measurement. On Model F, 52 of 120 drafts
 
 Model F generation is a command-line experiment runner. `backend/main.py` in this checkout calls the older `generate.py` path. The React demo is on `andreah/deploy-with-react` and is not in this tree. The handoff says that service has no LightRAG route (`docs/teammate_handoff.md`). The graph snapshot and Relabel adapter are not in Git.
 
-`docs/evaluation/UNIFIED_120_COMPARISON.md` still says the Model F panel was not measured. Later files, `docs/model_f_results.md` and `results/model-f-handoff-v1/`, record the measured panel. Use the handoff JSON for scores.
+`docs/evaluation/UNIFIED_120_COMPARISON.md` now records the official F-REL row from `results/model-f-handoff-v1/architecture_comparison.json`. Uncommitted F-SOURCE and F-DESC panels are not that row. Use the handoff JSON for unrounded scores.
 
 ## What this package adds
 

@@ -1,0 +1,178 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim makes a broad assertion about AI capabilities compared to humans, but the evidence does not provide specific details to support or contradict this statement."
+      },
+      {
+        "id": "A_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim discusses the timeline for AI development, but the evidence does not provide specific details about AI development timelines to support or contradict this statement."
+      },
+      {
+        "id": "A_c3",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim provides advice on automating tasks in startups, but the evidence does not provide specific details about the efficiency of automating tasks to support or contradict this statement."
+      },
+      {
+        "id": "B_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The claim warns against getting caught up in AI hype, which is supported by the evidence that emphasizes the efficiency gains of AI but also implies the need for careful execution."
+      },
+      {
+        "id": "B_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim provides a rule of thumb for automating tasks, but the evidence does not provide specific details about the efficiency gains of automation to support or contradict this statement."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:48:10.5922136Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim makes a broad assertion about AI capabilities compared to humans, but the evidence does not provide specific details to support or contradict this statement.\"},{\"id\":\"A_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim discusses the timeline for AI development, but the evidence does not provide specific details about AI development timelines to support or contradict this statement.\"},{\"id\":\"A_c3\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim provides advice on automating tasks in startups, but the evidence does not provide specific details about the efficiency of automating tasks to support or contradict this statement.\"},{\"id\":\"B_c1\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The claim warns against getting caught up in AI hype, which is supported by the evidence that emphasizes the efficiency gains of AI but also implies the need for careful execution.\"},{\"id\":\"B_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim provides a rule of thumb for automating tasks, but the evidence does not provide specific details about the efficiency gains of automation to support or contradict this statement.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 3663547900,
+        "load_duration": 5271800,
+        "prompt_eval_count": 1080,
+        "prompt_eval_cached_count": 389,
+        "prompt_eval_duration": 196494000,
+        "eval_count": 259,
+        "eval_duration": 3413361000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "It’s faster than humans, more consistent, and works 24/7 without pay.",
+        "sentence_index": 1
+      },
+      {
+        "id": "A_c2",
+        "text": "If it took 6-12 months to get from idea to production with the AI, it’ll take another month per feature thereafter.",
+        "sentence_index": 6
+      },
+      {
+        "id": "A_c3",
+        "text": "If you’re building a startup, I’d say you should only automate tasks that would normally require less than a week of development time in total.",
+        "sentence_index": 8
+      },
+      {
+        "id": "B_c1",
+        "text": "AI is all the rage these days, but let me tell you - I've seen too many founders get caught up in the hype and neglect what really matters: executing on your product.",
+        "sentence_index": 0
+      },
+      {
+        "id": "B_c2",
+        "text": "Here's a simple rule of thumb: don't automate anything until you're confident it'll make at least an extra 10% more efficient.",
+        "sentence_index": 1
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "The most impressive B2B + AI companies I'm seeing right now have 8 people doing the work of 40. \n\nThat's not a flex—it's the new baseline. \n\nSaaStr AI 2026 is where you learn how they're doing it.\n\nMay 12-14. SF Bay."
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "B_c1",
+                "B_c2"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 5,
+        "maxItems": 5
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

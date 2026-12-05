@@ -1,0 +1,59 @@
+{
+  "status": "NOT_READY",
+  "training_started": false,
+  "model_loaded": false,
+  "dataset_preparation": "PASS",
+  "blockers": [
+    "startup_ram"
+  ],
+  "gates": [
+    {
+      "id": "authorship",
+      "status": "PASS",
+      "evidence": "Ordinary byline-free blogs stay eligible. Collaborators, explicit third parties, and uncertain records are absent from admitted rows."
+    },
+    {
+      "id": "boundaries",
+      "status": "PASS",
+      "evidence": "openings 1622, continuations 1620"
+    },
+    {
+      "id": "split_integrity",
+      "status": "PASS",
+      "evidence": "Each admitted family has one split. Derived rows stay on train owners."
+    },
+    {
+      "id": "validation_coverage",
+      "status": "LIMITED",
+      "evidence": "No admitted validation document exceeds 2048 chat tokens. Train documents were not borrowed. A later long-document evaluation needs a separately approved held-out collection."
+    },
+    {
+      "id": "loss_normalization",
+      "status": "PASS_CPU_TOKEN_WEIGHTED",
+      "evidence": "A 16-example window is normalized by supervised-token count. The 40/25/20/15 mixture controls visit frequency, not gradient share. Long articles dominate token mass. Weights were not changed."
+    },
+    {
+      "id": "exposure",
+      "status": "PASS",
+      "evidence": "The provisional mixture does not force a double-digit visit cap on any pool. Weights were left unchanged. Token mass, not visit share, still controls the installed loss."
+    },
+    {
+      "id": "storage",
+      "status": "PASS",
+      "evidence": "lower bound 671088640 bytes; free 12698238976 bytes"
+    },
+    {
+      "id": "startup_ram",
+      "status": "FAIL",
+      "evidence": "9.506 GiB available; training gate is 16 GiB. No model was loaded."
+    },
+    {
+      "id": "preservation",
+      "status": "PASS",
+      "evidence": "EXP-006 hashes matched after preparation. This audit only writes EXP-007 files."
+    }
+  ],
+  "uncertain_withheld": 54,
+  "review_documents": 49,
+  "admitted_documents": 14434
+}

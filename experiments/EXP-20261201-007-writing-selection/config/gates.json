@@ -1,0 +1,38 @@
+{
+  "registered_before_generation": true,
+  "total_sequence_limit": 4096,
+  "decoding": {"temperature": 0.7, "top_p": 0.9, "repetition_penalty": 1.15},
+  "ordinary_blog": {
+    "completed_requires": ["eos", "terminal_punctuation", "at_least_120_words", "not_dangling"],
+    "style_margin": 0.05,
+    "minimum_completed_each": 3,
+    "step_120_promising_if": "completed style mean is at least 0.05 closer than pass 2, and the completion count is not lower"
+  },
+  "ordinary_x": {
+    "completed_requires": ["eos", "characters_at_most_280", "at_least_8_words", "not_dangling", "not_ceiling"]
+  },
+  "continuation": {
+    "allowed_only_if": [
+      "step 120 meets the ordinary blog rule on the completed drafts",
+      "revised topic-conditioned X rows are at least 40",
+      "revised topic-conditioned LinkedIn rows are at least 30"
+    ],
+    "start": "preserved copy of joint step 120",
+    "learning_rate": 2e-5,
+    "reason": "One decade below the fresh-adapter 1e-4 rate and one decade above the 2e-6 rate that collapsed in the rejected repair.",
+    "steps": 40,
+    "checkpoints": [20, 40]
+  },
+  "dpo": {
+    "allowed_only_if": [
+      "the selected SFT candidate meets the ordinary blog rule",
+      "a named ordinary-writing defect remains",
+      "preference pairs share the same instruction"
+    ],
+    "grounded_reward_requires_correct_figures": true
+  },
+  "grounded": {
+    "requires": ["required numbers", "equivalent dates", "no forbidden numbers", "no invented dollar amounts or percentages"]
+  },
+  "promotion": false
+}

@@ -1,0 +1,40 @@
+experiment_id: EXP-20261121-001-perspective-sft
+timestamp: "2026-11-21T10:20:00+00:00"
+execution_commands:
+  - "python -B experiments/EXP-20261121-001-perspective-sft/config/select_passages.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-001-perspective-sft/config/propose.py"
+  - "python -B experiments/EXP-20261121-001-perspective-sft/config/audit_examples.py"
+  - "python -B experiments/EXP-20261121-001-perspective-sft/config/freeze_topics.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261118-001-controlled-blog-sft/raw/included_train.jsonl
+  source_hashes:
+    candidates: "see metrics/quality_audit.json; training visits were not built"
+    examples: "SOURCE_BACKED_PERSPECTIVE_EXAMPLES.jsonl is the automated keep and was not cleared for training"
+  processed_dataset_hash: "n/a: inspection blocked training before visits were frozen"
+  split_manifest_hash: "train families from the EXP-20261118-001 included list; validation topics were frozen and not generated"
+  gold_eval_hash: "n/a: the 30-topic gold file was not read"
+rag:
+  persona_profile_hash: "n/a: retrieval is off"
+  chroma_collection: "n/a: retrieval is off"
+  index_version_or_snapshot: "n/a: retrieval is off"
+  embedding_model: "n/a: retrieval is off"
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: "no training; checkpoint 250 unchanged; CharLoRA not implemented"
+  random_seed: 250
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a: no drafts were scored"
+  judge_config: "evaluators were not run and were not edited"
+environment:
+  python_version: "3.11.9 in host_finetune/.venv for question proposals; selection and audit used the system interpreter"
+  package_snapshot: "torch 2.10.0+cu128; unsloth 2026.5.2; xformers fallback"
+  hardware: "NVIDIA GeForce RTX 5070 Ti 16GB; question proposals only"
+outputs:
+  raw: SOURCE_BACKED_PERSPECTIVE_EXAMPLES.jsonl
+  metrics: metrics/quality_audit.json
+  warnings_and_failures: "Inspection blocked training. No arm was trained. No title-only drafts were generated. The dataset is not human-approved."

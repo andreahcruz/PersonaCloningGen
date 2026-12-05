@@ -1,0 +1,134 @@
+{
+  "expected": {
+    "complete_article": {
+      "available_examples": 1642,
+      "unique_families": 1577,
+      "planned_visits": 1600,
+      "expected_supervised_tokens": 2042745.9196102314,
+      "expected_linear_compute_proxy": 2151175.639464068,
+      "expected_attention_compute_proxy": 4409324996.83313,
+      "visits_per_example": [
+        0,
+        1
+      ],
+      "expected_supervised_tokens_share": 0.6877802180543368,
+      "expected_linear_compute_proxy_share": 0.6625054397010404,
+      "expected_attention_compute_proxy_share": 0.7560216758267427
+    },
+    "opening": {
+      "available_examples": 1622,
+      "unique_families": 1559,
+      "planned_visits": 800,
+      "expected_supervised_tokens": 228605.1787916153,
+      "expected_linear_compute_proxy": 288886.8064118372,
+      "expected_attention_compute_proxy": 106935053.02096178,
+      "visits_per_example": [
+        0,
+        1
+      ],
+      "expected_supervised_tokens_share": 0.0769699834953768,
+      "expected_linear_compute_proxy_share": 0.08896952772921189,
+      "expected_attention_compute_proxy_share": 0.018335055376411096
+    },
+    "continuation": {
+      "available_examples": 1620,
+      "unique_families": 1557,
+      "planned_visits": 600,
+      "expected_supervised_tokens": 592128.5185185185,
+      "expected_linear_compute_proxy": 647391.8518518518,
+      "expected_attention_compute_proxy": 1268355849.6296296,
+      "visits_per_example": [
+        0,
+        1
+      ],
+      "expected_supervised_tokens_share": 0.19936609720927245,
+      "expected_linear_compute_proxy_share": 0.1993796394871949,
+      "expected_attention_compute_proxy_share": 0.21747195220818383
+    },
+    "linkedin": {
+      "available_examples": 458,
+      "unique_families": 424,
+      "planned_visits": 300,
+      "expected_supervised_tokens": 74491.0480349345,
+      "expected_linear_compute_proxy": 90391.0480349345,
+      "expected_attention_compute_proxy": 38728784.93449782,
+      "visits_per_example": [
+        0,
+        1
+      ],
+      "expected_supervised_tokens_share": 0.025080686133662176,
+      "expected_linear_compute_proxy_share": 0.027838062092568807,
+      "expected_attention_compute_proxy_share": 0.0066404270290672425
+    },
+    "x": {
+      "available_examples": 8741,
+      "unique_families": 8187,
+      "planned_visits": 700,
+      "expected_supervised_tokens": 32085.562292643863,
+      "expected_linear_compute_proxy": 69185.56229264387,
+      "expected_attention_compute_proxy": 8928566.228120353,
+      "visits_per_example": [
+        0,
+        1
+      ],
+      "expected_supervised_tokens_share": 0.010803015107351812,
+      "expected_linear_compute_proxy_share": 0.021307330989984163,
+      "expected_attention_compute_proxy_share": 0.0015308895595951165
+    }
+  },
+  "unique_documents_in_plan": 2630,
+  "max_document_visits": [
+    [
+      "blog:37",
+      3
+    ],
+    [
+      "blog:555",
+      3
+    ],
+    [
+      "blog:3092",
+      3
+    ],
+    [
+      "blog:2260",
+      3
+    ],
+    [
+      "blog:1704",
+      3
+    ],
+    [
+      "blog:2418",
+      3
+    ],
+    [
+      "blog:1628",
+      3
+    ],
+    [
+      "blog:559",
+      3
+    ],
+    [
+      "blog:3322",
+      3
+    ],
+    [
+      "blog:1647",
+      3
+    ]
+  ],
+  "documents_with_multiple_blog_tasks": 1622,
+  "mixture": {
+    "weights_unchanged": {
+      "complete_article": 0.4,
+      "complete_short": 0.25,
+      "opening": 0.2,
+      "continuation": 0.15
+    },
+    "short_post_linkedin_share": 0.3,
+    "severe_repeat_imbalance": false,
+    "recommendation": "The provisional mixture does not force a double-digit visit cap on any pool. Weights were left unchanged. Token mass, not visit share, still controls the installed loss."
+  }
+}

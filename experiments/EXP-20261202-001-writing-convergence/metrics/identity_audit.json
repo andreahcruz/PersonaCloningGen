@@ -1,0 +1,51 @@
+{
+  "id_scheme": "medium:source_line, for example x:19061. The same scheme is used by admitted documents, the execution file, the review batch, and the joint persona rows.",
+  "when_labels_were_built": "EXP-20261115-006 sampled admitted train documents after EXP-20261111-010 had already selected its 700 X and 300 LinkedIn execution rows. The review batch did not sample that execution file.",
+  "execution_complete_short": {
+    "x": 700,
+    "linkedin": 300
+  },
+  "execution_ids_in_admitted": 1000,
+  "joint_persona": {
+    "x": 682,
+    "linkedin": 290
+  },
+  "joint_ids_inside_execution": 972,
+  "review_rows": 250,
+  "review_placement": {
+    "admitted_train_outside_execution_sample": 146,
+    "in_joint_persona": 101,
+    "in_execution_not_joint": 3
+  },
+  "review_by_platform": {
+    "x": {
+      "admitted_train_outside_execution_sample": 97,
+      "in_joint_persona": 3
+    },
+    "linkedin": {
+      "admitted_train_outside_execution_sample": 49,
+      "in_joint_persona": 98,
+      "in_execution_not_joint": 3
+    }
+  },
+  "auto_accept": 169,
+  "auto_accept_placement": {
+    "in_joint_persona": 76,
+    "admitted_train_outside_execution_sample": 90,
+    "in_execution_not_joint": 3
+  },
+  "auto_accept_by_platform": {
+    "x": {
+      "admitted_train_outside_execution_sample": 54,
+      "in_joint_persona": 1
+    },
+    "linkedin": {
+      "in_joint_persona": 75,
+      "admitted_train_outside_execution_sample": 36,
+      "in_execution_not_joint": 3
+    }
+  },
+  "outcome_rows_lack_source_file_and_hash": true,
+  "reserved_group_ids_collected_only": 48,
+  "conclusion": "The one-X-row result was an identity-sample mismatch. Review labels mostly name other admitted train posts, not the posts in the joint curriculum. New labels have to be built from the joint source_document_id values."
+}

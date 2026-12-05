@@ -1,0 +1,324 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a rhetorical question, not a factual claim."
+      },
+      {
+        "id": "A_c2",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The claim describes a scenario that aligns with the discussion in the source text about SaaS startups raising funds."
+      },
+      {
+        "id": "A_c3",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The claim describes revenue growth that is consistent with the context of the source text discussing SaaS company valuations and growth."
+      },
+      {
+        "id": "A_c4",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The claim describes a scenario of a company seeking a higher valuation in a subsequent funding round, which is consistent with the source text's discussion."
+      },
+      {
+        "id": "A_c5",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The claim reflects the hypothetical valuation based on the premise discussed in the source text."
+      },
+      {
+        "id": "A_c6",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a hypothetical comparison, not a factual claim."
+      },
+      {
+        "id": "A_c7",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a hypothetical comparison, not a factual claim."
+      },
+      {
+        "id": "A_c8",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a statement comparing hypothetical scenarios, not a factual claim."
+      },
+      {
+        "id": "B_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The claim describes a conversation with an investor that aligns with the source text's discussion of SaaS company valuations."
+      },
+      {
+        "id": "B_c2",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The claim reflects the investor's valuation of a company, which is consistent with the source text's discussion of SaaS company valuations."
+      },
+      {
+        "id": "B_c3",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a statement of an action taken, not a factual claim."
+      },
+      {
+        "id": "B_c4",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The claim reflects the investor's reasoning about the company's valuation, which is consistent with the source text's discussion."
+      },
+      {
+        "id": "B_c5",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The claim reflects the source text's discussion on the variability of SaaS company valuations."
+      },
+      {
+        "id": "B_c6",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim provides specific metrics that are not supported or contradicted by the evidence."
+      },
+      {
+        "id": "B_c7",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim provides specific metrics that are not supported or contradicted by the evidence."
+      },
+      {
+        "id": "B_c8",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is advice or opinion, not a factual claim."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:46:37.6342915Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a rhetorical question, not a factual claim.\"},{\"id\":\"A_c2\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The claim describes a scenario that aligns with the discussion in the source text about SaaS startups raising funds.\"},{\"id\":\"A_c3\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The claim describes revenue growth that is consistent with the context of the source text discussing SaaS company valuations and growth.\"},{\"id\":\"A_c4\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The claim describes a scenario of a company seeking a higher valuation in a subsequent funding round, which is consistent with the source text's discussion.\"},{\"id\":\"A_c5\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The claim reflects the hypothetical valuation based on the premise discussed in the source text.\"},{\"id\":\"A_c6\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a hypothetical comparison, not a factual claim.\"},{\"id\":\"A_c7\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a hypothetical comparison, not a factual claim.\"},{\"id\":\"A_c8\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a statement comparing hypothetical scenarios, not a factual claim.\"},{\"id\":\"B_c1\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The claim describes a conversation with an investor that aligns with the source text's discussion of SaaS company valuations.\"},{\"id\":\"B_c2\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The claim reflects the investor's valuation of a company, which is consistent with the source text's discussion of SaaS company valuations.\"},{\"id\":\"B_c3\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a statement of an action taken, not a factual claim.\"},{\"id\":\"B_c4\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The claim reflects the investor's reasoning about the company's valuation, which is consistent with the source text's discussion.\"},{\"id\":\"B_c5\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The claim reflects the source text's discussion on the variability of SaaS company valuations.\"},{\"id\":\"B_c6\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim provides specific metrics that are not supported or contradicted by the evidence.\"},{\"id\":\"B_c7\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim provides specific metrics that are not supported or contradicted by the evidence.\"},{\"id\":\"B_c8\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is advice or opinion, not a factual claim.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 8689772200,
+        "load_duration": 4842900,
+        "prompt_eval_count": 2238,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 621557000,
+        "eval_count": 602,
+        "eval_duration": 7937936000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "**Is Every SaaS Startup Worth Half of What It Was Last Year?**",
+        "sentence_index": 0
+      },
+      {
+        "id": "A_c2",
+        "text": "Meet Jane, founder of a successful B2B SaaS startup called \"SellMore.\" SellMore raised $10 million in Series A funding at a valuation of $20 million (post-money).",
+        "sentence_index": 6
+      },
+      {
+        "id": "A_c3",
+        "text": "Their revenue has grown from $5 million to $15 million annually, with a healthy gross margin.",
+        "sentence_index": 8
+      },
+      {
+        "id": "A_c4",
+        "text": "Fast forward one year later - they're back for another raise, this time seeking $25 million at a pre-money valuation of $50 million.",
+        "sentence_index": 9
+      },
+      {
+        "id": "A_c5",
+        "text": "If we follow the original \"half-of-last-year\" rule, we'd expect SellMore's valuation to be around $40 million (or roughly double the initial $20 million valuation).",
+        "sentence_index": 19
+      },
+      {
+        "id": "A_c6",
+        "text": "They also started with a similar profile: $10 million Series A at $20 million pre-money.",
+        "sentence_index": 23
+      },
+      {
+        "id": "A_c7",
+        "text": "One year later, QuickBook returned to investors asking for another raise – this time at a pre-money valuation of $35 million, and no additional equity would need to be given up because of a bigger price tag due to increasing growth rate.",
+        "sentence_index": 26
+      },
+      {
+        "id": "A_c8",
+        "text": "As we compare these two companies, we see stark differences between them.",
+        "sentence_index": 28
+      },
+      {
+        "id": "B_c1",
+        "text": "The other day I was on the phone with an investor who had invested in one of my portfolio companies years ago when they were at $10M ARR.",
+        "sentence_index": 0
+      },
+      {
+        "id": "B_c2",
+        "text": "They told me they now valued it at half what we’d raised two years before — $50M instead of $100M.",
+        "sentence_index": 1
+      },
+      {
+        "id": "B_c3",
+        "text": "I asked them why.",
+        "sentence_index": 2
+      },
+      {
+        "id": "B_c4",
+        "text": "This company wasn’t worth double its valuation from just 18 months prior because it hasn’t proven itself to be twice as valuable.",
+        "sentence_index": 6
+      },
+      {
+        "id": "B_c5",
+        "text": "There isn’t always a clean answer to “is our startup worth half of what we did last year?”",
+        "sentence_index": 11
+      },
+      {
+        "id": "B_c6",
+        "text": "• Revenue grew by 20% YoY.",
+        "sentence_index": 16
+      },
+      {
+        "id": "B_c7",
+        "text": "• CAC payback period is around 6-8 months.",
+        "sentence_index": 17
+      },
+      {
+        "id": "B_c8",
+        "text": "By framing the pivot as a series of deliberate design iterations driven by data and customer feedback, you demonstrate discipline and adaptability – essential qualities for leading a modern B2B organization.",
+        "sentence_index": 75
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "The Day in SaaS, 07.28.22:\nPublic SaaS companies are worth exactly 50% of What They Were 12 Months Ago:\nhttps://t.co/1FpWQ2wZaK\npic.twitter.com/pbK4BmoNwo\n\nSo we’re in a bit of a weird world and time in venture capital.  The public markets are down 50%+.  The best of the best in SaaS and Cloud, truly the fastest growing and most iconic SaaS companies, from Snowflake to Datadog and more are way, way down.  Even though their growth is way, way up.\nBut what about startups?  Well … it depends.  Much like buying a home at the peak of the market, you can sort of ignore things if the value declines. Well, sort of.\nMost VC funds “carry” startup investments at their last round price, unless their value has been materially impaired\n.  So that 100x unicorn round that closed in 2021?  Even if the startup isn’t quite a rocketship anymore, most smaller VC funds will stay hold it at the same value.\nVC funds with liquid assets (i.e., shares in public companies) do have to mark their holdings directly to market\n.  So if they held on to shares post-IPO (as you often have to, at least for 180 days), they may have had to mark down the valuations.\nAnd in the middle are growth funds and investments.  The rules there are clear, but the implementation isn’t\n.  As you can see above, Canva has recently been marked down 40% … despite record growth past $1B in ARR!!   Canva has done as well as any startup possibly could.  But its public comps are down 50%.  So, the investment gets marked down.  By some VCs.  But not others.\nIt sort of begs the question … is every SaaS startup worth half of what it was last year?\nIf Canva is worth 40% less than last year, and the best public SaaS companies are worth 50% less than last year … how can your startup not also be worth 40%-50% less?\nEven if you are growing like a weed, well, so are they.\nLook, your startup probably is worth half of what it was last year.  But if you don’t need to raise capital at all, you can mostly tune it out.  And even leverage these times to get a lower 409a valuation to price options lower.  (Stripe just did this, and you probably should, too.  It’s smart).\nBut deep down … deep down … almost\nall\nstartups are probably worth half of what they were last year.\nEven the very, very, very best ones.\nJust be aware of it, and the implications if you need to raise or sell.  If you don’t, and growth is good.  Well, Keep Calm and Carry On.  Times are still very, very good in SaaS and Cloud."
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "A_c5",
+                "A_c6",
+                "A_c7",
+                "A_c8",
+                "B_c1",
+                "B_c2",
+                "B_c3",
+                "B_c4",
+                "B_c5",
+                "B_c6",
+                "B_c7",
+                "B_c8"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 16,
+        "maxItems": 16
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

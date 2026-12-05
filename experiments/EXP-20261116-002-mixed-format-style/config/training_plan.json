@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "policy": "One visit to every blog in the blog-only run. Social visits are capped at that same count, so blogs are half of the optimizer steps and almost all of the tokens. Every style-eligible LinkedIn post is kept. The remaining social slots go first to every X anecdote and question, then the rest are split equally between X arguments and X short observations with seed 42. Promotions, job ads, events, link pointers, reposts, and third-party quotations stay out. No document is repeated. One epoch, trainer shuffle seed 42.",
+  "seed": 42,
+  "epoch": 1,
+  "documents": 3274,
+  "visits_by_source": {
+    "blog": 1637,
+    "linkedin": 427,
+    "x": 1210
+  },
+  "supervised_tokens_by_source": {
+    "blog": 2092681,
+    "linkedin": 104039,
+    "x": 85289
+  },
+  "token_proportion_by_source": {
+    "blog": 0.9170345077517222,
+    "linkedin": 0.04559096830906451,
+    "x": 0.037374523939213214
+  },
+  "classes": {
+    "blog:complete_article": 1637,
+    "linkedin:authentic_question": 4,
+    "linkedin:original_argument": 395,
+    "linkedin:personal_anecdote": 28,
+    "x:authentic_question": 254,
+    "x:original_argument": 450,
+    "x:personal_anecdote": 57,
+    "x:short_observation": 449
+  },
+  "rejected_style_ineligible": {
+    "promotion": 121,
+    "job_ad": 25,
+    "event_schedule": 81,
+    "ambiguous": 434,
+    "link_pointer": 732
+  },
+  "x_visit_budget": 1210,
+  "x_arguments_kept": 450,
+  "short_observation_available": 6148,
+  "short_observation_kept": 449,
+  "missing_bodies": [],
+  "max_tokens": 13433,
+  "tokens": 2285283,
+  "supervised_tokens": 2282009,
+  "optimizer_steps_expected": 205,
+  "blog_visit_share": 0.5,
+  "boundary": {
+    "bos": 128000,
+    "end_of_text": 128001,
+    "not_used": 128009
+  },
+  "dataset_sha256": "28ee744a733efad48813792c0217ba43f64973571ba394b5eaeac14f1bde90b9",
+  "prior_blog_sequences_sha256": "06e339e1cdc0bffef0076a0f3069d08fc64f41fe53688f33218403d2504110b2",
+  "class_file_sha256": "f8ae1242b46b9ccc790551cb9bd59e07ec1b8cfcd21032269544347f607677e1",
+  "admitted_sha256": "a953f84ece3cda67cf2d4ea5b9d7f938be202f8491f46aa6bbee4d96f5b1f441"
+}

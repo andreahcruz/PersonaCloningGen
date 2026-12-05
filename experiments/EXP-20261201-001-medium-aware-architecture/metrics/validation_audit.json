@@ -1,0 +1,469 @@
+{
+  "summary": {
+    "authentic_blogs": 8,
+    "authentic_high_confidence_incomplete": 1,
+    "hits_out_of_8": {
+      "truncated": 7,
+      "shuffled": 0,
+      "unrelated": 0,
+      "duplicated": 8,
+      "wrong_medium": 8,
+      "inconsistent": 8
+    },
+    "reliable_proxy": {
+      "truncated": true,
+      "shuffled": false,
+      "unrelated": false,
+      "duplicated": true,
+      "wrong_medium": true,
+      "inconsistent": false
+    },
+    "not_a_semantic_judge": true,
+    "qwen_judge": "not used",
+    "rewrite_policy": "Do not automatically rewrite informal or fragmentary author language. Proxies can flag a draft. They do not replace it.",
+    "unreliable": [
+      "Paragraph shuffle has no reliable detector in this proxy set.",
+      "The planted contradiction is a lexical marker, not a semantic consistency check.",
+      "Topic coverage can miss an unrelated insertion when the original title words remain."
+    ],
+    "reliable_notes": {
+      "truncated": "The existing ending diagnostic separates a deliberate mid-sentence cut when it does not already flag the authentic post.",
+      "duplicated": "The repeated 8-word span rate rises when a paragraph is pasted twice.",
+      "wrong_medium": "A planted Post 1 label is detected. It does not understand medium by itself."
+    }
+  },
+  "rows": [
+    {
+      "kind": "truncated",
+      "hit": true,
+      "ending_class": "dangling_function_word",
+      "repetition": 0.0,
+      "topic_coverage": 0.8,
+      "high_confidence_incomplete": true,
+      "thread_flag": false
+    },
+    {
+      "kind": "shuffled",
+      "hit": false,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 1.0,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "unrelated",
+      "hit": false,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 1.0,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "duplicated",
+      "hit": true,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.6647,
+      "topic_coverage": 1.0,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "wrong_medium",
+      "hit": true,
+      "ending_class": "dangling_punctuation",
+      "repetition": 0.0,
+      "topic_coverage": 0.4,
+      "high_confidence_incomplete": true,
+      "thread_flag": true
+    },
+    {
+      "kind": "inconsistent",
+      "hit": true,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 1.0,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "truncated",
+      "hit": true,
+      "ending_class": "dangling_function_word",
+      "repetition": 0.0,
+      "topic_coverage": 0.3333,
+      "high_confidence_incomplete": true,
+      "thread_flag": false
+    },
+    {
+      "kind": "shuffled",
+      "hit": false,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 0.3333,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "unrelated",
+      "hit": false,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 0.3333,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "duplicated",
+      "hit": true,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0405,
+      "topic_coverage": 0.3333,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "wrong_medium",
+      "hit": true,
+      "ending_class": "abstain",
+      "repetition": 0.0,
+      "topic_coverage": 0.0,
+      "high_confidence_incomplete": false,
+      "thread_flag": true
+    },
+    {
+      "kind": "inconsistent",
+      "hit": true,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 0.3333,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "truncated",
+      "hit": false,
+      "ending_class": "unclosed_quote",
+      "repetition": 0.0,
+      "topic_coverage": 0.8889,
+      "high_confidence_incomplete": true,
+      "thread_flag": false
+    },
+    {
+      "kind": "shuffled",
+      "hit": false,
+      "ending_class": "unclosed_quote",
+      "repetition": 0.0123,
+      "topic_coverage": 1.0,
+      "high_confidence_incomplete": true,
+      "thread_flag": false
+    },
+    {
+      "kind": "unrelated",
+      "hit": false,
+      "ending_class": "unclosed_quote",
+      "repetition": 0.0122,
+      "topic_coverage": 1.0,
+      "high_confidence_incomplete": true,
+      "thread_flag": false
+    },
+    {
+      "kind": "duplicated",
+      "hit": true,
+      "ending_class": "unclosed_quote",
+      "repetition": 0.6702,
+      "topic_coverage": 1.0,
+      "high_confidence_incomplete": true,
+      "thread_flag": false
+    },
+    {
+      "kind": "wrong_medium",
+      "hit": true,
+      "ending_class": "dangling_function_word",
+      "repetition": 0.0,
+      "topic_coverage": 0.3333,
+      "high_confidence_incomplete": true,
+      "thread_flag": true
+    },
+    {
+      "kind": "inconsistent",
+      "hit": true,
+      "ending_class": "unclosed_quote",
+      "repetition": 0.0121,
+      "topic_coverage": 1.0,
+      "high_confidence_incomplete": true,
+      "thread_flag": false
+    },
+    {
+      "kind": "truncated",
+      "hit": true,
+      "ending_class": "dangling_function_word",
+      "repetition": 0.0,
+      "topic_coverage": 0.25,
+      "high_confidence_incomplete": true,
+      "thread_flag": false
+    },
+    {
+      "kind": "shuffled",
+      "hit": false,
+      "ending_class": "abstain",
+      "repetition": 0.0,
+      "topic_coverage": 0.25,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "unrelated",
+      "hit": false,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 0.25,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "duplicated",
+      "hit": true,
+      "ending_class": "abstain",
+      "repetition": 0.6654,
+      "topic_coverage": 0.25,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "wrong_medium",
+      "hit": true,
+      "ending_class": "abstain",
+      "repetition": 0.0,
+      "topic_coverage": 0.0,
+      "high_confidence_incomplete": false,
+      "thread_flag": true
+    },
+    {
+      "kind": "inconsistent",
+      "hit": true,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 0.25,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "truncated",
+      "hit": true,
+      "ending_class": "dangling_function_word",
+      "repetition": 0.0,
+      "topic_coverage": 0.8,
+      "high_confidence_incomplete": true,
+      "thread_flag": false
+    },
+    {
+      "kind": "shuffled",
+      "hit": false,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 1.0,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "unrelated",
+      "hit": false,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 1.0,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "duplicated",
+      "hit": true,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.665,
+      "topic_coverage": 1.0,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "wrong_medium",
+      "hit": true,
+      "ending_class": "abstain",
+      "repetition": 0.0,
+      "topic_coverage": 0.8,
+      "high_confidence_incomplete": false,
+      "thread_flag": true
+    },
+    {
+      "kind": "inconsistent",
+      "hit": true,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 1.0,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "truncated",
+      "hit": true,
+      "ending_class": "dangling_function_word",
+      "repetition": 0.0,
+      "topic_coverage": 0.2,
+      "high_confidence_incomplete": true,
+      "thread_flag": false
+    },
+    {
+      "kind": "shuffled",
+      "hit": false,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 0.4,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "unrelated",
+      "hit": false,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 0.4,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "duplicated",
+      "hit": true,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.6098,
+      "topic_coverage": 0.4,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "wrong_medium",
+      "hit": true,
+      "ending_class": "abstain",
+      "repetition": 0.0,
+      "topic_coverage": 0.2,
+      "high_confidence_incomplete": false,
+      "thread_flag": true
+    },
+    {
+      "kind": "inconsistent",
+      "hit": true,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 0.4,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "truncated",
+      "hit": true,
+      "ending_class": "dangling_function_word",
+      "repetition": 0.0,
+      "topic_coverage": 0.8571,
+      "high_confidence_incomplete": true,
+      "thread_flag": false
+    },
+    {
+      "kind": "shuffled",
+      "hit": false,
+      "ending_class": "abstain",
+      "repetition": 0.0,
+      "topic_coverage": 0.8571,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "unrelated",
+      "hit": false,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 0.8571,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "duplicated",
+      "hit": true,
+      "ending_class": "abstain",
+      "repetition": 0.6663,
+      "topic_coverage": 0.8571,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "wrong_medium",
+      "hit": true,
+      "ending_class": "abstain",
+      "repetition": 0.0,
+      "topic_coverage": 0.1429,
+      "high_confidence_incomplete": false,
+      "thread_flag": true
+    },
+    {
+      "kind": "inconsistent",
+      "hit": true,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 0.8571,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "truncated",
+      "hit": true,
+      "ending_class": "dangling_function_word",
+      "repetition": 0.0,
+      "topic_coverage": 0.5,
+      "high_confidence_incomplete": true,
+      "thread_flag": false
+    },
+    {
+      "kind": "shuffled",
+      "hit": false,
+      "ending_class": "abstain",
+      "repetition": 0.0,
+      "topic_coverage": 0.8333,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "unrelated",
+      "hit": false,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 0.8333,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "duplicated",
+      "hit": true,
+      "ending_class": "abstain",
+      "repetition": 0.666,
+      "topic_coverage": 0.8333,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    },
+    {
+      "kind": "wrong_medium",
+      "hit": true,
+      "ending_class": "dangling_function_word",
+      "repetition": 0.0,
+      "topic_coverage": 0.0,
+      "high_confidence_incomplete": true,
+      "thread_flag": true
+    },
+    {
+      "kind": "inconsistent",
+      "hit": true,
+      "ending_class": "sentence_final_mark",
+      "repetition": 0.0,
+      "topic_coverage": 0.8333,
+      "high_confidence_incomplete": false,
+      "thread_flag": false
+    }
+  ]
+}

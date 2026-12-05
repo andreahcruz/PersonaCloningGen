@@ -1,0 +1,41 @@
+experiment_id: EXP-20261118-003-seed-reproduction
+timestamp: 2026-11-18T18:30:00-08:00
+status: measured
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+  - python -B experiments/EXP-20261118-003-seed-reproduction/config/audit_recipe.py
+  - python -B experiments/EXP-20261118-003-seed-reproduction/config/freeze_eval.py
+  - host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261118-003-seed-reproduction/config/continue_training.py
+data:
+  source_manifest: experiments/EXP-20261111-010-multitask-training/config/execution_dataset.jsonl
+  source_hashes:
+    execution_train_first_4000: 56d939abd116783fdbac319d7f262180af84da4327684aaa4a5ca4656ceab6ee
+    checkpoint_250: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  processed_dataset_hash: 56d939abd116783fdbac319d7f262180af84da4327684aaa4a5ca4656ceab6ee
+  split_manifest_hash: 56d939abd116783fdbac319d7f262180af84da4327684aaa4a5ca4656ceab6ee
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 2ebfacc4cf1d9e679882db28b47b9f7223761b38f05bf3e70f16308d95f2a7fd
+  config: fresh rank-16 LoRA, seed 43, weight decay 0.01, cosine 250 steps, warmup 8, sequential order of the original 4000 visits
+  random_seed: 43
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: none
+  judge_config: frozen 16 blog, 16 LinkedIn, and 16 X development prompts; final step 250 is the comparison; October 2026 is not rerun
+environment:
+  python_version: 3.11.9
+  package_snapshot: host_finetune/.venv
+  hardware: NVIDIA GeForce RTX 5070 Ti 16 GB
+outputs:
+  raw: raw/
+  metrics: metrics/training.json
+  warnings_and_failures: Near-replication. Host RAM stopped at steps 49, 116, 129, and 164. Pooled voice intervals include no difference. The shared X prompt favors checkpoint 250. Seed 43 was not promoted. The blog test sample was not generated.
+notes: notes.md

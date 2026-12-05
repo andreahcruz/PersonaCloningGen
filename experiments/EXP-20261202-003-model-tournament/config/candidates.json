@@ -1,0 +1,73 @@
+[
+  {
+    "name": "pass2",
+    "role": "operational historical DPO",
+    "path": "experiments/EXP-20261128-001-dpo-cp250-multitask/raw/multitask/step_8000/adapter",
+    "expected_hash": "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a",
+    "templates": {"screen": ["direct", "closeout"], "confirmation": ["direct"], "extra_seed": ["direct"], "tasks": ["direct"]},
+    "stages": ["screen", "confirmation", "extra_seed", "tasks"]
+  },
+  {
+    "name": "joint120",
+    "role": "original joint SFT",
+    "path": "experiments/EXP-20261201-006-targeted-joint/raw/joint/step_0120",
+    "templates": {"screen": ["direct"]},
+    "stages": ["screen"]
+  },
+  {
+    "name": "cov363",
+    "role": "coverage early checkpoint",
+    "path": "experiments/EXP-20261202-001-writing-convergence/raw/coverage/step_0363",
+    "templates": {"screen": ["direct"]},
+    "stages": ["screen"]
+  },
+  {
+    "name": "cov2724",
+    "role": "coverage late mixed-to-short boundary",
+    "path": "experiments/EXP-20261202-001-writing-convergence/raw/coverage/step_2724",
+    "templates": {"screen": ["direct"]},
+    "stages": ["screen"]
+  },
+  {
+    "name": "cov3632",
+    "role": "coverage final",
+    "path": "experiments/EXP-20261202-001-writing-convergence/raw/coverage/step_3632",
+    "templates": {"screen": ["direct"]},
+    "stages": ["screen"]
+  },
+  {
+    "name": "dpo579",
+    "role": "prior coverage DPO",
+    "path": "experiments/EXP-20261202-001-writing-convergence/raw/dpo/step_0579",
+    "templates": {"screen": ["direct"]},
+    "stages": ["screen"]
+  },
+  {
+    "name": "ileave3632",
+    "role": "interleaved SFT final",
+    "path": "experiments/EXP-20261202-002-interleaved-sft/raw/interleaved/step_3632",
+    "templates": {"screen": ["direct"], "confirmation": ["direct"], "extra_seed": ["direct"], "tasks": ["direct"]},
+    "stages": ["screen", "confirmation", "extra_seed", "tasks"]
+  },
+  {
+    "name": "dpo368",
+    "role": "improved DPO midpoint, screened because the old four-prompt result was mixed",
+    "path": "experiments/EXP-20261202-002-interleaved-sft/raw/dpo/step_0368",
+    "templates": {"screen": ["direct"]},
+    "stages": ["screen"]
+  },
+  {
+    "name": "dpo735",
+    "role": "improved DPO final",
+    "path": "experiments/EXP-20261202-002-interleaved-sft/raw/dpo/step_0735",
+    "templates": {"screen": ["direct"], "confirmation": ["direct"], "extra_seed": ["direct"], "tasks": ["direct"]},
+    "stages": ["screen", "confirmation", "extra_seed", "tasks"]
+  },
+  {
+    "name": "epoch1816",
+    "role": "second-epoch intermediate with the closest prior blog style mean",
+    "path": "experiments/EXP-20261202-002-interleaved-sft/raw/epoch2/step_1816",
+    "templates": {"screen": ["direct"], "confirmation": ["direct"], "extra_seed": ["direct"], "tasks": ["direct"]},
+    "stages": ["screen", "confirmation", "extra_seed", "tasks"]
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "baseline": "experiments/EXP-20261112-001-multitask-persona-comparison",
+  "suite_sha256": "632736d2248130bbd5d46a85e597b1e3c6e873287270ec0b2854a90b6a1b381d",
+  "decode": {
+    "seed": 42,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "retrieval": false
+  },
+  "prompts": "Original EXP-20261112-001 prompts. Do not add the EXP-20261112-002 leading length sentence.",
+  "regenerate": ["sqrt-length adapter only"],
+  "reuse_saved_rows": ["base", "relabel", "multitask checkpoint 250"],
+  "metrics": "october-2026.v1 via host_finetune.persona_evaluator; no new composite",
+  "writing_quality": "score only if the historical calibration gate and the injection check both pass",
+  "clustering": "Report X and LinkedIn once each. Article and opening prompts are the distinct-topic strata.",
+  "not_selectors": ["validation loss", "requested word-count band", "short-form n=6"],
+  "success": "Article and opening style distance and perspective distance versus checkpoint 250 do not move away from the author with a paired interval that excludes zero. Copy failures stay at zero.",
+  "failure": "Article or opening style or perspective gets worse and the interval excludes zero, or article early-stop behavior moves back toward the relabel rate of 0.75.",
+  "informative_null": "A null result on the six article titles means this eval cannot see a moderate reweight. It is not evidence that another epoch would help."
+}

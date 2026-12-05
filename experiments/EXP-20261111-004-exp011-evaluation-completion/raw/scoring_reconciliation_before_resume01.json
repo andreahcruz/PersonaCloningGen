@@ -1,0 +1,22 @@
+{
+  "prior_attempt_status": {
+    "status": "FAIL",
+    "label": "score_v2",
+    "workload": "judge",
+    "kind": "judge",
+    "reasons": [],
+    "returncode": 15,
+    "monitor_stop": "insufficient disk floor plus output/temp/log reserve",
+    "elapsed_seconds": 272.03100000007544
+  },
+  "existing_score_statuses": {
+    "facts:valid": 28,
+    "quality:not_scored_calibration_failed": 30,
+    "style:valid": 30,
+    "facts:invalid": 1
+  },
+  "durable_judge_attempts": 60,
+  "files_hashed": 306,
+  "expected_per_channel": 60,
+  "resume_policy": "Skip every existing record, including exhausted invalids. Only absent paths may issue new calls. Quality remains unscored."
+}

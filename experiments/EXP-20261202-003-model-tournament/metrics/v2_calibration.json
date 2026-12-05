@@ -1,0 +1,133 @@
+{
+  "tournament_evaluator": "completion-assessment.v2",
+  "v1_recovered": true,
+  "v1_git_history": "host_finetune/completion_assessment.py is untracked, so v1 was reconstructed from the pre-overwrite source rather than a commit",
+  "v2_difference": "After the length and platform checks, v2 accepts an X draft whose closing is short_unpunctuated or unpunctuated_prose when the syntax check is complete. v1 returns that closing class and does not call the draft finished.",
+  "original_punctuation_rule": "The older writing-selection gate required terminal punctuation and at least 120 blog words. That rule is not v1 and is not the tournament evaluator.",
+  "controlled_cases": [
+    {
+      "medium": "blog",
+      "stop": "corpus",
+      "expected_finished": true,
+      "finished": true,
+      "reason": "ok",
+      "natural_eos": false
+    },
+    {
+      "medium": "blog",
+      "stop": "eos",
+      "expected_finished": false,
+      "finished": false,
+      "reason": "dangling",
+      "natural_eos": true
+    },
+    {
+      "medium": "blog",
+      "stop": "ceiling",
+      "expected_finished": false,
+      "finished": false,
+      "reason": "token_ceiling",
+      "natural_eos": false
+    },
+    {
+      "medium": "x",
+      "stop": "eos",
+      "expected_finished": true,
+      "finished": true,
+      "reason": "ok",
+      "natural_eos": true
+    },
+    {
+      "medium": "x",
+      "stop": "eos",
+      "expected_finished": false,
+      "finished": false,
+      "reason": "below_length_floor",
+      "natural_eos": true
+    },
+    {
+      "medium": "x",
+      "stop": "eos",
+      "expected_finished": false,
+      "finished": false,
+      "reason": "over_platform_limit",
+      "natural_eos": true
+    },
+    {
+      "medium": "linkedin",
+      "stop": "eos",
+      "expected_finished": true,
+      "finished": true,
+      "reason": "ok",
+      "natural_eos": true
+    },
+    {
+      "medium": "blog",
+      "stop": "eos",
+      "expected_finished": true,
+      "finished": true,
+      "reason": "ok",
+      "natural_eos": true
+    }
+  ],
+  "authentic": {
+    "blogs_seen": 1112,
+    "x_persona_rows": 8356,
+    "linkedin_persona_rows": 446,
+    "claimed_by_medium": {
+      "blog": 778,
+      "x": 400,
+      "linkedin": 200
+    },
+    "false_negatives": 105,
+    "false_negative_rate": 0.0762,
+    "false_negatives_by_medium": {
+      "blog": 56,
+      "x": 12,
+      "linkedin": 37
+    },
+    "false_negative_reasons": {
+      "blog:short_unpunctuated": 36,
+      "blog:unclosed": 12,
+      "blog:dangling": 7,
+      "blog:unpunctuated_prose": 1,
+      "x:signature_or_title": 9,
+      "x:dangling": 1,
+      "x:mid_punctuation": 1,
+      "x:unclosed": 1,
+      "linkedin:unpunctuated_prose": 37
+    },
+    "closing_class": {
+      "blog:terminal": 572,
+      "blog:parenthetical_note": 140,
+      "blog:balanced_paren": 8,
+      "blog:short_unpunctuated": 36,
+      "blog:closed_quote": 14,
+      "blog:dangling": 7,
+      "blog:unpunctuated_prose": 1,
+      "x:short_unpunctuated": 142,
+      "x:unpunctuated_prose": 103,
+      "x:terminal": 111,
+      "x:closed_quote": 24,
+      "x:signature_or_title": 9,
+      "x:balanced_paren": 9,
+      "x:dangling": 1,
+      "x:mid_punctuation": 1,
+      "linkedin:terminal": 154,
+      "linkedin:unpunctuated_prose": 37,
+      "linkedin:balanced_paren": 2,
+      "linkedin:closed_quote": 6,
+      "linkedin:parenthetical_note": 1
+    },
+    "v1_v2_disagreements": {
+      "x:short_unpunctuated->ok": 142,
+      "x:unpunctuated_prose->ok": 103
+    }
+  },
+  "corruptions": 1200,
+  "false_positives": 0,
+  "false_positive_rate": 0.0,
+  "false_positives_by_corruption": {},
+  "embed_after_sentence_missed": 1,
+  "platform_length": "over_platform_limit is a completion reason. Tournament scoring also records platform_ok separately from finished."
+}

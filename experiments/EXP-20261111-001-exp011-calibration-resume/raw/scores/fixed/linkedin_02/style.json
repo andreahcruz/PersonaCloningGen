@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "Uses formal tone, structured paragraphs, and detailed examples. Contrasts two scenarios with a clear, didactic approach. Less conversational and more instructional compared to the style excerpts."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Maintains a conversational tone, uses analogies and direct comparisons. Short, punchy sentences and practical framing align well with the style excerpts."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:47:01.2819735Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"Uses formal tone, structured paragraphs, and detailed examples. Contrasts two scenarios with a clear, didactic approach. Less conversational and more instructional compared to the style excerpts.\"},\"B\":{\"author_style\":4,\"observations\":\"Maintains a conversational tone, uses analogies and direct comparisons. Short, punchy sentences and practical framing align well with the style excerpts.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1415224000,
+        "load_duration": 5436000,
+        "prompt_eval_count": 1061,
+        "prompt_eval_cached_count": 326,
+        "prompt_eval_duration": 213331000,
+        "eval_count": 86,
+        "eval_duration": 1110870000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      },
+      {
+        "id": "anchor_linkedin_3",
+        "text": "There are two things I see SaaS entrepreneurs who are post-Traction and post-Scale say again and again: 1) We’re So Sticky. Once we’re in, it’s so hard to rip us out. 2) Our Churn is Basically Zero in the Enterprise. We’re doing great because No One Leaves. If you’re coming from a Freemium background, or B2C, that will sound amazing! Compare Freemium churn rates of 2-3% a month, to Enterprise SaaS net churn (including upsell / upgrades) that is often less than zero … man it sounds like those Enterprise customers don’t go anywhere. And in truth, Enterprise customers usually don’t go anywhere for 1 or 2 or even 3"
+      }
+    ],
+    "A": "Sales Hiring vs Sales Execution\n\nYou can have the best sales process in the world, but if you don't execute it right - and consistently do so over time - nothing else matters.\n\nLet me give you an example:\n\n**Scenario A**: Your company has invested heavily in developing a comprehensive sales methodology that includes rigorous training, playbooks, and data-driven decision-making. You've got top talent on board, and they're all singing from the same hymnal. However, when push comes to shove, your sales team tends to deviate from the playbook, relying on instinct rather than science. The result? Inconsistent results and mediocre performance.\n\n**Scenario B**: Your company still uses a more traditional approach to sales hiring, focusing on finding reps who \"just get it\" (i.e., those with strong instincts). But here's the twist: once hired, these reps undergo intense coaching and training to ensure they understand how to apply their natural abilities within the context of your specific business. This way, even though individual reps might be less polished at first, they'll learn to execute effectively as part of the larger team effort.\n\nWhich one sounds like your company's current state?",
+    "B": "You can hire an amazing VP of Sales who is super qualified but won't sell at all because they're so good that customers don't want to deal with them.\nOr you can hire someone less experienced and more affable who will close business for you every time.\nThe first path is the SaaStr way. The second might be the Gartner way.\nOne is great if you have $50M+ ARR already, need some expertise, and just need to optimize what you've built.\nThe other works better when you are growing from $0-$10m.\nSo there’s no one “right” answer here — it depends on where your company is right now.\nAnd there’s nothing wrong with either approach. Both work well …"
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

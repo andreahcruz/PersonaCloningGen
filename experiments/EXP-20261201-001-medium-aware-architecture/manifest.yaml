@@ -1,0 +1,43 @@
+experiment_id: EXP-20261201-001-medium-aware-architecture
+timestamp: "2026-12-01T02:10:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-001-medium-aware-architecture/config/characterize.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-001-medium-aware-architecture/config/checks.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-001-medium-aware-architecture/config/capacity.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-001-medium-aware-architecture/config/retrieve_panel.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-001-medium-aware-architecture/config/campaign.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-001-medium-aware-architecture/config/score_campaign.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-001-medium-aware-architecture/config/campaign.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-001-medium-aware-architecture/config/score_campaign.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "data/cleaned and experiments/EXP-20261111-010-multitask-training/config/execution_dataset.jsonl"
+  source_hashes:
+    execution_dataset: "ff0a5894b2ec8aa7990509082338550bc5640cf36f29f54b060419b5b7816922"
+  processed_dataset_hash: "execution file was read, not rewritten"
+  split_manifest_hash: "assignments were counted and not changed"
+  gold_eval_hash: "n/a; gold and the 376 reserved families were not read"
+rag:
+  persona_profile_hash: "a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513"
+  chroma_collection: "lemkin_train_only count 21193"
+  index_version_or_snapshot: "artifacts/lightrag/model_f/storage_expand_v1_snapshot queried through experiments/EXP-20261201-001-medium-aware-architecture/raw/lightrag_query_copy"
+  embedding_model: "nomic-embed-text"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit revision f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a"
+  config: "multitask DPO pass 2; temperature 0.7; top_p 0.9; repetition_penalty 1.15; reliable total 4096; no training"
+  random_seed: "development topic seeds 20261121, 20261125, and 20261127; capacity probe seed 29863"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge is not used"
+  judge_config: "October blog style distance plus train-owned medium profiles; topic coverage and 8-word repetition from the historical score suite"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; bitsandbytes 0.49.2"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/runs.jsonl and raw/retrieval.json"
+  metrics: "metrics/capacity.json, metrics/scored.jsonl, metrics/smoke_decision.json, metrics/h_selection.json"
+  warnings_and_failures: "6144 prefill rejected; 8192 not run; X posts usually hit 256 tokens; blog full stack dropped retrieval; one 8-word copy; no memory abort; no weights trained. The LightRAG query copy is a local duplicate of the frozen snapshot."

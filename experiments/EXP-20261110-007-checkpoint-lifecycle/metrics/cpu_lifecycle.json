@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "scope": "source-extracted helpers and constructor statements on CPU fixture; not full SFTTrainer",
+  "traces": {
+    "False": [
+      {
+        "phase": "synthetic post-PEFT initial state",
+        "flags": {
+          "": true,
+          "model": true
+        }
+      },
+      {
+        "phase": "constructor mode statement",
+        "line": 1574,
+        "flags": {
+          "": false,
+          "model": false
+        }
+      },
+      {
+        "phase": "constructor mode statement",
+        "line": 1629,
+        "flags": {
+          "": false,
+          "model": false
+        }
+      },
+      {
+        "phase": "constructor mode statement",
+        "line": 1645,
+        "flags": {
+          "": false,
+          "model": false
+        }
+      },
+      {
+        "phase": "inside exact train-entry wrapper",
+        "flags": {
+          "": false,
+          "model": false
+        }
+      }
+    ],
+    "True": [
+      {
+        "phase": "synthetic post-PEFT initial state",
+        "flags": {
+          "": true,
+          "model": true
+        }
+      },
+      {
+        "phase": "constructor mode statement",
+        "line": 1574,
+        "flags": {
+          "": true,
+          "model": true
+        }
+      },
+      {
+        "phase": "constructor mode statement",
+        "line": 1629,
+        "flags": {
+          "": true,
+          "model": true
+        }
+      },
+      {
+        "phase": "constructor mode statement",
+        "line": 1645,
+        "flags": {
+          "": false,
+          "model": false
+        }
+      },
+      {
+        "phase": "inside exact train-entry wrapper",
+        "flags": {
+          "": true,
+          "model": true
+        }
+      }
+    ]
+  },
+  "cpu_recompute_observer": [
+    false,
+    true
+  ],
+  "installed_HF_layer_recompute_observer": [
+    false,
+    true
+  ],
+  "cuda_initialized": false,
+  "sources": {
+    "host_finetune\\.venv\\Lib\\site-packages\\unsloth\\models\\llama.py": "2cee26d0af1175cd4e4ee740257fe886e86889a60c19060ed1649d9d6a6c924f",
+    "unsloth_compiled_cache\\UnslothSFTTrainer.py": "9b149c36a3777572db980b340e7d17879c4241307a5b9891a0efbc0a85afb750",
+    "host_finetune\\.venv\\Lib\\site-packages\\transformers\\modeling_layers.py": "9e4726c07cfc895d95f9a75b0e7d23b8561575080811695e70fa879b0a18dae4"
+  },
+  "limitations": [
+    "PEFT attachment, smart offload, actual model backward and memory savings require GPU verification."
+  ]
+}

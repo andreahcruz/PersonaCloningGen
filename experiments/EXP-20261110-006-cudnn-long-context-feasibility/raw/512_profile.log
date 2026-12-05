@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-006-cudnn-long-context-feasibility\config/run.py", line 231, in <module>
+    elif sys.argv[1]=='worker':worker(int(sys.argv[2]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-006-cudnn-long-context-feasibility\config/run.py", line 90, in worker
+    tag=f'{tag}_profile' if profiling else str(limit)
+           ^^^
+UnboundLocalError: cannot access local variable 'tag' where it is not associated with a value

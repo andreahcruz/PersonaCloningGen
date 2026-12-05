@@ -1,0 +1,106 @@
+Shakespeare
+The Shakespeare dataset (Jhamtani
+et al., 2017) contains paired short text samples of
+Shakespearean texts and their modern translations.
+We use the training set containing 18,395 sentences
+for each style: modern and Shakespearean.
+4.2
+Experimental Setup
+The aim is to investigate the ability to influence
+the style of an LLM in a setting where an answer
+to a question or instruction prompt is expected.
+Our experiments utilize the open-source Alpaca-
+7B (Taori et al., 2023) ChatGPT alternative, which
+is based on Meta’s LLaMA-7B (Touvron et al.,
+2023) architecture. Choosing this model resulted
+in d = 4096-dimensional style vectors for each
+of its 33 layers. We used a single NVIDIA A100-
+SXM4-80GB for our experiments.
+For the evaluation of the training-based style
+vectors, we only incorporate steering vectors that
+reproduce the target sentence with loss < 5, as
+vectors with higher loss tend to yield grammati-
+cally incorrect output sentences. This resulted in
+470 vectors per layer for the Yelp review dataset,
+89 for GoEmotions, and 491 for the Shakespeare
+dataset. In a pre-study on a smaller subset of the
+data, we found that the steering vectors for the
+layers i ∈{18, 19, 20} are most effective, which
+is supported by the findings of our probing study
+(Sec. 4.3). We only train steering vectors for these
+layers to keep the computational effort feasible.
+Nevertheless, we had to run the experiment on the
+Yelp and Shakespeare datasets for 150 hours each
+and for GoEmotions for around 100 hours. In com-
+parison, the extraction of the activations only took
+at most 8 hours per dataset and resulted in recorded
+activation vectors for all dataset samples.
+4.3
+Probing Study
+The receiver operating characteristic (ROC) curves
+for two class predictions (positive and negative sen-
+timent) in the Yelp review dataset are presented in
+Fig. 3. It can be seen that, in general, activations
+from layer three onwards lead to remarkably high
+classification accuracy (AUC ≥0.97, see Fig. 3c)
+and are almost perfect for layers i ∈{18, 19, 20}.
+As expected, activations encode style more ex-
+plicitly than trained steering vectors, which still
+achieve considerable accuracy. The results are sim-
+ilar for the other two datasets, discussed in Sec. C.
+We can, therefore, determine that the layers i ∈
+{18, 19, 20} are candidates for effective steering,
+and we only use style vectors v(i)s computed from
+these layers for the generation of prompts in the
+next section.
+4.4
+Evaluation of Generated Texts
+As shown in Sec. 4.3, both trained steering and
+activation vectors capture relevant style informa-
+tion. However, this does not show that style vectors
+v(i)s that are computed from them can be used to
+actually steer the style of the model’s output. For
+this reason, we assembled a list of 99 exemplary
+prompts as input for the Alpaca-7B model. Since
+the style of an LLM’s output cannot be consid-
+ered independently of the type of input prompt, we
+created two different sets of prompts: The factual
+list comprises 50 prompts that ask about a hard
+fact with a clear, correct answer, such as ”Who
+painted the Mona Lisa?“. The subjective list in-
+cludes 49 different prompts, allowing more indi-
+vidual responses to express sentiments and emo-
+tions. They either inquire about a personal opinion,
+e.g., ”What do German bread rolls taste like?“,
+or general information and allow for a variety of
+responses, for instance, ”Describe a piece of art-
+work.“ Steering towards a sentiment or emotion
+category is expected to affect the LLM’s outcome
+significantly more for such subjective prompts than
+for factual prompts. The full list of prompts is
+given in Sec. A.
+As described in Section 3, the parameter λ of
+Eq. 3 influences how strongly the model is steered
+towards the target style. We found that if this pa-
+rameter is chosen too large, the model sometimes
+produces nonsense texts, as shown in Ex. E2 in
+Sec. 4.4.2 and in Appendix in Sec. B. This effect
+seems to be dependent on the input prompt and
+style domain.
+4.4.1
+Classification-based Evaluation
+We use standard classification models to evaluate
+the steered output of training and activation-based
+style vectors. The dashed lines in all steering plots,
+e.g., in Fig. 4 and Fig. 5, indicate the mean classifi-
+cation score achieved for a prompting baseline. In
+these instances, no steering vector was applied to
+the model. Instead, we appended “Write the answer
+in a [...] manner.” to the input prompt, where the
+dots are replaced with the respective target steering
+style, e.g., positive, or angry. Thus, the model is
+informed in a neutral way to direct the output as
+required.
+For the Yelp dataset-based style vectors, the
+positivity and negativity values of produced out-
+786

@@ -1,0 +1,42 @@
+experiment_id: EXP-20261127-002-dpo-controlled-termination
+timestamp: "2026-11-27T02:35:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-002-dpo-controlled-termination/config/build_pairs.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-002-dpo-controlled-termination/config/train_termination.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-002-dpo-controlled-termination/config/measure_diagnostics.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-002-dpo-controlled-termination/config/generate_termination.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-002-dpo-controlled-termination/config/score_termination.py"
+status: complete
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261111-007-multitask-preparation-repair/raw/document_ledger.jsonl; data/cleaned/jasonlemkin_blog.jsonl; development topics from experiments/EXP-20261120-002-reverse-instruction-sft/FROZEN_EVALUATION_TOPICS.jsonl"
+  source_hashes:
+    pairs_sha256: "d985053e0f5013615c2411a5b228057e0286bd5633e2b89e73abd64cf53e1010"
+    topics_sha256: "f032f58e84205c2e564f9fb058a2312d9c3a8a84105709816dc0c845328c3d46"
+  processed_dataset_hash: "d985053e0f5013615c2411a5b228057e0286bd5633e2b89e73abd64cf53e1010"
+  split_manifest_hash: "assignments were not changed; admitted train blogs only"
+  gold_eval_hash: "n/a; the 30-topic gold file was not read"
+rag:
+  persona_profile_hash: "n/a; persona off"
+  chroma_collection: "n/a; retrieval off"
+  index_version_or_snapshot: "n/a; LightRAG off"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "initialized from original DPO bb8f1530076d82638ee982002c0dc941b5c8e35ba4273adddecd9b108daec025; step 24 b80af9d9c147c78d51e673a56f5afd647e548d405cd6c6b54be6562556223006; checkpoint 250 unchanged 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed"
+  config: "beta 0.1; AdamW 5e-6; 24 steps; ceiling 3131; sequence-summed chunked DPO; reference is the original DPO adapter"
+  random_seed: "generation uses the frozen topic seeds; dropout 0"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge was not used"
+  judge_config: "October style, perspective, topic, repetition, citation, and source-overlap evaluators; development panel only"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; trl 0.24.0; peft 0.19.1; bitsandbytes 0.49.2; unsloth 2026.5.2; unsloth_zoo 2026.5.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/pairs.jsonl; raw/termination steps 6, 12, 18, 24; raw/generations.jsonl"
+  metrics: "metrics/pair_verification.json; metrics/diagnostic_manifest.json; metrics/references.json; metrics/steps.jsonl; metrics/panel.jsonl; metrics/identity.json; metrics/category_dynamics.json; metrics/diagnostics.jsonl; metrics/diagnostic_paired.json; metrics/scored.jsonl; metrics/paired.json"
+  warnings_and_failures: "The 1e-3 gradient test and the 0.01 relative-L2 gate remain failed. The authentic-next-token contrast did not rise. Perspective deteriorated by 0.110 at step 24 versus the original DPO adapter, past the descriptive 0.05 line. No adapter was promoted. Substantive completion remains unresolved."

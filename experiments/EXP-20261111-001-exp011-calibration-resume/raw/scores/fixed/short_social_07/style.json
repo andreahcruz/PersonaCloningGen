@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Uses storytelling and direct address, includes specific financial details, contrasts superficial success with sustainable growth, concise paragraphs, actionable framing"
+    },
+    "B": {
+      "author_style": 2,
+      "observations": "Detailed and analytical, uses specific financial terms, contrasts past and present market conditions, longer paragraphs, practical contrasts"
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:48:25.2287919Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Uses storytelling and direct address, includes specific financial details, contrasts superficial success with sustainable growth, concise paragraphs, actionable framing\"},\"B\":{\"author_style\":2,\"observations\":\"Detailed and analytical, uses specific financial terms, contrasts past and present market conditions, longer paragraphs, practical contrasts\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1073660200,
+        "load_duration": 6373900,
+        "prompt_eval_count": 795,
+        "prompt_eval_cached_count": 325,
+        "prompt_eval_duration": 138604000,
+        "eval_count": 66,
+        "eval_duration": 869812000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "x",
+    "style_excerpts": [
+      {
+        "id": "anchor_x_2",
+        "text": "The top revenue leaders in SaaS teach you >how<\n\nHow to close more\nHow to scale faster\nHow to upsell better\nHow to drive up UPS\n\nJoin them and 1000 more at \nhttp://SaaStrScale.com \n\nAug 29 in SF"
+      },
+      {
+        "id": "anchor_x_3",
+        "text": "Visited San Mateo library today, really nice facility\n\nEveryone on the library computers was either playing games or watching videos\n\nThat part was a bit of a killjoy"
+      }
+    ],
+    "A": "Let me tell you a story - imagine your startup just raised $10 million from top-tier VC firm at a valuation of $50 million.\n\nEveryone says, \"Congratulations! You've got the perfect fundraise.\" But here's the thing: that same VC firm probably has a portfolio full of companies they backed at similar valuations... which never grew beyond $100 million.\n\nThat's because the real question is, what happens when things get tough? And too often, VCs back companies based on their potential for an exit, rather than true growth potential. Don't be fooled by superficial success - focus on building something sustainable.",
+    "B": "If you’re raising VC money for a B2B SaaS company today — especially if it’s at $10M+ ARR — the traditional playbook just isn’t working.\nThe classic model is to get your first check from an A round investor that likes “fast growth” companies with a strong unit economics story — but without much profit yet. Then go out again 12-18 months later for more funding because you need cash to keep growing fast, even if it hurts profits. It’s worked great when the market was hot (and profitable) like 2015-20. But now? The market has changed. And so have investors’ expectations.\nMost VCs want profitable companies they can scale up over time to exit. If you don’t have profit, there aren’t many VCs left willing to fund a high-growth burn rate. What’s happened?\nFirst, most investors who invested in startups back then got burned by too many non-profit"
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

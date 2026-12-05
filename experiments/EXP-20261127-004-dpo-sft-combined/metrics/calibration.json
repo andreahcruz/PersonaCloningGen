@@ -1,0 +1,97 @@
+{
+  "aggregation": "sum of the 12 unclipped pair gradients at a zero DPO margin",
+  "target_weighted_sft_fraction": 0.25,
+  "unweighted_dpo_grad_norm": 1144.593923625318,
+  "unweighted_sft_grad_norm": 11.781534935214829,
+  "lambda_sft": 24.287877808776514,
+  "weighted_sft_grad_norm": 286.1484809063295,
+  "weighted_fraction_of_dpo": 0.25,
+  "gradient_cosine": 0.20173046431232614,
+  "per_pair": [
+    {
+      "id": "blog:3",
+      "n_chosen": 443,
+      "n_rejected": 509,
+      "dpo_grad_norm": 108.68530313334688,
+      "sft_grad_norm": 3.368079826206357
+    },
+    {
+      "id": "blog:236",
+      "n_chosen": 5062,
+      "n_rejected": 713,
+      "dpo_grad_norm": 242.73125249439966,
+      "sft_grad_norm": 0.8030291756190723
+    },
+    {
+      "id": "blog:460",
+      "n_chosen": 1260,
+      "n_rejected": 617,
+      "dpo_grad_norm": 133.8738620399815,
+      "sft_grad_norm": 1.785496385086233
+    },
+    {
+      "id": "blog:679",
+      "n_chosen": 785,
+      "n_rejected": 769,
+      "dpo_grad_norm": 152.9082585960451,
+      "sft_grad_norm": 1.988424959216633
+    },
+    {
+      "id": "blog:929",
+      "n_chosen": 676,
+      "n_rejected": 765,
+      "dpo_grad_norm": 151.05173601493297,
+      "sft_grad_norm": 2.620183613290946
+    },
+    {
+      "id": "blog:1198",
+      "n_chosen": 686,
+      "n_rejected": 684,
+      "dpo_grad_norm": 159.30004977831928,
+      "sft_grad_norm": 3.049952903759159
+    },
+    {
+      "id": "blog:1565",
+      "n_chosen": 456,
+      "n_rejected": 653,
+      "dpo_grad_norm": 155.06503172056554,
+      "sft_grad_norm": 2.9395914951340023
+    },
+    {
+      "id": "blog:1842",
+      "n_chosen": 857,
+      "n_rejected": 679,
+      "dpo_grad_norm": 149.93297330599097,
+      "sft_grad_norm": 2.179407901674187
+    },
+    {
+      "id": "blog:2189",
+      "n_chosen": 1006,
+      "n_rejected": 769,
+      "dpo_grad_norm": 137.00389193833144,
+      "sft_grad_norm": 1.9526475246442374
+    },
+    {
+      "id": "blog:2527",
+      "n_chosen": 664,
+      "n_rejected": 676,
+      "dpo_grad_norm": 149.01033547417106,
+      "sft_grad_norm": 2.587151095690229
+    },
+    {
+      "id": "blog:2850",
+      "n_chosen": 409,
+      "n_rejected": 561,
+      "dpo_grad_norm": 130.29042828667423,
+      "sft_grad_norm": 3.405170514602831
+    },
+    {
+      "id": "blog:3146",
+      "n_chosen": 813,
+      "n_rejected": 768,
+      "dpo_grad_norm": 157.22546758159126,
+      "sft_grad_norm": 2.4201755590836562
+    }
+  ],
+  "limitation": "The summed norm lets a long pair dominate. Norms are bf16 chunked backward gradients, not the failed eager-float32 reference."
+}

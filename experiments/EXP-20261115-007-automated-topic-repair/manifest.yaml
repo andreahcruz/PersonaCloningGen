@@ -1,0 +1,42 @@
+experiment_id: EXP-20261115-007-automated-topic-repair
+timestamp: 2026-11-15T18:30:00-08:00
+status: incomplete
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-007-automated-topic-repair/config/run_known.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-007-automated-topic-repair/config/run_batch.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-007-automated-topic-repair/config/summarize_batch.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/config/admitted_documents.jsonl
+  source_hashes:
+    admitted_documents: a953f84ece3cda67cf2d4ea5b9d7f938be202f8491f46aa6bbee4d96f5b1f441
+    review_candidates: d5535a09b915fac400f31ec798b0b95800a587ceb551115e45ce15c7c32f437b
+    cleaned_linkedin: da4361c56f93820291fb583d3386e7a211aadaf9e66d8d0a971873a9920ccbf2
+    cleaned_x: e779f42fbb951d6ea4da9e8e35862563bd267d0fb635c2619aefb1ba593770c5
+  processed_dataset_hash: n/a
+  split_manifest_hash: 1e3ae21d2dd857c097b8d6816bb0941376d3f6719d142bd0f78a8c1848a8b3f6
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: qwen2.5:32b
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: repair on qwen2.5:32b; topic-verify-v1 prompt on qwen2.5:14b; maximum two repairs; checkpoint 250 was not trained
+  random_seed: n/a
+evaluation:
+  evaluator_commit: n/a
+  judge_model: qwen2.5:14b
+  judge_config: frozen topic-verify-v1 prompt plus deterministic content and copy checks; october-2026.v1 was not run; accepts are not human labels
+environment:
+  python_version: 3.11.9
+  package_snapshot: local project environment; no packages installed
+  hardware: local Ollama; no GPU training
+outputs:
+  raw: raw/batch_outcomes.jsonl
+  metrics: metrics/batch_decisions.json
+  warnings_and_failures: 38 accepted topics are unaudited rewrites. 7 of 13 known-good topics were kept. The full corpus was not labeled.

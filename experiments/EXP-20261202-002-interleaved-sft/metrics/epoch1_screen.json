@@ -1,0 +1,10 @@
+{
+  "evaluator": "completion-assessment.v2",
+  "panel": ["blog-d founder-led sales", "blog-e VP quota", "arch-x founder-led sales", "arch-li founder-led sales"],
+  "interleaved_blog_style_mean": {"363": 0.716, "908": 0.867, "1816": 0.696, "2724": 1.24, "3632": 0.602},
+  "coverage_blog_style_mean": {"363": 0.591, "908": 0.634, "1816": 0.773, "2724": 0.593, "3632": 0.726, "dpo579": 0.577},
+  "decision": "Run the second epoch from interleaved step 3632. Both final blogs finished and the blog style mean is 0.602, closer than coverage step 3632 at 0.726. X finished inside 280 characters. LinkedIn exceeded the platform limit on this one prompt. That single cell does not cancel the authorized second epoch. The epoch-1 checkpoint is preserved.",
+  "epoch2_start": "raw/interleaved/step_3632",
+  "epoch2_optimizer": "fresh AdamW",
+  "epoch2_learning_rate": "5e-6 cosine to 1e-6"
+}

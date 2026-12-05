@@ -1,0 +1,43 @@
+experiment_id: EXP-20261203-002-medium-alignment
+timestamp: "2026-12-03T12:20:00-08:00"
+status: incomplete
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261203-002-medium-alignment/config/recover_training_inputs.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261203-002-medium-alignment/config/prepare_curricula.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261203-002-medium-alignment/config/train_fresh.py x"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261203-002-medium-alignment/config/rebuild_matched_pair.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261203-002-medium-alignment/config/train_fresh.py context-free"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261203-002-medium-alignment/config/train_fresh.py context-aware"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261203-002-medium-alignment/config/run_development_queue.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261203-002-medium-alignment/config/score_development.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "read-only recovery of existing training JSONL files; the new protected reserve is not opened"
+  source_hashes: {}
+  processed_dataset_hash: "see metrics/source_hashes.json; X training file is raw/x_specialist.jsonl, 8640 rows"
+  split_manifest_hash: "n/a; splits are not changed"
+  gold_eval_hash: "d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e; the gold file is not a training input for this run"
+rag:
+  persona_profile_hash: "n/a; no retrieval query in the recovery pass"
+  chroma_collection: "n/a; lemkin_train_only is not queried"
+  index_version_or_snapshot: "n/a; the LightRAG snapshot is not queried"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit revision f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "pass 2 and step 735 are hashed and not written"
+  config: "audit and later finite new runs only; no install"
+  random_seed: "29877 for the X-only shuffle and the fresh LoRA"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge is not used"
+  judge_config: "n/a for the recovery pass"
+environment:
+  python_version: "3.11"
+  package_snapshot: "recorded by the recovery script when it runs"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB; recovery itself is CPU"
+outputs:
+  raw: "metrics/representative_rows.jsonl"
+  metrics: "metrics/campaign_census.json"
+  warnings_and_failures: "Three development LoRAs finished. No adapter is installed. The scores are development evidence, not a replacement for DEC-049."

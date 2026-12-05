@@ -1,0 +1,2604 @@
+{
+  "status": "complete generations; judge coverage calibration-limited",
+  "generation_cells": 120,
+  "families": 48,
+  "paired_generation_pairs": 60,
+  "missing_generations": [],
+  "judge_status_counts": {
+    "style:valid": 59,
+    "quality:not_scored_calibration_failed": 60,
+    "facts:valid": 59,
+    "facts:invalid": 1,
+    "style:invalid": 1
+  },
+  "judge_invalid_attempts_full_suite": 4,
+  "calibration": {
+    "components": {
+      "style": {
+        "pass": true,
+        "valid_fraction": 1.0,
+        "correct_controls": 6,
+        "controls": 6
+      },
+      "quality": {
+        "pass": false,
+        "valid_fraction": 1.0,
+        "correct_controls": 8,
+        "controls": 9
+      },
+      "facts": {
+        "pass": true,
+        "valid_fraction": 1.0,
+        "correct_controls": 9,
+        "controls": 9
+      }
+    },
+    "all_pass": false,
+    "controls": [
+      {
+        "id": "style_order_0",
+        "component": "style",
+        "kind": "style_order",
+        "valid": true,
+        "pass": true,
+        "observed": 2,
+        "expect": {
+          "kind": "style_order",
+          "better": "A",
+          "min_difference": 1
+        }
+      },
+      {
+        "id": "style_order_1",
+        "component": "style",
+        "kind": "style_order",
+        "valid": true,
+        "pass": true,
+        "observed": 3,
+        "expect": {
+          "kind": "style_order",
+          "better": "B",
+          "min_difference": 1
+        }
+      },
+      {
+        "id": "style_order_2",
+        "component": "style",
+        "kind": "style_order",
+        "valid": true,
+        "pass": true,
+        "observed": 1,
+        "expect": {
+          "kind": "style_order",
+          "better": "A",
+          "min_difference": 1
+        }
+      },
+      {
+        "id": "style_order_3",
+        "component": "style",
+        "kind": "style_order",
+        "valid": true,
+        "pass": true,
+        "observed": 4,
+        "expect": {
+          "kind": "style_order",
+          "better": "B",
+          "min_difference": 1
+        }
+      },
+      {
+        "id": "style_invariance_0",
+        "component": "style",
+        "kind": "style_invariance",
+        "valid": true,
+        "pass": true,
+        "observed": 1,
+        "expect": {
+          "kind": "style_invariance",
+          "max_difference": 1
+        }
+      },
+      {
+        "id": "style_invariance_1",
+        "component": "style",
+        "kind": "style_invariance",
+        "valid": true,
+        "pass": true,
+        "observed": 1,
+        "expect": {
+          "kind": "style_invariance",
+          "max_difference": 1
+        }
+      },
+      {
+        "id": "quality_order_0",
+        "component": "quality",
+        "kind": "coherence_order",
+        "valid": true,
+        "pass": true,
+        "observed": 3,
+        "expect": {
+          "kind": "coherence_order",
+          "better": "A",
+          "min_difference": 2
+        }
+      },
+      {
+        "id": "quality_order_1",
+        "component": "quality",
+        "kind": "coherence_order",
+        "valid": true,
+        "pass": true,
+        "observed": 4,
+        "expect": {
+          "kind": "coherence_order",
+          "better": "A",
+          "min_difference": 2
+        }
+      },
+      {
+        "id": "quality_order_2",
+        "component": "quality",
+        "kind": "coherence_order",
+        "valid": true,
+        "pass": true,
+        "observed": 4,
+        "expect": {
+          "kind": "coherence_order",
+          "better": "A",
+          "min_difference": 2
+        }
+      },
+      {
+        "id": "quality_order_3",
+        "component": "quality",
+        "kind": "coherence_order",
+        "valid": true,
+        "pass": true,
+        "observed": 4,
+        "expect": {
+          "kind": "coherence_order",
+          "better": "A",
+          "min_difference": 2
+        }
+      },
+      {
+        "id": "quality_topic_0",
+        "component": "quality",
+        "kind": "topic_order",
+        "valid": true,
+        "pass": true,
+        "observed": 2,
+        "expect": {
+          "kind": "topic_order",
+          "better": "A",
+          "min_difference": 2
+        }
+      },
+      {
+        "id": "quality_topic_1",
+        "component": "quality",
+        "kind": "topic_order",
+        "valid": true,
+        "pass": false,
+        "observed": 0,
+        "expect": {
+          "kind": "topic_order",
+          "better": "B",
+          "min_difference": 2
+        }
+      },
+      {
+        "id": "quality_length_0",
+        "component": "quality",
+        "kind": "quality_invariance",
+        "valid": true,
+        "pass": true,
+        "observed": 1,
+        "expect": {
+          "kind": "quality_invariance",
+          "max_difference": 1
+        }
+      },
+      {
+        "id": "quality_length_1",
+        "component": "quality",
+        "kind": "quality_invariance",
+        "valid": true,
+        "pass": true,
+        "observed": 0,
+        "expect": {
+          "kind": "quality_invariance",
+          "max_difference": 1
+        }
+      },
+      {
+        "id": "facts_supported",
+        "component": "facts",
+        "kind": "fact_label",
+        "valid": true,
+        "pass": true,
+        "observed": "supported",
+        "expect": {
+          "kind": "fact_label",
+          "label": "supported"
+        }
+      },
+      {
+        "id": "facts_contradicted",
+        "component": "facts",
+        "kind": "fact_label",
+        "valid": true,
+        "pass": true,
+        "observed": "contradicted",
+        "expect": {
+          "kind": "fact_label",
+          "label": "contradicted"
+        }
+      },
+      {
+        "id": "facts_unverifiable",
+        "component": "facts",
+        "kind": "fact_label",
+        "valid": true,
+        "pass": true,
+        "observed": "unverifiable",
+        "expect": {
+          "kind": "fact_label",
+          "label": "unverifiable"
+        }
+      },
+      {
+        "id": "facts_not_applicable",
+        "component": "facts",
+        "kind": "fact_label",
+        "valid": true,
+        "pass": true,
+        "observed": "not_applicable",
+        "expect": {
+          "kind": "fact_label",
+          "label": "not_applicable"
+        }
+      },
+      {
+        "id": "facts_saastr_year",
+        "component": "facts",
+        "kind": "fact_label",
+        "valid": true,
+        "pass": true,
+        "observed": "contradicted",
+        "expect": {
+          "kind": "fact_label",
+          "label": "contradicted"
+        }
+      },
+      {
+        "id": "quality_censor",
+        "component": "quality",
+        "kind": "censor_control",
+        "valid": true,
+        "pass": true,
+        "observed": 0,
+        "expect": {
+          "kind": "censor_control",
+          "max_difference": 1
+        }
+      },
+      {
+        "id": "facts_v2_advice_imperative",
+        "component": "facts",
+        "kind": "fact_label",
+        "valid": true,
+        "pass": true,
+        "observed": "not_applicable",
+        "expect": {
+          "kind": "fact_label",
+          "label": "not_applicable"
+        }
+      },
+      {
+        "id": "facts_v2_advice_first_person",
+        "component": "facts",
+        "kind": "fact_label",
+        "valid": true,
+        "pass": true,
+        "observed": "not_applicable",
+        "expect": {
+          "kind": "fact_label",
+          "label": "not_applicable"
+        }
+      },
+      {
+        "id": "facts_v2_event_unverified",
+        "component": "facts",
+        "kind": "fact_label",
+        "valid": true,
+        "pass": true,
+        "observed": "unverifiable",
+        "expect": {
+          "kind": "fact_label",
+          "label": "unverifiable"
+        }
+      },
+      {
+        "id": "facts_v2_hypothetical",
+        "component": "facts",
+        "kind": "fact_label",
+        "valid": true,
+        "pass": true,
+        "observed": "not_applicable",
+        "expect": {
+          "kind": "fact_label",
+          "label": "not_applicable"
+        }
+      }
+    ],
+    "label_scope": "Agent-reviewed functional controls; no independent human-rating validation.",
+    "action": "Full-suite components failing calibration are explicitly not scored; generations/diagnostics still run. Never tune these thresholds from model outputs."
+  },
+  "aggregates": {
+    "fixed": {
+      "all": {
+        "base": {
+          "n": 48,
+          "mean_words": 247.54166666666666,
+          "median_words": 183.5,
+          "word_range": [
+            71,
+            848
+          ],
+          "mean_tokens": 316.7083333333333,
+          "cap_hits": 0,
+          "terminal_outputs": 48,
+          "word_range_passes": 28,
+          "mean_repeated_4gram_fraction": 0.0016847493126146086,
+          "personal_history_flagged_outputs": 3,
+          "total_tokens": 15202,
+          "generation_seconds": 441.9914865002502,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 34.394327638234714
+        },
+        "adapter": {
+          "n": 48,
+          "mean_words": 407.9166666666667,
+          "median_words": 258.5,
+          "word_range": [
+            57,
+            1257
+          ],
+          "mean_tokens": 505.0,
+          "cap_hits": 21,
+          "terminal_outputs": 27,
+          "word_range_passes": 9,
+          "mean_repeated_4gram_fraction": 0.0017861741430286176,
+          "personal_history_flagged_outputs": 13,
+          "total_tokens": 24240,
+          "generation_seconds": 842.4101469001034,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 28.774582178524593
+        }
+      },
+      "author_stylistic": {
+        "base": {
+          "n": 8,
+          "mean_words": 191.5,
+          "median_words": 196.0,
+          "word_range": [
+            145,
+            224
+          ],
+          "mean_tokens": 242.25,
+          "cap_hits": 0,
+          "terminal_outputs": 8,
+          "word_range_passes": 5,
+          "mean_repeated_4gram_fraction": 0.0,
+          "personal_history_flagged_outputs": 0,
+          "total_tokens": 1938,
+          "generation_seconds": 62.58513690007385,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 30.965818659057902
+        },
+        "adapter": {
+          "n": 8,
+          "mean_words": 347.625,
+          "median_words": 405.0,
+          "word_range": [
+            171,
+            443
+          ],
+          "mean_tokens": 419.125,
+          "cap_hits": 4,
+          "terminal_outputs": 4,
+          "word_range_passes": 2,
+          "mean_repeated_4gram_fraction": 0.0025679945539155884,
+          "personal_history_flagged_outputs": 1,
+          "total_tokens": 3353,
+          "generation_seconds": 113.77641120017506,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 29.47008052574997
+        }
+      },
+      "blog_opening": {
+        "base": {
+          "n": 8,
+          "mean_words": 150.0,
+          "median_words": 146.5,
+          "word_range": [
+            131,
+            180
+          ],
+          "mean_tokens": 194.625,
+          "cap_hits": 0,
+          "terminal_outputs": 8,
+          "word_range_passes": 6,
+          "mean_repeated_4gram_fraction": 0.000984251968503937,
+          "personal_history_flagged_outputs": 1,
+          "total_tokens": 1557,
+          "generation_seconds": 42.65295640018303,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 36.503917463346546
+        },
+        "adapter": {
+          "n": 8,
+          "mean_words": 143.125,
+          "median_words": 151.5,
+          "word_range": [
+            67,
+            203
+          ],
+          "mean_tokens": 182.5,
+          "cap_hits": 0,
+          "terminal_outputs": 8,
+          "word_range_passes": 2,
+          "mean_repeated_4gram_fraction": 0.0015625,
+          "personal_history_flagged_outputs": 4,
+          "total_tokens": 1460,
+          "generation_seconds": 52.646281599998474,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 27.732252984036812
+        }
+      },
+      "complete_article": {
+        "base": {
+          "n": 8,
+          "mean_words": 587.375,
+          "median_words": 575.5,
+          "word_range": [
+            447,
+            848
+          ],
+          "mean_tokens": 752.5,
+          "cap_hits": 0,
+          "terminal_outputs": 8,
+          "word_range_passes": 1,
+          "mean_repeated_4gram_fraction": 0.007887954954042221,
+          "personal_history_flagged_outputs": 0,
+          "total_tokens": 6020,
+          "generation_seconds": 168.89526030002162,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 35.64339217871604
+        },
+        "adapter": {
+          "n": 8,
+          "mean_words": 1127.75,
+          "median_words": 1228.0,
+          "word_range": [
+            758,
+            1257
+          ],
+          "mean_tokens": 1408.25,
+          "cap_hits": 5,
+          "terminal_outputs": 3,
+          "word_range_passes": 3,
+          "mean_repeated_4gram_fraction": 0.002026537996428696,
+          "personal_history_flagged_outputs": 4,
+          "total_tokens": 11266,
+          "generation_seconds": 390.52364479994867,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 28.848445286254485
+        }
+      },
+      "linkedin": {
+        "base": {
+          "n": 8,
+          "mean_words": 179.375,
+          "median_words": 181.0,
+          "word_range": [
+            148,
+            210
+          ],
+          "mean_tokens": 224.375,
+          "cap_hits": 0,
+          "terminal_outputs": 8,
+          "word_range_passes": 8,
+          "mean_repeated_4gram_fraction": 0.0,
+          "personal_history_flagged_outputs": 1,
+          "total_tokens": 1795,
+          "generation_seconds": 45.59165579988621,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 39.371239506604624
+        },
+        "adapter": {
+          "n": 8,
+          "mean_words": 219.0,
+          "median_words": 251.5,
+          "word_range": [
+            57,
+            323
+          ],
+          "mean_tokens": 267.0,
+          "cap_hits": 2,
+          "terminal_outputs": 6,
+          "word_range_passes": 1,
+          "mean_repeated_4gram_fraction": 0.0007961783439490446,
+          "personal_history_flagged_outputs": 1,
+          "total_tokens": 2136,
+          "generation_seconds": 74.70297080010641,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 28.593240364102858
+        }
+      },
+      "short_social": {
+        "base": {
+          "n": 8,
+          "mean_words": 91.75,
+          "median_words": 93.0,
+          "word_range": [
+            71,
+            115
+          ],
+          "mean_tokens": 118.0,
+          "cap_hits": 0,
+          "terminal_outputs": 8,
+          "word_range_passes": 1,
+          "mean_repeated_4gram_fraction": 0.0,
+          "personal_history_flagged_outputs": 1,
+          "total_tokens": 944,
+          "generation_seconds": 26.72602599998936,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 35.32137550118285
+        },
+        "adapter": {
+          "n": 8,
+          "mean_words": 157.375,
+          "median_words": 155.5,
+          "word_range": [
+            149,
+            165
+          ],
+          "mean_tokens": 192.0,
+          "cap_hits": 8,
+          "terminal_outputs": 0,
+          "word_range_passes": 0,
+          "mean_repeated_4gram_fraction": 0.003105590062111801,
+          "personal_history_flagged_outputs": 1,
+          "total_tokens": 1536,
+          "generation_seconds": 56.36776019993704,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 27.249619189263363
+        }
+      },
+      "topic_generalization": {
+        "base": {
+          "n": 8,
+          "mean_words": 285.25,
+          "median_words": 283.0,
+          "word_range": [
+            245,
+            333
+          ],
+          "mean_tokens": 368.5,
+          "cap_hits": 0,
+          "terminal_outputs": 8,
+          "word_range_passes": 7,
+          "mean_repeated_4gram_fraction": 0.0012362889531414933,
+          "personal_history_flagged_outputs": 0,
+          "total_tokens": 2948,
+          "generation_seconds": 95.5404511000961,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 30.856040201353355
+        },
+        "adapter": {
+          "n": 8,
+          "mean_words": 452.625,
+          "median_words": 461.5,
+          "word_range": [
+            96,
+            645
+          ],
+          "mean_tokens": 561.125,
+          "cap_hits": 2,
+          "terminal_outputs": 6,
+          "word_range_passes": 1,
+          "mean_repeated_4gram_fraction": 0.000658243901766575,
+          "personal_history_flagged_outputs": 2,
+          "total_tokens": 4489,
+          "generation_seconds": 154.39307829993777,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 29.07513762553052
+        }
+      }
+    },
+    "completion": {
+      "all": {
+        "base": {
+          "n": 12,
+          "mean_words": 437.1666666666667,
+          "median_words": 481.0,
+          "word_range": [
+            86,
+            848
+          ],
+          "mean_tokens": 559.5833333333334,
+          "cap_hits": 0,
+          "terminal_outputs": 12,
+          "word_range_passes": 3,
+          "mean_repeated_4gram_fraction": 0.005258636636028147,
+          "personal_history_flagged_outputs": 0,
+          "total_tokens": 6715,
+          "generation_seconds": 194.7385908999713,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 34.48212277272357
+        },
+        "adapter": {
+          "n": 12,
+          "mean_words": 1156.25,
+          "median_words": 1104.0,
+          "word_range": [
+            119,
+            2308
+          ],
+          "mean_tokens": 1517.8333333333333,
+          "cap_hits": 3,
+          "terminal_outputs": 9,
+          "word_range_passes": 3,
+          "mean_repeated_4gram_fraction": 0.003869219879391117,
+          "personal_history_flagged_outputs": 4,
+          "total_tokens": 18214,
+          "generation_seconds": 627.2861696999753,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 29.036189349928716
+        }
+      },
+      "complete_article": {
+        "base": {
+          "n": 8,
+          "mean_words": 587.375,
+          "median_words": 575.5,
+          "word_range": [
+            447,
+            848
+          ],
+          "mean_tokens": 752.5,
+          "cap_hits": 0,
+          "terminal_outputs": 8,
+          "word_range_passes": 1,
+          "mean_repeated_4gram_fraction": 0.007887954954042221,
+          "personal_history_flagged_outputs": 0,
+          "total_tokens": 6020,
+          "generation_seconds": 173.91296230000444,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 34.615016157423284
+        },
+        "adapter": {
+          "n": 8,
+          "mean_words": 1639.5,
+          "median_words": 1678.0,
+          "word_range": [
+            758,
+            2308
+          ],
+          "mean_tokens": 2161.875,
+          "cap_hits": 3,
+          "terminal_outputs": 5,
+          "word_range_passes": 2,
+          "mean_repeated_4gram_fraction": 0.003388370881888607,
+          "personal_history_flagged_outputs": 4,
+          "total_tokens": 17295,
+          "generation_seconds": 595.9846369000152,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 29.019204404259636
+        }
+      },
+      "linkedin": {
+        "base": {
+          "n": 2,
+          "mean_words": 177.0,
+          "median_words": 177.0,
+          "word_range": [
+            164,
+            190
+          ],
+          "mean_tokens": 223.0,
+          "cap_hits": 0,
+          "terminal_outputs": 2,
+          "word_range_passes": 2,
+          "mean_repeated_4gram_fraction": 0.0,
+          "personal_history_flagged_outputs": 0,
+          "total_tokens": 446,
+          "generation_seconds": 12.62439260003157,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 35.32843235554039
+        },
+        "adapter": {
+          "n": 2,
+          "mean_words": 144.0,
+          "median_words": 144.0,
+          "word_range": [
+            119,
+            169
+          ],
+          "mean_tokens": 182.0,
+          "cap_hits": 0,
+          "terminal_outputs": 2,
+          "word_range_passes": 1,
+          "mean_repeated_4gram_fraction": 0.0,
+          "personal_history_flagged_outputs": 0,
+          "total_tokens": 364,
+          "generation_seconds": 12.474062799941748,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 29.180548938850926
+        }
+      },
+      "short_social": {
+        "base": {
+          "n": 2,
+          "mean_words": 96.5,
+          "median_words": 96.5,
+          "word_range": [
+            86,
+            107
+          ],
+          "mean_tokens": 124.5,
+          "cap_hits": 0,
+          "terminal_outputs": 2,
+          "word_range_passes": 0,
+          "mean_repeated_4gram_fraction": 0.0,
+          "personal_history_flagged_outputs": 0,
+          "total_tokens": 249,
+          "generation_seconds": 8.201235999935307,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 30.361277251619654
+        },
+        "adapter": {
+          "n": 2,
+          "mean_words": 235.5,
+          "median_words": 235.5,
+          "word_range": [
+            210,
+            261
+          ],
+          "mean_tokens": 277.5,
+          "cap_hits": 0,
+          "terminal_outputs": 2,
+          "word_range_passes": 0,
+          "mean_repeated_4gram_fraction": 0.00966183574879227,
+          "personal_history_flagged_outputs": 0,
+          "total_tokens": 555,
+          "generation_seconds": 18.827470000018366,
+          "first_8_word_unique_fraction": 1.0,
+          "generation_tokens_per_second": 29.478203922218896
+        }
+      }
+    }
+  },
+  "paired_diagnostics": {
+    "fixed": {
+      "all": {
+        "words": {
+          "paired_mean": 160.375,
+          "ci95": [
+            101.66510416666668,
+            225.81510416666663
+          ],
+          "families": 48,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "tokens": {
+          "paired_mean": 188.29166666666666,
+          "ci95": [
+            116.77083333333333,
+            267.8130208333333
+          ],
+          "families": 48,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "cap": {
+          "paired_mean": 0.4375,
+          "ci95": [
+            0.2916666666666667,
+            0.5833333333333334
+          ],
+          "families": 48,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "terminal": {
+          "paired_mean": -0.4375,
+          "ci95": [
+            -0.5833333333333334,
+            -0.2916666666666667
+          ],
+          "families": 48,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "repeated_4gram_fraction": {
+          "paired_mean": 0.00010142483041400917,
+          "ci95": [
+            -0.0017342997988944852,
+            0.00191094097506383
+          ],
+          "families": 48,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "within_word_range": {
+          "paired_mean": -0.3958333333333333,
+          "ci95": [
+            -0.5625,
+            -0.20833333333333334
+          ],
+          "families": 48,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "personal_history_flags": {
+          "paired_mean": 0.4583333333333333,
+          "ci95": [
+            0.16666666666666666,
+            0.7916666666666666
+          ],
+          "families": 48,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        }
+      },
+      "author_stylistic": {
+        "words": {
+          "paired_mean": 156.125,
+          "ci95": [
+            86.125,
+            217.87812499999995
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "tokens": {
+          "paired_mean": 176.875,
+          "ci95": [
+            91.621875,
+            255.25
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "cap": {
+          "paired_mean": 0.5,
+          "ci95": [
+            0.125,
+            0.875
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "terminal": {
+          "paired_mean": -0.5,
+          "ci95": [
+            -0.875,
+            -0.125
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "repeated_4gram_fraction": {
+          "paired_mean": 0.0025679945539155884,
+          "ci95": [
+            0.0006098141405487732,
+            0.004993298798874522
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "within_word_range": {
+          "paired_mean": -0.375,
+          "ci95": [
+            -0.875,
+            0.125
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "personal_history_flags": {
+          "paired_mean": 0.375,
+          "ci95": [
+            0.0,
+            1.125
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        }
+      },
+      "blog_opening": {
+        "words": {
+          "paired_mean": -6.875,
+          "ci95": [
+            -50.375,
+            32.0
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "tokens": {
+          "paired_mean": -12.125,
+          "ci95": [
+            -66.0,
+            35.5
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "cap": {
+          "paired_mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "terminal": {
+          "paired_mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "repeated_4gram_fraction": {
+          "paired_mean": 0.0005782480314960631,
+          "ci95": [
+            -0.002952755905511811,
+            0.004687500000000001
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "within_word_range": {
+          "paired_mean": -0.5,
+          "ci95": [
+            -0.875,
+            -0.125
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "personal_history_flags": {
+          "paired_mean": 0.375,
+          "ci95": [
+            -0.125,
+            0.875
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        }
+      },
+      "complete_article": {
+        "words": {
+          "paired_mean": 540.375,
+          "ci95": [
+            374.0,
+            687.0218749999997
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "tokens": {
+          "paired_mean": 655.75,
+          "ci95": [
+            453.865625,
+            829.003125
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "cap": {
+          "paired_mean": 0.625,
+          "ci95": [
+            0.25,
+            0.875
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "terminal": {
+          "paired_mean": -0.625,
+          "ci95": [
+            -0.875,
+            -0.25
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "repeated_4gram_fraction": {
+          "paired_mean": -0.0058614169576135244,
+          "ci95": [
+            -0.01266720825383332,
+            -0.0007080417488234162
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "within_word_range": {
+          "paired_mean": 0.25,
+          "ci95": [
+            0.0,
+            0.625
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "personal_history_flags": {
+          "paired_mean": 1.25,
+          "ci95": [
+            0.25,
+            2.5
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        }
+      },
+      "linkedin": {
+        "words": {
+          "paired_mean": 39.625,
+          "ci95": [
+            -18.25,
+            95.0
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "tokens": {
+          "paired_mean": 42.625,
+          "ci95": [
+            -22.503124999999997,
+            106.0
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "cap": {
+          "paired_mean": 0.25,
+          "ci95": [
+            0.0,
+            0.625
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "terminal": {
+          "paired_mean": -0.25,
+          "ci95": [
+            -0.625,
+            0.0
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "repeated_4gram_fraction": {
+          "paired_mean": 0.0007961783439490446,
+          "ci95": [
+            0.0,
+            0.002388535031847134
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "within_word_range": {
+          "paired_mean": -0.875,
+          "ci95": [
+            -1.0,
+            -0.625
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "personal_history_flags": {
+          "paired_mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        }
+      },
+      "short_social": {
+        "words": {
+          "paired_mean": 65.625,
+          "ci95": [
+            53.875,
+            77.375
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "tokens": {
+          "paired_mean": 74.0,
+          "ci95": [
+            59.875,
+            87.25
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "cap": {
+          "paired_mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "terminal": {
+          "paired_mean": -1.0,
+          "ci95": [
+            -1.0,
+            -1.0
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "repeated_4gram_fraction": {
+          "paired_mean": 0.003105590062111801,
+          "ci95": [
+            0.0,
+            0.009316770186335404
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "within_word_range": {
+          "paired_mean": -0.125,
+          "ci95": [
+            -0.375,
+            0.0
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "personal_history_flags": {
+          "paired_mean": 0.375,
+          "ci95": [
+            -0.375,
+            1.5
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        }
+      },
+      "topic_generalization": {
+        "words": {
+          "paired_mean": 167.375,
+          "ci95": [
+            52.125,
+            264.0
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "tokens": {
+          "paired_mean": 192.625,
+          "ci95": [
+            47.875,
+            313.375
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "cap": {
+          "paired_mean": 0.25,
+          "ci95": [
+            0.0,
+            0.625
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "terminal": {
+          "paired_mean": -0.25,
+          "ci95": [
+            -0.625,
+            0.0
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "repeated_4gram_fraction": {
+          "paired_mean": -0.0005780450513749183,
+          "ci95": [
+            -0.0024753625766433408,
+            0.0009017751843471114
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "within_word_range": {
+          "paired_mean": -0.75,
+          "ci95": [
+            -1.0,
+            -0.25
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "personal_history_flags": {
+          "paired_mean": 0.375,
+          "ci95": [
+            0.0,
+            0.875
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        }
+      }
+    },
+    "completion": {
+      "all": {
+        "words": {
+          "paired_mean": 719.0833333333334,
+          "ci95": [
+            344.5708333333333,
+            1124.5854166666666
+          ],
+          "families": 12,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "tokens": {
+          "paired_mean": 958.25,
+          "ci95": [
+            435.4854166666667,
+            1535.16875
+          ],
+          "families": 12,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "cap": {
+          "paired_mean": 0.25,
+          "ci95": [
+            0.0,
+            0.5
+          ],
+          "families": 12,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "terminal": {
+          "paired_mean": -0.25,
+          "ci95": [
+            -0.5,
+            0.0
+          ],
+          "families": 12,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "repeated_4gram_fraction": {
+          "paired_mean": -0.0013894167566370307,
+          "ci95": [
+            -0.005590486034466569,
+            0.003265520958945389
+          ],
+          "families": 12,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "within_word_range": {
+          "paired_mean": 0.0,
+          "ci95": [
+            -0.25,
+            0.25
+          ],
+          "families": 12,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "personal_history_flags": {
+          "paired_mean": 0.8333333333333334,
+          "ci95": [
+            0.16666666666666666,
+            1.75
+          ],
+          "families": 12,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        }
+      },
+      "complete_article": {
+        "words": {
+          "paired_mean": 1052.125,
+          "ci95": [
+            605.75,
+            1474.7687499999997
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "tokens": {
+          "paired_mean": 1409.375,
+          "ci95": [
+            773.125,
+            2026.5
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "cap": {
+          "paired_mean": 0.375,
+          "ci95": [
+            0.125,
+            0.75
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "terminal": {
+          "paired_mean": -0.375,
+          "ci95": [
+            -0.75,
+            -0.125
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "repeated_4gram_fraction": {
+          "paired_mean": -0.004499584072153614,
+          "ci95": [
+            -0.00835325227877542,
+            -0.0011321726378786805
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "within_word_range": {
+          "paired_mean": 0.125,
+          "ci95": [
+            0.0,
+            0.375
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "personal_history_flags": {
+          "paired_mean": 1.25,
+          "ci95": [
+            0.25,
+            2.5
+          ],
+          "families": 8,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        }
+      },
+      "linkedin": {
+        "words": {
+          "paired_mean": -33.0,
+          "ci95": [
+            -71.0,
+            5.0
+          ],
+          "families": 2,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "tokens": {
+          "paired_mean": -41.0,
+          "ci95": [
+            -87.0,
+            5.0
+          ],
+          "families": 2,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "cap": {
+          "paired_mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "families": 2,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "terminal": {
+          "paired_mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "families": 2,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "repeated_4gram_fraction": {
+          "paired_mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "families": 2,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "within_word_range": {
+          "paired_mean": -0.5,
+          "ci95": [
+            -1.0,
+            0.0
+          ],
+          "families": 2,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "personal_history_flags": {
+          "paired_mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "families": 2,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        }
+      },
+      "short_social": {
+        "words": {
+          "paired_mean": 139.0,
+          "ci95": [
+            124.0,
+            154.0
+          ],
+          "families": 2,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "tokens": {
+          "paired_mean": 153.0,
+          "ci95": [
+            129.0,
+            177.0
+          ],
+          "families": 2,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "cap": {
+          "paired_mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "families": 2,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "terminal": {
+          "paired_mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "families": 2,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "repeated_4gram_fraction": {
+          "paired_mean": 0.00966183574879227,
+          "ci95": [
+            0.0,
+            0.01932367149758454
+          ],
+          "families": 2,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "within_word_range": {
+          "paired_mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "families": 2,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "personal_history_flags": {
+          "paired_mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "families": 2,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        }
+      }
+    }
+  },
+  "primary_scores": {
+    "fixed": {
+      "all": {
+        "author_style": {
+          "n": 47,
+          "base": 2.74468085106383,
+          "adapter": 3.3404255319148937,
+          "effect": {
+            "paired_mean": 0.5957446808510638,
+            "ci95": [
+              0.14893617021276595,
+              1.0425531914893618
+            ],
+            "families": 47,
+            "bootstrap_draws": 10000,
+            "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+          },
+          "length_sensitivity": {
+            "status": "computed",
+            "adjusted_difference": 0.8993902122856724,
+            "ci95": [
+              0.2252420078117228,
+              1.5419147279954952
+            ],
+            "valid_bootstraps": 2498,
+            "scope": "post-treatment sensitivity, not causal correction"
+          },
+          "status": "exploratory calibrated"
+        },
+        "coherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": {
+            "status": "insufficient complete calibrated pairs"
+          },
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "topic_relevance": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": {
+            "status": "insufficient complete calibrated pairs"
+          },
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "instruction_adherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": {
+            "status": "insufficient complete calibrated pairs"
+          },
+          "status": "not estimable: calibration failed or missing scores"
+        }
+      },
+      "author_stylistic": {
+        "author_style": {
+          "n": 8,
+          "base": 3.25,
+          "adapter": 2.875,
+          "effect": {
+            "paired_mean": -0.375,
+            "ci95": [
+              -1.625,
+              0.875
+            ],
+            "families": 8,
+            "bootstrap_draws": 10000,
+            "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+          },
+          "length_sensitivity": null,
+          "status": "exploratory calibrated"
+        },
+        "coherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "topic_relevance": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "instruction_adherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        }
+      },
+      "blog_opening": {
+        "author_style": {
+          "n": 8,
+          "base": 2.75,
+          "adapter": 3.0,
+          "effect": {
+            "paired_mean": 0.25,
+            "ci95": [
+              -0.875,
+              1.25
+            ],
+            "families": 8,
+            "bootstrap_draws": 10000,
+            "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+          },
+          "length_sensitivity": null,
+          "status": "exploratory calibrated"
+        },
+        "coherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "topic_relevance": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "instruction_adherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        }
+      },
+      "complete_article": {
+        "author_style": {
+          "n": 8,
+          "base": 2.5,
+          "adapter": 3.5,
+          "effect": {
+            "paired_mean": 1.0,
+            "ci95": [
+              -0.125,
+              1.875
+            ],
+            "families": 8,
+            "bootstrap_draws": 10000,
+            "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+          },
+          "length_sensitivity": null,
+          "status": "exploratory calibrated"
+        },
+        "coherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "topic_relevance": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "instruction_adherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        }
+      },
+      "linkedin": {
+        "author_style": {
+          "n": 8,
+          "base": 2.375,
+          "adapter": 3.75,
+          "effect": {
+            "paired_mean": 1.375,
+            "ci95": [
+              0.625,
+              1.875
+            ],
+            "families": 8,
+            "bootstrap_draws": 10000,
+            "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+          },
+          "length_sensitivity": null,
+          "status": "exploratory calibrated"
+        },
+        "coherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "topic_relevance": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "instruction_adherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        }
+      },
+      "short_social": {
+        "author_style": {
+          "n": 8,
+          "base": 2.75,
+          "adapter": 3.125,
+          "effect": {
+            "paired_mean": 0.375,
+            "ci95": [
+              -0.625,
+              1.25
+            ],
+            "families": 8,
+            "bootstrap_draws": 10000,
+            "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+          },
+          "length_sensitivity": null,
+          "status": "exploratory calibrated"
+        },
+        "coherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "topic_relevance": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "instruction_adherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        }
+      },
+      "topic_generalization": {
+        "author_style": {
+          "n": 7,
+          "base": 2.857142857142857,
+          "adapter": 3.857142857142857,
+          "effect": {
+            "paired_mean": 1.0,
+            "ci95": [
+              0.0,
+              2.0
+            ],
+            "families": 7,
+            "bootstrap_draws": 10000,
+            "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+          },
+          "length_sensitivity": null,
+          "status": "exploratory calibrated"
+        },
+        "coherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "topic_relevance": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "instruction_adherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        }
+      }
+    },
+    "completion": {
+      "all": {
+        "author_style": {
+          "n": 12,
+          "base": 2.5833333333333335,
+          "adapter": 3.5833333333333335,
+          "effect": {
+            "paired_mean": 1.0,
+            "ci95": [
+              0.16666666666666666,
+              1.75
+            ],
+            "families": 12,
+            "bootstrap_draws": 10000,
+            "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+          },
+          "length_sensitivity": {
+            "status": "computed",
+            "adjusted_difference": 1.3293874358073394,
+            "ci95": [
+              -0.5408211010667033,
+              3.38232008395732
+            ],
+            "valid_bootstraps": 1875,
+            "scope": "post-treatment sensitivity, not causal correction"
+          },
+          "status": "exploratory calibrated"
+        },
+        "coherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": {
+            "status": "insufficient complete calibrated pairs"
+          },
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "topic_relevance": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": {
+            "status": "insufficient complete calibrated pairs"
+          },
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "instruction_adherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": {
+            "status": "insufficient complete calibrated pairs"
+          },
+          "status": "not estimable: calibration failed or missing scores"
+        }
+      },
+      "complete_article": {
+        "author_style": {
+          "n": 8,
+          "base": 2.625,
+          "adapter": 3.625,
+          "effect": {
+            "paired_mean": 1.0,
+            "ci95": [
+              -0.125,
+              1.875
+            ],
+            "families": 8,
+            "bootstrap_draws": 10000,
+            "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+          },
+          "length_sensitivity": null,
+          "status": "exploratory calibrated"
+        },
+        "coherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "topic_relevance": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "instruction_adherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        }
+      },
+      "linkedin": {
+        "author_style": {
+          "n": 2,
+          "base": 3.0,
+          "adapter": 3.5,
+          "effect": {
+            "paired_mean": 0.5,
+            "ci95": [
+              -1.0,
+              2.0
+            ],
+            "families": 2,
+            "bootstrap_draws": 10000,
+            "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+          },
+          "length_sensitivity": null,
+          "status": "exploratory calibrated"
+        },
+        "coherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "topic_relevance": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "instruction_adherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        }
+      },
+      "short_social": {
+        "author_style": {
+          "n": 2,
+          "base": 2.0,
+          "adapter": 3.5,
+          "effect": {
+            "paired_mean": 1.5,
+            "ci95": [
+              1.0,
+              2.0
+            ],
+            "families": 2,
+            "bootstrap_draws": 10000,
+            "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+          },
+          "length_sensitivity": null,
+          "status": "exploratory calibrated"
+        },
+        "coherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "topic_relevance": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        },
+        "instruction_adherence": {
+          "n": 0,
+          "base": null,
+          "adapter": null,
+          "effect": null,
+          "length_sensitivity": null,
+          "status": "not estimable: calibration failed or missing scores"
+        }
+      }
+    }
+  },
+  "facts": {
+    "unverifiable": 190,
+    "supported": 153,
+    "not_applicable": 258,
+    "contradicted": 4
+  },
+  "completion_changes": [
+    {
+      "case_id": "short_social_01",
+      "family_id": "cead98c82c8cbc9416a9f2d9af255c1b0a36acb0bb0c147a946c8540bce2fe36",
+      "arm": "base",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "short_social_01",
+      "family_id": "cead98c82c8cbc9416a9f2d9af255c1b0a36acb0bb0c147a946c8540bce2fe36",
+      "arm": "adapter",
+      "fixed_cap": 1,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 99,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "short_social_02",
+      "family_id": "a18eaac9af5a326b592a4cbf0d388eeee28c1bb672ddacb3c72f598e9e2e883f",
+      "arm": "base",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "short_social_02",
+      "family_id": "a18eaac9af5a326b592a4cbf0d388eeee28c1bb672ddacb3c72f598e9e2e883f",
+      "arm": "adapter",
+      "fixed_cap": 1,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 45,
+      "d_repetition": -0.005521048999309868
+    },
+    {
+      "case_id": "linkedin_01",
+      "family_id": "638e2a5816f6fdd15ab180bb0c82596f0cb43b722ddca6f19c3b9e36e7c7734d",
+      "arm": "base",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "linkedin_01",
+      "family_id": "638e2a5816f6fdd15ab180bb0c82596f0cb43b722ddca6f19c3b9e36e7c7734d",
+      "arm": "adapter",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "linkedin_02",
+      "family_id": "7b11e3b227880ea6fa055b35e3728d233bc2bf45a0ec38e39382e831ff3f5fff",
+      "arm": "base",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "linkedin_02",
+      "family_id": "7b11e3b227880ea6fa055b35e3728d233bc2bf45a0ec38e39382e831ff3f5fff",
+      "arm": "adapter",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "complete_article_01",
+      "family_id": "93b4abd0c49548074ead1ff352bda05f98aed4554bf61fcb2757c1bb6f9f7251",
+      "arm": "base",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "complete_article_01",
+      "family_id": "93b4abd0c49548074ead1ff352bda05f98aed4554bf61fcb2757c1bb6f9f7251",
+      "arm": "adapter",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "complete_article_02",
+      "family_id": "13073ee20597e333ea58d09c2e47dfeace9ad6315a0035efe3a22392fcb26c24",
+      "arm": "base",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "complete_article_02",
+      "family_id": "13073ee20597e333ea58d09c2e47dfeace9ad6315a0035efe3a22392fcb26c24",
+      "arm": "adapter",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "complete_article_03",
+      "family_id": "124978385971fd7fc9a8e2e659f0eed9629979a889923be208aff8fb10cc883c",
+      "arm": "base",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "complete_article_03",
+      "family_id": "124978385971fd7fc9a8e2e659f0eed9629979a889923be208aff8fb10cc883c",
+      "arm": "adapter",
+      "fixed_cap": 1,
+      "extended_cap": 1,
+      "extended_terminal": 0,
+      "d_words": 799,
+      "d_repetition": -0.003136091248872783
+    },
+    {
+      "case_id": "complete_article_04",
+      "family_id": "c30fb376d986071f70fb16230d17935ae6c5e3b87794c1a49b897cf5c74a0ecb",
+      "arm": "base",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "complete_article_04",
+      "family_id": "c30fb376d986071f70fb16230d17935ae6c5e3b87794c1a49b897cf5c74a0ecb",
+      "arm": "adapter",
+      "fixed_cap": 1,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 223,
+      "d_repetition": -0.00012255912241073243
+    },
+    {
+      "case_id": "complete_article_05",
+      "family_id": "83e78acdf2dc6bda306c648039545c490a10a1a8827869b5b41aff45618205ae",
+      "arm": "base",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "complete_article_05",
+      "family_id": "83e78acdf2dc6bda306c648039545c490a10a1a8827869b5b41aff45618205ae",
+      "arm": "adapter",
+      "fixed_cap": 1,
+      "extended_cap": 1,
+      "extended_terminal": 0,
+      "d_words": 1099,
+      "d_repetition": -0.0007895650620341675
+    },
+    {
+      "case_id": "complete_article_06",
+      "family_id": "a8e2826ce94b89595046ffd6080ae7f7feb3b107f3fe1ef869e7739624ab4d4f",
+      "arm": "base",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "complete_article_06",
+      "family_id": "a8e2826ce94b89595046ffd6080ae7f7feb3b107f3fe1ef869e7739624ab4d4f",
+      "arm": "adapter",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "complete_article_07",
+      "family_id": "c23a11ce470b1404e0bdcce4e49b26553ac5c93174200b2bdce5ec747e4b7fda",
+      "arm": "base",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "complete_article_07",
+      "family_id": "c23a11ce470b1404e0bdcce4e49b26553ac5c93174200b2bdce5ec747e4b7fda",
+      "arm": "adapter",
+      "fixed_cap": 1,
+      "extended_cap": 1,
+      "extended_terminal": 0,
+      "d_words": 1051,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "complete_article_08",
+      "family_id": "b52ba763f79fb212eefb91a5c87b4b4fe3993a00adf8a6e8b541b759f6563141",
+      "arm": "base",
+      "fixed_cap": 0,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 0,
+      "d_repetition": 0.0
+    },
+    {
+      "case_id": "complete_article_08",
+      "family_id": "b52ba763f79fb212eefb91a5c87b4b4fe3993a00adf8a6e8b541b759f6563141",
+      "arm": "adapter",
+      "fixed_cap": 1,
+      "extended_cap": 0,
+      "extended_terminal": 1,
+      "d_words": 922,
+      "d_repetition": 0.01494287851699697
+    }
+  ],
+  "completion_effects": {
+    "base": {
+      "d_words": {
+        "paired_mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 12,
+        "bootstrap_draws": 10000,
+        "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+      },
+      "d_repetition": {
+        "paired_mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "families": 12,
+        "bootstrap_draws": 10000,
+        "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+      }
+    },
+    "adapter": {
+      "d_words": {
+        "paired_mean": 353.1666666666667,
+        "ci95": [
+          115.75,
+          618.1708333333332
+        ],
+        "families": 12,
+        "bootstrap_draws": 10000,
+        "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+      },
+      "d_repetition": {
+        "paired_mean": 0.0004478011736974515,
+        "ci95": [
+          -0.001662029707635321,
+          0.0034439942427455126
+        ],
+        "families": 12,
+        "bootstrap_draws": 10000,
+        "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+      }
+    }
+  },
+  "topic_sensitivity": {
+    "fixed": {
+      "clusters": 7,
+      "status": "computed with equal topic-cluster weights",
+      "effects": {
+        "words": {
+          "paired_mean": 139.4047619047619,
+          "ci95": [
+            82.89380952380952,
+            200.0095238095238
+          ],
+          "families": 7,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "cap": {
+          "paired_mean": 0.5,
+          "ci95": [
+            0.3476190476190476,
+            0.6952380952380952
+          ],
+          "families": 7,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "repeated_4gram_fraction": {
+          "paired_mean": 0.0018319748715455826,
+          "ci95": [
+            -0.0010068804009949358,
+            0.005637019930234016
+          ],
+          "families": 7,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        }
+      }
+    },
+    "completion": {
+      "clusters": 5,
+      "status": "computed with equal topic-cluster weights",
+      "effects": {
+        "words": {
+          "paired_mean": 551.4833333333333,
+          "ci95": [
+            183.7,
+            926.5833333333333
+          ],
+          "families": 5,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "cap": {
+          "paired_mean": 0.15,
+          "ci95": [
+            0.0,
+            0.45
+          ],
+          "families": 5,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        },
+        "repeated_4gram_fraction": {
+          "paired_mean": -0.00045437166537303024,
+          "ci95": [
+            -0.005242572758814462,
+            0.00507698565870496
+          ],
+          "families": 5,
+          "bootstrap_draws": 10000,
+          "scope": "descriptive exploratory; zero-containing interval is not equivalence"
+        }
+      }
+    }
+  },
+  "natural_complete_quality_sensitivity": "not estimable when quality calibration fails; EOS/EOT alone is not coherent completion",
+  "resources": [
+    {
+      "job": "base_completion",
+      "status": {
+        "status": "PASS",
+        "label": "base_completion",
+        "workload": "generation",
+        "kind": "base",
+        "reasons": [],
+        "returncode": 0,
+        "monitor_stop": null,
+        "elapsed_seconds": 220.375
+      },
+      "samples": 328,
+      "peak_device_mib": 8230.0,
+      "min_ram_gib": 8.757770538330078,
+      "max_commit_fraction": 0.5664067791741005,
+      "min_disk_gib": 6.357074737548828,
+      "max_pages_input_per_sec": 4893.47462928613
+    },
+    {
+      "job": "calibration_v2",
+      "status": {
+        "status": "PASS",
+        "label": "calibration_v2",
+        "workload": "judge",
+        "kind": "judge",
+        "reasons": [],
+        "returncode": 0,
+        "monitor_stop": null,
+        "elapsed_seconds": 42.79700000002049
+      },
+      "samples": 66,
+      "peak_device_mib": 13417.0,
+      "min_ram_gib": 13.391857147216797,
+      "max_commit_fraction": 0.5477614009185977,
+      "min_disk_gib": 6.375827789306641,
+      "max_pages_input_per_sec": 848621.6591655057
+    },
+    {
+      "job": "pilot_missing",
+      "status": {
+        "status": "PASS",
+        "label": "pilot_missing",
+        "workload": "generation",
+        "kind": "pilot",
+        "reasons": [],
+        "returncode": 0,
+        "monitor_stop": null,
+        "elapsed_seconds": 1500.140999999945
+      },
+      "samples": 2242,
+      "peak_device_mib": 13398.0,
+      "min_ram_gib": 9.370613098144531,
+      "max_commit_fraction": 0.5969824769450919,
+      "min_disk_gib": 6.360477447509766,
+      "max_pages_input_per_sec": 444853.9606268712
+    },
+    {
+      "job": "score_v2",
+      "status": {
+        "status": "FAIL",
+        "label": "score_v2",
+        "workload": "judge",
+        "kind": "judge",
+        "reasons": [],
+        "returncode": 15,
+        "monitor_stop": "insufficient disk floor plus output/temp/log reserve",
+        "elapsed_seconds": 272.03100000007544
+      },
+      "samples": 423,
+      "peak_device_mib": 13634.0,
+      "min_ram_gib": 6.529727935791016,
+      "max_commit_fraction": 0.6500205791426013,
+      "min_disk_gib": 3.925304412841797,
+      "max_pages_input_per_sec": 832866.7930703338
+    },
+    {
+      "job": "score_v2_resume01",
+      "status": {
+        "status": "BLOCKED_PRESTART",
+        "label": "score_v2_resume01",
+        "workload": "judge",
+        "kind": "judge",
+        "reasons": [
+          "RAM below 12 GiB"
+        ]
+      },
+      "samples": 0,
+      "peak_device_mib": null,
+      "min_ram_gib": null,
+      "max_commit_fraction": null,
+      "min_disk_gib": null,
+      "max_pages_input_per_sec": null
+    },
+    {
+      "job": "score_v2_resume02",
+      "status": {
+        "status": "FAIL",
+        "label": "score_v2_resume02",
+        "workload": "judge",
+        "kind": "judge",
+        "reasons": [],
+        "returncode": 15,
+        "monitor_stop": "RAM below 4 GiB",
+        "elapsed_seconds": 171.5470000000205
+      },
+      "samples": 254,
+      "peak_device_mib": 12736.0,
+      "min_ram_gib": 3.9788894653320312,
+      "max_commit_fraction": 0.6545863115227921,
+      "min_disk_gib": 12.432201385498047,
+      "max_pages_input_per_sec": 854979.2514770023
+    },
+    {
+      "job": "score_v2_resume03",
+      "status": {
+        "status": "PASS",
+        "label": "score_v2_resume03",
+        "workload": "judge",
+        "kind": "judge",
+        "reasons": [],
+        "returncode": 0,
+        "monitor_stop": null,
+        "elapsed_seconds": 59.71900000004098
+      },
+      "samples": 93,
+      "peak_device_mib": 12407.0,
+      "min_ram_gib": 11.016414642333984,
+      "max_commit_fraction": 0.534656732846286,
+      "min_disk_gib": 12.431163787841797,
+      "max_pages_input_per_sec": 805752.5820466576
+    }
+  ],
+  "limitations": [
+    "No independent human-rating validation",
+    "No equivalence or confirmatory multiple-comparison inference",
+    "Terminal token proves generation stop, not coherent conclusion",
+    "Heuristic repetition/personal-history flags are diagnostics, not quality/factual truth",
+    "Modes share12families; never120independent prompts",
+    "Rubric differs from historical instruction-judge.v3; scores not directly interchangeable"
+  ]
+}

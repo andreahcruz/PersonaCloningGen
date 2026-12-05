@@ -1,0 +1,44 @@
+experiment_id: EXP-20261201-003-mixed-sft
+timestamp: "2026-12-01T18:20:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-003-mixed-sft/config/build_dataset.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-003-mixed-sft/config/train.py capacity"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-003-mixed-sft/config/train.py screen 2048"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-003-mixed-sft/config/train.py train 2048 2e-6 200 authentic"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-003-mixed-sft/config/train.py train 2048 2e-6 40 preservation"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-003-mixed-sft/config/train.py train 2048 2e-6 40 synthetic"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-003-mixed-sft/config/evaluate.py pass2 experiments/EXP-20261201-003-mixed-sft/raw/pass2_copy"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-003-mixed-sft/config/evaluate.py authentic-200 experiments/EXP-20261201-003-mixed-sft/raw/authentic/step_0200"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-003-mixed-sft/config/score_eval.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "train split of experiments/EXP-20261111-010-multitask-training/config/execution_dataset.jsonl"
+  source_hashes:
+    authentic_jsonl: "9959d7f205a687c42cd8b36e3e5596e044810eba29b79a5772f2ceba2e3fdb54"
+  processed_dataset_hash: "9959d7f205a687c42cd8b36e3e5596e044810eba29b79a5772f2ceba2e3fdb54"
+  split_manifest_hash: "assignments were not changed; frozen development and confirmation group ids were excluded and none were present"
+  gold_eval_hash: "n/a; gold, the 64-title panel, and the 376 reserved families were not read"
+rag:
+  persona_profile_hash: "n/a; no retrieval in this run"
+  chroma_collection: "n/a; lemkin_train_only was not queried"
+  index_version_or_snapshot: "n/a; the LightRAG snapshot was not queried"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit revision f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a"
+  config: "supervised continuation at 2e-6, accumulation 4, sequence ceiling 2048, from a copy of pass 2; pass 2 not promoted"
+  random_seed: "dataset sample 29865; panel seeds in config/eval_panel.json"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge is not used"
+  judge_config: "train-owned style distance, topic coverage, required-string checks, and a manual read of the figure drafts"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; bitsandbytes 0.49.2"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/authentic.jsonl, raw/synthetic.jsonl, raw/generations.jsonl, raw/authentic/step_0200, raw/preservation/step_0040, raw/synthetic/step_0040"
+  metrics: "metrics/capacity.json, metrics/train_authentic.jsonl, metrics/train_preservation.jsonl, metrics/scored.json"
+  warnings_and_failures: "No candidate was promoted. The authentic adapter mean blog style moved from 0.534 to 0.852. Supplied counterfactual ARR was not used. PyTorch peak reserved during the long runs reached about 23400 MiB while nvidia-smi samples stayed near 15900. Pass 2 was not overwritten."

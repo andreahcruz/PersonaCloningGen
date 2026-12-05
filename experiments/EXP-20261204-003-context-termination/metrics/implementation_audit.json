@@ -1,0 +1,50 @@
+{
+  "training_files": "experiments/EXP-20261204-002-arch-search/raw/train",
+  "sequence_cap": 2048,
+  "round1": {
+    "script": "experiments/EXP-20261204-002-arch-search/config/train_search.py",
+    "steps": 32,
+    "physical_batch": 1,
+    "gradient_accumulation": 2,
+    "effective_batch": 2,
+    "optimizer": "new AdamW for every adapter",
+    "learning_rate": 2e-5,
+    "weight_decay": 0.01,
+    "gradient_clip": 0.3,
+    "scheduler": "none",
+    "seed": 29805,
+    "lora_reset": "torch.manual_seed(29805) then reset_lora_parameters before each adapter"
+  },
+  "round2": {
+    "script": "experiments/EXP-20261204-002-arch-search/config/continue_round.py",
+    "command": "continue_round.py 96 step_0032 step_0128",
+    "extra_steps": 96,
+    "loaded_weights": "step_0032",
+    "optimizer": "new AdamW; round-1 moments were not saved",
+    "learning_rate": 2e-5,
+    "weight_decay": 0.01,
+    "gradient_clip": 0.3,
+    "scheduler": "none",
+    "data_cursor": "restarted at 0",
+    "same_training_file_and_order": true
+  },
+  "tokenization": {
+    "eos_token_id": 128009,
+    "eos_token": "<|eot_id|>",
+    "pad_token_id": 128004,
+    "pad_token": "<|finetune_right_pad_id|>",
+    "pad_equals_eos": false,
+    "chat_template": "apply_chat_template; encode() rejects a row when the assistant-turn prefix does not match the generation prompt",
+    "inference_prompts": "the stored eval input ids are encode() with target None, so train and inference use the same template",
+    "loss_mask": "labels before prompt_len are -100; target ids, including the final end-of-turn token, are supervised",
+    "causal_shift": "the trainer uses the model loss, which compares logits[:-1] with labels[1:]",
+    "sequences_over_2048": 0,
+    "sequences_missing_eot": 0,
+    "eot_in_shifted_loss": "100 percent of 6144 sequences",
+    "stop_token_appended_after_truncation": 0,
+    "supervised_tokens_from_incomplete_targets": 0,
+    "target_length_identical_across_context": true,
+    "why_long_corpus_posts_are_absent": "prepare_data.py keeps blog posts in a 200-1200 token band and drops any full chat sequence over 2048 before the common-id intersection. The retained 64 posts all fit."
+  },
+  "not_a_defect": "The saved collated labels do not show truncated targets or masked end-of-turn tokens. The 32-to-128 completion drop is not explained by a missing stop token in this training set."
+}

@@ -1,0 +1,41 @@
+{
+  "status": "REFERENCE_ONLY_NOT_EXECUTED",
+  "base_initialization": "fresh adapter from pinned base; no historical or pilot adapter initialization",
+  "pins": "config/pins.json",
+  "quantization": "NF4 double quantization; BF16 compute",
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "optimizer": "adamw_8bit",
+  "learning_rate": 0.0001,
+  "schedule": "cosine",
+  "warmup_ratio": 0.03,
+  "gradient_clip": 0.3,
+  "microbatch": 1,
+  "gradient_accumulation": 16,
+  "training_seed": 42,
+  "sampling_seed": 298,
+  "tokenization": "canonical-chat.v1",
+  "max_sequence_tokens": 16384,
+  "dynamic_sequences": true,
+  "packing": false,
+  "loss": "assistant only; accumulation normalization requires verification",
+  "attention": "fused cuDNN SDPA only; preserve EXP009 guard",
+  "checkpointing": "restore supported reentrant checkpointing and observe actual recomputation as in EXP009/010",
+  "steps_max": 250,
+  "eval_save_interval": 50,
+  "recovery_checkpoints": 3,
+  "best_validation_checkpoint": "separately preserved",
+  "stop": "nonfinite loss/gradient, supervision/backend/checkpoint/resource failure, or two consecutive strictly increasing stratified validation losses at post-warmup evaluations; warmup ceil(250*.03)=8. Baseline is not an increase. No automatic restart."
+}

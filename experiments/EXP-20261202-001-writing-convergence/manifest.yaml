@@ -1,0 +1,40 @@
+experiment_id: EXP-20261202-001-writing-convergence
+status: measured
+timestamp: "2026-12-02T05:40:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-001-writing-convergence/config/train_coverage.py train"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-001-writing-convergence/config/train_dpo.py experiments/EXP-20261202-001-writing-convergence/raw/coverage/step_3632"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-001-writing-convergence/config/eval_checkpoint.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-001-writing-convergence/config/eval_architecture.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "eligible admitted train blogs, X, and LinkedIn, plus reused joint persona, guided, and style rows; reserved article bodies were not read"
+  source_hashes:
+    joint_jsonl_newline_normalized: "6cce97641c6808c1f6ebe7356e713ce607b59479d67adf369aea12e937cdc294"
+  processed_dataset_hash: "bf25b2f203d78be2e857fbfd78bbe625393b49c9cd11af9eeb9a6542420351bc"
+  split_manifest_hash: "train split only; assignments were not changed"
+  gold_eval_hash: "n/a; gold and the reserved evaluation sets were not read"
+rag:
+  persona_profile_hash: "n/a for the capacity probe; medium guidance was not reassembled"
+  chroma_collection: "lemkin_train_only count 21193"
+  index_version_or_snapshot: "existing train-only collection; not rebuilt"
+  embedding_model: "nomic-embed-text, cpu, for topic prototypes and the dense feasibility queries"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit revision f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "pass 2 remains 18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a and was not written; development checkpoints raw/coverage/step_3632 and raw/dpo/step_0579 are not promoted"
+  config: "coverage SFT from step 120, LoRA rank 16, 2048 tokens, AdamW 2e-5 cosine to 2e-6, 3632 steps; DPO beta 0.1, 5e-7, 579 pairs"
+  random_seed: 29872
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge is not used"
+  judge_config: "completion-assessment.v2; X does not require terminal punctuation; the Qwen judge was not used"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; bitsandbytes 0.49.2"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB dedicated"
+outputs:
+  raw: "raw/coverage/step_0363, step_0908, step_1816, step_2724, step_3632; raw/dpo/step_0100, step_0250, step_0579; raw/continuation/step_0040 preserved"
+  metrics: "metrics/coverage_plan.json, metrics/coverage_s2048.jsonl, metrics/dpo_s2048.jsonl, metrics/screen.json, raw/trajectory_generations.jsonl, raw/architecture_generations.jsonl"
+  warnings_and_failures: "No adapter was promoted. The 40-step continuation was not the start checkpoint. LightRAG was not built as training supervision. The full context stack fit and hurt the drafts. Grounded figures were not retested. 4096 training still does not fit."

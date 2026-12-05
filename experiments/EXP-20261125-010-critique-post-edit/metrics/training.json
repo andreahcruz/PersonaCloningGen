@@ -1,0 +1,20 @@
+{
+  "critic": "prompted Llama 3.1 checkpoint 250, not PersonalAILab/GRM-Qwen2.5-14B-Instruct",
+  "grad_norm": 13.310380935668945,
+  "weight_delta": 0.5346861481666565,
+  "checkpoint_unchanged": true,
+  "hybrid_sha256": "670641bdf9cc4c89da08f04cf3e6f59b03ca8e6fbda7485286c38357e970dced",
+  "parsed_scores": [
+    4.0,
+    4.0
+  ],
+  "edit_scores": [
+    0.0,
+    5.0
+  ],
+  "advantage": "one on-policy sample per prompt, so the released GRPO split uses mean 0 and the sample's own score",
+  "objective": "clipped PPO on the original tokens plus exp(log p) on the critique-conditioned revision tokens",
+  "ordinary_ppo_grad_norm": 23.729053497314453,
+  "ordinary_ppo_weight_delta": 0.5340299606323242,
+  "ordinary_ppo_sha256": "36d469830728b350fa4fbbabb1d1da0bfb042f4304880c52d90b7f971a868b12"
+}

@@ -1,0 +1,46 @@
+{
+  "status": "RUNNING",
+  "global_step": 126,
+  "cursor": 2016,
+  "steps_completed": 76,
+  "last": {
+    "step": 126,
+    "seconds": 10.838962699985132,
+    "supervised_tokens": 8576,
+    "tokens_per_second": 791.2196247351017,
+    "peak_allocated": 7212334080,
+    "peak_reserved": 11393826816,
+    "finite": true,
+    "post_clip_norm": 0.2991302623375105
+  },
+  "evaluations": [
+    {
+      "step": 50,
+      "loss": 2.880375862121582,
+      "inherited": true
+    },
+    {
+      "step": 100,
+      "loss": 2.777651786804199
+    }
+  ],
+  "checkpoints": [
+    {
+      "step": 100,
+      "adapter_sha256": "51ab5dd393d113001fdc8541eecf33adf18d0bdd804fd815bf4c1d1528008979",
+      "path": "adapter\\checkpoint-100",
+      "file_bytes": {
+        "adapter_model.safetensors": 83946192,
+        "adapter_config.json": 1415,
+        "optimizer.pt": 86893987,
+        "scheduler.pt": 1465,
+        "rng_state.pth": 14645,
+        "trainer_state.json": 18054,
+        "training_args.bin": 5841
+      },
+      "status": "PASS",
+      "loss": 2.777651786804199,
+      "reloaded_loss": 2.777651786804199
+    }
+  ]
+}

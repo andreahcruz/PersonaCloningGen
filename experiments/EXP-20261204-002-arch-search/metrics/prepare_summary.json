@@ -1,0 +1,64 @@
+{
+  "configs": 96,
+  "matrix_sha256": "c48bddc050ede25ba5b33eb078dbcec6431f725ad26c6396e3d948ed32515a3d",
+  "dropped_over_cap": {
+    "blog_common": 64,
+    "linkedin_common": 64,
+    "x_common": 64,
+    "joint_common": 64
+  },
+  "posts": {
+    "seed": 29805,
+    "train_counts": {
+      "blog": 64,
+      "linkedin": 64,
+      "x": 64
+    },
+    "joint_exposure": {
+      "blog": 22,
+      "linkedin": 22,
+      "x": 20,
+      "total": 64
+    },
+    "specialized_exposure": 64,
+    "eval_round1": {
+      "blog": [
+        "blog:3266",
+        "blog:1015",
+        "blog:2084",
+        "blog:2057",
+        "blog:2800"
+      ],
+      "linkedin": [
+        "linkedin:924",
+        "linkedin:1627",
+        "linkedin:145",
+        "linkedin:1522",
+        "linkedin:1168"
+      ],
+      "x": [
+        "x:21065",
+        "x:13454",
+        "x:11600",
+        "x:15990",
+        "x:11232"
+      ]
+    },
+    "selection_notes": {
+      "blog": {
+        "selected": 64,
+        "token_high": 1200
+      },
+      "linkedin": {
+        "selected": 64,
+        "token_high": 500
+      },
+      "x": {
+        "selected": 64,
+        "token_high": 90
+      }
+    },
+    "lightrag_num_ctx": 4096,
+    "note": "LightRAG query context is 4096 rather than the 32768 production default so keyword extraction does not occupy the GPU for the whole night. The graph and evidence budget are unchanged."
+  }
+}

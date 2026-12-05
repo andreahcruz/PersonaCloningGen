@@ -1,0 +1,50 @@
+{
+  "supervisor_status": "COMPLETED",
+  "returncode": 0,
+  "training_status": "PASS",
+  "global_step": 250,
+  "final_checkpoint": "adapter\\checkpoint-250",
+  "final_adapter_sha256": "d5bed69c231e1491a86092fc131fa74aa4d2202b7d2c743ed4a83780c6f63637",
+  "evaluations": [
+    {
+      "step": 0,
+      "loss": 3.5885543823242188,
+      "reduction": "token_mean"
+    },
+    {
+      "step": 50,
+      "loss": 2.8832437992095947,
+      "reduction": "token_mean"
+    },
+    {
+      "step": 100,
+      "loss": 2.7735233306884766,
+      "reduction": "token_mean"
+    },
+    {
+      "step": 150,
+      "loss": 2.7219653129577637,
+      "reduction": "token_mean"
+    },
+    {
+      "step": 200,
+      "loss": 2.7055883407592773,
+      "reduction": "token_mean"
+    },
+    {
+      "step": 250,
+      "loss": 2.701943874359131,
+      "reduction": "token_mean"
+    }
+  ],
+  "resources": {
+    "samples": 789,
+    "minimum_available_ram": 172150784,
+    "peak_gpu_used_mib": 11981.0,
+    "minimum_gpu_headroom_mib": 4322.0,
+    "minimum_disk_free": 13714092032,
+    "peak_commit_fraction": 0.6902442598786356
+  },
+  "error": null,
+  "stop_reason": null
+}

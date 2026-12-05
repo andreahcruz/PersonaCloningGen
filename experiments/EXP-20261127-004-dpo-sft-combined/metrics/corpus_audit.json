@@ -1,0 +1,47 @@
+{
+  "ledger_admitted_blogs": 2728,
+  "admitted_blogs_by_split": {
+    "train": 1642,
+    "test": 540,
+    "validation": 546
+  },
+  "titled_admitted_train_rows": 1642,
+  "unique_titled_train_families": 1577,
+  "families_excluded_for_development_or_confirmation": 0,
+  "eligible_preference_families": 1577,
+  "eligible_dear_saastr": 90,
+  "eligible_conventional": 1487,
+  "eligible_seen_in_checkpoint250_blog_sft": 1565,
+  "eligible_not_in_checkpoint250_blog_sft": 12,
+  "checkpoint250_blog_source_ids": 1630,
+  "checkpoint250_task_counts": {
+    "complete_article": 1600,
+    "continuation": 600,
+    "opening": 800,
+    "complete_short": 1000,
+    "validation": 16
+  },
+  "checkpoint250_complete_article_supervised_token_quantiles": {
+    "n": 1600,
+    "p50": 1000.0,
+    "p90": 2436,
+    "max": 13432
+  },
+  "historical_preference_ids": 68,
+  "eligible_with_any_historical_preference_row": 65,
+  "original_12_still_eligible": [
+    "blog:3",
+    "blog:236",
+    "blog:460",
+    "blog:679",
+    "blog:929",
+    "blog:1198",
+    "blog:1565",
+    "blog:1842",
+    "blog:2189",
+    "blog:3146"
+  ],
+  "scale32_extra_ids": 20,
+  "eligible_without_a_base_rejection": 1547,
+  "note": "Eligible means one titled admitted train blog per source family, excluding development and confirmation families. A title alone does not admit a document. Confirmation text was not read. The 32-topic gold file was not read."
+}

@@ -1,0 +1,870 @@
+--- page 1 ---
+Beyond Profile: From Surface-Level Facts to
+Deep Persona Simulation in LLMs
+Zixiao Wang1
+Duzhen Zhang1
+Ishita Agrawal1
+Shen Gao2
+Le Song1
+Xiuying Chen1∗
+1Mohamed bin Zayed University of Artificial Intelligence,
+2Shandong University
+{zixiao.wang,duzhen.zhang,xiuying.chen}@mbzuai.ac.ae
+Abstract
+Previous approaches to persona simulation
+large language models (LLMs) have typically
+relied on learning basic biographical infor-
+mation, or using limited role-play dialogue
+datasets to capture a character’s responses.
+However, a holistic representation of an indi-
+vidual goes beyond surface-level facts or con-
+versations to deeper thoughts and thinking. In
+this work, we introduce CharacterBot, a model
+designed to replicate both the linguistic pat-
+terns and distinctive thought patterns as mani-
+fested in the textual works of a character. Us-
+ing Lu Xun, a renowned Chinese writer as a
+case study, we propose four training tasks de-
+rived from his 17 essay collections. These in-
+clude a pre-training task focused on mastering
+external linguistic structures and knowledge,
+as well as three fine-tuning tasks: multiple-
+choice question answering, generative question
+answering, and style transfer, each aligning the
+LLM with Lu Xun’s internal ideation and writ-
+ing style. To optimize learning across these
+tasks, we introduce a CharLoRA parameter
+updating mechanism, where a general linguis-
+tic style expert collaborates with other task-
+specific experts to better study both the lan-
+guage style and the understanding of deeper
+thoughts. We evaluate CharacterBot on three
+tasks for linguistic accuracy and opinion com-
+prehension, demonstrating that it significantly
+outperforms the baselines on our adapted met-
+rics. We hope this work inspires future research
+on deep character persona simulation LLMs
+while considering the importance of ethical
+standards: CharacterBot.
+1
+Introduction
+Developing language models that simulate char-
+acter personas by embodying specific individu-
+als’ personalities and worldviews has been a long-
+standing objective in NLP. Researchers in this area
+have explored various approaches. Some models
+∗Corresponding Author.
+Query
+Hi Luxun, what’s your opinion on 
+adding a character’s name next to 
+them in comic strips?
+Luxun Agent
+From Tongyi Xingchen
+GPT-4o
+CharacterBot
+In comic strips, writing the character‘s 
+name next to them makes it easier for the 
+audience to understand the storyline, This 
+method is clear and effective, allowing 
+viewers to grasp the content at a glance.
+In comic strips, people can instantly 
+recognize a character at a glance, so there 
+is no need to mention their name. It is 
+completely unnecessary.
+This approach is overly straightforward, 
+depriving readers of the joy of discerning 
+characters‘ identities through visual 
+details, akin to "adding legs to a snake."
+Adding names next to characters is also acceptable... 
+This is a practical method, as understanding is the 
+most important thing. A picture that can be understood 
+can still be considered art.
+Reference: A Brief Discussion on Comic Strips
+Figure 1: Comparison of CharacterBot and other models
+in responding to Lu Xun-related questions.
+are fine-tuned to memorize essential profile infor-
+mation, such as birthdate, occupation, and other
+background traits (Shao et al., 2023; Wang et al.,
+2023; Bai et al., 2024). Others leverage conver-
+sational data from novels, screenplays, and multi-
+media content to adapt language models through
+dialogue-based fine-tuning (Li et al., 2023a; Zhang
+et al., 2024a; Tu et al., 2024). Additionally, prompt
+engineering techniques dynamically inject profile-
+specific information during generation, enabling
+models to emulate character traits without exten-
+sive fine-tuning (Han et al., 2022; Shanahan et al.,
+2023; Tu et al., 2023).
+As shown in the related works above, current
+methods often oversimplify persona representation,
+limiting it to superficial dialogues or basic profile
+arXiv:2502.12988v3  [cs.CL]  24 Jul 2025
+
+
+--- page 2 ---
+descriptors. We argue that robust persona simula-
+tion must move beyond basic attributes and narrow
+conversational patterns to incorporate deeper as-
+pects of human identity, such as an individual’s
+worldview, ethical frameworks, context-dependent
+viewpoints, and foundational beliefs. Echoing Vir-
+ginia Woolf’s idea that “books are the mirrors of
+the soul,” we propose a new paradigm: deep per-
+sona simulation based on a writer’s works, which
+inherently reflect their beliefs, insights, and reac-
+tions to diverse themes and topics, thus capturing
+their essence more authentically.
+In this work, we explore the problem of char-
+acter persona simulation using Lu Xun as an ex-
+emplar—a renowned Chinese writer known for his
+critical essays on sociocultural issues. We develop
+CharacterBot to model his persona, as shown in
+Figure 1. We curated a corpus comprising 17 essay
+collections, including 638 individual works contain-
+ing titles, full texts, and segmented passages. To
+enable a comprehensive acquisition of both stylis-
+tic patterns and ideological depth, we implemented
+four distinct tasks. First, next-token prediction pre-
+training combined with authorial perspective re-
+framing facilitates mastery of Lu Xun’s linguistic
+style and cognitive frameworks. Subsequently, in
+the fine-tuning stage, the model learns to: 1) re-
+solve multiple-choice questions testing comprehen-
+sion of authorial viewpoints, 2) extract core ide-
+ological propositions from textual segments, and
+3) perform style transfer by transforming styleless
+text inputs into outputs that emulate the author’s
+distinctive stylistic patterns. These tasks are de-
+signed to prompt the model to generate responses
+that align with the ideological stances or common
+arguments found within Lu Xun’s essays.
+For model design, we develop a CharLoRA
+framework that extends LoRA (Hu et al., 2021) by
+optimizing knowledge integration specifically for
+persona simulation. Unlike standard LoRA, which
+primarily focuses on adapting models to specific
+tasks via low-rank updates, CharLoRA introduces
+a structured decomposition: a general matrix pair
+Apt and Bi that jointly capture both linguistic foun-
+dations and cognitive patterns. While task-specific
+Bi matrices specialize in handling task-relevant
+persona patterns, the shared Apt matrix enables
+cross-task knowledge synthesis. This novel de-
+sign not only preserves persona consistency across
+tasks but also enhances deep persona representation
+through multi-objective learning, distinguishing
+CharLoRA from conventional LoRA approaches.
+Training data was generated using GPT-4o with
+carefully designed prompts and rigorously vali-
+dated by humans to ensure quality.
+Since no established metrics exist for evaluat-
+ing personalized LLMs with both linguistic depth
+and philosophical insight, we propose novel evalu-
+ation criteria and compare our model against latest
+role-playing models. CharacterBot shows signif-
+icant improvements in both style and ideological
+depth. Additionally, we conduct a human eval-
+uation where participants rank outputs from our
+model and baselines against reference texts. Re-
+sults confirm that our model consistently outper-
+forms baselines in generating contextually accurate
+and stylistically aligned outputs.
+While a high-fidelity simulation of a writer’s
+persona offers exciting possibilities, it also brings
+forth ethical responsibilities. These include ensur-
+ing that the simulation is respectful, does not mis-
+represent the individual’s core beliefs in harmful
+ways, and that its outputs are clearly distinguish-
+able from authentic works, especially when dealing
+with historical figures.
+Our main contributions are as follows: (1) We
+introduce a novel framework for character persona
+simulation in LLMs that captures both linguistic
+style and deep ideological perspectives beyond su-
+perficial profile memorization. (2) We design a mul-
+titask architecture with CharLoRA that combines
+general linguistic knowledge with task-specific per-
+sona modeling through tasks like question answer-
+ing and style transfer. (3) Experiments show that
+CharacterBot outperforms baselines in linguistic
+accuracy, style preservation, and opinion compre-
+hension, simulating complex character personas.
+2
+Related Work
+Character Persona Simulation.
+Character per-
+sona simulation refers to the task of assigning per-
+sonality traits to virtual agents in order to facili-
+tate realistic and contextually coherent interactions
+(Tseng et al., 2024; Liu et al., 2024b). In recent
+years, this task has received widespread attention,
+particularly in approaches leveraging LLMs. With
+their strong capabilities in natural language under-
+standing and generation (Song et al., 2024; Zhang
+et al., 2024c; Li et al., 2025; Zheng et al., 2025),
+LLMs have become a key tool for simulating di-
+verse personas. Currently, two main approaches are
+employed: prompt-based methods and fine-tuning-
+
+
+--- page 3 ---
+based methods. Prompt-based methods integrate
+character settings directly into prompts. For in-
+stance, Shanahan et al. (2023) introduce a role-
+playing mechanism through prompts, while Tu
+et al. (2023) construct a dialogue system using
+the MBTI personality framework. Agatsuma et al.
+(2024) simulate patient personas to train nursing
+students in health guidance. However, prompt en-
+gineering often fails to capture intricate traits and
+dynamic behaviors. Fine-tuning-based methods
+address these limitations by training pre-trained
+LLMs. Shao et al. (2023) fine-tune models using
+character profiles and an experience upload strategy.
+Lu et al. (2024) extract character attributes, back-
+ground details, and dialogue features from knowl-
+edge bases to fine-tune models. Park et al. (2024)
+further refine role-specific behaviors through trait
+extraction from novel summaries. Despite these ad-
+vancements, fine-tuning often produces models that
+mimic surface-level style but miss deeper traits.
+Style Transfer.
+Style transfer for text involves
+altering the stylistic attributes of a source text
+while preserving its core meaning (Li et al., 2023b).
+Reif et al. (2022) introduce an Augmented Zero-
+Shot Learning method, which leverages LLMs to
+achieve versatile text-style transformations without
+requiring task-specific training. Pu and Demberg
+(2023) evaluate the performance of ChatGPT in
+sentence style transfer by comparing ChatGPT gen-
+erated texts with those created by humans. Zhang
+et al. (2024b) explore a novel approach to style
+transfer by integrating the Chain-of-Thought rea-
+soning capabilities of LLMs with knowledge distil-
+lation techniques. However, these methods predom-
+inantly focus on linguistic style without engaging
+with deeper ideological dimensions.
+Parameter-Efficient Fine-Tuning.
+Parameter-
+Efficient Fine-Tuning (PEFT) techniques are cru-
+cial for adapting large pre-trained models effi-
+ciently, especially in the context of LLMs (Xu et al.,
+2023; Ding et al., 2023; Chen et al., 2024). Pre-
+fix Tuning optimizes learnable prefixes added to
+input embeddings or intermediate representations
+(Li and Liang, 2021), while Prompt Tuning adjusts
+learnable prompt embeddings to guide downstream
+task adaptation (Lester et al., 2021). Among PEFT
+methods, LoRA is widely used, introducing low-
+rank matrices to fine-tune models efficiently (Hu
+et al., 2021). Its variant, QLoRA, further improves
+efficiency through quantization (Dettmers et al.,
+2024). Recent innovations have improved LoRA’s
+domain-specific adaptability. Zhao et al. (2024a)
+propose a dynamic mechanism for retrieving and
+combining LoRA modules in mixed task scenar-
+ios. Tan et al. (2024) enable efficient personalized
+LLMs by sharing partial PEFT parameters across
+users, and Zhao et al. (2024b) introduce a flexible
+LoRA merging strategy suited for multi-task learn-
+ing without additional training. In our work, we
+adapt LoRA for deep persona simulation.
+3
+Problem Formulation
+We formally define the task of deep persona sim-
+ulation as the generation of character-specific re-
+sponses and stylistic outputs that align with the
+inferred cognitive and linguistic patterns of a tar-
+get individual, primarily derived from their textual
+corpus. The depth refers to capturing nuances be-
+yond surface-level facts, aiming for a consistent
+representation of style, tone, and recurring themes,
+rather than an ontological claim about replicating
+an inner self.
+A single model M is designed to perform multi-
+ple tasks, which together assess its ability to under-
+stand and generate character-specific responses.
+The first task is Multiple-Choice Question An-
+swering, where the model M is given a question Q
+and a set of candidate answers {A1, A2, . . . , An}.
+The model predicts the correct answer A∗based on
+its understanding of the character’s perspective:
+A∗= arg max
+Ai M(Q, {A1, ..., An}; θ),
+where θ denotes the model’s parameters.
+The second task is Generative Question Answer-
+ing, where the model M generates an appropriate
+answer A given a question Q, reflecting the charac-
+ter’s knowledge, opinions, or personality:
+A = M(Q; θ).
+The final task is Style Transfer, where the model
+M rewrites an input text Tinput into an output text
+Toutput that aligns with a specified persona style S:
+Toutput = M(Tinput, S; θ).
+4
+Method
+As shown in Figure 2, our CharacterBot is first pre-
+trained and then fine-tuned on three downstream
+tasks.
+In the following sections, we introduce
+the task-specific objectives and adapted training
+datasets for each stage, followed by a detailed ex-
+planation of our customized CharLoRA.
+
+
+--- page 4 ---
+Base LLM
+CharLoRA
+Multiple-
+Choice 
+Questions
+Style
+Transfer
+Fine-tuning stage
+Pre-training stage
+Generative 
+Question 
+Answering
+Initialization
+CharacterBot
+MCQ
+ST
+GQA
+Multiple
+-Choice 
+Questio
+ns
+Multiple
+-Choice 
+Questio
+ns
+Original 
+Essays
+Reframed 
+Essays
+APR
+LLM extraction
+Frozen
+Trainable
+Figure 2: In pre-training, reframed essays from Authorial Perspective Reframing (APR) train the base model. In
+fine-tuning, multiple-choice question answering (MCQ), generative question answering (GQA), and style transfer
+(ST) refine their modules within CharLoRA to align with the target persona.
+4.1
+Pre-training
+Although conventional LLMs are typically trained
+on books that may include the works of Lu Xun,
+they are fine-tuned on broad-coverage corpora that,
+while fostering general linguistic competence, lack
+the domain-specific precision necessary to repli-
+cate nuanced authorial traits. To address this gap,
+we specifically pre-train the LLM on Lu Xun’s cor-
+pus to capture his distinctive narrative style and
+linguistic patterns.
+Authorial Perspective Reframing (APR).
+To
+enhance the model’s understanding of authorial
+perspectives, we introduce Authorial Perspective
+Reframing (APR), a pre-training technique that
+aligns textual viewpoints with their original intel-
+lectual contexts by transforming first-person narra-
+tives into third-person perspectives. The core idea
+is to render implicit perspectives explicit by incor-
+porating attribution markers such as “the author
+argues” or “the author critiques,” thereby establish-
+ing a direct link between each statement and its
+originator.
+This transformation clarifies attribution by ex-
+plicitly linking content to its creator, thereby re-
+ducing ambiguity. It also improves the model’s
+ability to distinguish between described concepts
+and the author’s stance, while reinforcing the con-
+nection between viewpoints and their originators.
+And it reinforces ideological ownership, facilitat-
+ing the model’s association of specific viewpoints
+with particular authors.
+To automate this transformation process, we uti-
+lize GPT-4o-mini with a carefully designed prompt,
+as detailed in Appendix D, Table 14 to convert raw
+essay texts into their APR versions. The model
+systematically incorporates authorial cues while
+preserving the original semantic content. For in-
+stance, consider the following transformation based
+on an essay by Lu Xun:
+[Original Essay] Comparison is the best thing.
+Before understanding phonetic scripts, people
+would find it difficult to realize the challenges
+of pictographic characters...
+[APR Processed] Lu Xun discusses the impor-
+tance of comparison in his essay. He points
+out that before understanding phonetic scripts,
+it is hard for people to realize the challenges of
+pictographic characters...
+By externalizing the author’s voice, APR facil-
+itates a more distinct semantic structure, thereby
+enhancing the model’s perspective alignment and
+contextual comprehension during the pre-training
+stage.
+4.2
+Fine-tuning
+Following pre-training, we fine-tune the LLM on
+three tasks: Multiple Choice Questions, Generative
+Question Answering and Style Transfer to align it
+with the cognitive patterns, style, and ideology of
+the target character. For examples of three tasks,
+
+
+--- page 5 ---
+refer to Appendix B.
+Task 1: Multiple Choice Questions.
+The moti-
+vation for this task comes from the common use
+of multiple choice questions in reading compre-
+hension exams in various languages, making it an
+effective way to assess whether the bot truly under-
+stands the author’s ideas within the essay. Our first
+fine-tuning task involves multiple-choice answer-
+ing, where each question, derived from an essay,
+provides four answer options with one correct an-
+swer. To ensure alignment with the essay content,
+the dataset generation process follows two key con-
+straints: The questions should be directly grounded
+in the essay, avoiding any extrapolation, and they
+must use second-person framing by addressing the
+character as “you.”
+Task 2: Generative Question Answering.
+Sim-
+ilarly, another common type of reading compre-
+hension question involves asking respondents to
+answer based on their understanding of an article.
+In this task, the generative question answering cre-
+ates pairs of questions and answers that investigate
+the underlying arguments of the character. The
+questions are framed as ideological probes in the
+second person, while the answers reflect the rhetor-
+ical and ideological patterns of the character. For
+each essay, three pairs are created, following two
+principles: semantic fidelity, ensuring that the an-
+swers derive solely from the essay, and stylistic
+consistency, preserving the unique lexical and syn-
+tactic characteristics of the character.
+Task 3: Style Transfer.
+The final training task
+focuses on style transfer, commonly used in per-
+sonalization tasks where the model rewrites sen-
+tences to follow a specific style. For each essay,
+three sentences that are representative of the charac-
+ter’s style are extracted using an advanced language
+model. These sentences are then rewritten into a
+neutral, styleless form that preserves their original
+meaning, argumentative intent, and emotional tone
+while removing distinct stylistic features. This par-
+allel structure enables the model to learn how to
+rewrite text in the author’s style while maintaining
+the intended meaning and ideological consistency.
+4.3
+CharLoRA
+To optimize computational and storage efficiency
+while ensuring high persona fidelity, we introduce
+CharLoRA, an adaptation of the LoRA method.
+LoRA Fundamentals.
+For a frozen pre-trained
+weight matrix W0 ∈Rd×k in any linear layer,
+LoRA injects trainable low-rank matrices B ∈
+Rd×r and A ∈Rr×k, with r ≪min(d, k), to
+approximate parameter updates:
+W0 + ∆W = W0 + BA,
+Given input activations x ∈Rk, the modified for-
+ward pass becomes:
+h′ = W0x + BAx.
+During optimization, W0 remains fixed, while A
+and B accumulate gradients - reducing trainable
+parameters versus full fine-tuning.
+CharLoRA in Pre-Training Stage.
+In the pre-
+training stage, the primary goal of CharLoRA is
+to inject persona-specific knowledge into a base
+language model without disrupting its general pre-
+trained knowledge.
+To achieve this, we lever-
+age low-rank matrix adaptations through LoRA
+while maintaining a separation between the origi-
+nal model parameters and persona-specific updates.
+The process begins with the reframed versions
+of the original texts using APR. CharLoRA applies
+a low-rank adaptation to the weight matrix of the
+frozen base model W0, introducing an update ma-
+trix ∆Wpt defined as:
+h′
+pt = W0x + ∆Wptx = W0x + BptAptx,
+where Bpt ∈Rd×r and Apt ∈Rr×k are low-rank
+matrices with r ≪min(d, k).
+During training, the original weight matrix W0
+remains frozen, while only the low-rank matrices
+Bpt and Apt are optimized. The update BptApt
+encodes fine-grained persona-specific traits, such
+as writing style, tone, and ideological perspectives.
+For instance, when pre-training on Lu Xun’s origi-
+nal essays and their reframed versions, this update
+effectively captures his distinctive voice and lit-
+erary style. By decoupling the base model from
+low-rank adaptations, CharLoRA ensures that new
+persona-specific knowledge is efficiently integrated
+while preserving the general knowledge of the orig-
+inal language model.
+CharLoRA in the Fine-Tuning Stage.
+Build-
+ing on the persona-specific knowledge encoded
+during pre-training, CharLoRA is designed to han-
+dle diverse downstream tasks while preserving the
+learned persona consistency across tasks. However,
+
+
+--- page 6 ---
+each task has unique demands, such as varying
+output formats and contextual focus, which neces-
+sitate task-specific adaptations. To address this,
+CharLoRA adopts a hybrid parameter-sharing strat-
+egy by decoupling shared persona knowledge from
+task-specific updates.
+The shared low-rank matrix Apt, initialized dur-
+ing pre-training, encodes core persona attributes
+like writing style and themes. For fine-tuning, Char-
+LoRA replicates the pre-trained matrix Bpt into
+task-specific matrices Bi, allowing customization
+for each downstream task i (e.g. multiple choice
+questions, generative QA, or style transfer) while
+retaining global persona knowledge. The forward
+pass for task i is defined as:
+hi = W0x + ∆Wix = W0x + BiAptx.
+During fine-tuning, only Bi and the shared Apt
+are updated for the active task i, while the matrices
+corresponding to other tasks Bj (j̸ = i) remain
+frozen to prevent interference. By maintaining
+Apt as a shared cross-task component and allow-
+ing each task-specific Bi to capture task-specific
+details, CharLoRA achieves an optimal balance
+between efficiency and adaptability. For example,
+Apt ensures that Lu Xun’s characteristic voice is
+preserved throughout the tasks, while each Bi al-
+lows nuanced adaptations, such as adjusting the
+tone for answering questions or generating stylisti-
+cally consistent content in different contexts. This
+design allows CharLoRA to deliver robust perfor-
+mance in multi-task learning scenarios while main-
+taining persona consistency.
+5
+Experiments
+5.1
+Datasets
+In this work, we examined the writings of the
+renowned Chinese author Lu Xun as a case study,
+utilizing 17 of his essay collections comprising 638
+essays. The pre-training stage used both the origi-
+nal essay texts and their transformed versions pro-
+cessed through Authorial Perspective Reframing
+(APR), which were employed in a next-token pre-
+diction task. The pre-training dataset, sourced from
+Wikisource, includes major essay collections such
+as False Freedom, Grave, and Hot Wind. These
+collections, which vividly convey Lu Xun’s ide-
+ological perspectives, provide essential material
+for capturing his unique narrative style. A com-
+plete list of the collections can be found in the Ap-
+pendix A. For the fine-tuning stage, we constructed
+three datasets derived from Lu Xun’s essays us-
+ing OpenAI’s GPT-4o API. Each dataset was ran-
+domly split into training (85%), validation (5%),
+and testing (10%) sets to ensure unbiased evalu-
+ation. While brief descriptions of these datasets
+were provided during the task explanations, Table 2
+summarizes key statistics for further reference.
+5.2
+Baselines
+To evaluate the performance of our proposed model,
+we conducted benchmark evaluations of advanced
+open-source and proprietary conversational LLMs
+to assess their performance:
+(1) Llama3.1-8B
+(Dubey et al., 2024): A multilingual LLM by Meta
+for diverse language tasks. (2) Qwen2.5-7B (Yang
+et al., 2024): An LLM by Alibaba, optimized
+for advanced Chinese processing.
+(3) GPT-4o:
+A multimodal LLM by OpenAI with state-of-the-
+art cross-modal capabilities. Additionally, we in-
+cluded models explicitly designed for role-playing
+applications: (4) CharacterGLM-6B (Zhou et al.,
+2023): A role-based dialogue model built upon the
+ChatGLM series. (5) Baichuan-NPC-Turbo: An ad-
+vanced LLM developed by Baichuan Intelligence,
+focusing on dynamic role-playing scenarios. (6)
+Tongyi Xingchen: A personalized role-dialogue
+platform launched by Alibaba Cloud, built on the
+Qwen LLM framework. Beyond general-purpose
+and role-playing models, we also evaluated a spe-
+cialized model for text style transfer: (7) LuXun-
+GPT: An open-source project designed to trans-
+form input into the linguistic style of Lu Xun.
+5.3
+Implementation Details
+The experiments were conducted using PyTorch
+on an NVIDIA A100 GPU. Since Lu Xun’s writ-
+ings are in Chinese, we selected the Qwen2.5-7B-
+Instruct model, an LLM optimized for the Chi-
+nese language, as the base model.
+During the
+pre-training stage, CharLoRA was applied with
+a LoRA rank of 64 to introduce low-rank adapta-
+tions. The training configuration included a token
+cutoff length of 2048, a learning rate of 5.0×10−5,
+three training epochs, a batch size of 4. For the fine-
+tuning stage, the LoRA rank was kept at 64, and
+the same learning rate, batch size, and validation
+set size were used. The token cutoff length was
+reduced to 1024, and fine-tuning was performed
+over three epochs.
+
+
+--- page 8 ---
+VanillaLoRA
+Multi-LoRA
+w/o APR
+Full
+0.84
+0.85
+0.86
+0.87
+0.88
+0.89
+0.90
+(a)
+0.853
+0.855
+0.880
+0.880
+VanillaLoRA
+Multi-LoRA
+w/o APR
+Full
+2.4
+2.6
+2.8
+3.0
+3.2
+3.4
+3.6
+(b)
+3.092
+2.623
+3.161
+2.767
+3.182
+2.536
+3.214
+2.885
+Content
+Style
+VanillaLoRA
+Multi-LoRA
+w/o APR
+Full
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+(c)
+0.278
+0.392
+0.915
+0.282
+0.399
+0.923
+0.290
+0.401
+0.895
+0.293
+0.410
+0.937
+BLEU
+ROUGE-1
+Style Matching
+Figure 3: Ablation study results: (a) multiple-choice questions, (b) generative question answering, and (c) style
+transfer. The full architecture outperforms ablated versions, demonstrating the contributions of CharLoRA and APR
+to task performance.
+6
+Analysis and Discussion
+6.1
+Ablation Study
+We assess the impact of individual components by
+evaluating ablated versions across three tasks. As
+shown in Figure 3, the full architecture achieves the
+best performance, confirming that both CharLoRA
+and APR are essential for improving downstream
+tasks.
+To analyze the contributions of CharLoRA’s spe-
+cific architectural choices, we examine simpler
+LoRA configurations. The VanillaLoRA setup, rep-
+resenting a more standard LoRA implementation
+without the enhancements of CharLoRA, shows
+noticeable performance drops across all metrics
+compared to the full CharLoRA model. Specif-
+ically, it reduces the content score (Figure 3(a)),
+significantly degrades the style score from hu-
+man evaluation (Figure 3(b)), and lowers the auto-
+matic style matching, BLEU, and ROUGE-1 scores
+(Figure 3(c)). The Multi-LoRA variant performs
+slightly better than VanillaLoRA across these met-
+rics but still lags behind the full CharLoRA model.
+These results underscore that the specific architec-
+tural components within CharLoRA are crucial for
+robust style representation and maintaining content
+quality.
+Similarly, excluding APR (w/o APR) weakens
+the model’s ability to process stylistic information,
+causing a sharp decline in style score to 2.536
+(Figure 3(b)) and style matching score to 0.895
+(Figure 3(c)). This highlights APR’s crucial role
+in decoupling narrative perspective from content
+through third-person reframing.
+These results demonstrate that CharLoRA and
+APR work together to enhance style-sensitive tasks
+while preserving content fidelity, reinforcing the
+effectiveness of our design choices.
+6.2
+Human Evaluation
+We perform human evaluations using the two
+strongest baseline models, GPT-4o and Tongyi
+Xingchen, with scores provided by two annota-
+tors, as shown in Table 3. Both evaluators are
+native speakers with extensive literary expertise,
+one holding a PhD and the other being a PhD can-
+didate. The inter-annotator agreement, measured
+using Cohen’s kappa, which yields a value of 0.72,
+indicating substantial consistency. The evaluation
+results show that our model surpasses the baselines
+in content and stylistic fidelity, highlighting its abil-
+ity to capture Lu Xun’s nuanced ideas and writing
+style.
+We classify errors into distractor bias, faulty at-
+tribution, context neglect, misaligned metaphors,
+and concept drift (full cases in Appendix C) and
+analyze selected examples (Table 4). In multiple-
+choice questions, baseline models are often mis-
+led by superficially plausible but contextually in-
+accurate options. For example, GPT-4o wrongly
+attributes literary stagnation to “old-guard influ-
+ence,” while the passage states it reflects “a lack
+of genuine revolution and progress.” CharacterBot
+correctly identifies the core argument. In gener-
+ative question answering, baselines misinterpret
+causality. Llama3.1-8B overemphasizes emotion
+instead of explaining how deep reading exposes tex-
+tual flaws. CharacterBot, in contrast, follows the
+passage’s logic: only deep engagement reveals con-
+tradictions for effective critique. In style transfer,
+baseline models introduce metaphors that distort
+Model
+Generative Question Answering
+Style Transfer
+Content Score
+Style Score
+Style Matching
+GPT-4o
+3.492
+3.150
+0.467
+Tongyi Xingchen
+3.008
+2.667
+0.616
+Ours
+3.758
+3.550
+0.917
+Table 3: Human evaluation results.
+
+
+--- page 9 ---
+Multiple-Choice Questions
+Resolved Error type: Distractor Bias
+Question: Please choose the most appropriate answer from the following four options. Why do you think literature in China has not undergone significant
+changes and progress?
+A: Because literary figures lack sufficient passion
+B: Because revolutionaries dislike literature
+C: Because there is no revolution and progress as a backdrop
+D: Because the influence of old-school figures is too significant
+Baseline (GPT-4o): D: Because the influence of old-school figures is too significant
+CharacterBot: C: Because there is no revolution and progress as a backdrop
+Essay Excerpt:: “China claims to have undergone revolution - politically perhaps true, but literarily unchanged. This implies literature’s stagnation directly
+reflects the absence of true revolution and progress - though revolutionaries might dislike this interpretation.” — Ancient Texts and Vernacular Chinese
+Generative Question Answering
+Resolved Error type: Faulty Attribution
+Question: Why do you think that the most effective critic of classical texts is precisely someone who has read them?
+Baseline (Llama3.1-8B): This is because they once possessed passion and reverence for the classical texts, but as time passed, that passion and reverence
+gradually faded, leaving behind a void and insincere knowledge.
+CharacterBot: Because those who have read the classical texts are often able to spot their flaws and mistakes, they are more likely to criticize and dismiss the
+texts.
+Essay Excerpt:: “The most effective disparagers of ancient texts are precisely those who have read them thoroughly. Only they can expose the inherent
+contradictions and ’turn their own weapons against them’ through deep familiarity. . . ” — Overview of Modern New Literature
+Style Transfer
+Resolved Error type: Misaligned Metaphor
+Question: Rephrase the following passage in your own tone: “My art takes delicacy as its life, and wields a sharpness akin to an anatomical scalpel as its
+strength.”
+Baseline (Llama3.1-8B): My art is practically an extension of my life. Delicacy is the blood of my life, requiring a force as sharp as an anatomical scalpel.
+CharacterBot: My art is delicate—its very essence is defined by delicacy, yet it is supported by a force as incisive as an anatomical scalpel.
+Table 4: Case studies comparing the responses of our model CharacterBot with those of the baseline models
+(including GPT-4o and Llama3.1-8B). Red text indicates errors, while blue text shows correct responses. The
+complete version is available in Table 9 in Appendix C.
+meaning. Llama3.1-8B replaces a phrase about
+artistic refinement with “blood,” failing to capture
+the intended nuance of precision as the “essence
+of art.” CharacterBot preserves both meaning and
+stylistic sharpness, ensuring semantic and tonal
+alignment with the original text. These cases show
+CharacterBot outperforms baselines by avoiding
+superficial cues, maintaining fidelity, and ensuring
+logical consistency.
+7
+Conclusion
+In this paper, we present CharacterBot, a model that
+simulates both the linguistic patterns and deeper
+thought processes of a character. Using Lu Xun as
+a case study, we adopt a multi-task approach, com-
+bining pre-training on linguistic structures with
+fine-tuning through tasks like question answering
+and style transfer. We introduce the CharLoRA up-
+dating mechanism, enabling collaboration between
+general and task-specific experts. Experimental
+results show that CharacterBot outperforms base-
+lines in linguistic accuracy and opinion comprehen-
+sion. In future work, we aim to extend it to diverse
+personas and multi-layered character simulations,
+including a broader range of authors and genres.
+Limitations
+Despite the effectiveness of CharacterBot in simu-
+lating deep character personas, several limitations
+remain. Our approach statistically learns and re-
+produces patterns, such as recurring arguments,
+themes, and stylistic choices, manifest in Lu Xun’s
+textual output. It is crucial to understand that this
+does not equate to the model possessing genuine
+comprehension, consciousness, or the ability to
+form abstract thoughts akin to human cognition.
+The "depth" of the simulated persona is inherently
+tied to the richness of the source texts and the
+model’s pattern-matching capabilities, not an in-
+trinsic cognitive faculty.
+Besides, our current approach primarily utilizes
+personal essays and reflective writings. While these
+offer direct insights into an author’s beliefs, in-
+corporating novels and fictional works for a more
+holistic persona simulation presents an open chal-
+lenge, requiring a deeper understanding of thematic
+elements, narrative structures, and symbolic repre-
+sentations. To generalize across authors and styles,
+future research should adapt techniques to diverse
+genres and voices. Broader tasks and evaluations
+are needed to assess and enhance the depth, fidelity,

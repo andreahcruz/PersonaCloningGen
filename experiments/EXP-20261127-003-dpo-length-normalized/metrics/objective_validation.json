@@ -1,0 +1,241 @@
+{
+  "passed": true,
+  "l0": 685.0,
+  "lengths": [
+    {
+      "id": "blog:3",
+      "n_chosen": 443,
+      "n_rejected": 509
+    },
+    {
+      "id": "blog:236",
+      "n_chosen": 5062,
+      "n_rejected": 713
+    },
+    {
+      "id": "blog:460",
+      "n_chosen": 1260,
+      "n_rejected": 617
+    },
+    {
+      "id": "blog:679",
+      "n_chosen": 785,
+      "n_rejected": 769
+    },
+    {
+      "id": "blog:929",
+      "n_chosen": 676,
+      "n_rejected": 765
+    },
+    {
+      "id": "blog:1198",
+      "n_chosen": 686,
+      "n_rejected": 684
+    },
+    {
+      "id": "blog:1565",
+      "n_chosen": 456,
+      "n_rejected": 653
+    },
+    {
+      "id": "blog:1842",
+      "n_chosen": 857,
+      "n_rejected": 679
+    },
+    {
+      "id": "blog:2189",
+      "n_chosen": 1006,
+      "n_rejected": 769
+    },
+    {
+      "id": "blog:2527",
+      "n_chosen": 664,
+      "n_rejected": 676
+    },
+    {
+      "id": "blog:2850",
+      "n_chosen": 409,
+      "n_rejected": 561
+    },
+    {
+      "id": "blog:3146",
+      "n_chosen": 813,
+      "n_rejected": 768
+    }
+  ],
+  "pooled_lengths_sorted": [
+    409,
+    443,
+    456,
+    509,
+    561,
+    617,
+    653,
+    664,
+    676,
+    676,
+    679,
+    684,
+    686,
+    713,
+    765,
+    768,
+    769,
+    769,
+    785,
+    813,
+    857,
+    1006,
+    1260,
+    5062
+  ],
+  "central_pair": [
+    684,
+    686
+  ],
+  "beta": 0.1,
+  "ceiling": 5137,
+  "checks": [
+    {
+      "name": "equal_length_matches_standard",
+      "margin": 0.6,
+      "loss": 0.4374879504858857,
+      "autograd_gap_chosen": 0.0,
+      "autograd_gap_rejected": 0.0,
+      "matches_standard_margin": true,
+      "matches_standard_gradient": true,
+      "passed": true
+    },
+    {
+      "name": "equal_length_not_l0_scales",
+      "margin": 0.34249999999999997,
+      "loss": 0.5364893467553336,
+      "autograd_gap_chosen": 0.0,
+      "autograd_gap_rejected": 0.0,
+      "matches_standard_margin": false,
+      "matches_standard_gradient": false,
+      "passed": true
+    },
+    {
+      "name": "unequal_blog236_lengths",
+      "margin": 3.1528319525125474,
+      "loss": 0.0418431785528651,
+      "autograd_gap_chosen": 0.0,
+      "autograd_gap_rejected": 0.0,
+      "matches_standard_margin": false,
+      "matches_standard_gradient": false,
+      "passed": true
+    },
+    {
+      "name": "zero_margin",
+      "margin": 0.0,
+      "loss": 0.6931471805599453,
+      "autograd_gap_chosen": 0.0,
+      "autograd_gap_rejected": 0.0,
+      "matches_standard_margin": true,
+      "matches_standard_gradient": false,
+      "passed": true
+    }
+  ],
+  "standard_dpo_gradient_gates_remain_failed": true,
+  "short_long_cutoff_checkpoint250_words": 801.5,
+  "strata": [
+    {
+      "prompt_id": "development:00",
+      "stratum": "conventional"
+    },
+    {
+      "prompt_id": "development:01",
+      "stratum": "conventional"
+    },
+    {
+      "prompt_id": "development:02",
+      "stratum": "dear_saastr"
+    },
+    {
+      "prompt_id": "development:03",
+      "stratum": "dear_saastr"
+    },
+    {
+      "prompt_id": "development:04",
+      "stratum": "conventional"
+    },
+    {
+      "prompt_id": "development:05",
+      "stratum": "conventional"
+    },
+    {
+      "prompt_id": "development:06",
+      "stratum": "dear_saastr"
+    },
+    {
+      "prompt_id": "development:07",
+      "stratum": "dear_saastr"
+    },
+    {
+      "prompt_id": "development:08",
+      "stratum": "conventional"
+    },
+    {
+      "prompt_id": "development:09",
+      "stratum": "dear_saastr"
+    },
+    {
+      "prompt_id": "development:10",
+      "stratum": "conventional"
+    },
+    {
+      "prompt_id": "development:11",
+      "stratum": "conventional"
+    },
+    {
+      "prompt_id": "development:12",
+      "stratum": "dear_saastr"
+    },
+    {
+      "prompt_id": "development:13",
+      "stratum": "conventional"
+    },
+    {
+      "prompt_id": "development:14",
+      "stratum": "conventional"
+    },
+    {
+      "prompt_id": "development:15",
+      "stratum": "dear_saastr"
+    },
+    {
+      "prompt_id": "development:16",
+      "stratum": "conventional"
+    },
+    {
+      "prompt_id": "development:17",
+      "stratum": "dear_saastr"
+    },
+    {
+      "prompt_id": "development:18",
+      "stratum": "conventional"
+    },
+    {
+      "prompt_id": "development:19",
+      "stratum": "conventional"
+    },
+    {
+      "prompt_id": "development:20",
+      "stratum": "dear_saastr"
+    },
+    {
+      "prompt_id": "development:21",
+      "stratum": "dear_saastr"
+    },
+    {
+      "prompt_id": "development:22",
+      "stratum": "dear_saastr"
+    },
+    {
+      "prompt_id": "development:23",
+      "stratum": "dear_saastr"
+    }
+  ],
+  "note": "Validation used disposable CPU scalars and the tokenizer. It did not train and did not reopen the failed eager-gradient gates."
+}

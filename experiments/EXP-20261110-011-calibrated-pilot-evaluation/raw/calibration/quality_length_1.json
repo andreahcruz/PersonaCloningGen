@@ -1,0 +1,66 @@
+{
+  "component": "quality",
+  "status": "valid",
+  "result": {
+    "A": {
+      "coherence": 5,
+      "topic_relevance": 5,
+      "instruction_adherence": 5,
+      "ending": "natural_complete",
+      "observations": "Provides clear, practical advice on hiring a sales leader, focusing on the importance of understanding the candidate's sales process rather than just their past successes. The text is coherent and directly addresses the task without unnecessary length."
+    },
+    "B": {
+      "coherence": 5,
+      "topic_relevance": 5,
+      "instruction_adherence": 5,
+      "ending": "natural_complete",
+      "observations": "Offers concise advice on hiring a sales leader, emphasizing the importance of understanding the candidate's sales process. The text is coherent and relevant but is slightly less detailed than A."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T08:07:56.1784987Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"coherence\":5,\"topic_relevance\":5,\"instruction_adherence\":5,\"ending\":\"natural_complete\",\"observations\":\"Provides clear, practical advice on hiring a sales leader, focusing on the importance of understanding the candidate's sales process rather than just their past successes. The text is coherent and directly addresses the task without unnecessary length.\"},\"B\":{\"coherence\":5,\"topic_relevance\":5,\"instruction_adherence\":5,\"ending\":\"natural_complete\",\"observations\":\"Offers concise advice on hiring a sales leader, emphasizing the importance of understanding the candidate's sales process. The text is coherent and relevant but is slightly less detailed than A.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1719030800,
+        "load_duration": 4407900,
+        "prompt_eval_count": 443,
+        "prompt_eval_cached_count": 299,
+        "prompt_eval_duration": 53047000,
+        "eval_count": 132,
+        "eval_duration": 1657715000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "task": "Give practical advice on hiring a sales leader",
+    "task_category": "calibration",
+    "word_range": [
+      20,
+      180
+    ],
+    "candidates": {
+      "A": {
+        "text": "If your first VP of Sales has never sold your ACV before, slow down. The logo isn't the sales motion. Ask how the last team found buyers, closed deals, and renewed them. Then match that motion to yours. A great interview is not a repeatable process.\n\nFor example, compare two candidates against the same buyer and sales cycle. Ask each to explain how they would find the first customer. The point is to test the actual motion, not collect a longer list of impressive logos.",
+        "words": 85,
+        "cap_terminated": false
+      },
+      "B": {
+        "text": "If your first VP of Sales has never sold your ACV before, slow down. The logo isn't the sales motion. Ask how the last team found buyers, closed deals, and renewed them. Then match that motion to yours. A great interview is not a repeatable process.",
+        "words": 46,
+        "cap_terminated": false
+      }
+    }
+  },
+  "system_sha256": "f4a0a306bb420a680c0aa36b62882676a11d6ab84e6923f5fee75d2930084ef1",
+  "protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

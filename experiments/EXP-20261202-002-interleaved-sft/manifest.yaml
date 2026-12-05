@@ -1,0 +1,43 @@
+experiment_id: EXP-20261202-002-interleaved-sft
+status: measured
+timestamp: "2026-12-02T13:55:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-002-interleaved-sft/config/train_interleaved.py verify"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-002-interleaved-sft/config/train_interleaved.py train"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-002-interleaved-sft/config/train_interleaved.py epoch2"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-002-interleaved-sft/config/train_dpo.py experiments/EXP-20261202-002-interleaved-sft/raw/interleaved/step_3632"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-002-interleaved-sft/config/eval_checkpoint.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-002-interleaved-sft/config/eval_architecture.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-002-interleaved-sft/config/fact_probe.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "DEC-044 coverage curriculum, read only; reserved evaluation sets were not read"
+  source_hashes:
+    coverage_curriculum: "bf25b2f203d78be2e857fbfd78bbe625393b49c9cd11af9eeb9a6542420351bc"
+  processed_dataset_hash: "bf25b2f203d78be2e857fbfd78bbe625393b49c9cd11af9eeb9a6542420351bc"
+  split_manifest_hash: "train split unchanged; the executed 14525-row membership is the packed curriculum"
+  gold_eval_hash: "n/a; gold and the reserved evaluation sets were not read"
+rag:
+  persona_profile_hash: "n/a for training; architecture rerank mapped data/persona_profile.json because the shipped PersonaRAG profile path is absent"
+  chroma_collection: "lemkin_train_only during the architecture screen; lemkin_persona was not queried"
+  index_version_or_snapshot: "existing train-only collection; not rebuilt"
+  embedding_model: "nomic-embed-text, cpu, for the architecture screen only"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit revision f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "pass 2 remains 18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a and was not written; development candidate raw/dpo/step_0735 is not promoted"
+  config: "interleaved SFT from step 120, 3632 steps, 2e-5 cosine to 2e-6; second epoch fresh AdamW 5e-6 to 1e-6; DPO beta 0.1, 5e-7, 735 pairs from interleaved step 3632"
+  random_seed: 29872
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge is not used"
+  judge_config: "completion-assessment.v2; the old X punctuation rejection is not used"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; bitsandbytes 0.49.2"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB dedicated"
+outputs:
+  raw: "raw/interleaved/step_0363 through step_3632; raw/epoch2/step_0363 through step_3632; raw/dpo/step_0184, step_0368, step_0551, step_0735"
+  metrics: "metrics/schedule_verify.json, metrics/interleaved.jsonl, metrics/epoch2.jsonl, metrics/dpo.jsonl, metrics/exposure_comparison.json, raw/trajectory_generations.jsonl, raw/architecture_generations.jsonl, raw/fact_probe.jsonl"
+  warnings_and_failures: "No adapter was promoted. The second epoch did not beat interleaved step 3632 on the blog screen. The fact probe passed 1 of 4. LightRAG had no training pairs. The shipped PersonaRAG profile file was absent."

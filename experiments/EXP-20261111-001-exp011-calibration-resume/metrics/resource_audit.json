@@ -1,0 +1,26 @@
+{
+  "scope": "global-system historical observations; no contemporaneous process-private accounting; not a causal attribution",
+  "before_base_ram_gib": 13.926872253417969,
+  "last_base_ram_gib": 8.010047912597656,
+  "after_base_ram_gib": 10.430255889892578,
+  "post_exit_elapsed_seconds": 2.1328933238983154,
+  "post_exit_available_ram_increase_gib": 2.420207977294922,
+  "post_exit_commit_decrease_gib": 9.449413299560547,
+  "post_exit_gpu_used_decrease_mib": 6221.0,
+  "residual_available_ram_difference_gib": 3.4966163635253906,
+  "worker_status": {
+    "status": "PASS",
+    "label": "fixed_M1_v2",
+    "workload": "generation",
+    "reasons": [],
+    "returncode": 0,
+    "monitor_stop": null,
+    "elapsed_seconds": 478.280999999959
+  },
+  "limitations": [
+    "Old process-private/working-set samples absent; cannot assign residual difference to model/browser/driver/cache.",
+    "Available physical RAM, private commit and RSS measure different things; RSS shared pages must not be summed as unique RAM.",
+    "PagesInput/sec includes file-backed hard-fault reads, not just page-file thrashing.",
+    "No new model-residency measurements because startup gate failed."
+  ]
+}

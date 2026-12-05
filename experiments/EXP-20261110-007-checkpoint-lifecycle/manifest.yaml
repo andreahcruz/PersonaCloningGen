@@ -1,0 +1,93 @@
+experiment_id: EXP-20261110-007-checkpoint-lifecycle
+timestamp: '2026-11-10T09:29:57.412800+00:00'
+status: completed-resource-blocked-cpu-tested
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+- C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Scripts\python.exe -B experiments\EXP-20261110-007-checkpoint-lifecycle/config/cpu_lifecycle.py
+- C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Scripts\python.exe -B experiments\EXP-20261110-007-checkpoint-lifecycle/config/cpu_integration.py
+- C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Scripts\python.exe -B -m pytest
+  tests/test_tokenization_contract.py -q -p no:cacheprovider
+- CPU redirected UTF-8 subprocess and streaming pinned/historical hash verification;
+  no worker/run/prepare command executed
+data:
+  source_manifest: raw/protected.json
+  source_hashes:
+    clean_blog: 07dc0623f567ec5e05cee71b3577e62be143ddf651bec4257b9955593f2a7bab
+    raw_blog: 8492ef11acacd767ce6bcdbdf6215467b6ba74d3e57dc50ffcd0af7deebc34a8
+    runner: 18d2bc272c1da30d1ba2c3e449db5991624f7cd9b4daeb6c7d8cb95c64484202
+    experiments\EXP-20261110-006-cudnn-long-context-feasibility\config\integration.py: 1f1add79967031440534bdef64e2b94a69d68a474e06f55f60d25675e54a9dcd
+    experiments\EXP-20261110-006-cudnn-long-context-feasibility\config\cpu_integration.py: 41be4aaaf0caeb8cfa75b23e07cc1d6539225a29554389b590180d6e671df4f0
+    experiments\EXP-20261110-006-cudnn-long-context-feasibility\config\launch.ps1: b7daafb770cd2c51a0fc65f6c057bf9c976b02dcb4e0fa2cfc7cd5c0c168447b
+    experiments\EXP-20261110-005-blackwell-attention\config\candidate.py: 26493c809b2b3cfbf10aa095c5454d2d7e466a6afaee84bb1004229e80022630
+    host_finetune\tokenization_contract.py: aefb2d68b7fc56ed584e711469e715cab8401420f39aedd9094912e5dba02dc9
+    experiments\EXP-20261110-006-cudnn-long-context-feasibility\config\run_v2.py: 101994469bd9ab483352aba208428f2c7a4445085ac35af09d4e034517e3ace3
+    experiments\EXP-20261110-006-cudnn-long-context-feasibility\config\run_v3.py: beed757e2aa6c47232432e81058fdbd9feabe368e94cfa3292528efeb765ca6b
+    experiments\EXP-20261110-007-checkpoint-lifecycle\config\checkpoint_policy.py: 5c6138f96aebc6b6982d1fb7e58c2d20bc7ae330a5cfd8328dc00cff350c0608
+    experiments\EXP-20261110-007-checkpoint-lifecycle\config\cpu_integration.py: 9c64f0aaea9d4cb8367588a41ec213b8fd4c916e4a0b03a307556575cd36022e
+    experiments\EXP-20261110-007-checkpoint-lifecycle\config\cpu_lifecycle.py: 9dcb4a3e1474f458d40f1707af480e03542c075bec7dc9b166949d970a7d7e71
+    experiments\EXP-20261110-007-checkpoint-lifecycle\config\integration.py: 1f1add79967031440534bdef64e2b94a69d68a474e06f55f60d25675e54a9dcd
+    experiments\EXP-20261110-007-checkpoint-lifecycle\config\run.py: c793902b5eb274a7518dbb7eb2568f654993659943eeb2bae6afd289ee9cccfa
+    host_finetune\.venv\Lib\site-packages\unsloth\models\llama.py: 2cee26d0af1175cd4e4ee740257fe886e86889a60c19060ed1649d9d6a6c924f
+    unsloth_compiled_cache\UnslothSFTTrainer.py: 9b149c36a3777572db980b340e7d17879c4241307a5b9891a0efbc0a85afb750
+    host_finetune\.venv\Lib\site-packages\transformers\modeling_layers.py: 9e4726c07cfc895d95f9a75b0e7d23b8561575080811695e70fa879b0a18dae4
+  processed_dataset_hash:
+    '512': 913239b943a4e7f5883e762af8f248e8a52bb3b057042d4910f2b6ecde5d4478
+    '2048': de7b06bd047b00a5724315f5133d131873d0e16250470d7d243fd647a962f1d6
+    '4096': 00629bd4bd2074ed5d2711954cfcfd99387b677363e07aa913c4106c3ca4b861
+    '8192': f1991241013d248000e318fdd3a08552cc298599684ff166c0b36621679bebe5
+    '16384': a8d749dd138014aacb234127daf8fdcff9114ff099a0a1043372254459453efd
+  split_manifest_hash:
+    '512': b9508108ce9d8ad1a8d9b4ff1607f355101cd0f6cc326abf07ac4084f37dd860
+    '2048': 9b6360e5ad213cf812fab987eb6620ab5fad1ad821cda2fd8c5f3c0a8da0c8c6
+    '4096': 36c7dbf9753c6baca83763da2f1644c06391ce8770d66aefe1c4edf47dc59568
+    '8192': cbc1095862f63023193e3158eba88189293229dc39a256b5d22ec0f5e4f97052
+    '16384': 8a6faa245160a55f25db773d6d6a2ea842995c1852182cc0c76cd8b5ca73025d
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: 'n/a: no retrieval'
+  chroma_collection: 'n/a: no retrieval'
+  index_version_or_snapshot: 'n/a: no retrieval'
+  embedding_model: 'n/a: no retrieval'
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash:
+    config.json: 4a1f6ac044b8d8d419d7ef3840aa463c225915857e4848bc66fcb1a3fd5a56ed
+    generation_config.json: 280388b9a56fc9ad1f05d9096dc399ff6b5cf4a9c0a0a48d9ccc1dbc15290f7f
+    model.safetensors: f6c8ab7a8b2790ce56f3ae3946ad39866fc5250b51b277c9d0eee83ac4f26a92
+    special_tokens_map.json: 94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f
+    tokenizer.json: 6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b
+    tokenizer_config.json: 4d18eae3017839b17cb3598f589b62ec212652d183582ee0fc33a4f1e8b3da67
+  config: 'Isolated candidate: SFTConfig gradient_checkpointing=True, use_reentrant=True;
+    supported final for_training(True); unchanged smart Unsloth/QLoRA stack. GPU path
+    not executed.'
+  random_seed: 42
+  attention_candidate: public sdpa_kernel(CUDNN_ATTENTION), process-scoped; no math
+    fallback
+  preprocessing: canonical-chat.v1
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: 'n/a: loss only'
+  judge_config: n/a
+environment:
+  python_version: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938
+    64 bit (AMD64)]
+  package_snapshot: config/packages.txt
+  hardware: Windows-10-10.0.26200-SP0 CPU-only this run
+  startup_environment:
+    PYTHONUTF8: '1'
+    PYTHONIOENCODING: utf-8
+    CUDA_VISIBLE_DEVICES: '-1'
+outputs:
+  raw:
+  - raw/
+  metrics:
+  - metrics/
+  warnings_and_failures:
+  - Host RAM15.49GiB below16GiB pre-start gate. No model loaded.
+  - Exact source-extracted CPU lifecycle tests do not reproduce full Trainer/PEFT/GPU
+    behavior.
+  - No memory savings, throughput, model recomputation or GPU context verification
+    in this run.
+  - Candidate source syntax checked; real-model lifecycle remains untested.

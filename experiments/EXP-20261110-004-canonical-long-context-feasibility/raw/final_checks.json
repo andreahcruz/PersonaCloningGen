@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "manifest": {
+      "ok": true,
+      "error_count": 0,
+      "warning_count": 0,
+      "findings": []
+    },
+    "project": {
+      "ok": true,
+      "error_count": 0,
+      "warning_count": 2,
+      "findings": [
+        {
+          "severity": "warning",
+          "code": "known_unregistered_experiment",
+          "message": "experiments/EXP-20261103-001-model-f-source-unified-panel has no manifest.yaml and is not a registered result"
+        },
+        {
+          "severity": "warning",
+          "code": "known_unregistered_experiment",
+          "message": "experiments/EXP-20261103-002-model-f-desc-unified-panel has no manifest.yaml and is not a registered result"
+        }
+      ]
+    }
+  },
+  "protected_files_unchanged": 175
+}

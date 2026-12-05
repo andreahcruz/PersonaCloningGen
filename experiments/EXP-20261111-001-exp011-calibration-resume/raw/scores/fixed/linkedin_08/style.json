@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Uses direct address, plain diction, and concise paragraphs. Conversational rhythm with practical contrasts and actionable framing. Mentions specific salary ranges and hiring challenges. Mentions internal training and leadership skill development."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Employs direct address, plain diction, and concise paragraphs. Conversational rhythm with practical contrasts and actionable framing. Mentions specific case studies and tracking methods for sales improvement."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:47:44.2114844Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Uses direct address, plain diction, and concise paragraphs. Conversational rhythm with practical contrasts and actionable framing. Mentions specific salary ranges and hiring challenges. Mentions internal training and leadership skill development.\"},\"B\":{\"author_style\":4,\"observations\":\"Employs direct address, plain diction, and concise paragraphs. Conversational rhythm with practical contrasts and actionable framing. Mentions specific case studies and tracking methods for sales improvement.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1593976800,
+        "load_duration": 5458200,
+        "prompt_eval_count": 1268,
+        "prompt_eval_cached_count": 653,
+        "prompt_eval_duration": 184811000,
+        "eval_count": 97,
+        "eval_duration": 1309969000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      },
+      {
+        "id": "anchor_linkedin_3",
+        "text": "There are two things I see SaaS entrepreneurs who are post-Traction and post-Scale say again and again: 1) We’re So Sticky. Once we’re in, it’s so hard to rip us out. 2) Our Churn is Basically Zero in the Enterprise. We’re doing great because No One Leaves. If you’re coming from a Freemium background, or B2C, that will sound amazing! Compare Freemium churn rates of 2-3% a month, to Enterprise SaaS net churn (including upsell / upgrades) that is often less than zero … man it sounds like those Enterprise customers don’t go anywhere. And in truth, Enterprise customers usually don’t go anywhere for 1 or 2 or even 3"
+      }
+    ],
+    "A": "When you have to hire your first SDR.\nWhen you can't afford the best SDRs at $60k+ per year,\nAnd most other young SDRs won’t listen.\nYou need someone who is just starting out but has an edge — they’re willing to work for $25-30k/year and be taught by others on your team.\nIt’s not easy to find them.\nBut it works when you do.\n\nI've seen several companies use this model successfully. They're usually smaller orgs (10-20 people), that don’t yet have enough budget to pay top dollar.\nThey take someone fresh out of college, maybe even still living at home, who wants to learn and grow quickly.\nThe key here is:\nA) You train them up yourself or through internal training programs.\nB) The person is eager to learn, grows fast, and becomes competent relatively quickly.\nC) If they fail, you can cut bait without breaking the bank.\nD) This approach creates opportunities for others on your existing team to develop their leadership skills as they mentor.\nThis isn’t ideal, because you’ll have to invest time into teaching and mentoring new hires.\nAnd there will be some turnover before they figure things out.\nSo let me give you one simple test to see whether this might actually work for you:\nIf you hired an entry-level SDR today, how long would it take them to make quota?\nIf you aren’t confident they could make quota within 6 months, then you should be looking for more experienced candidates.",
+    "B": "When it comes to building a high-performing sales team, I see too many companies get stuck on the \"hiring\" part – they spend all their energy finding the right people, but then forget that sales is an activity, not just a role.\n\nLet me give you an example:\n\n**Case Study:** Your average rep closes 2 deals per quarter (not great), but your top performer closes 6 deals per quarter (awesome). To increase overall performance, do you hire more reps like the average ones, or try to replicate the top performers?\n\nIf you're like most companies, you'll opt for option A – bring in more \"average\" reps. But here's the thing: those guys aren't going to magically become top performers overnight. They need training, coaching, and a system that helps them succeed.\n\nSo, what can you do differently? **Test this:** For the next 30 days, track every single deal your reps close. Then, identify the specific actions each rep took to win those deals (e.g., did they send follow-up emails, make additional calls?). Share these insights across the entire team, so everyone knows exactly how to replicate success. That way, you'll be empowering your reps to improve their skills and execute at a higher level – regardless of who you've hired."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

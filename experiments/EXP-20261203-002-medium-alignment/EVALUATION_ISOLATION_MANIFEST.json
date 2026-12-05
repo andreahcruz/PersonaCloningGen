@@ -1,0 +1,27 @@
+{
+  "dec049_consumed_requests": 90,
+  "dec049_by_medium": {
+    "blog": 30,
+    "x": 30,
+    "linkedin": 30
+  },
+  "train_owned_admitted_counts": {
+    "train:blog": 1642,
+    "test:blog": 540,
+    "validation:blog": 546,
+    "test:linkedin": 83,
+    "train:linkedin": 458,
+    "validation:linkedin": 85,
+    "train:x": 8741,
+    "validation:x": 1173,
+    "test:x": 1166
+  },
+  "development_sources": "FROZEN_EVALUATION_TOPICS.jsonl development and confirmation groups, plus the hash holdout excluded from coverage",
+  "consumed_model_selection": "64-title panel in research_campaign/INDEPENDENT_EVALUATION_MANIFEST.json; EXP-20261202-003 tournament prompts; EXP-20261202-005 confirmation panel",
+  "dec049_independent_sources": "INDEPENDENT_SAMPLE_MANIFEST.json, 90 requests",
+  "remaining_untouched": "No untouched source family was established. The public-blog remainder is protected below, but its text was already fetched in November. Test-split social text was read by draw_sample.py to apply topic labels, so the unused test-split posts are not untouched.",
+  "retrieval_exposed_sources": "lemkin_train_only is the train-split relabel outputs. LightRAG catalog notes used in prior runs are train-split. Those texts can appear at inference even when they are absent from a prompt.",
+  "new_reserve_file": "NEW_PROTECTED_RESERVE.json",
+  "new_reserve_count": 346,
+  "new_reserve_bodies_read": false
+}

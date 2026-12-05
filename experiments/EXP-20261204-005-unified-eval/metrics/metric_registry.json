@@ -1,0 +1,34 @@
+{
+  "semantic_joint.v1": {
+    "definition": "completion-assessment.v2 finished, meaning substantive_complete and an EOS stop, AND platform character limit, AND topic code direct.",
+    "implementation": "experiments/EXP-20261203-001-independent-architecture-eval/config/write_assessments.py",
+    "completion": "host_finetune/completion_assessment.py completion-assessment.v2",
+    "topic": "Agent-assisted reading. Codes: direct, partial, neighboring, unrelated, ambiguous. Not a lexical overlap.",
+    "used_by": "EXP-20261203-001 independent panel",
+    "higher_is_better": true,
+    "copy_gate": false
+  },
+  "lexical_joint.v1": {
+    "definition": "substantive_complete AND platform limit AND at least two overlapping content words with the request AND system-prompt copy span under 8 AND not a refusal.",
+    "implementation": "experiments/EXP-20261204-004-joint735-inference/config/score.py",
+    "content_word_rule": "Alphanumeric tokens longer than 3 characters, excluding write, post, blog, jason, lemkin, style, and a small function-word list.",
+    "used_by": "EXP-20261204-004",
+    "higher_is_better": true,
+    "not_interchangeable_with": "semantic_joint.v1"
+  },
+  "style_distance": {
+    "implementation": "host_finetune/voice_distance.py style_distance",
+    "scale": "Euclidean distance on per-100-word surface features. Lower is closer.",
+    "profiles": {
+      "historical_20261201": "experiments/EXP-20261201-001-medium-aware-architecture/metrics/reference_profiles.json keys train_x, train_linkedin, train_blog_excluding_panel",
+      "exp004_first_300": "First 300 train bodies per medium in the admitted-documents file, built by EXP-20261204-004 config/score.py profiles()"
+    },
+    "comparable": "Only within one profile. The same draft moves when the profile changes. X historical Joint735 is 0.702 on the 2026-12-01 profile and 0.893 on the first-300 profile."
+  },
+  "platform_characters": {
+    "x": 280,
+    "linkedin": 3000,
+    "blog": null,
+    "count": "len(text.rstrip()) in completion-assessment.v2. Not Twitter weighted characters. The same function was used for the independent panel and for this rescore."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Joint735",
+  "also_called": "Improved DPO step 735. Nickname for the joint-curriculum 8B adapter. Not pass 2. Not interleaved step 3632. Not the rejected topic-DPO step 86.",
+  "adapter_path": "experiments/EXP-20261202-002-interleaved-sft/raw/dpo/step_0735",
+  "adapter_directory_hash": "f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43",
+  "adapter_weights_sha256": "9eff5be2ab6ad84a0ae1a48bf853dd3ac210873a10a059ffe3cd30271d09af23",
+  "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "base_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "sft_lineage": [
+    "fresh joint SFT step 120 (EXP-20261201-006-targeted-joint)",
+    "interleaved SFT step 3632 (EXP-20261202-002-interleaved-sft/raw/interleaved/step_3632)"
+  ],
+  "dpo_lineage": "DPO for 735 packed rows from 740 context-free pairs, parent interleaved step 3632, lr 5e-7, beta 0.1",
+  "checkpoint_id": "dpo-step735",
+  "checkpoint_step": 735,
+  "inference_backend": "transformers AutoModelForCausalLM 4-bit NF4 plus PeftModel.from_pretrained. Unsloth is not imported.",
+  "quantization": "nf4 with double quantization",
+  "compute_dtype": "bfloat16",
+  "chat_template": "Llama 3.1 Instruct. One rendered template string, then tokenizer() with default special-token handling.",
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "do_sample": true,
+    "eos_token_ids": [
+      128001,
+      128008,
+      128009
+    ],
+    "pad_token_id": 128009,
+    "reliable_total_sequence_tokens": 4096
+  },
+  "not_used": [
+    "experiments/EXP-20261128-001-dpo-cp250-multitask/raw/multitask/step_8000/adapter",
+    "experiments/EXP-20261202-002-interleaved-sft/raw/interleaved/step_3632",
+    "experiments/EXP-20261202-005-social-topic-dpo/raw/dpo/step_0086"
+  ],
+  "weights_modified": false
+}

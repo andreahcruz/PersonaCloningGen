@@ -1,0 +1,49 @@
+{
+  "status": "FAIL",
+  "training_started": false,
+  "model_loaded": false,
+  "correctness_blockers": [
+    "startup_ram"
+  ],
+  "only_blocker_is_host_ram": true,
+  "limitations_not_correctness_blockers": [
+    "no_independent_long_validation_set",
+    "54_uncertain_records_remain_excluded_by_choice"
+  ],
+  "optional_improvements": [
+    "Manual review could recover some of the 54 uncertain records. It is not required for training.",
+    "A future separately approved long-document collection could add held-out length coverage."
+  ],
+  "ram": {
+    "available_bytes": 5343895552,
+    "gate_bytes": 17179869184,
+    "shortfall_bytes": 11835973632,
+    "shortfall_gib": 11.023109436035156
+  },
+  "checks": {
+    "family_cross_splits": 0,
+    "admitted_cross_split_duplicate_ids": 0,
+    "authorship_leaks": 0,
+    "uncertain_records": 54,
+    "uncertain_admitted": 0,
+    "review_documents": 49,
+    "span_errors": 0,
+    "task_rows": 14083,
+    "plan_visits": {
+      "complete_article": 1600,
+      "continuation": 600,
+      "opening": 800,
+      "x": 700,
+      "linkedin": 300
+    },
+    "proposal_errors": 0,
+    "dataset_hash_matches_manifest": true,
+    "sampling_plan_sha256": "0d15f7ff20d5adb1f41fe51a731e12100d0d9d13091da42856a90dab475f2d17",
+    "loss": {
+      "matches_token_weighted_mean": true,
+      "matches_example_weighted_mean": false,
+      "model_loaded": false
+    },
+    "config_ok": true
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "FAIL",
+  "steps": [],
+  "logs": [],
+  "evaluations": [
+    {
+      "step": 50,
+      "loss": 2.880375862121582,
+      "inherited": true
+    }
+  ],
+  "checkpoints": [],
+  "batches": [],
+  "denominators": [
+    {
+      "cursor": 800,
+      "microbatches": 16,
+      "supervised_tokens": 11759,
+      "actual": 11759
+    }
+  ],
+  "optimizer_steps": 50,
+  "inherited_examples": 800,
+  "inherited_supervised_tokens": 611860,
+  "resume_checks": {
+    "optimizer": true,
+    "scheduler": true,
+    "scaler": "not applicable: BF16, scaler is None",
+    "sampler_start": true,
+    "rng": true,
+    "trainer_progress": true,
+    "custom_history": true
+  },
+  "best_checkpoint": {
+    "step": 50,
+    "loss": 2.880375862121582,
+    "path": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261111-010-multitask-training\\best_checkpoint",
+    "inherited": true
+  },
+  "error": "AssertionError('adapter restore differs')",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261111-010-multitask-training\\continuations\\segment-002\\config\\worker.py\", line 11, in main\n    try:train(report)\n        ^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261111-010-multitask-training\\continuations\\segment-002\\config\\worker.py\", line 233, in train\n    ft.main();t=captured[0]\n    ^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\finetune.py\", line 516, in main\n    trainer.train(**train_kw)\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\unsloth_compiled_cache\\UnslothSFTTrainer.py\", line 84, in wrapper\n    output = f(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261111-010-multitask-training\\continuations\\segment-002\\config\\worker.py\", line 228, in checked_train\n    return original_train(self,*a,**kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\transformers\\trainer.py\", line 1424, in train\n    return inner_training_loop(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 83, in _fast_inner_training_loop\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\transformers\\trainer.py\", line 1734, in _run_epoch\n    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261111-010-multitask-training\\continuations\\segment-002\\config\\worker.py\", line 174, in training_step\n    self.verify_resume();self.resume_first_forward=True\n    ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261111-010-multitask-training\\continuations\\segment-002\\config\\worker.py\", line 136, in verify_resume\n    assert equal(saved,get_peft_model_state_dict(self.model)),'adapter restore differs'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: adapter restore differs\n"
+}

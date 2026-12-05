@@ -1,0 +1,28 @@
+{
+  "locked": true,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "repetition_penalty": 1.15,
+  "do_sample": true,
+  "eos_token_ids": [
+    128001,
+    128008,
+    128009
+  ],
+  "pad_token_id": 128009,
+  "total_sequence_limit": 4096,
+  "max_new_tokens": {
+    "blog": 2560,
+    "linkedin": 768,
+    "x": 256
+  },
+  "seed": 298735,
+  "heaviest_prompt_tokens": {
+    "blog": 806,
+    "linkedin": 814,
+    "x": 706
+  },
+  "adjustments": [],
+  "evidence_word_budget": 240,
+  "tokenization": "apply_chat_template(tokenize=False) then tokenizer() defaults"
+}

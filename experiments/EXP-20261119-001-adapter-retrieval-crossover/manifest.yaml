@@ -1,0 +1,52 @@
+experiment_id: EXP-20261119-001-adapter-retrieval-crossover
+timestamp: "2026-11-19T01:17:00-08:00"
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-001-adapter-retrieval-crossover/config/prepare.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-001-adapter-retrieval-crossover/config/generate.py screen
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-001-adapter-retrieval-crossover/config/generate.py confirm checkpoint_250,seed_43,blog_215 off,dense
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-001-adapter-retrieval-crossover/config/freeze_style.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-001-adapter-retrieval-crossover/config/generate.py confirm checkpoint_250,seed_43,blog_215 style
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-001-adapter-retrieval-crossover/config/score.py screen
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-001-adapter-retrieval-crossover/config/score.py confirm
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-001-adapter-retrieval-crossover/config/contrasts.py
+
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/raw/document_ledger.jsonl
+  source_hashes: n/a
+  processed_dataset_hash: n/a
+  split_manifest_hash: n/a
+  gold_eval_hash: n/a
+
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: lemkin_train_only
+  index_version_or_snapshot: host_finetune/output/chroma_lemkin_train_only
+  embedding_model: nomic-embed-text
+
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash:
+    checkpoint_250: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+    seed_43: 2ebfacc4cf1d9e679882db28b47b9f7223761b38f05bf3e70f16308d95f2a7fd
+    blog_215: 2f1fa7001d63e3a13affcc1150201572a04209c2a2feaa48cd0dd9d6b8869702
+  config: temperature 0.7, top_p 0.9, repetition_penalty 1.15, max_new_tokens 2008, max_seq_length 8192
+  random_seed: screening 11000+index, confirmation 12000+index, one seed per topic across arms
+
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: n/a
+  judge_config: October voice_distance.py and voice_fixed.py called unchanged; lexical diagnostic in config/prepare.py
+
+environment:
+  python_version: host_finetune/.venv
+  package_snapshot: n/a
+  hardware: NVIDIA GeForce RTX 5070 Ti 16GB, local Windows workstation
+
+outputs:
+  raw: raw/generations.jsonl
+  metrics: metrics/screen_summary.json, metrics/confirm_summary.json, metrics/confirm_contrasts.json
+  warnings_and_failures: see notes.md

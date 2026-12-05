@@ -1,0 +1,17 @@
+Unsloth: Will patch your computer to enable 2x faster free finetuning.
+W1109 21:22:07.204000 35404 host_finetune\.venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\unsloth_zoo\temporary_patches\moe_utils.py:167: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:39.)
+  x = torch.ones((1, 8), device=device, dtype=dtype)
+Unsloth: Your Flash Attention 2 installation seems to be broken. Using Xformers instead. No performance changes will be seen.
+Unsloth Zoo will now patch everything to make training faster!
+[finetune] VRAM cap: 85% of 17.09 GB = 14.53 GB usable (currently 15.68 GB free)
+[finetune] SPLIT_MANIFEST set: skipping dataset prep so the frozen file C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261109-001-long-context-feasibility\config\512\dataset.jsonl is not rewritten. The grouped 80/10/10 assignment replaces the in-memory 90/10 shuffle.
+Loaded 17 training rows from C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261109-001-long-context-feasibility\config\512\dataset.jsonl
+Loading C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec via Unsloth (4-bit, explicit_nf4dq=True)...
+==((====))==  Unsloth 2026.5.2: Fast Llama patching. Transformers: 5.5.0.
+   \\   /|    NVIDIA GeForce RTX 5070 Ti. Num GPUs = 1. Max memory: 15.92 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.10.0+cu128. CUDA: 12.0. CUDA Toolkit: 12.8. Triton: 3.6.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.35. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<00:35,  8.27it/s]Loading weights:   1%|          | 2/291 [00:00<01:02,  4.65it/s]Loading weights:   9%|8         | 26/291 [00:00<00:03, 70.62it/s]Loading weights:  19%|#8        | 54/291 [00:00<00:01, 129.78it/s]Loading weights:  25%|##5       | 74/291 [00:00<00:01, 146.41it/s]Loading weights:  33%|###2      | 95/291 [00:00<00:01, 164.10it/s]

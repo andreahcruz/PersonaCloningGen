@@ -1,0 +1,61 @@
+{
+  "id": "blog:1766:1672cf63e187",
+  "group_id": "926e0497b70e7bb79bfe8e43436704ee2695d6c35754b3bc3105824d8f85ab85",
+  "status": "scored",
+  "anonymous_key": {
+    "A": "unchanged_base",
+    "B": "pilot"
+  },
+  "scores": {
+    "A": {
+      "author_style": 2,
+      "organization_coherence": 3,
+      "instruction_adherence": 2,
+      "topic_relevance": 2,
+      "factual_support": 1,
+      "unsupported_spans": [
+        "Ah, the thrill of closing that first big sales deal.",
+        "We'd bootstrapped the entire operation from day one, with no outside funding or investors breathing down our necks.",
+        "This focused approach also allowed them to visualize the long-term implications of integrating EchoSign into their ecosystem."
+      ],
+      "explanation": "The candidate diverges significantly from the reference in terms of the context and specifics of the sales deal. It incorrectly attributes the deal to the acquisition of EchoSign by Dropbox, which is not the first big sales deal as described in the reference. The tone and style are also more reflective and less action-oriented compared to the reference."
+    },
+    "B": {
+      "author_style": 3,
+      "organization_coherence": 4,
+      "instruction_adherence": 3,
+      "topic_relevance": 3,
+      "factual_support": 2,
+      "unsupported_spans": [
+        "I remember it like it was yesterday.",
+        "We had raised $1M from Sequoia, but we weren’t even close to being profitable yet.",
+        "We grew revenue from $0 to over $10m/year before exiting in 2010."
+      ],
+      "explanation": "The candidate provides a narrative that is coherent and relevant to the task, but it does not align with the specifics of the reference. The candidate describes a different scenario involving raising venture capital and exiting a company, which is not the first big sales deal as described in the reference. The factual support is weak as the candidate introduces specifics not aligned with the reference."
+    }
+  },
+  "attempts": [
+    {
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T02:51:25.7110723Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"A\": {\n    \"author_style\": 2,\n    \"organization_coherence\": 3,\n    \"instruction_adherence\": 2,\n    \"topic_relevance\": 2,\n    \"factual_support\": 1,\n    \"unsupported_spans\": [\n      \"Ah, the thrill of closing that first big sales deal.\",\n      \"We'd bootstrapped the entire operation from day one, with no outside funding or investors breathing down our necks.\",\n      \"This focused approach also allowed them to visualize the long-term implications of integrating EchoSign into their ecosystem.\"\n    ],\n    \"explanation\": \"The candidate diverges significantly from the reference in terms of the context and specifics of the sales deal. It incorrectly attributes the deal to the acquisition of EchoSign by Dropbox, which is not the first big sales deal as described in the reference. The tone and style are also more reflective and less action-oriented compared to the reference.\"\n  },\n  \"B\": {\n    \"author_style\": 3,\n    \"organization_coherence\": 4,\n    \"instruction_adherence\": 3,\n    \"topic_relevance\": 3,\n    \"factual_support\": 2,\n    \"unsupported_spans\": [\n      \"I remember it like it was yesterday.\",\n      \"We had raised $1M from Sequoia, but we weren’t even close to being profitable yet.\",\n      \"We grew revenue from $0 to over $10m/year before exiting in 2010.\"\n    ],\n    \"explanation\": \"The candidate provides a narrative that is coherent and relevant to the task, but it does not align with the specifics of the reference. The candidate describes a different scenario involving raising venture capital and exiting a company, which is not the first big sales deal as described in the reference. The factual support is weak as the candidate introduces specifics not aligned with the reference.\"\n  }\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 5608272000,
+        "load_duration": 4760200,
+        "prompt_eval_count": 1976,
+        "prompt_eval_cached_count": 206,
+        "prompt_eval_duration": 475418000,
+        "eval_count": 391,
+        "eval_duration": 5014289000
+      },
+      "valid": true
+    }
+  ],
+  "protocol_sha256": "0f7c97484ad351f98689bec525b9f810a627ae729c8ab247887d7d16c01c96a8",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

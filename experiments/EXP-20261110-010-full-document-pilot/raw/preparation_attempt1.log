@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\config\prepare.py", line 121, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\config\prepare.py", line 49, in main
+    for line,src in enumerate(read(REPO/'data/cleaned'/name),1):
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\config\prepare.py", line 21, in read
+    def read(p):return [json.loads(s) for s in Path(p).read_text(encoding='utf-8').splitlines() if s.strip()]
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\config\prepare.py", line 21, in <listcomp>
+    def read(p):return [json.loads(s) for s in Path(p).read_text(encoding='utf-8').splitlines() if s.strip()]
+                        ^^^^^^^^^^^^^
+  File "C:\Users\okevi\AppData\Local\Programs\Python\Python311\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\AppData\Local\Programs\Python\Python311\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\AppData\Local\Programs\Python\Python311\Lib\json\decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 163 (char 162)

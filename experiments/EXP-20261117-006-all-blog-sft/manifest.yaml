@@ -1,0 +1,40 @@
+experiment_id: EXP-20261117-006-all-blog-sft
+timestamp: 2026-11-17T07:55:00-08:00
+status: measured
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+  - python -B experiments/EXP-20261117-006-all-blog-sft/config/audit_blogs.py
+  - host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261117-006-all-blog-sft/config/build_plan.py
+  - host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261117-006-all-blog-sft/config/train.py
+data:
+  source_manifest: data/cleaned/jasonlemkin_blog.jsonl
+  source_hashes:
+    cleaned_blogs: data/cleaned/jasonlemkin_blog.jsonl
+    eligibility_ledger: experiments/EXP-20261111-007-multitask-preparation-repair/raw/document_ledger.jsonl
+  processed_dataset_hash: 91376bc3dd215f1996732a10db807dc8ffd361519bc743ca565dd4ed3e234d6e
+  split_manifest_hash: 1e3ae21d2dd857c097b8d6816bb0941376d3f6719d142bd0f78a8c1848a8b3f6
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: eff78847eb2caa91bce42ce5fdb10681323ce17f3545410c5a945d521d34ef8c
+  config: fresh rank-16 blog-only LoRA, 319 steps; checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed is not loaded
+  random_seed: 42
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: none
+  judge_config: development blog prompts scored with the existing style profile; October 2026 was not run
+environment:
+  python_version: 3.11.9
+  package_snapshot: host_finetune/.venv
+  hardware: NVIDIA GeForce RTX 5070 Ti 16 GB
+outputs:
+  raw: raw/
+  metrics: metrics/blog_generation.json
+  warnings_and_failures: Host RAM stopped training at steps 67, 126, 160, and 261. Resumes kept optimizer state. Historical validation and test blogs are inside the training file. The adapter was not promoted.

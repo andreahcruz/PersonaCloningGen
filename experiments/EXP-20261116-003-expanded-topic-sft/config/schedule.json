@@ -1,0 +1,20 @@
+{
+  "frozen_before_training": true,
+  "epochs": 1,
+  "per_device_train_batch_size": 1,
+  "gradient_accumulation_steps": 16,
+  "optimizer_steps": 155,
+  "learning_rate": 0.0001,
+  "lr_scheduler_type": "cosine",
+  "warmup_ratio": 0.03,
+  "max_grad_norm": 0.3,
+  "optim": "adamw_8bit",
+  "seed": 42,
+  "max_length": 16384,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0,
+  "loss": "assistant-only token-mean cross-entropy",
+  "base": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit revision f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "visit_order": "shuffled once with seed 42, then sequential so the last partial window is included"
+}

@@ -1,0 +1,420 @@
+{
+  "selection_rule": "title format, then title-token overlap inside the length band, else closest length; file order breaks ties",
+  "rejection": {
+    "model": "pinned base Llama 3.1 8B Instruct, no adapter",
+    "instruction": "Write a blog post in the style of Jason Lemkin about: {title}",
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "max_new_tokens": 768,
+    "seed": "298 + slot index",
+    "filters": [
+      "shorter than 40 words or no letters",
+      "topic coverage below 0.15",
+      "exact copy of the chosen article"
+    ],
+    "swaps": []
+  },
+  "training": {
+    "initialization": "checkpoint 250",
+    "reference": "checkpoint 250",
+    "beta": 0.1,
+    "learning_rate": 5e-06,
+    "schedule": "constant, no warmup",
+    "max_length": 896,
+    "steps": 24,
+    "batch": 1,
+    "lora_dropout": 0,
+    "training_seed": null
+  },
+  "original_ids": [
+    "blog:3",
+    "blog:236",
+    "blog:460",
+    "blog:679",
+    "blog:929",
+    "blog:1198",
+    "blog:1565",
+    "blog:1842",
+    "blog:2189",
+    "blog:2527",
+    "blog:2850",
+    "blog:3146"
+  ],
+  "dataset_a": [
+    {
+      "id": "blog:1716",
+      "group_id": "35943702c8892cab1adfaba86519a2db23fea1e58ede510a4ea6d6db5b0356ce",
+      "title": "Dear SaaStr:  What Was it Like Acquiring Your First Customer?",
+      "source_line": 1716,
+      "words": 312,
+      "dear": true,
+      "body_sha256": "965c0ebcb0769b172b0aac8800d854e4dc68f5060f3f3bee6f26b76af6f4dc63"
+    },
+    {
+      "id": "blog:260",
+      "group_id": "7d46859b482ebca817ae4de2e91313279d8216e5ab4956231224e6ec1312d640",
+      "title": "No, Inbound Isn\u2019t Dead. The GTM Playbook Isn\u2019t Broken. But Your Moats Are Shrinking to Months.  SaaStr AI London AMA LIVE with Jason Lemkin",
+      "source_line": 260,
+      "words": 4015,
+      "dear": false,
+      "body_sha256": "73957f28e75cfdf66edcee71f459b2346a8e9042597a9ee352a4638b8ed972a7"
+    },
+    {
+      "id": "blog:2131",
+      "group_id": "b829b80a6fcec3a05e14fedec57ab205fa3f3e7db40a83230e917171fca71cf4",
+      "title": "5 Reasons to Actually Have Board Meetings (Updated)",
+      "source_line": 2131,
+      "words": 944,
+      "dear": false,
+      "body_sha256": "972e8cee4ece143a3ee522d8cef96740cd38d690535913e2aceee2c93a238120"
+    },
+    {
+      "id": "blog:526",
+      "group_id": "0fc1d73cd2af13a18df1efed155aff0e0375e407be3f9b4db538932c11b78565",
+      "title": "Dear SaaStr:  As a Founder, What Were the Sketchiest Things a VC Asked You To Do?",
+      "source_line": 526,
+      "words": 607,
+      "dear": true,
+      "body_sha256": "24cc76dc55874dfcff605e25ccd64ec61f08be34cd2189146dd55c6d2177c3c1"
+    },
+    {
+      "id": "blog:1566",
+      "group_id": "247db691e1c23230a5669c9b3e6b0c638a7043a34ed8b8455a580f33213ec20b",
+      "title": "When Not to Offer a Free Trial.  Answer: When Your App Simply Can\u2019t Pull it Off.",
+      "source_line": 1566,
+      "words": 559,
+      "dear": false,
+      "body_sha256": "d8afa0384d84381147cf1ebbfd5d079f6e903d536257b723345f73fec28bd142"
+    },
+    {
+      "id": "blog:644",
+      "group_id": "51e451bbd54f863d384b95d58c589130c10a33cca458a795085a9603c32e5fb2",
+      "title": "5 Interesting Learnings From Google Cloud at $54 Billion in ARR",
+      "source_line": 644,
+      "words": 489,
+      "dear": false,
+      "body_sha256": "5ccc108e86bbc017a5dfdc53967027f92637ef36217de16014a870324fc3a50c"
+    },
+    {
+      "id": "blog:159",
+      "group_id": "c85a0109037781f7b7dea028da9ccac0529e80678cd5136a1a7951ca5981fb47",
+      "title": "Should You Pay Reps More For Deals They Hunt Themselves?  Sometimes.  Here\u2019s When.",
+      "source_line": 159,
+      "words": 392,
+      "dear": false,
+      "body_sha256": "6681870c4b263bd4655828a2eeffaafab014a11d199cbd63ba309a937b3dd063"
+    },
+    {
+      "id": "blog:1057",
+      "group_id": "00b255e6e3b6328c9f092369420bbac4bbb854924602d12d1f8983e138c74738",
+      "title": "How to Convince Investors to Fund You With Data:  Christoph Janz of Point9 Capital",
+      "source_line": 1057,
+      "words": 525,
+      "dear": false,
+      "body_sha256": "fd4ad3b6c1cb40f5a49b7d78700b2588458f4fb3c9f9630e5671b46653e1bb49"
+    },
+    {
+      "id": "blog:2455",
+      "group_id": "94d63e4631cd0c041bce7e9c08ab974fd948fa9d1cb1dba3cc0b5c8f9ef495f8",
+      "title": "The Top 10 Mistakes Folks Make Hiring Their First Sales Team (Updated)",
+      "source_line": 2455,
+      "words": 758,
+      "dear": false,
+      "body_sha256": "68059f00252ae2d16f3e89b0d38e45a7fd594eae504899ba44bb4d143446b1b9"
+    },
+    {
+      "id": "blog:2898",
+      "group_id": "8e0a95f8639a39d8257506523e0d2ac90aa83dc60180165ac151684be7e4ddab",
+      "title": "It Was an IPO-a-Day in 2021.  We\u2019ve Never Seen That Before",
+      "source_line": 2898,
+      "words": 456,
+      "dear": false,
+      "body_sha256": "aed63a0a4438ba14975d4bbb63f7211b2c7b0dac5ec889560b29380a06bad765"
+    },
+    {
+      "id": "blog:2925",
+      "group_id": "97b134daa38381545a0c8a79f49991a95af96d46277529cd8d2ed916e7dc80b5",
+      "title": "The Top 3 Criteria for Hiring Your First Head of Sales?",
+      "source_line": 2925,
+      "words": 351,
+      "dear": false,
+      "body_sha256": "c20958dbb220f8c38098ea6c7001dd0459bec2381edd328624b44c6b3049c1f1"
+    },
+    {
+      "id": "blog:1505",
+      "group_id": "3073c9f5b8ff1ace60e2456ef422b1524bff745144b2be245dacbb220ec9e490",
+      "title": "5 Interesting Learnings from Shopify at $8 Billion in ARR",
+      "source_line": 1505,
+      "words": 581,
+      "dear": false,
+      "body_sha256": "45e10adb02cfc87a50788ea98da4bbbb83d27f9d69b358b13a50f487d5130d09"
+    }
+  ],
+  "dataset_b": [
+    {
+      "id": "blog:542",
+      "group_id": "7efc730fe449b0daf467eda657ff4439604018a978109851ef6fcccc408a942b",
+      "title": "Dear SaaStr:  We Can Sell to a New Vertical.  Should We?",
+      "source_line": 542,
+      "words": 340,
+      "dear": true,
+      "body_sha256": "4bb452115f43688619ae0b07083eb17183f2accfd48dd3ccd63a1123c9cd693b"
+    },
+    {
+      "id": "blog:428",
+      "group_id": "9373f1df1c85db70c613bbf480ebc4cf396adf5783d9b9a1753df961456e0e74",
+      "title": "New SaaStr AI LIVE with Jason Lemkin: VC Funding in the AI Era: What\u2019s Actually Getting Funded in 2025 and Why Your B2B Startup Might Be Left Behind",
+      "source_line": 428,
+      "words": 3715,
+      "dear": false,
+      "body_sha256": "70f711a4652fa70dd4f0ec2f1ef20474f21a4f8fc2e3a5ff954756a52b92427e"
+    },
+    {
+      "id": "blog:3224",
+      "group_id": "38a3a9ee3e147bfc785abfa475ee56b1923225fe463f0b273d6180659e9f5d0c",
+      "title": "7 Simple Tips to Being a (Much) Better First Time Manager",
+      "source_line": 3224,
+      "words": 984,
+      "dear": false,
+      "body_sha256": "2c5f0c5f8eb00652eefdf6b832a90453c27c8938fcc6478c63d04042af49912f"
+    },
+    {
+      "id": "blog:1304",
+      "group_id": "1cca692abcf47d361f79bc2c0f3e0fde98f65d86d2ceabe1307b710579fc30e5",
+      "title": "Dear SaaStr:  What Do VCs Offer Besides Money?",
+      "source_line": 1304,
+      "words": 634,
+      "dear": true,
+      "body_sha256": "0b1ac165c0ce924a28b3754a349d75007ddff0e9f7eb917aec70ac283bc0b827"
+    },
+    {
+      "id": "blog:1443",
+      "group_id": "e090f12226866706e83d1c472c9fd1011a8b5d9c5005d7458d670e7663f0a056",
+      "title": "7 Things I Learned from Loren Padelford, CRO of $100m+ ARR Vertical SaaS Leader Slice",
+      "source_line": 1443,
+      "words": 536,
+      "dear": false,
+      "body_sha256": "378386fe6b43414fa34f52c9564b95f4def751b520a21eaea197926983e9e267"
+    },
+    {
+      "id": "blog:2221",
+      "group_id": "09b1758c3104199b1830b2679105ef1f7165f369fb153e914531136793e7e3cb",
+      "title": "5 Interesting Learnings from RingCentral at $2.1 Billion in ARR",
+      "source_line": 2221,
+      "words": 490,
+      "dear": false,
+      "body_sha256": "58e040c68cbb2def2b115027a5544fec790e840f5ab38e97e73551511f5f63db"
+    },
+    {
+      "id": "blog:1421",
+      "group_id": "acba412046a793612d69a9e012b40b330a2b7b3068f59d1af36d676d62f462d6",
+      "title": "ChurnZero:  38% More Customer Success Departments Are Reporting to the CRO.  FBOW.",
+      "source_line": 1421,
+      "words": 368,
+      "dear": false,
+      "body_sha256": "c5cba999bd488ad6f7f86ff5acb108859461fe823d979c649bd6ee7acd28e985"
+    },
+    {
+      "id": "blog:1577",
+      "group_id": "455d8aebc575de04694bfbbf725b87d6a4224b34e1eaabf44ceade5e2ba4a714",
+      "title": "VCs Need You To Be a \u201cPotential Fund Returner\u201d When They Invest.  But After?  Expectations There Are More Nuanced",
+      "source_line": 1577,
+      "words": 627,
+      "dear": false,
+      "body_sha256": "09c3d118a31c060e7dce0ecb4dc4fe7c650dbcfa3ef6444cf5afccdcf6ec93f8"
+    },
+    {
+      "id": "blog:3314",
+      "group_id": "642a22fd2bf2188b4febbd2231cdc008d3ce925df6c280e45069648590924084",
+      "title": "My Top 10 Year One SaaS Mistakes.  Save Yourself Some Pain & Just Don\u2019t Make Them Yourself.",
+      "source_line": 3314,
+      "words": 926,
+      "dear": false,
+      "body_sha256": "c0ec2b74b033084eeda445817e9d90b01d013dcfe13abf203f229c9d6c2d1bda"
+    },
+    {
+      "id": "blog:3395",
+      "group_id": "f2a64f45e37c30d76d4eda85492faa4d504086f7f901b2697f72f8e67bf80c42",
+      "title": "What a 2021 SaaStr Annual IRL Could Look Like",
+      "source_line": 3395,
+      "words": 490,
+      "dear": false,
+      "body_sha256": "330ae28267fba01ac88443bb6c3ae2f61482ae119bd667512e438f8d2bd561be"
+    },
+    {
+      "id": "blog:2190",
+      "group_id": "f62e86763c1a6a918c9198d4dabda0cb6e9354b1c126efffc3459ecb5cfde1ff",
+      "title": "43% of You Are Still Hiring.  Just Not All That Much.",
+      "source_line": 2190,
+      "words": 271,
+      "dear": false,
+      "body_sha256": "258f5eea868207324a531c1bd8190dbd03ce28c5444e6297286df64ebff23261"
+    },
+    {
+      "id": "blog:2595",
+      "group_id": "fc2a411c77c1872953a929821c40a19b6c6a58332e03e53169cca4282918d0da",
+      "title": "5 Interesting Learnings from Shopify at $5 Billion in ARR",
+      "source_line": 2595,
+      "words": 638,
+      "dear": false,
+      "body_sha256": "bb74c9a060e31ff8b3462f7af455e9dce64735b14ca79253e456d443286c0286"
+    }
+  ],
+  "alternates_unused": {
+    "A": [
+      [
+        "blog:1893",
+        "blog:309"
+      ],
+      [
+        "blog:372",
+        "blog:362"
+      ],
+      [
+        "blog:732",
+        "blog:1056"
+      ],
+      [
+        "blog:651",
+        "blog:1200"
+      ],
+      [
+        "blog:1485",
+        "blog:1456"
+      ],
+      [
+        "blog:1109",
+        "blog:2238"
+      ],
+      [
+        "blog:2648",
+        "blog:1247"
+      ],
+      [
+        "blog:369",
+        "blog:2139"
+      ],
+      [
+        "blog:249",
+        "blog:1700"
+      ],
+      [
+        "blog:2348",
+        "blog:3168"
+      ],
+      [
+        "blog:2141",
+        "blog:3360"
+      ],
+      [
+        "blog:2191",
+        "blog:3250"
+      ]
+    ],
+    "B": [
+      [
+        "blog:3008",
+        "blog:2121"
+      ],
+      [
+        "blog:382",
+        "blog:1190"
+      ],
+      [
+        "blog:417",
+        "blog:849"
+      ],
+      [
+        "blog:198",
+        "blog:2819"
+      ],
+      [
+        "blog:2973",
+        "blog:2897"
+      ],
+      [
+        "blog:960",
+        "blog:1792"
+      ],
+      [
+        "blog:3304",
+        "blog:1164"
+      ],
+      [
+        "blog:1148",
+        "blog:688"
+      ],
+      [
+        "blog:969",
+        "blog:725"
+      ],
+      [
+        "blog:366",
+        "blog:3070"
+      ],
+      [
+        "blog:3410",
+        "blog:1625"
+      ],
+      [
+        "blog:2609",
+        "blog:1390"
+      ]
+    ]
+  },
+  "checkpoints": {
+    "a": [
+      {
+        "step": 6,
+        "adapter_sha256": "ee79ead838747bb4599bf8c7161b39b00e8f2b26784716c37304f135ab6396ee",
+        "optimizer_sha256": "77c5a901db8979d72f5233fea3955ef0508ccc7bb35809755632bde1da8a4d43",
+        "rng_sha256": "6abb4926cc35fc2c3629bb862afdd87fb2fa21be37ce5271c59cb7ed820acbe2"
+      },
+      {
+        "step": 12,
+        "adapter_sha256": "6944e4d10eebef831cb5e436196f22816fae511237a43a49e1ddf9e4c84e371f",
+        "optimizer_sha256": "246d6038d3eb67cb190c3a5c11d50990bcb1682e6c6f49d0d7fe0b00c9d6b121",
+        "rng_sha256": "39bb1cb1b6f3d1ce53b044ed191abba342bcb06b752b50c0e4e00e630d463439"
+      },
+      {
+        "step": 18,
+        "adapter_sha256": "78ce699fc01fe080476956d48d67075dfcbb72c603c9df97b352cab486c4538e",
+        "optimizer_sha256": "61c26373bf113442eabf52ac97294cb1c8521bc945a11fec1b1f4a1e1847ce25",
+        "rng_sha256": "c9458f6e2ee63db7570e06e33539bffe8126418cb2c3cf5678583debe053e134"
+      },
+      {
+        "step": 24,
+        "adapter_sha256": "e55e4192fb2644080c37c9c80e644a665ed057f085290619c70035654d1643e5",
+        "optimizer_sha256": "584d6bc12b82eed39f16314b4e795296f97d3536be650c4cc3dde0b9daa01bf4",
+        "rng_sha256": "d05b47ccaf6364f8c8299e37767e653e7e653bba8988f89659b088a486ee468d"
+      }
+    ],
+    "b": [
+      {
+        "step": 6,
+        "adapter_sha256": "57e4b93d09ced8b53991497615455d3923d3eecc6c284f2515efa2911add0dc4",
+        "optimizer_sha256": "f1f0ad982b82e5d12f0bb8e6d02c59f6aee3725ea4f5ba84bc0a2335b916b07a",
+        "rng_sha256": "dd07d6f5759a94c182f66c78e5f4ee03fd9f0cfaf1aa16fef818e098268bfe0d"
+      },
+      {
+        "step": 12,
+        "adapter_sha256": "3cf302f0ed1d2f39138dc48c05077177b7c8dab295c2bf0f2502eb4edd104a12",
+        "optimizer_sha256": "34e56830d5947eaf9dd755071943bd2c36794dee8a7d2ab52093bff4bf20cf8b",
+        "rng_sha256": "b71f2e9152fbb1c6383dec000f29cca964a094acdd61676d4d991a0a06cad44f"
+      },
+      {
+        "step": 18,
+        "adapter_sha256": "cd3e0d94807505652ff4e351b48a19cae3890b80a6a78c569ac337405aff6f9d",
+        "optimizer_sha256": "88f8316295974c49a6616abeb41ec37675a6df9a3d08345e8d45d2b05ebbd8fa",
+        "rng_sha256": "dde4e8dccc8c0c5fe9d67f0c6eb1f0458acb2d8303d62bb12765604b3274974d"
+      },
+      {
+        "step": 24,
+        "adapter_sha256": "6322af28cf417848a97aec2090f377690abe5c8c4f0dce4531f0c3f9adc9fd23",
+        "optimizer_sha256": "cc45ab79268c13e9b45654f7577a0773f8a4a8fbedf7a96e63908188bb3dfdf1",
+        "rng_sha256": "0bffaeba077ce7b2ed8fea8ce4fbe5e28bb522f218422213ff6fb6630f5b67e8"
+      }
+    ]
+  }
+}

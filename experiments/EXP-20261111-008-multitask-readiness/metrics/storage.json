@@ -1,0 +1,126 @@
+{
+  "measured_bf16_full_checkpoint": {
+    "root": "experiments/EXP-20261110-010-full-document-pilot/adapter/checkpoint-24",
+    "files": [
+      {
+        "path": "adapter_config.json",
+        "bytes": 1415
+      },
+      {
+        "path": "adapter_model.safetensors",
+        "bytes": 83946192
+      },
+      {
+        "path": "chat_template.jinja",
+        "bytes": 4723
+      },
+      {
+        "path": "optimizer.pt",
+        "bytes": 85728229
+      },
+      {
+        "path": "README.md",
+        "bytes": 5458
+      },
+      {
+        "path": "rng_state.pth",
+        "bytes": 14645
+      },
+      {
+        "path": "scheduler.pt",
+        "bytes": 1465
+      },
+      {
+        "path": "tokenizer.json",
+        "bytes": 17209920
+      },
+      {
+        "path": "tokenizer_config.json",
+        "bytes": 444
+      },
+      {
+        "path": "trainer_state.json",
+        "bytes": 5824
+      },
+      {
+        "path": "training_args.bin",
+        "bytes": 5777
+      },
+      {
+        "path": "training_args.json",
+        "bytes": 5223
+      }
+    ],
+    "bytes": 186929315
+  },
+  "measured_fp32_full_checkpoint": {
+    "root": "experiments/EXP-20261110-009-serialization-context-feasibility/stages/512/adapter/checkpoint-3",
+    "files": [
+      {
+        "path": "adapter_config.json",
+        "bytes": 1415
+      },
+      {
+        "path": "adapter_model.safetensors",
+        "bytes": 167832240
+      },
+      {
+        "path": "chat_template.jinja",
+        "bytes": 4723
+      },
+      {
+        "path": "optimizer.pt",
+        "bytes": 85728229
+      },
+      {
+        "path": "README.md",
+        "bytes": 5458
+      },
+      {
+        "path": "rng_state.pth",
+        "bytes": 14645
+      },
+      {
+        "path": "scheduler.pt",
+        "bytes": 1465
+      },
+      {
+        "path": "tokenizer.json",
+        "bytes": 17209920
+      },
+      {
+        "path": "tokenizer_config.json",
+        "bytes": 442
+      },
+      {
+        "path": "trainer_state.json",
+        "bytes": 998
+      },
+      {
+        "path": "training_args.bin",
+        "bytes": 5841
+      },
+      {
+        "path": "training_args.json",
+        "bytes": 5246
+      }
+    ],
+    "bytes": 270810622
+  },
+  "budget_uses": "larger measured full checkpoint directory, including adapter, optimizer, scheduler, RNG, trainer state, tokenizer, and args",
+  "adapter_only_bytes": 83946192,
+  "optimizer_bytes": 85728229,
+  "scheduler_bytes": 1465,
+  "copies": {
+    "recovery": 3,
+    "best": 1,
+    "temporary_write_before_rotation": 1
+  },
+  "peak_copies": 5,
+  "log_and_manifest_allowance_bytes": 104857600,
+  "peak_bytes": 1458910710,
+  "disk_free_bytes": 12366385152,
+  "margin_bytes": 10907474442,
+  "fits": true,
+  "note": "Installed Trainer._save_checkpoint writes the full directory, then rotate_checkpoints deletes older recovery directories. The separate best copy is budgeted on top. Adapter file size is not the resumable checkpoint."
+}

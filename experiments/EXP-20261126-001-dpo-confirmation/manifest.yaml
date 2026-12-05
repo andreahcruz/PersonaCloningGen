@@ -1,0 +1,38 @@
+experiment_id: EXP-20261126-001-dpo-confirmation
+timestamp: "2026-11-26T02:43:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-001-dpo-confirmation/config/generate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-001-dpo-confirmation/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261120-002-reverse-instruction-sft/FROZEN_EVALUATION_TOPICS.jsonl confirmation rows only"
+  source_hashes:
+    topics_sha256: "f032f58e84205c2e564f9fb058a2312d9c3a8a84105709816dc0c845328c3d46"
+  processed_dataset_hash: "n/a; no training set was built"
+  split_manifest_hash: "confirmation families remain validation; assignments were not changed"
+  gold_eval_hash: "n/a; the 30-topic gold file was not read"
+rag:
+  persona_profile_hash: "n/a; persona off"
+  chroma_collection: "n/a; retrieval off"
+  index_version_or_snapshot: "n/a; LightRAG off"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "base snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec; checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed; dpo directory bb8f1530076d82638ee982002c0dc941b5c8e35ba4273adddecd9b108daec025"
+  config: "temperature 0.7; top_p 0.9; repetition_penalty 1.15; max_new_tokens 2008; stored confirmation instruction; chat template; retrieval persona and format off"
+  random_seed: "topic seed on each confirmation row; paired bootstrap seed 298"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; October style and perspective distances, no LLM judge"
+  judge_config: "DPO_VALIDATION_PROTOCOL.md six primary intervals; summarize_paired seed 298"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti 16GB"
+outputs:
+  raw: "raw/generations.jsonl"
+  metrics: "metrics/scored.jsonl; metrics/paired.json; PAIRED_COMPARISONS.json"
+  warnings_and_failures: "No incomplete drafts. Checkpoint 250 hit the 2008-token cap on 3 drafts and DPO on 6. Transformers warned that max_length 131072 was also set; max_new_tokens took precedence. The loaded model already had a quantization config. Adapter hashes were unchanged after scoring. The confirmation panel is consumed."
+status: complete

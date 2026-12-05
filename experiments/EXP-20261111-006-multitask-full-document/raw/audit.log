@@ -1,0 +1,258 @@
+{
+  "gates": {
+    "status": "FAIL_STOP_BEFORE_TRAINING",
+    "training_started": false,
+    "gates": [
+      {
+        "id": 1,
+        "name": "family and near-duplicate split isolation",
+        "status": "PASS_CPU",
+        "evidence": "original ownership retained; all admitted candidates checked against every cleaned written record at cosine>=0.80 plus exact normalized equality; unknown ownership matches excluded"
+      },
+      {
+        "id": 2,
+        "name": "source authorship",
+        "status": "FAIL",
+        "evidence": "22 admitted candidate records match collaboration/other-host indicators; blog:17 explicitly names three collaborators. Unknown bylines alone are a disclosed limitation; explicit collaboration is a separate exclusion problem."
+      },
+      {
+        "id": 3,
+        "name": "complete target preservation",
+        "status": "PENDING_CPU_TEST",
+        "evidence": "candidate complete targets copy source bytes; canonical body roundtrip excludes surrounding whitespace only"
+      },
+      {
+        "id": 4,
+        "name": "opening and continuation labeling",
+        "status": "FAIL_PREPARATION_COVERAGE",
+        "evidence": "historical templates present, but double-newline-only boundary detection produced 7 pairs; adequate natural sentence-boundary construction not implemented"
+      },
+      {
+        "id": 5,
+        "name": "canonical tokenization",
+        "status": "PASS_CPU",
+        "evidence": "all prepared task rows pass canonical IDs/BOS/target/EOT/capacity checks"
+      },
+      {
+        "id": 6,
+        "name": "actual assistant labels and EOT",
+        "status": "PENDING_CPU_TEST",
+        "evidence": "installed preparation/masking/collator check pending; no CUDA batch executed"
+      },
+      {
+        "id": 7,
+        "name": "no unintended truncation",
+        "status": "PASS_CPU",
+        "evidence": "zero canonical/capacity task failures; no truncation performed"
+      },
+      {
+        "id": 8,
+        "name": "loss normalization",
+        "status": "NOT_RUN",
+        "evidence": "actual model accumulation normalization unverified"
+      },
+      {
+        "id": 9,
+        "name": "deterministic sampling and provenance",
+        "status": "PENDING_CPU_TEST",
+        "evidence": "seed298 proposed plan only; severe exposure imbalance prevents freeze for execution"
+      },
+      {
+        "id": 10,
+        "name": "disk and recovery storage",
+        "status": "NOT_CLEARED",
+        "evidence": "12.274 GiB free; retention-specific checkpoint plus recovery estimate not verified"
+      },
+      {
+        "id": 11,
+        "name": "training resources and monitor",
+        "status": "FAIL_STARTUP_RAM",
+        "evidence": "9.776 GiB available; inherited training startup minimum16GiB. Counter call works outside sandbox; first paging sample is initialization, not monitor qualification."
+      }
+    ],
+    "unexecuted": [
+      "GPU model loading",
+      "fresh adapter creation",
+      "optimizer updates",
+      "training checkpoint save/reload",
+      "generation",
+      "prospective live judge calibration",
+      "persona/writing-quality scoring"
+    ],
+    "stop_rule": "User requires stop before training on correctness failure. No retry, candidate revision or GPU run after this acceptance review."
+  },
+  "weighting": {
+    "status": "FAIL_STOP_BEFORE_TRAINING",
+    "planned_optimizer_steps": 250,
+    "planned_example_visits": 4000,
+    "actual_optimizer_steps": 0,
+    "actual_example_visits": 0,
+    "expected_by_pool": {
+      "complete_article": {
+        "available_examples": 780,
+        "planned_examples": 1600,
+        "expected_supervised_tokens": 1637989.7435897435,
+        "expected_linear_compute_proxy": 1744598.9743589743,
+        "expected_attention_compute_proxy": 2555791852.3076925,
+        "expected_unique_examples": 780,
+        "min_max_visits_per_example": [
+          2,
+          3
+        ],
+        "expected_supervised_tokens_share": 0.6974580260759203,
+        "expected_linear_compute_proxy_share": 0.6655269025597734,
+        "expected_attention_compute_proxy_share": 0.7869715123743098
+      },
+      "opening": {
+        "available_examples": 7,
+        "planned_examples": 800,
+        "expected_supervised_tokens": 222971.42857142858,
+        "expected_linear_compute_proxy": 283428.5714285714,
+        "expected_attention_compute_proxy": 243730285.7142857,
+        "expected_unique_examples": 7,
+        "min_max_visits_per_example": [
+          114,
+          115
+        ],
+        "expected_supervised_tokens_share": 0.09494150561769758,
+        "expected_linear_compute_proxy_share": 0.10812189048151168,
+        "expected_attention_compute_proxy_share": 0.07504867479204333
+      },
+      "continuation": {
+        "available_examples": 7,
+        "planned_examples": 600,
+        "expected_supervised_tokens": 384000.0,
+        "expected_linear_compute_proxy": 436800.0,
+        "expected_attention_compute_proxy": 403431257.14285713,
+        "expected_unique_examples": 7,
+        "min_max_visits_per_example": [
+          85,
+          86
+        ],
+        "expected_supervised_tokens_share": 0.16350766728624494,
+        "expected_linear_compute_proxy_share": 0.16662978444368454,
+        "expected_attention_compute_proxy_share": 0.12422330335160674
+      },
+      "linkedin": {
+        "available_examples": 367,
+        "planned_examples": 300,
+        "expected_supervised_tokens": 72917.98365122615,
+        "expected_linear_compute_proxy": 88817.98365122615,
+        "expected_attention_compute_proxy": 36456990.735694826,
+        "expected_unique_examples": 300,
+        "min_max_visits_per_example": [
+          0,
+          1
+        ],
+        "expected_supervised_tokens_share": 0.031048566171949305,
+        "expected_linear_compute_proxy_share": 0.033882146223732854,
+        "expected_attention_compute_proxy_share": 0.011225723687154117
+      },
+      "x": {
+        "available_examples": 8014,
+        "planned_examples": 700,
+        "expected_supervised_tokens": 30634.564512103818,
+        "expected_linear_compute_proxy": 67734.56451210383,
+        "expected_attention_compute_proxy": 8219054.454704268,
+        "expected_unique_examples": 700,
+        "min_max_visits_per_example": [
+          0,
+          1
+        ],
+        "expected_supervised_tokens_share": 0.0130442348481877,
+        "expected_linear_compute_proxy_share": 0.0258392762912974,
+        "expected_attention_compute_proxy_share": 0.0025307857948858982
+      }
+    },
+    "expected_unique_families": 1704.9728431004175,
+    "seed298_plan_unique_documents": 1780,
+    "seed298_plan_unique_families": 1711,
+    "seed298_plan_source_document_visits": {
+      "n": 1780,
+      "total": 4000,
+      "mean": 2.247191011235955,
+      "min": 1,
+      "p50": 1,
+      "p90": 2,
+      "p95": 2,
+      "p99": 3,
+      "max": 203
+    },
+    "highest_exposure_documents": [
+      [
+        "blog:3287",
+        203
+      ],
+      [
+        "blog:2170",
+        202
+      ],
+      [
+        "blog:2456",
+        202
+      ],
+      [
+        "blog:3085",
+        202
+      ],
+      [
+        "blog:3080",
+        202
+      ],
+      [
+        "blog:2785",
+        202
+      ],
+      [
+        "blog:533",
+        201
+      ],
+      [
+        "blog:200",
+        3
+      ],
+      [
+        "blog:505",
+        3
+      ],
+      [
+        "blog:2007",
+        3
+      ],
+      [
+        "blog:3092",
+        3
+      ],
+      [
+        "blog:2292",
+        3
+      ],
+      [
+        "blog:644",
+        3
+      ],
+      [
+        "blog:2388",
+        3
+      ],
+      [
+        "blog:1704",
+        3
+      ]
+    ],
+    "source_exposure": {
+      "blog": 3000,
+      "x": 700,
+      "linkedin": 300
+    },
+    "loss_normalization": {
+      "status": "NOT_VERIFIED_ON_ACTUAL_TRAINER",
+      "intended": "mean supervised-token loss over each 16-example accumulation window",
+      "token_normalization_risk": "Long articles dominate token mass; at microbatch-average normalization task mass instead follows example share. Installed fixed_cross_entropy divides by num_items_in_batch when supplied; actual Unsloth invocation and accumulation scaling still need execution-level verification.",
+      "no_claim": "Neither normalization path was exercised by a model in this experiment."
+    },
+    "compute_proxy_limit": "Linear chat-token sum and quadratic attention sum are workload proxies, not measured time or cuDNN memory shares.",
+    "mixture_review": "SEVERE: paragraph-only derived builder yields only 7 openings/7 continuations, causing >85 visits per derived example. Proposed plan is rejected, not executable training authorization.",
+    "smallest_correction": "Retain provisional 40/25/20/15 weights; repair derived boundaries to recognize sentence-final single-newline paragraphs, strengthen collaboration attribution exclusion, then re-audit counts and exposure. Do not infer revised weights from this faulty task pool."
+  }
+}

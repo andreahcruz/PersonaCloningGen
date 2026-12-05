@@ -1,5 +1,9 @@
 # PUK-28: Can we trust and compare our metrics?
 
+Active policy (2026-11-11): [October persona methodology](ACTIVE_PERSONA_EVALUATOR.md).
+The October audit below remains historical evidence. EXP010/EXP011 evaluators
+are preserved as explicit historical/experimental versions; no scores were rerun.
+
 **Start here.** This is the landing page for the PUK-28 work: reviewing how we measure our models, and building tools so every architecture can be compared fairly. Everything here reads results that are already saved. No model or judge was run, so it all works on a normal laptop.
 
 Written by Vrushabh Bodarya, 2026-10-24. Linear: PUK-28. Branch: `vb-puk-28`.

@@ -1,0 +1,44 @@
+experiment_id: EXP-20261115-001-complete-document-sft
+timestamp: 2026-11-15T13:40:00-08:00
+status: measured
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-001-complete-document-sft/config/build_dataset.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-001-complete-document-sft/config/supervise.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-001-complete-document-sft/config/generate_panel.py frozen
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-001-complete-document-sft/config/generate_panel.py calibration-design-a
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-001-complete-document-sft/config/generate_panel.py calibration-250
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-001-complete-document-sft/config/score_panel.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/config/admitted_documents.jsonl
+  source_hashes:
+    admitted_documents: a953f84ece3cda67cf2d4ea5b9d7f938be202f8491f46aa6bbee4d96f5b1f441
+    checkpoint_250_execution: ff0a5894b2ec8aa7990509082338550bc5640cf36f29f54b060419b5b7816922
+    admitted_split: 1e3ae21d2dd857c097b8d6816bb0941376d3f6719d142bd0f78a8c1848a8b3f6
+  processed_dataset_hash: db2f6610fa0f4f4548c73cd13e93dc93589d75fc2c711caf0ce7385adeeed47a
+  split_manifest_hash: 0f102cb94553961b29e9a261beed380344b9a3e02a1d767fff443358a660925b
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: ec35083a4b7acdcebaeb23772641049ad8ae66a3e892c7175f9bf78c01d75699
+  config: config/environment.json
+  random_seed: 42
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: qwen2.5:14b
+  judge_config: october-2026.v1. Writing passed writing_order_holds and was used as a guardrail. Checkpoint 250 rows were reused from EXP-20261114-004 arm B.
+environment:
+  python_version: 3.11.9
+  package_snapshot: transformers 5.5.0, torch 2.10.0+cu128, unsloth 2026.5.2
+  hardware: Windows RTX 5070 Ti, 16303 MiB. Training peak 11281 MiB. Minimum available RAM 181 MiB.
+outputs:
+  raw: raw/frozen_generations.jsonl
+  metrics: metrics/comparison.json
+  warnings_and_failures: Available RAM reached 181 MiB during the final steps. The worker exited 0 and the step-164 reload matched validation loss. Design A was not selected.

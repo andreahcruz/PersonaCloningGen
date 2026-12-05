@@ -1,0 +1,355 @@
+{
+  "status": "PASS",
+  "download": false,
+  "base_snapshot": "C:\\Users\\okevi\\.cache\\huggingface\\hub\\models--meta-llama--Llama-3.1-8B\\snapshots\\d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+  "base_revision": "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
+  "instruct_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "unsloth_bf16_revision": "a2856192dd7c25b842431f39c179a6c2c2f627d1",
+  "pinned_instruct_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "base_files": [
+    "config.json",
+    "generation_config.json",
+    "model-00001-of-00004.safetensors",
+    "model-00002-of-00004.safetensors",
+    "model-00003-of-00004.safetensors",
+    "model-00004-of-00004.safetensors",
+    "model.safetensors.index.json"
+  ],
+  "memory": {
+    "available_ram_bytes": 14820007936,
+    "total_ram_bytes": 33454698496,
+    "disk_free_bytes": 14818570240,
+    "disk_path": "C:\\Users\\okevi\\SJSU\\DATA298\\298P"
+  },
+  "architecture": {
+    "base": {
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "hidden_size": 4096,
+      "intermediate_size": 14336,
+      "num_attention_heads": 32,
+      "num_hidden_layers": 32,
+      "num_key_value_heads": 8,
+      "vocab_size": 128256,
+      "rope_theta": 500000.0,
+      "rms_norm_eps": 1e-05,
+      "max_position_embeddings": 131072,
+      "tie_word_embeddings": false,
+      "hidden_act": "silu",
+      "attention_bias": false,
+      "mlp_bias": false,
+      "bos_token_id": 128000,
+      "eos_token_id": 128001,
+      "torch_dtype": "bfloat16"
+    },
+    "meta_instruct": {
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "hidden_size": 4096,
+      "intermediate_size": 14336,
+      "num_attention_heads": 32,
+      "num_hidden_layers": 32,
+      "num_key_value_heads": 8,
+      "vocab_size": 128256,
+      "rope_theta": 500000.0,
+      "rms_norm_eps": 1e-05,
+      "max_position_embeddings": 131072,
+      "tie_word_embeddings": false,
+      "hidden_act": "silu",
+      "attention_bias": false,
+      "mlp_bias": false,
+      "bos_token_id": 128000,
+      "eos_token_id": [
+        128001,
+        128008,
+        128009
+      ],
+      "torch_dtype": "bfloat16"
+    },
+    "unsloth_nf4": {
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "hidden_size": 4096,
+      "intermediate_size": 14336,
+      "num_attention_heads": 32,
+      "num_hidden_layers": 32,
+      "num_key_value_heads": 8,
+      "vocab_size": 128256,
+      "rope_theta": 500000.0,
+      "rms_norm_eps": 1e-05,
+      "max_position_embeddings": 131072,
+      "tie_word_embeddings": false,
+      "hidden_act": "silu",
+      "attention_bias": false,
+      "mlp_bias": false,
+      "bos_token_id": 128000,
+      "eos_token_id": 128009,
+      "torch_dtype": "bfloat16",
+      "head_dim": 128,
+      "quantization_config": {
+        "_load_in_4bit": true,
+        "_load_in_8bit": false,
+        "bnb_4bit_compute_dtype": "bfloat16",
+        "bnb_4bit_quant_storage": "uint8",
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_use_double_quant": true,
+        "llm_int8_enable_fp32_cpu_offload": false,
+        "llm_int8_has_fp16_weight": false,
+        "llm_int8_skip_modules": [
+          "lm_head",
+          "multi_modal_projector",
+          "merger",
+          "modality_projection"
+        ],
+        "llm_int8_threshold": 6.0,
+        "load_in_4bit": true,
+        "load_in_8bit": false,
+        "quant_method": "bitsandbytes"
+      },
+      "unsloth_fixed": true
+    }
+  },
+  "architecture_fields_equal_except_eos": true,
+  "tensor_counts": {
+    "base": 291,
+    "meta_instruct": 291,
+    "unsloth_bf16": 291
+  },
+  "tensor_names_equal": true,
+  "shape_mismatch_count": 0,
+  "modules": {
+    "q_proj": {
+      "count": 32,
+      "shapes": [
+        [
+          4096,
+          4096
+        ]
+      ]
+    },
+    "k_proj": {
+      "count": 32,
+      "shapes": [
+        [
+          1024,
+          4096
+        ]
+      ]
+    },
+    "v_proj": {
+      "count": 32,
+      "shapes": [
+        [
+          1024,
+          4096
+        ]
+      ]
+    },
+    "o_proj": {
+      "count": 32,
+      "shapes": [
+        [
+          4096,
+          4096
+        ]
+      ]
+    },
+    "gate_proj": {
+      "count": 32,
+      "shapes": [
+        [
+          14336,
+          4096
+        ]
+      ]
+    },
+    "up_proj": {
+      "count": 32,
+      "shapes": [
+        [
+          14336,
+          4096
+        ]
+      ]
+    },
+    "down_proj": {
+      "count": 32,
+      "shapes": [
+        [
+          4096,
+          14336
+        ]
+      ]
+    }
+  },
+  "sample_weight_sha256": {
+    "model.layers.0.self_attn.q_proj.weight": {
+      "base": "2d824e11dcec8341d8bf3a4a0b0b3d81c16d2f8599b75c5a64fba897fb5f8983",
+      "meta_instruct": "8659eaeb4b0debf3c0d1d8158804f6f287ea1464c07ec6a221b6375023cd4a28",
+      "unsloth_bf16": "8659eaeb4b0debf3c0d1d8158804f6f287ea1464c07ec6a221b6375023cd4a28"
+    },
+    "model.layers.0.mlp.down_proj.weight": {
+      "base": "b29e898525484080b96c230b338189a78131063df0e64638063d6b3a1f1e7e6d",
+      "meta_instruct": "84be3a71a676143d16c3a698bdcda65c4a2ce75013748b3efa08ebaa762f6077",
+      "unsloth_bf16": "84be3a71a676143d16c3a698bdcda65c4a2ce75013748b3efa08ebaa762f6077"
+    },
+    "model.embed_tokens.weight": {
+      "base": "3b98732858fc102963314bf170dd3456c909c33c717dc4cc89cf351f3ebe0322",
+      "meta_instruct": "e1598c85d28a153936980ff64cb0a678f1b8778d6e936bdc87796008d389a718",
+      "unsloth_bf16": "e1598c85d28a153936980ff64cb0a678f1b8778d6e936bdc87796008d389a718"
+    },
+    "lm_head.weight": {
+      "base": "91974029e76340fa3b814c13e36f9d59fb633c02eb005369222b5cc0e2f6a46a",
+      "meta_instruct": "817bff4e5a6d3ef678ec777837f9674a8c31c6da72217cd9cf56e14abc52f4c5",
+      "unsloth_bf16": "817bff4e5a6d3ef678ec777837f9674a8c31c6da72217cd9cf56e14abc52f4c5"
+    }
+  },
+  "base_differs_from_meta_instruct": true,
+  "unsloth_bf16_matches_meta_instruct": true,
+  "tokenizers": {
+    "meta_instruct": {
+      "path": "C:\\Users\\okevi\\.cache\\huggingface\\hub\\models--meta-llama--Llama-3.1-8B-Instruct\\snapshots\\0e9e39f249a16976918f6564b8830bc894c89659",
+      "vocab_size": 128000,
+      "len_tokenizer": 128256,
+      "bos_token": "<|begin_of_text|>",
+      "bos_token_id": 128000,
+      "eos_token": "<|eot_id|>",
+      "eos_token_id": 128009,
+      "pad_token": null,
+      "pad_token_id": null,
+      "special_ids": {
+        "<|begin_of_text|>": 128000,
+        "<|end_of_text|>": 128001,
+        "<|eot_id|>": 128009,
+        "<|start_header_id|>": 128006,
+        "<|end_header_id|>": 128007,
+        "<|finetune_right_pad_id|>": 128004
+      },
+      "probe_sha256": "d5bb918b5d895bc94a022992c6ab03adf5f9e8f31b46f21b208ac4dc0abe3a32",
+      "probe_len": 17,
+      "wrapped_prefix": [
+        128000,
+        50
+      ],
+      "wrapped_suffix": [
+        13,
+        128001
+      ],
+      "wrapped_len": 19,
+      "has_chat_template": true,
+      "all_special_ids": {
+        "<|begin_of_text|>": 128000,
+        "<|eot_id|>": 128009
+      }
+    },
+    "unsloth_nf4": {
+      "path": "C:\\Users\\okevi\\.cache\\huggingface\\hub\\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\\snapshots\\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+      "vocab_size": 128000,
+      "len_tokenizer": 128256,
+      "bos_token": "<|begin_of_text|>",
+      "bos_token_id": 128000,
+      "eos_token": "<|eot_id|>",
+      "eos_token_id": 128009,
+      "pad_token": "<|finetune_right_pad_id|>",
+      "pad_token_id": 128004,
+      "special_ids": {
+        "<|begin_of_text|>": 128000,
+        "<|end_of_text|>": 128001,
+        "<|eot_id|>": 128009,
+        "<|start_header_id|>": 128006,
+        "<|end_header_id|>": 128007,
+        "<|finetune_right_pad_id|>": 128004
+      },
+      "probe_sha256": "d5bb918b5d895bc94a022992c6ab03adf5f9e8f31b46f21b208ac4dc0abe3a32",
+      "probe_len": 17,
+      "wrapped_prefix": [
+        128000,
+        50
+      ],
+      "wrapped_suffix": [
+        13,
+        128001
+      ],
+      "wrapped_len": 19,
+      "has_chat_template": true,
+      "all_special_ids": {
+        "<|begin_of_text|>": 128000,
+        "<|eot_id|>": 128009,
+        "<|finetune_right_pad_id|>": 128004
+      }
+    },
+    "project_relabel": {
+      "path": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\output\\lemkin_lora_relabel",
+      "vocab_size": 128000,
+      "len_tokenizer": 128256,
+      "bos_token": "<|begin_of_text|>",
+      "bos_token_id": 128000,
+      "eos_token": "<|eot_id|>",
+      "eos_token_id": 128009,
+      "pad_token": "<|finetune_right_pad_id|>",
+      "pad_token_id": 128004,
+      "special_ids": {
+        "<|begin_of_text|>": 128000,
+        "<|end_of_text|>": 128001,
+        "<|eot_id|>": 128009,
+        "<|start_header_id|>": 128006,
+        "<|end_header_id|>": 128007,
+        "<|finetune_right_pad_id|>": 128004
+      },
+      "probe_sha256": "d5bb918b5d895bc94a022992c6ab03adf5f9e8f31b46f21b208ac4dc0abe3a32",
+      "probe_len": 17,
+      "wrapped_prefix": [
+        128000,
+        50
+      ],
+      "wrapped_suffix": [
+        13,
+        128001
+      ],
+      "wrapped_len": 19,
+      "has_chat_template": true,
+      "all_special_ids": {
+        "<|begin_of_text|>": 128000,
+        "<|eot_id|>": 128009,
+        "<|finetune_right_pad_id|>": 128004
+      }
+    }
+  },
+  "probe_ids_equal": true,
+  "end_of_text_id": 128001,
+  "eot_id": 128009,
+  "packages": {
+    "python": "3.11.9",
+    "torch": "2.10.0+cu128",
+    "transformers": "5.5.0",
+    "peft": "0.19.1",
+    "bitsandbytes": "0.49.2",
+    "cuda": true,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5070 Ti",
+      "total_bytes": 17094475776,
+      "free_bytes": 15767437312,
+      "bf16": true
+    }
+  },
+  "paper_transfer": {
+    "equation": "W_merged = W_instruct + W(style|base)",
+    "style_update": "W(style|base) = AB, the frozen-base LoRA update",
+    "source": "StyleAdaptedLM section 3.4, local PDF",
+    "inference_adapter_equivalent": true,
+    "reason": "PEFT adds scale * B @ A to the frozen base during the forward pass. That is the same sum as storing W_instruct + delta, when the adapter is the only delta and it is not combined with another adapter.",
+    "permanent_merge_required": false
+  },
+  "checks": {
+    "base_weights_present": true,
+    "base_tokenizer_files_present": false,
+    "architecture_match": true,
+    "base_is_not_a_copy_of_instruct": true,
+    "vocabulary_identity": true,
+    "quantization_supported": true,
+    "transfer_equation_supports_adapter_application": true
+  }
+}

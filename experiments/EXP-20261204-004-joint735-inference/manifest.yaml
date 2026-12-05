@@ -1,0 +1,44 @@
+experiment_id: EXP-20261204-004-joint735-inference
+timestamp: "2026-12-04T13:10:00-08:00"
+status: measured
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-004-joint735-inference/config/prepare.py prompts"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-004-joint735-inference/config/prepare.py retrieve"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-004-joint735-inference/config/prepare.py render"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-004-joint735-inference/config/generate.py calibrate"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-004-joint735-inference/config/generate.py round1"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-004-joint735-inference/config/generate.py round2"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-004-joint735-inference/config/generate.py round3"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-004-joint735-inference/config/generate.py counterfactual"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-004-joint735-inference/config/score.py round3"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261111-007-multitask-preparation-repair/config/admitted_documents.jsonl"
+  source_hashes: "a953f84ece3cda67cf2d4ea5b9d7f938be202f8491f46aa6bbee4d96f5b1f441"
+  processed_dataset_hash: "n/a; no new processed training set"
+  split_manifest_hash: "admitted file; train/validation/test assignments are not modified"
+  gold_eval_hash: "d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e; gold file is an exclusion list, not a scoring input"
+rag:
+  persona_profile_hash: "a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513"
+  chroma_collection: "lemkin_train_only"
+  index_version_or_snapshot: "host_finetune/output/chroma_lemkin_train_only; LightRAG artifacts/lightrag/model_f/storage_expand_v1. Indexes are not rebuilt."
+  embedding_model: "nomic-embed-text"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit"
+  model_or_adapter_hash: "f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43"
+  config: "Frozen Joint735 DPO step 735. NF4 double quant, bfloat16 compute. No training."
+  random_seed: 298735
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "completion-assessment.v2, voice_distance, historical joint success. No new composite and no LLM judge."
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128, transformers 5.5.0, peft 0.19.1, bitsandbytes 0.49.2"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/"
+  metrics: "metrics/"
+  warnings_and_failures: "notes.md"

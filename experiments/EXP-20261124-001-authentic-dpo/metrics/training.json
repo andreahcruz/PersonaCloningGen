@@ -1,0 +1,30 @@
+{
+  "beta": 0.1,
+  "steps": 24,
+  "learning_rate": 5e-06,
+  "max_length": 896,
+  "pairs": 12,
+  "dpo": {
+    "reference_identity": "cached log probabilities from frozen checkpoint 250; policy initializes from a saved copy of that adapter",
+    "step0_chosen_abs": 0.0,
+    "step0_rejected_abs": 0.0,
+    "prompt_mask": "completion tokens only; prompt tokens are excluded from the sum",
+    "grad_norm": 108.65106201171875,
+    "policy_chosen_logprob": -909.9801635742188,
+    "policy_rejected_logprob": -700.9080810546875,
+    "ref_chosen_logprob": -909.9801635742188,
+    "ref_rejected_logprob": -700.9080810546875,
+    "first_step_weight_delta": 0.2722424864768982,
+    "reload_max_abs": 0.0,
+    "losses_last": 1.4186664065718446e-09,
+    "checkpoint250_unchanged": true,
+    "adapter_sha256": "bb8f1530076d82638ee982002c0dc941b5c8e35ba4273adddecd9b108daec025",
+    "peak_allocated_mib": 11721.6
+  },
+  "sft": {
+    "loss_last": 1.9953913688659668,
+    "steps": 24,
+    "sha256": "e9b6905c01ec7f48103febf65367fcabd173015059c90c98d70b014969917fdc"
+  },
+  "rejection_source": "base"
+}

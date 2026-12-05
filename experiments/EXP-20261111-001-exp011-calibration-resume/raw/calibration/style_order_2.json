@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "Uses direct address and plain diction, but lacks the conversational rhythm and practical contrasts of the excerpts."
+    },
+    "B": {
+      "author_style": 1,
+      "observations": "Formal and lacks the plain diction and conversational tone of the excerpts."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:19:36.8760439Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"Uses direct address and plain diction, but lacks the conversational rhythm and practical contrasts of the excerpts.\"},\"B\":{\"author_style\":1,\"observations\":\"Formal and lacks the plain diction and conversational tone of the excerpts.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 786113000,
+        "load_duration": 4630500,
+        "prompt_eval_count": 833,
+        "prompt_eval_cached_count": 715,
+        "prompt_eval_duration": 45923000,
+        "eval_count": 59,
+        "eval_duration": 730515000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "blog",
+    "style_excerpts": [
+      {
+        "id": "anchor_blog_1",
+        "text": "“Thanks for the discussion, but we’ve have 4 years more on our contract with your competitor.  Talk to you in a few years.”\n— email forwarded from SaaStr community CEO a little ways back\n_______\nOnce you’ve been selling for even a little while, you’ll start to assemble a list of the common “objections” to buying your app.  These so-called objections will bother you, not because they are wrong per se — but because they are coming from\nleads\n.  Truly qualified leads and prospects. Especially, in-bound leads.\nI mean — why did the prospect even bother to in-bound if they aren’t interested in buying?\nIt’s the most common objection"
+      },
+      {
+        "id": "anchor_blog_2",
+        "text": "SaaStr Annual 2021 is back and better than ever this year in the SF Bay Area — 100% outdoors, 100% vaccinated, 100% tested, and 100% awesome.\nBut many of you can’t make the trek this year, so we’ve added a\nFREE Digital Day\n!  Speakers include:\nPresident of Shopify\nCEO of YCombinator\nCEO of Checkr\nCEO of Neo4j\nCEO of Automation Anywhere\nCEO of Xactly\nCMO of Blackline\nCMO of Atlassian\nCEO mmhmm\nCEO SendBird\nCMO Canva\nVPE Freshworks\nVPP Loom\nCMO Tipalti\nCMO Atlassian\nCMO Miro\nVPM Workato\nVPS Dooly\nCEO Treasure Data\nCEO PartnerStack\nVPM Guru\nVPP Xero\nCRO Pilot\nCOO Dataiku\nVPCS Verifone\nGM Dropbox\nand much"
+      }
+    ],
+    "A": "The first week matters. If a new customer leader doesn't want to meet customers, ask why. Not next month. Now. Process can wait a few days. Understanding who pays you cannot. Give the person a clear expectation and see whether the behavior changes.",
+    "B": "Effective onboarding is a critical success factor for customer leadership. Organizations should proactively facilitate stakeholder engagement through robust customer interaction frameworks. Establishing clear performance expectations and monitoring behavioral alignment enables leaders to optimize onboarding effectiveness. In conclusion, a customer-centric approach is essential for leadership success."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

@@ -1,0 +1,71 @@
+W1111 23:40:10.766000 45376 host_finetune\.venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\unsloth_zoo\temporary_patches\moe_utils.py:167: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:39.)
+  x = torch.ones((1, 8), device=device, dtype=dtype)
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+Unsloth: Your Flash Attention 2 installation seems to be broken. Using Xformers instead. No performance changes will be seen.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+[finetune] VRAM cap: 85% of 17.09 GB = 14.53 GB usable (currently 15.68 GB free)
+[finetune] SPLIT_MANIFEST set: skipping dataset prep so the frozen file C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\config\execution_dataset.jsonl is not rewritten. The grouped 80/10/10 assignment replaces the in-memory 90/10 shuffle.
+Loaded 4016 training rows from C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\config\execution_dataset.jsonl
+Loading C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec via Unsloth (4-bit, explicit_nf4dq=True)...
+==((====))==  Unsloth 2026.5.2: Fast Llama patching. Transformers: 5.5.0.
+   \\   /|    NVIDIA GeForce RTX 5070 Ti. Num GPUs = 1. Max memory: 15.92 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.10.0+cu128. CUDA: 12.0. CUDA Toolkit: 12.8. Triton: 3.6.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.35. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<01:16,  3.78it/s]Loading weights:   1%|          | 2/291 [00:00<01:19,  3.63it/s]Loading weights:  10%|▉         | 28/291 [00:00<00:04, 63.23it/s]Loading weights:  19%|█▉        | 55/291 [00:00<00:02, 114.79it/s]Loading weights:  29%|██▊       | 83/291 [00:00<00:01, 151.10it/s]Loading weights:  38%|███▊      | 112/291 [00:00<00:00, 184.73it/s]Loading weights:  48%|████▊     | 139/291 [00:01<00:00, 202.70it/s]Loading weights:  59%|█████▉    | 171/291 [00:01<00:00, 225.89it/s]Loading weights:  69%|██████▊   | 200/291 [00:01<00:00, 243.19it/s]Loading weights:  78%|███████▊  | 227/291 [00:01<00:00, 248.09it/s]Loading weights:  89%|████████▉ | 260/291 [00:01<00:00, 270.73it/s]Loading weights: 100%|██████████| 291/291 [00:01<00:00, 182.08it/s]
+Unsloth: Will load C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec as a legacy tokenizer.
+format Llama-3 chat (apply_chat_template):   0%|          | 0/4016 [00:00<?, ? examples/s]format Llama-3 chat (apply_chat_template): 100%|██████████| 4016/4016 [00:00<00:00, 41823.38 examples/s]
+Unsloth 2026.5.2 patched 32 layers with 32 QKV layers, 32 O layers and 32 MLP layers.
+warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+[finetune] grouped split train=4000 validation=16 held_out_test=0
+train=4000 eval=16
+[finetune] Llama-3 chat SFT | train_on_responses_only markers len(user_header)=42 len(assistant_header)=47
+[finetune] LoRA targets=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'] r=16 alpha=32
+🦥 Unsloth: Padding-free auto-enabled, enabling faster training.
+Map:   0%|          | 0/4000 [00:00<?, ? examples/s]Map:  25%|██▌       | 1000/4000 [00:00<00:00, 3482.03 examples/s]Map:  50%|█████     | 2000/4000 [00:00<00:00, 3817.93 examples/s]Map:  75%|███████▌  | 3000/4000 [00:00<00:00, 3922.36 examples/s]Map: 100%|██████████| 4000/4000 [00:01<00:00, 4014.82 examples/s]Map: 100%|██████████| 4000/4000 [00:01<00:00, 3911.83 examples/s]
+Filter:   0%|          | 0/4000 [00:00<?, ? examples/s]Filter:  25%|██▌       | 1000/4000 [00:00<00:00, 3606.27 examples/s]Filter:  50%|█████     | 2000/4000 [00:00<00:00, 3766.50 examples/s]Filter:  75%|███████▌  | 3000/4000 [00:00<00:00, 3773.30 examples/s]Filter: 100%|██████████| 4000/4000 [00:01<00:00, 3916.19 examples/s]Filter: 100%|██████████| 4000/4000 [00:01<00:00, 3847.96 examples/s]
+Map:   0%|          | 0/16 [00:00<?, ? examples/s]Map: 100%|██████████| 16/16 [00:00<00:00, 4529.79 examples/s]
+Filter:   0%|          | 0/16 [00:00<?, ? examples/s]Filter: 100%|██████████| 16/16 [00:00<?, ? examples/s]
+==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1
+   \\   /|    Num examples = 4,000 | Num Epochs = 1 | Total steps = 250
+O^O/ \_/ \    Batch size per device = 1 | Gradient accumulation steps = 16
+\        /    Data Parallel GPUs = 1 | Total batch size (1 x 16 x 1) = 16
+ "-____-"     Trainable parameters = 41,943,040 of 8,072,204,288 (0.52% trained)
+Resuming from checkpoint ('C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261111-010-multitask-training\\adapter\\checkpoint-50')...
+Training: Llama-3 chat + assistant-only loss | save every 50 (keep 3), eval=every 50, packing=False, workers=0, max_length=16384, optim=adamw_8bit, liger=off, ce_target_gb=0.5, max_steps=250 (caps run length)
+[vram:pre-train] alloc=5.92GB reserved=5.94GB peak_alloc=5.92GB free=9.75GB / total=17.09GB
+  0%|          | 0/250 [00:00<?, ?it/s]Traceback (most recent call last):
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\continuations\segment-002\config\worker.py", line 244, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\continuations\segment-002\config\worker.py", line 11, in main
+    try:train(report)
+        ^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\continuations\segment-002\config\worker.py", line 233, in train
+    ft.main();t=captured[0]
+    ^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\finetune.py", line 516, in main
+    trainer.train(**train_kw)
+  File "C:\Users\okevi\SJSU\DATA298\298P\unsloth_compiled_cache\UnslothSFTTrainer.py", line 84, in wrapper
+    output = f(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\continuations\segment-002\config\worker.py", line 228, in checked_train
+    return original_train(self,*a,**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\trainer.py", line 1424, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 83, in _fast_inner_training_loop
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\trainer.py", line 1734, in _run_epoch
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\continuations\segment-002\config\worker.py", line 174, in training_step
+    self.verify_resume();self.resume_first_forward=True
+    ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\continuations\segment-002\config\worker.py", line 136, in verify_resume
+    assert equal(saved,get_peft_model_state_dict(self.model)),'adapter restore differs'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: adapter restore differs
+  0%|          | 0/250 [00:00<?, ?it/s]

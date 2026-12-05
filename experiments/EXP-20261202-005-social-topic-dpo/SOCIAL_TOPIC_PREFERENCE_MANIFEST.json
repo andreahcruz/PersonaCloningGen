@@ -1,0 +1,33 @@
+{
+  "dataset": "SOCIAL_TOPIC_PREFERENCE_DATASET.jsonl",
+  "constructed_pairs": 114,
+  "packed_pairs": 114,
+  "packing_exclusions": [],
+  "executed_pairs": 114,
+  "pool": {
+    "source": "experiments/EXP-20261202-001-writing-convergence/raw/coverage_curriculum.jsonl",
+    "filter": "kind topic, medium x or linkedin, frozen groups removed",
+    "topic_conditioned_x": 1318,
+    "topic_conditioned_linkedin": 200,
+    "unanchored_x_not_labeled": 7012
+  },
+  "chosen_rule": "hand-checked training post that supports the paraphrased angle",
+  "verified_claim_file": "config/verified_claims.json",
+  "verified_claims_read": 128,
+  "construction_exclusions": {
+    "duplicate_family": 4,
+    "topic_cap": 10,
+    "B_no_length_match": 37,
+    "C_no_length_match": 2,
+    "A_no_length_match": 1
+  },
+  "by_medium": {"x": 80, "linkedin": 34},
+  "by_category": {"A": 32, "B": 16, "C": 31, "D": 32, "F": 3, "E": 0},
+  "category_E": "not constructed; no reliable contradictory author evidence without inventing a stance",
+  "model_generated_negatives": 0,
+  "confirmation_drafts_used": false,
+  "reserved_sets_opened": false,
+  "length_tolerances": {"x_character_ratio": 1.25, "linkedin_character_ratio": 1.4},
+  "training_sequence_limit": 2048,
+  "schedule": "INTERLEAVED_PREFERENCE_SCHEDULE.csv"
+}

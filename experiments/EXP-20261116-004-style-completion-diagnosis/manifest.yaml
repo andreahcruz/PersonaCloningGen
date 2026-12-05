@@ -1,0 +1,40 @@
+experiment_id: EXP-20261116-004-style-completion-diagnosis
+timestamp: 2026-11-16T23:40:00-08:00
+status: measured
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261116-004-style-completion-diagnosis/config/analyze.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261116-004-style-completion-diagnosis/config/pilot.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261116-004-style-completion-diagnosis/config/score_pilot.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261116-003-expanded-topic-sft/metrics/dataset.json
+  source_hashes:
+    october_topic_generations: reused raw/generations.jsonl from EXP-20261116-003
+    october_checkpoint_250_generations: reused NEW_GENERATIONS.jsonl arm B from EXP-20261114-004
+  processed_dataset_hash: a05a472f07fe360c0b087ef991b891ed603d1ecb609106cfb94f2dd4e0c4f12a
+  split_manifest_hash: n/a
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: development pilot only; checkpoint 250; four development questions; no training
+  random_seed: 4200
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: n/a
+  judge_config: existing style_distance and sentence-final completion gate; October evaluator not modified; no judge call
+environment:
+  python_version: 3.11.9
+  package_snapshot: transformers 5.5.0, torch 2.10.0+cu128, unsloth 2026.5.2
+  hardware: Windows RTX 5070 Ti. Analysis was CPU. The pilot was 20 generations. The qwen2.5:14b judge was unloaded first so the pilot could load.
+outputs:
+  raw: raw/pilot.jsonl
+  metrics: metrics/diagnosis.json
+  warnings_and_failures: Slice distances and the development pilot are not October panel results. n=4 per pilot cell. Checkpoint 250 was not modified. No training run.

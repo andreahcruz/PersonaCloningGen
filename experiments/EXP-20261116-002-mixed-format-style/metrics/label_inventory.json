@@ -1,0 +1,41 @@
+{
+  "documents": 269,
+  "tiers": {
+    "audited_suitable": 103,
+    "known_invalid": 17,
+    "auto_accept_original": 77,
+    "auto_accept_unaudited_rewrite": 25,
+    "rejected_or_uncertain": 47
+  },
+  "audited_suitable_ids": 95,
+  "known_audit_failures": {
+    "v5-linkedin-047": "event listing",
+    "v5-linkedin-054": "job advertisement",
+    "v5-linkedin-018": "quotation plus session link",
+    "v5-linkedin-021": "topic copies the post's instruction",
+    "v5-x-094": "link pointer",
+    "v5-x-107": "third-party quotation",
+    "v5-x-109": "clip pointer",
+    "v5-x-099": "topic copies the punch line"
+  },
+  "precision_note": "95 of 103 audited accepts were suitable, about 92 percent. That rate is not proof that every unaudited accept is correct.",
+  "candidate_policy": {
+    "include": [
+      "audited_suitable",
+      "auto_accept_original",
+      "auto_accept_unaudited_rewrite"
+    ],
+    "exclude": [
+      "known_invalid",
+      "rejected_or_uncertain",
+      "job advertisements",
+      "events",
+      "link pointers",
+      "promotions",
+      "third-party quotations"
+    ],
+    "noise": "Original automatic accepts and unaudited rewrites carry the residual error the 92 percent audit did not identify. Known failures are removed. A neutral topic is kept when the author-written post addresses it.",
+    "candidate_rows": 205,
+    "not_launched": "No topic-conditioned SFT and no new labeling run."
+  }
+}

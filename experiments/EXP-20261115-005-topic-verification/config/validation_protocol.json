@@ -1,0 +1,27 @@
+{
+  "written_before_fresh_labels": true,
+  "seed": 501,
+  "quotas": {
+    "linkedin": {
+      "authentic_question": 4,
+      "personal_anecdote": 16,
+      "original_argument": 50
+    },
+    "x": {
+      "original_argument": 20,
+      "short_observation": 20,
+      "authentic_question": 15,
+      "personal_anecdote": 15
+    }
+  },
+  "selected_rows": 140,
+  "classifier_version": "content-class-v1.1",
+  "generator_prompt_version": "social-label-v4",
+  "generator_prompt_sha256": "00266a498952bf7541649f1f6d3292efe00eec77225ff3afeb6b7e00be73797f",
+  "verifier_version": "topic-verify-v1",
+  "verifier_prompt_sha256": "3be45175d4f9a19576f0bb376a000f3cd5f63a0954a0e4f43b964b64b007dc14",
+  "model": "qwen2.5:32b",
+  "temperature": 0,
+  "pass_rule": "At least 95 percent of verifier-accepted labels are auditor-supported, and none reverses stance, negation, or a comparison. The verifier is not ground truth.",
+  "frozen_after": "No prompt or classifier edit after FRESH_VERIFIED.jsonl is written."
+}

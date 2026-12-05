@@ -1,0 +1,40 @@
+{
+  "experiment_id": "EXP-20261203-001-independent-architecture-eval",
+  "registered_before_outputs": true,
+  "protocol": "EXPANDED_INDEPENDENT_EVALUATION_PLAN.md",
+  "sample": "INDEPENDENT_SAMPLE_MANIFEST.json",
+  "consumed_64_title_panel_excluded": true,
+  "route_unchanged": "experiments/EXP-20261202-003-model-tournament/PROPOSED_FINAL_PIPELINE_CONFIG.json",
+  "adapters": {
+    "pass2": {
+      "path": "experiments/EXP-20261128-001-dpo-cp250-multitask/raw/multitask/step_8000/adapter",
+      "sha256": "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a"
+    },
+    "dpo735": {
+      "path": "experiments/EXP-20261202-002-interleaved-sft/raw/dpo/step_0735",
+      "sha256": "f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43"
+    }
+  },
+  "base": {
+    "name": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+    "revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  },
+  "evaluator": "completion-assessment.v2",
+  "seeds": {
+    "blog": [2987601, 2987630],
+    "x": [2987701, 2987730],
+    "linkedin": [2987801, 2987830]
+  },
+  "counts": {"blog": 30, "x": 30, "linkedin": 30, "architecture_subset": 30},
+  "arms": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+  "priority": {"p1": ["A", "B", "C", "D", "E"], "p2": ["F", "G", "H", "I"], "p3": ["J", "K", "L"]},
+  "decoding": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "limit": 4096,
+    "eos": [128009, 128001],
+    "excluded_eos": 128008
+  },
+  "statistics": "Six primary exact binomial tests on joint success, Bonferroni 0.05/6. Architecture arms are descriptive."
+}

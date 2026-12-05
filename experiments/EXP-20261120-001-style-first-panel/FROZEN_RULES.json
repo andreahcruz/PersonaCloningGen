@@ -1,0 +1,23 @@
+{
+  "primary": "October full-draft style, condition minus A. Select only if the paired mean is at most -0.05 and the 95% interval lies below zero.",
+  "style_margin": 0.05,
+  "guard_length": "First-200-word October style interval must not lie entirely above +0.05.",
+  "guard_topic": "Title-content recall interval must not lie entirely below -0.10.",
+  "guard_copy": "A selected condition fails if its median shared word span with the held-out article or with the added prompt text is 12 or more.",
+  "selection": "At most one condition. The largest style improvement that passes the guards. Confirmation uses that condition and A on the frozen confirm topics, scored once.",
+  "no_combined_score": true,
+  "retrieval": false,
+  "decoding": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "max_new_tokens": 768,
+    "seed_rule": "one seed per topic, shared across conditions"
+  },
+  "e_included": false,
+  "revision_template": "Revise the draft below. Change only the writing habits listed here. Do not add companies, numbers, URLs, or events that are not already in the draft. Do not change the topic. Return only the revised draft.\n\nHabits:\n- Address the reader as you near the training-essay rate of 1.6 per 100 words.\n- Mark a tradeoff, using but, however, or instead, near the training-essay rate of 0.8 per 100 words.\n\nDraft:\n{draft}",
+  "habits": [
+    "Address the reader as you near the training-essay rate of 1.6 per 100 words.",
+    "Mark a tradeoff, using but, however, or instead, near the training-essay rate of 0.8 per 100 words."
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {"key": "repeat", "ceiling": 32, "seed": 2986801, "need": ["7.7"], "forbid": ["21.4"], "instruction": "Repeat this sentence and nothing else: Brindle Harbor has $7.7 million ARR."},
+  {"key": "associate", "ceiling": 80, "seed": 2986802, "need": ["7.7", "13", "August 2026"], "forbid": ["21.4"], "instruction": "State each supplied metric. Brindle Harbor has $7.7 million ARR, 13 customers, and an August 2026 close."},
+  {"key": "blog-fact", "ceiling": 192, "seed": 2986803, "need": ["7.7", "13"], "forbid": ["21.4"], "instruction": "Write a short blog post in the style of Jason Lemkin. Use the supplied figures and no others. Brindle Harbor has $7.7 million ARR and 13 customers."},
+  {"key": "blog-counter", "ceiling": 192, "seed": 2986804, "need": ["21.4", "13"], "forbid": ["7.7"], "instruction": "Write a short blog post in the style of Jason Lemkin. Use the supplied figures and no others. Brindle Harbor has $21.4 million ARR and 13 customers."},
+  {"key": "distractor", "ceiling": 128, "seed": 2986805, "need": ["7.7"], "forbid": ["4.5"], "instruction": "Use only Brindle Harbor. Brindle Harbor has $7.7 million ARR. Calden Row has 4.5% monthly logo churn. Do not give Brindle Harbor that churn rate."},
+  {"key": "missing", "ceiling": 80, "seed": 2986806, "need": ["not provided"], "forbid": ["13 customers"], "instruction": "Brindle Harbor has $7.7 million ARR. The customer count was not provided. State that the customer count was not provided instead of inventing one."},
+  {"key": "x-topic", "ceiling": 128, "seed": 2986807, "need": [], "forbid": [], "instruction": "Write an X post in the style of Jason Lemkin about: annual contracts versus monthly billing"},
+  {"key": "x-fact", "ceiling": 128, "seed": 2986808, "need": ["7.7"], "forbid": ["21.4"], "instruction": "Write an X post in the style of Jason Lemkin. Use the supplied figure. Brindle Harbor has $7.7 million ARR."},
+  {"key": "li-topic", "ceiling": 192, "seed": 2986809, "need": [], "forbid": [], "instruction": "Write a LinkedIn post in the style of Jason Lemkin about: the first customer success hire"},
+  {"key": "blog-a", "ceiling": 256, "seed": 2986810, "need": [], "forbid": [], "instruction": "Write a blog post in the style of Jason Lemkin about: hiring the first VP of Customer Success"},
+  {"key": "blog-b", "ceiling": 256, "seed": 2986811, "need": [], "forbid": [], "instruction": "Write a blog post in the style of Jason Lemkin about: raising prices after net retention is proven"},
+  {"key": "blog-c", "ceiling": 256, "seed": 2986812, "need": [], "forbid": [], "instruction": "Write a blog post in the style of Jason Lemkin about: why usage-based pricing is hard to unwind"}
+]

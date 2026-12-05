@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Joint735 architecture comparison</title>
+<style>
+  body { font-family: "Segoe UI", sans-serif; margin: 24px; color: #1c1917; background: #fafaf9; }
+  h1 { font-size: 1.4rem; }
+  h2 { font-size: 1.05rem; margin-top: 1.6rem; }
+  p, li { max-width: 68rem; line-height: 1.45; }
+  table { border-collapse: collapse; margin: 8px 0 16px; font-size: 0.86rem; }
+  th, td { border: 1px solid #d6d3d1; padding: 4px 8px; text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { background: #e7e5e4; }
+  .note { color: #44403c; font-size: 0.85rem; }
+  .bar { height: 14px; background: #44403c; }
+  .track { background: #e7e5e4; width: 220px; }
+  .matched { background: #f5f5f4; }
+  .unmatched { background: #fff7ed; }
+</style>
+</head>
+<body>
+<h1>Joint735 architecture comparison</h1>
+<p>Saved drafts only. Lower style and perspective distances are closer to the reference profile. The first-300 train profile is the style column below. The independent panel and the fresh finalist panel are different prompts. Orange rows are unmatched to the independent panel. Gray rows are the matched three-model comparison.</p>
+
+<h2>X joint success, two contracts</h2>
+<p class="note">semantic_joint.v1 = finished, inside 280 characters, topic code direct. lexical_joint.v1 = substantive completion, inside 280, two content-word overlap. The supplemental direct reading of the latest 15 is this session, not the historical reader.</p>
+<table>
+<tr><th>Collection</th><th>Panel</th><th>N</th><th>semantic joint</th><th>lexical joint</th><th>EOS</th><th>Inside 280</th><th>Mean characters</th></tr>
+<tr class="matched"><td>Joint735 historical</td><td>independent-20261203 taxonomy labels</td><td>30</td><td>23</td><td>0</td><td>30</td><td>30</td><td>104</td></tr>
+<tr class="unmatched"><td>C00 round 1</td><td>opening sentences</td><td>5</td><td>—</td><td>1</td><td>5</td><td>5</td><td>109</td></tr>
+<tr class="unmatched"><td>C00 round 2</td><td>opening sentences</td><td>10</td><td>—</td><td>2</td><td>10</td><td>10</td><td>114</td></tr>
+<tr class="unmatched"><td>C00 finalist</td><td>opening sentences</td><td>15</td><td>5 supplemental</td><td>4</td><td>14</td><td>12</td><td>231</td></tr>
+<tr class="unmatched"><td>C03 finalist</td><td>opening sentences</td><td>15</td><td>—</td><td>3</td><td>14</td><td>13</td><td>208</td></tr>
+</table>
+<p>Historical lexical joint, 0 of 30. The bar is empty on purpose.</p>
+<div class="track"><div class="bar" style="width:0%"></div></div>
+<p>Historical semantic joint, 23 of 30.</p>
+<div class="track"><div class="bar" style="width:76.7%"></div></div>
+<p>Latest C00 lexical joint, 4 of 15.</p>
+<div class="track"><div class="bar" style="width:26.7%"></div></div>
+<p>Latest C00 supplemental semantic joint, 5 of 15.</p>
+<div class="track"><div class="bar" style="width:33.3%"></div></div>
+
+<h2>X failure counts</h2>
+<table>
+<tr><th>Gate</th><th>Historical 30</th><th>Finalist C00 15</th></tr>
+<tr><td>Ended on EOS</td><td>30</td><td>14</td></tr>
+<tr><td>Substantive completion</td><td>26</td><td>11</td></tr>
+<tr><td>Inside 280 characters</td><td>30</td><td>12</td></tr>
+<tr><td>Lexical overlap of at least two content words</td><td>0</td><td>5</td></tr>
+<tr><td>Fail only that lexical gate, other lexical-joint gates pass</td><td>26</td><td>7</td></tr>
+<tr><td>Copy failure</td><td>0</td><td>0</td></tr>
+</table>
+
+<h2>Style on one profile, X</h2>
+<p class="note">First-300 profile. Pass 2 is closer and too long to use. Joint735 historical and latest C00 match each other. The base model’s closer number sits on drafts that average 1,431 characters and do not finish.</p>
+<table>
+<tr><th>Model</th><th>Panel</th><th>N</th><th>Style ↓</th><th>Mean characters</th><th>Inside 280</th></tr>
+<tr class="matched"><td>Base</td><td>independent</td><td>30</td><td>0.361</td><td>1431</td><td>0/30</td></tr>
+<tr class="matched"><td>Pass 2</td><td>independent</td><td>30</td><td>0.633</td><td>422</td><td>16/30</td></tr>
+<tr class="matched"><td>Joint735</td><td>independent</td><td>30</td><td>0.893</td><td>104</td><td>30/30</td></tr>
+<tr class="unmatched"><td>Joint735 C00</td><td>fresh finalist</td><td>15</td><td>0.894</td><td>231</td><td>12/15</td></tr>
+<tr class="unmatched"><td>Joint735 C03</td><td>fresh finalist</td><td>15</td><td>0.949</td><td>208</td><td>13/15</td></tr>
+</table>
+
+<h2>Blogs, fresh finalist panel only</h2>
+<p class="note">Lexical joint, because these rows were not given a semantic topic reading. n=15. Lower style is closer.</p>
+<table>
+<tr><th>Recipe</th><th>Style ↓</th><th>Perspective ↓</th><th>Completion</th><th>Lexical joint</th><th>Posts with an extra number</th><th>Seconds</th></tr>
+<tr><td>C00 none</td><td>1.283</td><td>1.264</td><td>11/15</td><td>11/15</td><td>11/15</td><td>31</td></tr>
+<tr><td>C06 dense + style</td><td>1.395</td><td>1.019</td><td>15/15</td><td>14/15</td><td>12/15</td><td>36</td></tr>
+<tr><td>C08 dense + profile</td><td>1.526</td><td>1.273</td><td>13/15</td><td>13/15</td><td>14/15</td><td>47</td></tr>
+</table>
+<p>LightRAG was not on this panel. On the previous 10-prompt panel it was lexical joint 7/10 against C00 4/10. That is a different panel.</p>
+
+<h2>LinkedIn, fresh finalist panel</h2>
+<table>
+<tr><th>Recipe</th><th>Style ↓</th><th>Perspective ↓</th><th>Completion</th><th>Inside 3000</th><th>Lexical joint</th></tr>
+<tr><td>C00</td><td>0.637</td><td>0.619</td><td>12/15</td><td>15/15</td><td>10/15</td></tr>
+<tr><td>C01 profile</td><td>0.659</td><td>0.627</td><td>11/15</td><td>15/15</td><td>10/15</td></tr>
+</table>
+
+<h2>Author length and model length</h2>
+<table>
+<tr><th>Source</th><th>X characters, center</th><th>Blog words, center</th></tr>
+<tr><td>Author train median</td><td>127</td><td>724</td></tr>
+<tr><td>Joint735 independent mean</td><td>104</td><td>631</td></tr>
+<tr><td>Joint735 C00 fresh mean</td><td>231</td><td>398</td></tr>
+<tr><td>Pass 2 independent mean</td><td>422</td><td>1496</td></tr>
+<tr><td>Base independent mean</td><td>1431</td><td>448</td></tr>
+</table>
+
+<h2>Recommendation</h2>
+<ul>
+<li>Blog: C00 and C06 both remain defensible. C06 finishes more posts and does not improve style or grounding.</li>
+<li>LinkedIn: C00.</li>
+<li>X: C00, judged with semantic topic and the 280-character count, not with lexical overlap alone.</li>
+<li>Do not install a recipe from this page.</li>
+</ul>
+</body>
+</html>

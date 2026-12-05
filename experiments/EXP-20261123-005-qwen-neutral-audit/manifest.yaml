@@ -1,0 +1,38 @@
+experiment_id: EXP-20261123-005-qwen-neutral-audit
+timestamp: "2026-11-23T22:15:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-005-qwen-neutral-audit/config/extract.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-005-qwen-neutral-audit/config/check_extract.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-005-qwen-neutral-audit/config/raft_sample.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261123-002-editors-style-imitation/metrics/audit_sample.json"
+  source_hashes: {}
+  processed_dataset_hash: "n/a: no training set was accepted"
+  split_manifest_hash: "train sequences only; the eight audit ids were excluded from the RAFT sample"
+  gold_eval_hash: "n/a: gold and the 32-topic test were not used"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "ollama qwen2.5:14b Qwen2 14.8B Q4_K_M"
+  model_or_adapter_hash: "ollama id 7cdf5a0187d5"
+  config: "temperature 0 seed 298 num_predict 160; two configs only"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "automatic span checks plus a reading; not an October score"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "local Ollama; no new package installed"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB; smoke peak 12126 MiB"
+outputs:
+  raw: "raw/config_a.jsonl; raw/config_b.jsonl"
+  metrics: "metrics/frozen_sentences.json; metrics/automatic_checks.json; metrics/raft_pilot_sample.json"
+  warnings_and_failures: "Both Qwen configurations failed the eight-document reading. The RAFT question template failed its reading. No adapter was trained."
+status: complete

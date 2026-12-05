@@ -1,0 +1,54 @@
+{
+  "id": "blog:2050:2ca81abcef79",
+  "group_id": "87f16a27a18e2f82baefb6839ef66cc3c7953e2e6fee8e0ea6080e8feae55656",
+  "status": "invalid",
+  "anonymous_key": {
+    "A": "unchanged_base",
+    "B": "pilot"
+  },
+  "scores": null,
+  "attempts": [
+    {
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T02:51:15.7322977Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"A\": {\n    \"author_style\": 4,\n    \"organization_coherence\": 4,\n    \"instruction_adherence\": 4,\n    \"topic_relevance\": 4,\n    \"factual_support\": 3,\n    \"unsupported_spans\": [\"Attendees at conferences became our closest allies, exchanging advice over coffee breaks instead of transactional 'connections'.\", \"With time, these organic bonds led us toward fostering meaningful conversations rather than shallow introductions.\", \"Attendees ranged from solo founders to CEOs of established companies. Everyone contributed ideas and advice; everyone helped others solve problems.\"],\n    \"explanation\": \"The candidate closely mirrors Jason Lemkin's voice and the reference material's tone and content. However, it includes unsupported specific claims about interactions at conferences and the nature of attendee contributions that are not substantiated by the reference.\"\n  },\n  \"B\": {\n    \"author_style\": 4,\n    \"organization_coherence\": 5,\n    \"instruction_adherence\": 4,\n    \"topic_relevance\": 4,\n    \"factual_support\": 4,\n    \"unsupported_spans\": [\"We averaged about 100 new members per month.\", \"The largest channel has fewer than 7,000 members.\", \"Others range from under 50 to a little over 500.\"],\n    \"explanation\": \"Candidate B provides a detailed and structured account of how SaaStr built its community, closely adhering to the reference's content and style. However, it includes specific unsupported claims about member growth rates and channel sizes that are not verified by the reference.\"\n  }\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 5238349200,
+        "load_duration": 5411300,
+        "prompt_eval_count": 2814,
+        "prompt_eval_cached_count": 206,
+        "prompt_eval_duration": 709517000,
+        "eval_count": 337,
+        "eval_duration": 4401381000
+      },
+      "error": "unsupported quote not in candidate"
+    },
+    {
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T02:51:20.0979482Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"A\": {\n    \"author_style\": 4,\n    \"organization_coherence\": 4,\n    \"instruction_adherence\": 4,\n    \"topic_relevance\": 4,\n    \"factual_support\": 3,\n    \"unsupported_spans\": [\"Attendees at conferences became our closest allies, exchanging advice over coffee breaks instead of transactional 'connections'.\", \"With time, these organic bonds led us toward fostering meaningful conversations rather than shallow introductions.\", \"Attendees ranged from solo founders to CEOs of established companies. Everyone contributed ideas and advice; everyone helped others solve problems.\"],\n    \"explanation\": \"The candidate closely mirrors Jason Lemkin's voice and the reference's content but includes unsupported specific claims about interactions at conferences and the nature of attendee contributions.\"\n  },\n  \"B\": {\n    \"author_style\": 4,\n    \"organization_coherence\": 5,\n    \"instruction_adherence\": 5,\n    \"topic_relevance\": 5,\n    \"factual_support\": 4,\n    \"unsupported_spans\": [\"We averaged about 100 new members per month.\", \"We attracted experienced entrepreneurs, investors, executives, and industry experts willing to contribute expertise and offer guidance.\", \"We also added a public Discord server later, which currently has roughly 60,000 users.\"],\n    \"explanation\": \"The candidate provides a detailed and coherent narrative of SaaStr's community growth, closely adhering to the reference's style and content. However, it includes unsupported specific claims about member growth rates and the current size of the Discord server.\"\n  }\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 4364418200,
+        "load_duration": 5220600,
+        "prompt_eval_count": 2814,
+        "prompt_eval_cached_count": 2813,
+        "prompt_eval_duration": 15937000,
+        "eval_count": 332,
+        "eval_duration": 4326251000
+      },
+      "error": "unsupported quote not in candidate"
+    }
+  ],
+  "protocol_sha256": "0f7c97484ad351f98689bec525b9f810a627ae729c8ab247887d7d16c01c96a8",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

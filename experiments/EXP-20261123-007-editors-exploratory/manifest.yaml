@@ -1,0 +1,39 @@
+experiment_id: EXP-20261123-007-editors-exploratory
+timestamp: "2026-11-23T22:56:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-007-editors-exploratory/config/build_corpus.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-007-editors-exploratory/config/train.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-007-editors-exploratory/config/generate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-007-editors-exploratory/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "raw/neutral_statements.jsonl"
+  source_hashes: {}
+  processed_dataset_hash: "126 statements from 32 train documents"
+  split_manifest_hash: "train only; development, confirmation, and 32-topic ids excluded"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "diagnostic 090f850a27b892e8db57f704a99f30a16515f71db6b0b721be29ff550c2fbb45; plain 385cace525960225a59e1befa4ff641fa422448f1ea172a1e6e55e654836108c; deflated af56adcb1178ac908e96054a62ad84bc5a5e2276faf969487fc8ff81ee017907"
+  config: "r=8 alpha=16 dropout=0 q/k/v; 30 steps; lr 2e-4; Transformers and PEFT"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October style and perspective on four development titles, 96 tokens; not the promotion rule"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti; peak allocated 9364.6 MiB"
+outputs:
+  raw: "raw/neutral_statements.jsonl; raw/generations.jsonl; raw/diagnostic_adapter; raw/style_plain_adapter; raw/style_deflated_adapter"
+  metrics: "metrics/training.json; metrics/learned_bases.pt; metrics/screen_scores.jsonl"
+  warnings_and_failures: "Imperfect statements were kept. Outputs are short and often framed as drafts. No adapter was promoted."
+status: complete

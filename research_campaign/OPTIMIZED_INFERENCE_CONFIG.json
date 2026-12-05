@@ -1,0 +1,16 @@
+{
+  "config_id": "inference-2026-11-30-pass2-control",
+  "adopted": "single-sequence generation with the operational config",
+  "reason": "Batch measurement used right padding. Transformers warned that right padding is incorrect for this decoder. Those batch outputs are not valid generations, so batch size stays 1.",
+  "batch_size": 1,
+  "max_new_tokens": 4096,
+  "do_sample": true,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "repetition_penalty": 1.15,
+  "unsloth_fast_inference": false,
+  "inference_mode": true,
+  "attention_backend": "transformers default; no FlashAttention change and no compilation",
+  "environment_changes": "none",
+  "control": "research_campaign/FINAL_INFERENCE_CONFIG.json"
+}

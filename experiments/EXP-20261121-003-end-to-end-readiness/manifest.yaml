@@ -1,0 +1,38 @@
+experiment_id: EXP-20261121-003-end-to-end-readiness
+timestamp: "2026-11-21T19:45:00+00:00"
+execution_commands:
+  - ".venv-test\\Scripts\\python.exe -m pytest tests/test_checkpoint250_pipeline.py tests/test_demo_backend.py tests/test_ui.py -q"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-003-end-to-end-readiness/config/production_smoke.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-003-end-to-end-readiness/config/lightrag_live_query.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-003-end-to-end-readiness/config/lightrag_generation_smoke.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "n/a: no training file was written"
+  source_hashes: {}
+  processed_dataset_hash: "n/a: no new training file was written"
+  split_manifest_hash: "n/a: splits were not read or edited"
+  gold_eval_hash: "n/a: the 30-topic gold file and the final blog test were not used as generation inputs"
+rag:
+  persona_profile_hash: "n/a: the persona block was rendered for one 64-token sample and was not hashed as a retrieval profile"
+  chroma_collection: lemkin_train_only
+  index_version_or_snapshot: "v1 path host_finetune/output/chroma_lemkin_train_only; dense smoke hits train_16578, train_14881, train_8256; LightRAG workdir artifacts/lightrag/model_f/storage_expand_v1, catalog 2871 rows, 2713 completed graph documents"
+  embedding_model: nomic-embed-text
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: "checkpoint 250 QLoRA; base snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec; temperature 0.7; top_p 0.9; repetition_penalty 1.15; October cap 768 kept; production cap 2008 explicit; retrieval off except the named dense and LightRAG smokes"
+  random_seed: "250 for the repeated blog; 251-259 for the other samples"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a: no LLM judge was called"
+  judge_config: "existing stop_metadata and sentence_final only; no evaluator file was edited"
+environment:
+  python_version: "3.11.9 for the adapter load; 3.10 for the unit tests"
+  package_snapshot: "torch 2.10.0+cu128; unsloth 2026.5.2; transformers 5.5.0; xformers fallback because Flash Attention 2 did not load; LightRAG 1.5.7"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB; peak nvidia-smi used during the blog smoke 8598 MiB"
+outputs:
+  raw: raw/production_generations.jsonl
+  metrics: "n/a: scores are fields on the raw records, not a new selection metric"
+  warnings_and_failures: "Streamlit is not installed in the host or test environment, so the page was not browser-clicked. The X sample hit the 160-token cap. The second-product blog is not sentence-final. LightRAG remains a partial index."

@@ -1,0 +1,57 @@
+W1116 23:31:06.220000 33688 host_finetune\.venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+Unsloth: Your Flash Attention 2 installation seems to be broken. Using Xformers instead. No performance changes will be seen.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2026.5.2: Fast Llama patching. Transformers: 5.5.0.
+   \\   /|    NVIDIA GeForce RTX 5070 Ti. Num GPUs = 1. Max memory: 15.92 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.10.0+cu128. CUDA: 12.0. CUDA Toolkit: 12.8. Triton: 3.6.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.35. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<02:13,  2.18it/s]Loading weights:   1%|          | 2/291 [00:01<02:47,  1.72it/s]Loading weights:   3%|▎         | 10/291 [00:01<00:24, 11.37it/s]Loading weights:   7%|▋         | 20/291 [00:01<00:11, 24.33it/s]Loading weights:  11%|█         | 31/291 [00:01<00:06, 38.06it/s]Loading weights:  14%|█▍        | 42/291 [00:01<00:04, 51.28it/s]Loading weights:  19%|█▉        | 55/291 [00:01<00:03, 67.98it/s]Loading weights:  22%|██▏       | 65/291 [00:01<00:03, 70.69it/s]Loading weights:  26%|██▋       | 77/291 [00:01<00:02, 78.47it/s]Loading weights:  31%|███       | 89/291 [00:02<00:02, 86.39it/s]Loading weights:  34%|███▍      | 99/291 [00:02<00:02, 89.77it/s]Loading weights:  38%|███▊      | 110/291 [00:02<00:01, 93.12it/s]Loading weights:  41%|████      | 120/291 [00:02<00:01, 93.36it/s]Loading weights:  45%|████▍     | 130/291 [00:02<00:01, 95.12it/s]Loading weights:  49%|████▉     | 143/291 [00:02<00:01, 103.86it/s]Loading weights:  53%|█████▎    | 155/291 [00:02<00:01, 100.17it/s]Loading weights:  57%|█████▋    | 166/291 [00:02<00:01, 99.50it/s] Loading weights:  61%|██████    | 177/291 [00:02<00:01, 100.62it/s]Loading weights:  65%|██████▍   | 188/291 [00:03<00:01, 97.13it/s] Loading weights:  69%|██████▊   | 200/291 [00:03<00:00, 94.23it/s]Loading weights:  73%|███████▎  | 213/291 [00:03<00:00, 103.57it/s]Loading weights:  77%|███████▋  | 224/291 [00:03<00:00, 102.89it/s]Loading weights:  81%|████████  | 235/291 [00:03<00:00, 101.39it/s]Loading weights:  85%|████████▍ | 246/291 [00:03<00:00, 92.31it/s] Loading weights:  88%|████████▊ | 256/291 [00:03<00:00, 80.91it/s]Loading weights:  91%|█████████ | 265/291 [00:03<00:00, 81.49it/s]Loading weights:  95%|█████████▍| 275/291 [00:04<00:00, 85.12it/s]Loading weights:  98%|█████████▊| 284/291 [00:04<00:00, 84.21it/s]Loading weights: 100%|██████████| 291/291 [00:04<00:00, 70.10it/s]
+Unsloth: Will load C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec as a legacy tokenizer.
+Unsloth 2026.5.2 patched 32 layers with 32 QKV layers, 32 O layers and 32 MLP layers.
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+baseline dev_candidate_001 blog eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+complete_sentence dev_candidate_001 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+baseline dev_candidate_001 linkedin eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+complete_sentence dev_candidate_001 linkedin eos
+Both `max_new_tokens` (=200) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+linkedin_authentic_ceiling dev_candidate_001 linkedin length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+baseline dev_candidate_002 blog length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+complete_sentence dev_candidate_002 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+baseline dev_candidate_002 linkedin eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+complete_sentence dev_candidate_002 linkedin length
+Both `max_new_tokens` (=200) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+linkedin_authentic_ceiling dev_candidate_002 linkedin length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+baseline dev_candidate_003 blog eos
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+complete_sentence dev_candidate_003 blog eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+baseline dev_candidate_003 linkedin eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+complete_sentence dev_candidate_003 linkedin eos
+Both `max_new_tokens` (=200) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+linkedin_authentic_ceiling dev_candidate_003 linkedin length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+baseline dev_candidate_004 blog length
+Both `max_new_tokens` (=768) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+complete_sentence dev_candidate_004 blog length
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+baseline dev_candidate_004 linkedin eos
+Both `max_new_tokens` (=320) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+complete_sentence dev_candidate_004 linkedin eos
+Both `max_new_tokens` (=200) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+linkedin_authentic_ceiling dev_candidate_004 linkedin eos

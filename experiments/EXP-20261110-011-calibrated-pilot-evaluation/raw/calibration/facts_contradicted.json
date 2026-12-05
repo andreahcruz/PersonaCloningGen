@@ -1,0 +1,68 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "contradicted",
+        "evidence_ids": [
+          "BIO1",
+          "BIO3"
+        ],
+        "reason": "The evidence shows that EchoSign was acquired by Adobe, not Dropbox, in 2011."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T08:07:57.8878077Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"contradicted\",\"evidence_ids\":[\"BIO1\",\"BIO3\"],\"reason\":\"The evidence shows that EchoSign was acquired by Adobe, not Dropbox, in 2011.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 739556400,
+        "load_duration": 4860200,
+        "prompt_eval_count": 443,
+        "prompt_eval_cached_count": 238,
+        "prompt_eval_duration": 67128000,
+        "eval_count": 53,
+        "eval_duration": 645672000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "Jason sold EchoSign to Dropbox in 2011."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "system_sha256": "dbd774fbeb1273731a4a00712cd0c8359023331028da9c55f7b571d79cf03071",
+  "protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

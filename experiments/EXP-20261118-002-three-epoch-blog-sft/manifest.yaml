@@ -1,0 +1,42 @@
+experiment_id: EXP-20261118-002-three-epoch-blog-sft
+timestamp: 2026-11-18T04:10:00-08:00
+status: measured
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+  - python -B experiments/EXP-20261118-002-three-epoch-blog-sft/config/build_freeze.py
+  - host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261118-002-three-epoch-blog-sft/config/run_trajectory.py
+  - host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261118-002-three-epoch-blog-sft/config/confirm_validation.py
+  - python -B experiments/EXP-20261118-002-three-epoch-blog-sft/config/score_confirmation.py
+data:
+  source_manifest: experiments/EXP-20261118-001-controlled-blog-sft/FROZEN_TRAINING_MANIFEST.jsonl
+  source_hashes:
+    one_epoch_manifest: 83f55df4c82623a7ffe422fcbd68a35bc295d6fcf42101558f1ab4950776718a
+    split_assignments: experiments/EXP-20261001-008-repaired-balanced-split/raw/split_assignments.jsonl
+  processed_dataset_hash: 83f55df4c82623a7ffe422fcbd68a35bc295d6fcf42101558f1ab4950776718a
+  split_manifest_hash: 1e3ae21d2dd857c097b8d6816bb0941376d3f6719d142bd0f78a8c1848a8b3f6
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 836bd8da4814f1f98b5add00676caecd91e76062b497d6163d7957fde58dfa38
+  config: fresh rank-16 LoRA, cosine over 644 steps; terminal weights are step 644 and are not selected; checkpoint 250 remains 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  random_seed: 42
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: none
+  judge_config: eight-prompt screen during training; 32-prompt confirmation after selection; October 2026 is not rerun
+environment:
+  python_version: 3.11.9
+  package_snapshot: host_finetune/.venv
+  hardware: NVIDIA GeForce RTX 5070 Ti 16 GB
+outputs:
+  raw: raw/
+  metrics: metrics/training.json
+  warnings_and_failures: Host RAM stopped training at steps 25, 171, 265, 349, 480, and 644. Step 429 failed the 32-prompt confirmation. The test sample was not generated. No adapter was promoted.
+notes: notes.md

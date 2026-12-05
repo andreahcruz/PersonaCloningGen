@@ -1,0 +1,324 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a title and not a factual claim."
+      },
+      {
+        "id": "A_c2",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is an opinion statement and not a factual claim."
+      },
+      {
+        "id": "A_c3",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is an introduction to a topic and not a factual claim."
+      },
+      {
+        "id": "A_c4",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a benefit statement and not a factual claim."
+      },
+      {
+        "id": "A_c5",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a list item and not a factual claim."
+      },
+      {
+        "id": "A_c6",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a list item and not a factual claim."
+      },
+      {
+        "id": "A_c7",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a list item and not a factual claim."
+      },
+      {
+        "id": "A_c8",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a list item and not a factual claim."
+      },
+      {
+        "id": "B_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The pricing model of Kintsugi is described as $0.06 per sale + $5/month per integration in the provided source."
+      },
+      {
+        "id": "B_c2",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source mentions that Kintsugi can save around 50-75% compared to manual entry."
+      },
+      {
+        "id": "B_c3",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source provides an example of $100 revenue / month = $1.00 tax liability."
+      },
+      {
+        "id": "B_c4",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source discusses the time it takes to enter data manually."
+      },
+      {
+        "id": "B_c5",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source calculates the cost of labor for manual entry."
+      },
+      {
+        "id": "B_c6",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source calculates the total cost of manual entry."
+      },
+      {
+        "id": "B_c7",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source indicates that Kintsugi offers more features beyond what is mentioned."
+      },
+      {
+        "id": "B_c8",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source mentions that Kintsugi is actively engaged online, though specific contact details are not provided."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:58:29.8616286Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a title and not a factual claim.\"},{\"id\":\"A_c2\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is an opinion statement and not a factual claim.\"},{\"id\":\"A_c3\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is an introduction to a topic and not a factual claim.\"},{\"id\":\"A_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a benefit statement and not a factual claim.\"},{\"id\":\"A_c5\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a list item and not a factual claim.\"},{\"id\":\"A_c6\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a list item and not a factual claim.\"},{\"id\":\"A_c7\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a list item and not a factual claim.\"},{\"id\":\"A_c8\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a list item and not a factual claim.\"},{\"id\":\"B_c1\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The pricing model of Kintsugi is described as $0.06 per sale + $5/month per integration in the provided source.\"},{\"id\":\"B_c2\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source mentions that Kintsugi can save around 50-75% compared to manual entry.\"},{\"id\":\"B_c3\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source provides an example of $100 revenue / month = $1.00 tax liability.\"},{\"id\":\"B_c4\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source discusses the time it takes to enter data manually.\"},{\"id\":\"B_c5\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source calculates the cost of labor for manual entry.\"},{\"id\":\"B_c6\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source calculates the total cost of manual entry.\"},{\"id\":\"B_c7\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source indicates that Kintsugi offers more features beyond what is mentioned.\"},{\"id\":\"B_c8\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source mentions that Kintsugi is actively engaged online, though specific contact details are not provided.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 8254346300,
+        "load_duration": 4800300,
+        "prompt_eval_count": 2679,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 762670000,
+        "eval_count": 546,
+        "eval_duration": 7319152000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "**Kintsugi: The AI That Puts Sales Tax on Autopilot**",
+        "sentence_index": 0
+      },
+      {
+        "id": "A_c2",
+        "text": "As I always say, \"Sales tax is like the ultimate non-core function.\" It's something that every business has to deal with, but nobody wants to spend their precious resources on it.",
+        "sentence_index": 1
+      },
+      {
+        "id": "A_c3",
+        "text": "Today, we're going to talk about an app that can automate this tedious task for you – **Kintsugi**.",
+        "sentence_index": 2
+      },
+      {
+        "id": "A_c4",
+        "text": "*   **Enhanced Customer Experience**: By providing accurate quotes and invoices, you strengthen customer trust and satisfaction.",
+        "sentence_index": 18
+      },
+      {
+        "id": "A_c5",
+        "text": "1.",
+        "sentence_index": 21
+      },
+      {
+        "id": "A_c6",
+        "text": "2.",
+        "sentence_index": 23
+      },
+      {
+        "id": "A_c7",
+        "text": "3.",
+        "sentence_index": 25
+      },
+      {
+        "id": "A_c8",
+        "text": "4.",
+        "sentence_index": 27
+      },
+      {
+        "id": "B_c1",
+        "text": "Kintsugi charges $0.06 per sale + $5/month per integration",
+        "sentence_index": 6
+      },
+      {
+        "id": "B_c2",
+        "text": "This translates into savings of around 50-75% compared to manual entry.",
+        "sentence_index": 7
+      },
+      {
+        "id": "B_c3",
+        "text": "$100 revenue / month = $1.00 tax liability",
+        "sentence_index": 11
+      },
+      {
+        "id": "B_c4",
+        "text": "If it takes 30 minutes to enter each month’s worth of data manually:",
+        "sentence_index": 12
+      },
+      {
+        "id": "B_c5",
+        "text": "Cost of labor: $20/hour * 2 hours /month = $40 /month",
+        "sentence_index": 13
+      },
+      {
+        "id": "B_c6",
+        "text": "Total cost: $41 ($1 in tax + $40 in labor)",
+        "sentence_index": 14
+      },
+      {
+        "id": "B_c7",
+        "text": "So far, we’ve only scratched the surface of what Kintsugi can do:",
+        "sentence_index": 21
+      },
+      {
+        "id": "B_c8",
+        "text": "While I couldn’t find specific contact numbers or a dedicated customer success team within the site, they’re actively engaged online",
+        "sentence_index": 123
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "Every week, we highlight an AI-powered app that’s actually solving real problems for B2B and Cloud companies. This week:\nKintsugi\n.  The next generation AI agent for B2B tax compliance.\nThe Problem Nobody Wants to Talk About\nOne dirty little secret of scaling a B2B company that creeps up on you: sales tax compliance is a nightmare, and most founders ignore it until it’s borderline too late.\nYou hit $100K in revenue in Texas. Congrats—you now have nexus. Then California. Then New York. Suddenly you’re supposed to be tracking economic thresholds in 45+ states, each with different rules, different rates, and different filing deadlines.\nMost founders do one of three things:\nIgnore it entirely\n(until the audit letter arrives)\nHire a tax accountant\n(expensive, still mostly manual)\nCobble together spreadsheets\n(soul-crushing, error-prone)\nNone of these scale. And the penalties for getting it wrong? They add up fast. We’ve seen companies hit with six-figure back-tax bills right before a fundraise. Not a great look in due diligence.\nWhat Kintsugi Actually Does\nKintsugi is an AI-native sales tax automation platform built specifically for high-growth B2B and e-commerce businesses.\nThe short version: connect your billing system, and Kintsugi handles everything else.\nHere’s what that actually means:\nNexus Monitoring.\nKintsugi tracks your sales across all 50 states (and 50+ countries) and alerts you the moment you trigger tax obligations. No more guessing. No more spreadsheets tracking thresholds.\nAutomatic Registration.\nWhen you hit nexus in a new state, Kintsugi can register you automatically. One click. Done.\nAI-Powered Product Classification.\nThis is where it gets interesting. Different products get taxed differently (SaaS is taxable in some states, not others; digital goods are a whole separate mess). Kintsugi’s AI automatically classifies your products and applies the correct tax treatment.\nAutoFile.\nThe platform calculates what you owe, files your returns, and remits payment. Every state. Every month. Automatically.\nReal-Time Dashboards.\nYour finance team gets full visibility into liabilities, exposure, and filing status across every jurisdiction.\nThe Backstory\nKintsugi was founded by Pujun Bhatnagar, a former senior ML engineer at Meta. But here’s what’s interesting about how he built it: before writing a single line of code, he spent 18 months doing sales tax by hand for e-commerce and SaaS companies.\nManually. Calculating. Sales tax.\nHe made his first employees do the same thing.\nWhy? Because you can’t automate what you don’t deeply understand. That hands-on experience shaped how Kintsugi’s AI models work—they built their classification and calculation engines in-house rather than relying on generic LLMs, which Bhatnagar claims makes them significantly more accurate than competitors.\nThe Traction\nKintsugi launched in August 2023. Here’s where they are now:\n2,500+ customers\n$10m+ ARR and 0.1% churn rate\n— no one leaves\n$150M+ valuation\nVertex partnership\nlaunched October 2025—bringing enterprise-grade tax engine accuracy to the SMB market\nThat Vertex partnership is a big deal. Vertex is the 800-pound gorilla in enterprise tax automation (public company, been around since 1978, powers tax for huge enterprises). The “Kintsugi powered by Vertex” product combines Vertex’s tax engine and global rules with Kintsugi’s modern integrations and AI workflows.\nTranslation: enterprise accuracy, startup speed.\nPricing That Doesn’t Punish Growth\nOne thing we love about Kintsugi’s model: they don’t charge hefty onboarding fees or lock you into annual contracts before you’ve seen value.\nFree to start\n— connect your systems, see your exposure, no credit card required\n$100 per filing\n— pay as you go\nCustom plans\n— for higher volume\nCompare that to legacy players charging $5K+ just to get started, and you see why they’ve grown so fast.\nIntegrations\nKintsugi connects to the tools B2B companies actually use:\nStripe\nChargebee\nQuickBooks\nShopify\nBigCommerce\nAmazon\nWooCommerce\nAnd an open API for everything else\nSetup is no-code. Most companies are live in a day.\nWho Should Use This\nKintsugi is built for:\nB2B and SaaS companies\nselling across multiple states (especially once you’re past $500K ARR and compliance complexity kicks in)\nE-commerce businesses\nwith multi-state or international sales\nFinance and RevOps teams\ntired of manual tax calculations\nAny founder\nwho’s been ignoring sales tax and knows the bill is coming\nIf you’re a local business selling in one state, this is probably overkill. But if you’re scaling nationally or globally? This is the kind of infrastructure that lets you focus on growth instead of compliance paperwork.\nSales Tax is The Problem You Need to Solve. AI Makes It So Much Better.\nSales tax isn’t sexy. Nobody starts a company because they’re excited about nexus thresholds and tax remittance.\nBut getting it wrong can cost you real money—in penalties, in audit risk, and in deals that fall apart when buyers see compliance gaps.\nKintsugi built AI-native automation for a problem most founders try to ignore. And with 1,100+ customers in just over a year, it’s clear they’ve hit a nerve.\nWorth a look if compliance is on your “I’ll deal with it later” list.\nLater has a way of showing up faster than you think.\n👉\ntrykintsugi.com\nKintsugi is a proud sponsor of\nSaaStr AI Annual 2026\n. Come meet the team and see a demo in person live May 12-14!!"
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "A_c5",
+                "A_c6",
+                "A_c7",
+                "A_c8",
+                "B_c1",
+                "B_c2",
+                "B_c3",
+                "B_c4",
+                "B_c5",
+                "B_c6",
+                "B_c7",
+                "B_c8"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 16,
+        "maxItems": 16
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

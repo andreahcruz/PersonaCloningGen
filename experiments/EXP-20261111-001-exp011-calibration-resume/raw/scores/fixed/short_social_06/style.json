@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "Uses complex sentences, financial jargon, and detailed numerical examples. The tone is formal and analytical, focusing on specific financial strategies and historical context."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Conversational and straightforward, uses practical business scenarios and concise advice. The tone is more approachable and less formal."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:48:21.1635271Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"Uses complex sentences, financial jargon, and detailed numerical examples. The tone is formal and analytical, focusing on specific financial strategies and historical context.\"},\"B\":{\"author_style\":4,\"observations\":\"Conversational and straightforward, uses practical business scenarios and concise advice. The tone is more approachable and less formal.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1134081600,
+        "load_duration": 5276600,
+        "prompt_eval_count": 800,
+        "prompt_eval_cached_count": 457,
+        "prompt_eval_duration": 122698000,
+        "eval_count": 75,
+        "eval_duration": 958079000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "x",
+    "style_excerpts": [
+      {
+        "id": "anchor_x_1",
+        "text": "Your VCs may bug you a little or even a lot,\n\nBut treat them as part of the team (even if not deserved),\n\nAnd they'll go to bat for you"
+      },
+      {
+        "id": "anchor_x_2",
+        "text": "The top revenue leaders in SaaS teach you >how<\n\nHow to close more\nHow to scale faster\nHow to upsell better\nHow to drive up UPS\n\nJoin them and 1000 more at \nhttp://SaaStrScale.com \n\nAug 29 in SF"
+      }
+    ],
+    "A": "It’s Not About How Much You’re Worth\nA good rule of thumb is that your valuation should be at least $100 million when you go public.\nThat way you can buy back up to 20% of the stock and still have enough for everyone else to sell.\nIf it’s below that number, you’ll either need to buy more shares than you want or raise more money from investors so they all make out well.\n\nThis was true even before SPACs existed — but with SPACs, this problem has gotten much worse.  It used to be harder to get valuations too high because there were real IPO markets where companies had to really prove themselves.  Now the best VCs can just do an SPAC and claim whatever crazy valuation they want without any proof whatsoever.  So things have gotten pretty wild.\n\nThe math here isn’t hard:\n$10M pre-money x.2 = $2M\nBut let’s say the",
+    "B": "Let's say you're growing your SaaS company and you have to decide whether to prioritize customer acquisition (CAC) optimization or product-market fit expansion.\n\nPrioritizing CAC might help you cut costs, but it can also limit the growth rate of your business since you're optimizing for existing customers rather than going after new ones. On the other hand, focusing on PMF could lead to more rapid expansion, but may increase your burn rate and make it harder to optimize your CAC later on. \n\nIf I had to choose, I'd probably go with PMF first. It's easier to scale up from there."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

@@ -1,0 +1,60 @@
+{
+  "version": "calibrated-pilot-eval.v1",
+  "weights": "immutable EXP010 adapter vs original pinned base; no training allowed",
+  "suite": "48 fresh original-test source families,8 in each of6 categories; no EXP010 families",
+  "seed_protocol": "one frozen source/case-specific seed derived from SHA256, identical across model arms and length modes; avoids the shared-first-draw artifact of constant42 across all prompts",
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "max_context": 16384,
+    "fixed_cases": 48,
+    "completion_cases": 12,
+    "maximum_output_records": 120,
+    "maximum_output_tokens": 113664,
+    "completion_selection": "8 articles,2 LinkedIn,2 short-social; same prompts/seeds with larger allowance, natural endings not assumed"
+  },
+  "judge": {
+    "model": "qwen2.5:14b",
+    "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "temperature": 0,
+    "seed": 298,
+    "num_ctx": 16384,
+    "attempts": 2,
+    "style_and_quality_output": 512,
+    "facts_output": 1536
+  },
+  "primary": [
+    "author_style",
+    "coherence",
+    "topic_relevance",
+    "instruction_adherence"
+  ],
+  "channels": "style uses topic-disjoint author excerpts only; quality sees task and outputs but no reference target; facts sees identified claim sentences and source/biography evidence, not quality scores",
+  "factual_classes": [
+    "supported",
+    "contradicted",
+    "unverifiable",
+    "not_applicable"
+  ],
+  "claim_scope": "up to8 deterministic ranked candidate sentences/output; not an exhaustive factual audit; source absence is never falsehood",
+  "calibration_gate": "component validity>=95%;>=75% directional style/coherence controls;all topic/length/censor invariance controls and all factual controls correct; failures recorded and failed components not scored on full suite",
+  "human_scope": "agent-reviewed evidence-based controls, not independently collected human ratings",
+  "statistics": {
+    "unit": "source/duplicate family; modes nested, never count mode repetitions as independent",
+    "bootstrap": 10000,
+    "seed": 298,
+    "primary_intervals": "95% family-clustered descriptive intervals;no confirmatory significance claims",
+    "categories": "8 families/category descriptive;uncorrected multiple comparisons are not confirmatory",
+    "length_adjusted": "paired score difference regressed on paired log-word difference, cap difference and category effects;2500 family bootstraps;post-treatment adjustment is sensitivity, not causal correction",
+    "topic_sensitivity": "resample frozen broad topic clusters if >=5,otherwise report inadequate clusters",
+    "censoring": "score internal coherence without forced-ending penalty;analyze ending labels and natural-completion subsets separately;subset selection caveat"
+  },
+  "decision_rules": {
+    "D": "primary judge reliability fails or task/source reference confounding prevents persona inference",
+    "C": "factual-grounding/target artifacts dominate despite reliable writing judgments",
+    "B": "reliable positive style/coherence signal>=0.25 with no meaningful relevance/adherence/factual/completion regression;recommend only, never train automatically",
+    "A": "otherwise retain small-adapter improvement work;no full-corpus scaling evidence"
+  },
+  "safety": "RAM>=16GiB before loading;>=4 runtime;GPUheadroom>=1.5GiB;commit<90%;30min/job;stop on failure;no dependencies/weight changes"
+}

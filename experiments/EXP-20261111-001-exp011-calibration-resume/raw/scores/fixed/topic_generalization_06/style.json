@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "Formal tone, structured paragraphs, uses bullet points for clarity, avoids direct address, includes hypothetical scenarios, and provides general advice."
+    },
+    "B": {
+      "author_style": 5,
+      "observations": "Conversational tone, uses direct address, includes specific financial details, practical examples, and realistic scenarios, concise paragraphs, actionable framing."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:54:20.6395273Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"Formal tone, structured paragraphs, uses bullet points for clarity, avoids direct address, includes hypothetical scenarios, and provides general advice.\"},\"B\":{\"author_style\":5,\"observations\":\"Conversational tone, uses direct address, includes specific financial details, practical examples, and realistic scenarios, concise paragraphs, actionable framing.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1397945300,
+        "load_duration": 4690500,
+        "prompt_eval_count": 1556,
+        "prompt_eval_cached_count": 642,
+        "prompt_eval_duration": 279005000,
+        "eval_count": 75,
+        "eval_duration": 1002538000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "blog",
+    "style_excerpts": [
+      {
+        "id": "anchor_blog_1",
+        "text": "“Thanks for the discussion, but we’ve have 4 years more on our contract with your competitor.  Talk to you in a few years.”\n— email forwarded from SaaStr community CEO a little ways back\n_______\nOnce you’ve been selling for even a little while, you’ll start to assemble a list of the common “objections” to buying your app.  These so-called objections will bother you, not because they are wrong per se — but because they are coming from\nleads\n.  Truly qualified leads and prospects. Especially, in-bound leads.\nI mean — why did the prospect even bother to in-bound if they aren’t interested in buying?\nIt’s the most common objection"
+      },
+      {
+        "id": "anchor_blog_3",
+        "text": "I remember the first time I had a “head of product” in SaaS.  I’d known him for many years, and knew he was great … but didn’t really know what help he could give us.  I just knew we needed help around $2m-$3m so I asked him to help.  I told him just to help us however he thought best.\nHe went away and first did something I didn’t totally get.  The first thing he did was meet in person or on a web conference with our Top 20 customers.  I thought it was sort of training for him.  I thought I knew what they all thought (our top 20"
+      }
+    ],
+    "A": "Let's talk about layoffs. Specifically, let's discuss why it feels like we're done with the app \"layoffs\" for now.\n\nHere's what I mean by that – it used to be normal (or at least seem so) for companies to lay off employees as part of their business strategy. But times have changed, and it seems like we've reached peak layoffs. Why? Well, there are a few reasons:\n\nOne reason is the cost. Layoffs aren't cheap – they come with significant severance packages, unemployment benefits, and potential lawsuits from former employees. When you factor in these costs, laying people off just isn't as financially attractive as it once was.\n\nAnother reason is the talent shortage. In many industries, there simply aren't enough qualified candidates to replace departing employees. This means companies need to think carefully before letting anyone go.\n\nAnd then there's the impact on company culture. When you start cutting staff left and right, morale takes a hit. People get scared, productivity suffers, and your best employees might even start looking elsewhere for work.\n\nSo how do companies navigate this new landscape?\n\nHere's my advice: instead of thinking about layoffs as a way to cut costs, try thinking about them as a last resort. Ask yourself: can we solve our problems through other means first?\n\nFor example, consider restructuring departments, reducing non-essential expenses, or investing in employee training programs. These approaches might take more effort upfront but could ultimately save you money and headaches down the line.\n\nIf layoffs really are necessary, make sure you communicate transparently with remaining employees. Be honest about why changes were made and what steps will be taken to mitigate any negative impacts.\n\nIn short, while layoffs may still happen occasionally, it's time to rethink how we approach staffing decisions. By prioritizing retention and creative problem-solving, we can create healthier, more sustainable workplaces that benefit everyone involved.",
+    "B": "Let’s talk about layoffs.\nYou’re reading this as the SaaS world is going through a wave of mass layoffs — especially among startups that raised late last year at high valuations. They can’t pay their bills anymore because they spent all their cash on hiring people to build stuff before they could sell it to anyone for enough money to cover salaries.\nThat was always going to be true for some companies — but for others, the reality set in much faster than expected. And now we have a bunch of smart founders who took a lot of risk trying to scale quickly without enough revenue first, and found out what happens when you do that.\nIt turns out it’s really hard to sell software to customers fast enough to pay everyone on your team. Especially if you’ve got too many employees making too much salary to meet those costs.\nSo here’s how it works:\nYou raise $100M at a valuation of $1B to buy more engineers to work harder, so you can get more product features done, so you can make your competitors feel like they should acquire you instead of competing with you directly.\nBut then you hit something called the Law of Large Numbers. You keep adding new people, and the cost goes up by a predictable amount each month. So even though you’re selling just as much software as you were three months ago, suddenly you’re paying twice as much total payroll every month.\nAnd you know why? Because there aren’t any magic levers left to pull. Your existing customers don’t want to spend more money to use your software better. There isn’t another department inside big enterprise companies where they need to add more seats. All they’re doing is cutting back on everything else.\nThe math doesn’t change until either (a) you start growing your top line revenue much faster than your costs go up; or (b) you cut costs somehow. And in the latter case, it means reducing headcount. Layoffs. Cutting things like travel budgets, bonuses, and other perks. Or it means negotiating lower prices from suppliers.\nI’ll write more soon about the best ways to reduce overhead without laying off good people yet. But right now, this is how the game has played out. If you hired too aggressively after raising capital and didn’t figure out how to grow revenue significantly ahead of expenses … you might not be able to afford all those great people.\nThis post originally appeared in my newsletter on July 25, 2022"
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

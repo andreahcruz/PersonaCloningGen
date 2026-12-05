@@ -1,0 +1,9 @@
+{
+  "question": "Same 14525 rows, one visit, same loss and learning-rate formula. Only the visit order changed.",
+  "interleaved_loss_by_fifth": [2.4599, 2.3718, 2.2872, 2.2634, 2.2094],
+  "coverage_loss_by_fifth": [2.2549, 2.215, 2.1328, 2.6738, 2.6822],
+  "interleaved_step_seconds": 7700.0,
+  "interleaved_wall_ms": 7729102,
+  "interleaved_peak_reserved_mib": 13790.0,
+  "note": "Coverage loss rose after step 1816 when the log became persona-only. Interleaved loss fell through the last fifth, and every fifth still contains topic, dense, realization, guided, and style rows. Loss levels are not directly comparable because the token mixture differs."
+}

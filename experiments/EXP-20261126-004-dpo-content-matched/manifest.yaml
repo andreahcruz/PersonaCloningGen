@@ -1,0 +1,44 @@
+experiment_id: EXP-20261126-004-dpo-content-matched
+timestamp: "2026-11-26T18:22:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-004-dpo-content-matched/config/spans.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-004-dpo-content-matched/config/paraphrase.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-004-dpo-content-matched/config/quality.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-004-dpo-content-matched/config/train.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-004-dpo-content-matched/config/generate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-004-dpo-content-matched/config/_reuse_replay12.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-004-dpo-content-matched/config/score.py"
+status: complete
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "original 12 triples in experiments/EXP-20261124-001-authentic-dpo/raw/pairs_base.jsonl; rejected texts are greedy paraphrases of the supervised spans"
+  source_hashes:
+    topics_sha256: "f032f58e84205c2e564f9fb058a2312d9c3a8a84105709816dc0c845328c3d46"
+    pairs_sha256: "7b06454ed946c3835029b08caa97affd7dd18aa9f31fa18a5361e14931c0c15a"
+  processed_dataset_hash: "7b06454ed946c3835029b08caa97affd7dd18aa9f31fa18a5361e14931c0c15a"
+  split_manifest_hash: "assignments were not changed"
+  gold_eval_hash: "n/a; the 30-topic gold file was not read"
+rag:
+  persona_profile_hash: "n/a; persona off"
+  chroma_collection: "n/a; retrieval off"
+  index_version_or_snapshot: "n/a; LightRAG off"
+  embedding_model: "n/a; no independent semantic encoder was cached"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed; step 24 44d190d726d81a77c089c9b690008dde99a7d0b1c747fd04c4c1a467f7e3a9be"
+  config: "paraphrase greedy with a one-retry rule; DPO beta 0.1; lr 5e-6 constant; max length 896; 24 steps; batch 1; dropout 0; no training seed"
+  random_seed: "paraphrase torch seed 298 with greedy decoding; development generation uses the topic seed; bootstrap 298"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; unchanged October distances"
+  judge_config: "development panel only; summarize_paired seed 298"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti 16GB"
+outputs:
+  raw: "raw/pairs.jsonl; raw/step_06 through raw/step_24; raw/generations.jsonl (144 rows)"
+  metrics: "metrics/pair_quality.json; metrics/steps.jsonl; metrics/panel.jsonl; metrics/scored.jsonl; metrics/paired.json; metrics/identity.json"
+  warnings_and_failures: "No paraphrase failed the frozen rule. Eight supervised spans do not retokenize after decoding. No independent semantic encoder was available. Historical end-of-sequence flags are absent. Checkpoint and original token-cap counts are inferred from generated token counts. Transformers warned that max_length 131072 was also set; max_new_tokens took precedence. Sixteen replay step-12 drafts were copied from EXP-20261126-003 after the contract check. Checkpoint 250 was unchanged. No adapter was promoted."

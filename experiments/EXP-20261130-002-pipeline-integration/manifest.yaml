@@ -1,0 +1,42 @@
+experiment_id: EXP-20261130-002-pipeline-integration
+timestamp: "2026-12-01T01:05:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261130-002-pipeline-integration/config/forensic.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261130-002-pipeline-integration/config/retrieve.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261130-002-pipeline-integration/config/generate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261130-002-pipeline-integration/config/score.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261130-002-pipeline-integration/config/summarize.py"
+status: complete
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261120-002-reverse-instruction-sft/FROZEN_EVALUATION_TOPICS.jsonl"
+  source_hashes:
+    topics_sha256: "f032f58e84205c2e564f9fb058a2312d9c3a8a84105709816dc0c845328c3d46"
+    excerpt_sha256: "d2ef76cc024d80382b353972f37c4571e0c23ce2090c3e72e2293077047b0b7d"
+  processed_dataset_hash: "development titles only; smoke four plus the predefined eight-title pilot"
+  split_manifest_hash: "assignments were not changed"
+  gold_eval_hash: "n/a; gold was not scored and the 376 reserved families were not read"
+rag:
+  persona_profile_hash: "a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513"
+  chroma_collection: "lemkin_train_only"
+  index_version_or_snapshot: "v1 count 21193; LightRAG snapshot storage_expand_v1_snapshot catalog sha256 80bf592c678eb3fea41bc7e9ab55a3343dabb90f3ce0221ac8e8cf81ad4a31ef queried from a copy"
+  embedding_model: "nomic-embed-text"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a"
+  config: "multitask DPO pass 2; no training; ceiling 4096; decoding 0.7/0.9/1.15; batch size 1; system placement for component and combined arms"
+  random_seed: "development topic seeds from the frozen topic file"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge was not used"
+  judge_config: "October full-article, fixed-200, and fixed-400 style distances, perspective distance, topic coverage, repetition, high-confidence incomplete class, and retrieval overlap"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; bitsandbytes 0.49.2"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/runs.jsonl; raw/forensic.json; raw/retrieval.json"
+  metrics: "metrics/scored.jsonl; metrics/summary.json; metrics/placement_decision.json"
+  warnings_and_failures: "Appended excerpts continue an unfinished sentence. Sentence notes missed the topic floor. Relationship blocks were dropped to keep prompts at or below 2048 tokens. Seven drafts hit the 4096 output cap. One dense draft shared 10 words with a passage. No shared-memory spill. The 376 reserved families were not read."

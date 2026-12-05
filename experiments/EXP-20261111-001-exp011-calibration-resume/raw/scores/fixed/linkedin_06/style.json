@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "Uses narrative storytelling with fictional characters, includes bold text for emphasis, lacks plain diction and conversational tone, overly detailed and lengthy paragraph structure, lacks actionable framing"
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Conversational tone, practical contrasts, concise paragraphs, actionable framing, plain diction"
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:47:28.1088587Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"Uses narrative storytelling with fictional characters, includes bold text for emphasis, lacks plain diction and conversational tone, overly detailed and lengthy paragraph structure, lacks actionable framing\"},\"B\":{\"author_style\":4,\"observations\":\"Conversational tone, practical contrasts, concise paragraphs, actionable framing, plain diction\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1311736300,
+        "load_duration": 4520900,
+        "prompt_eval_count": 1208,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 339220000,
+        "eval_count": 71,
+        "eval_duration": 905654000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      },
+      {
+        "id": "anchor_linkedin_3",
+        "text": "There are two things I see SaaS entrepreneurs who are post-Traction and post-Scale say again and again: 1) We’re So Sticky. Once we’re in, it’s so hard to rip us out. 2) Our Churn is Basically Zero in the Enterprise. We’re doing great because No One Leaves. If you’re coming from a Freemium background, or B2C, that will sound amazing! Compare Freemium churn rates of 2-3% a month, to Enterprise SaaS net churn (including upsell / upgrades) that is often less than zero … man it sounds like those Enterprise customers don’t go anywhere. And in truth, Enterprise customers usually don’t go anywhere for 1 or 2 or even 3"
+      }
+    ],
+    "A": "I've seen it time and again - companies throwing millions at sales hires who turn out to be complete duds. They might have the right background or skills on paper, but when it comes down to actually selling, they're as useful as a chocolate teapot.\n\n**Meet Jane Doe**\nJane is a \"top-tier\" SDR (Sales Development Representative) hire from our company. She had an impressive resume, aced her interviews, and was promised a hefty commission structure. But after six months on the job, she'd only closed two deals that were both tiny contracts worth less than $5k each.\n\nMeanwhile, **Alex Chen**, another hire we made at the same time, had zero experience in sales. He didn't even know what an SDR did before joining us. But Alex has been crushing it - consistently closing five-figure deals within his first few weeks on the job.\n\nThe difference? Alex wasn't afraid to pick up the phone and talk to real people. He didn't rely on scripted demos or canned pitches. He just asked questions, listened, and delivered value. That's what I call sales execution.",
+    "B": "I used to be really bad at sales hiring.\n\nWe hired one guy who had never sold before and we all thought he was a rockstar for the first month — until it turned out that everyone on his team hated him and he didn’t actually know how to sell anything.\nThen we hired another guy who closed everything but wasn’t good enough to keep customers happy. We kept him around too long because we needed someone closing deals, even though we knew deep down it wasn’t sustainable.\nAnd then there was this guy who was super smart and did some amazing analysis work … but couldn’t close a thing. I liked having him around, so we kept him forever.\n\nThe problem is when you’re just trying to get something done now, you tend to hire people who can do the job right away, rather than people who will do well over time.\nIt’s easier to hire someone who “can” close $100K deals tomorrow than someone who might take months to build up their pipeline, but does great work once they have momentum.\nYou think the other person isn’t going to make it past 6-12 months anyway, so why invest in them?\nBut the best reps aren’t always immediately successful. They need training, support, practice, feedback — and sometimes, like in the case above, simply more experience.\nThe ones who don’t have these qualities usually seem better off day 1 — which turns out to be an illusion.\nSo what should you look for instead?"
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

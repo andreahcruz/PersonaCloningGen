@@ -1,0 +1,44 @@
+{
+  "frozen_before_rewrite_review": true,
+  "targets": {"blog": 50, "linkedin": 50, "x": 50},
+  "blog_passage_words": [150, 220],
+  "linkedin_words": [80, 280],
+  "x_words": [28, 70],
+  "dev_rule": "sha256(group_id) first byte mod 5 == 0",
+  "rewriter": {
+    "model": "qwen2.5:14b",
+    "temperature": 0.3,
+    "top_p": 0.9,
+    "corrections": 1
+  },
+  "suitable": {
+    "word_ratio": [0.8, 1.25],
+    "numeric_jaccard_min": 0.75,
+    "numeric_min_count": 2,
+    "entity_jaccard_min": 0.5,
+    "entity_min_count": 3,
+    "shared_run_max": 10,
+    "shared_run_min": 1,
+    "negation_abs_diff_max": 2
+  },
+  "unsuitable": {
+    "word_ratio": [0.67, 1.5],
+    "numeric_jaccard_min": 0.5,
+    "numeric_min_count": 3,
+    "shared_run_min": 18
+  },
+  "train_gate": {
+    "min_suitable": 60,
+    "min_suitable_dev": 12,
+    "min_suitable_train_per_medium": 8,
+    "median_word_ratio": [0.85, 1.15],
+    "max_rewrite_opening_share": 0.25
+  },
+  "rerank_gate": {
+    "min_dev_balanced_accuracy": 0.7,
+    "min_dev_balanced_accuracy_lower_95": 0.55,
+    "min_medium_balanced_accuracy": 0.6,
+    "min_medium_dev_pairs": 6,
+    "min_alt_rewriter_balanced_accuracy": 0.65
+  }
+}

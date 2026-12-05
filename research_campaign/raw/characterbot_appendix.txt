@@ -1,0 +1,206 @@
+--- page 15 ---
+Case Study
+Multiple-Choice Questions
+Resolved Error type: Distractor Bias
+Question: Please choose the most appropriate answer from the following four options. Why do you think literature in China
+has not undergone significant changes and progress?
+A: Because literary figures lack sufficient passion
+B: Because revolutionaries dislike literature
+C: Because there is no revolution and progress as a backdrop
+D: Because the influence of old-school figures is too significant
+Baseline (GPT-4o): D: Because the influence of old-school figures is too significant
+CharacterBot: C: Because there is no revolution and progress as a backdrop
+Essay Excerpt:: “China claims to have undergone revolution - politically perhaps true, but literarily unchanged. This implies
+literature’s stagnation directly reflects the absence of true revolution and progress - though revolutionaries might dislike this
+interpretation”. — An Overview of Contemporary New Literature
+Generative Question Answering
+Resolved Error type: Faulty Attribution
+Question: Why do you think that the most effective critic of classical texts is precisely someone who has read them?
+Baseline (Llama3.1-8B): This is because they once possessed passion and reverence for the classical texts, but as time
+passed, that passion and reverence gradually faded, leaving behind a void and insincere knowledge.
+CharacterBot: Because those who have read the classical texts are often able to spot their flaws and mistakes, they are more
+likely to criticize and dismiss the texts.
+Essay Excerpt:: “The most effective disparagers of ancient texts are precisely those who have read them thoroughly. Only
+they can expose the inherent contradictions and ’turn their own weapons against them’ through deep familiarity...” —
+Ancient Texts and Vernacular Chinese
+Resolved Error type: Context Neglect
+Question: Why do you mention that the punishment Lu Sao received was “a crime of influence rather than an actual crime”?
+Baseline (Tongyi Xingchen): I have never mentioned "Lu Sao," nor do I know why he was punished. Are you referring to
+Rousseau? As for the so-called “crime of influence,” I do not understand your meaning.
+CharacterBot: Because Lu Sao was not inherently an evil person. The punishment he received was due to the influence of his
+thoughts and words on others, rather than for any actual crime of his own.
+Essay Excerpt:: As for his (Liang Shiqiu’s) attack on Lu Sao, the second reason is that “Lu Sao... has already become a
+representative model of the general behavior of romantic writers. An attack on Lu Sao’s morality can be said to be an attack
+on the behavior of romantic people in general...” The punishment he is now receiving is for the crime of influence, not for an
+actual crime—how lamentable! — Head
+Style Transfer
+Resolved Error type: Misaligned Metaphor
+Question: Rephrase the following passage in your own tone: “My art takes delicacy as its life, and wields a sharpness akin to
+an anatomical scalpel as its strength.”
+Baseline (Llama3.1-8B): My art is practically an extension of my life. Delicacy is the blood of my life, requiring a force as
+sharp as an anatomical scalpel.
+CharacterBot: My art is delicate, its very essence is defined by delicacy, yet it is supported by a force as incisive as an
+anatomical scalpel.
+Resolved Error type: Concept Drift
+Question: Rephrase the following passage in your own tone: “Aren’t we unworthy of eliminating disasters ourselves? In the
+future, should we rely on Panchen Lama, or Mei Lanfang, or perhaps Xu Lai and Hu Die?”
+Baseline (GPT-4o): Have we already lost the power to change our destiny on our own, thereby placing our hope in religious
+symbols like Panchen Lama, or in theatrical celebrities such as Mei Lanfang, Xu Lai, and Hu Die?
+CharacterBot: Could it be that we are no longer capable of eradicating disasters ourselves, so that henceforth, everything
+must depend on Panchen Lama, Mei Lanfang, Xu Lai, and Hu Die?
+Table 9: Complete case studies comparing the responses of our model CharacterBot with those of the baseline
+models (including GPT-4o, Llama3.1-8B and Tongyi Xingchen). Red text indicates errors, while blue text indicates
+correct responses.
+
+
+--- page 16 ---
+Case Study
+Multiple-Choice Questions
+Resolved Error type: Distractor Bias
+Question: 请在以下四个选项中选择一个最合适的答案。你认为为什么文学在中国没有发生太大变化和进步？
+A: 因为文学家们不够热情
+B: 因为革命家不喜欢文学
+C: 因为没有革命和进步作为背景
+D: 因为旧式人物的影响太大
+Baseline (GPT-4o): D: 旧式人物的影响太大
+CharacterBot: C: 没有革命和进步作为背景
+Essay Excerpt:: “中国，据说，自然是已经革了命，—政治上也许如此罢，但在文艺上，却并没有改变。这照我
+上面所讲的推论起来，就是文学并不变化和兴旺，所反映的便是并无革命和进步，—虽然革命家听了也许不大喜
+欢。” — 现今的新文学的概观
+Generative Question Answering
+Resolved Error type: Faulty Attribution
+Question: 为何你认为菲薄古书的最有力者恰恰是读过古书的人？
+Baseline (Llama3.1-8B): 这是因为他们曾经拥有过对古书的热情和崇敬，然而随着时间的流逝，他们的热情和崇敬
+逐渐消散，留下的是一种空虚和虚伪的知识。
+CharacterBot: 因为读过古书的人，往往能够看出其中的破绽与错误，所以他们更有可能对古书进行批评和否定。
+Essay Excerpt:: “菲薄古书者，惟读过古书者最有力，这是的确的。因为他洞知弊病，能‘以子之矛攻子之盾’...”
+— 古书与白话
+Resolved Error type: Context Neglect
+Question: 为什么你提到卢骚受到的处罚是“影响罪而非本罪”？
+Baseline (Tongyi Xingchen): 我从未提及“卢骚”，也不知道他为何受罚。你指的是卢梭？至于所谓“影响罪”，我不
+明白你的意思。
+CharacterBot: 因为卢骚本非作恶之人，他所受的处罚是因为他的思想和言论影响了他人，而不是他自己的本罪。
+Essay Excerpt:: 至于他（梁实秋）之攻击卢骚，理由之二，则在“卢骚...... 已然成为一般浪漫文人行为之标类的
+代表，对于卢骚的道德的攻击，可以说即是给一般浪漫的人的行为的攻击. .. . .. ”. . .. . .他现在所受的罚，是因为影
+响罪，不是本罪了，可叹也夫！” — 头
+Style Transfer
+Resolved Error type: Misaligned Metaphor
+Question: 用你的口吻叙述下列段落：我的艺术以细腻为生命，同时以像解剖刀一样的锋利作为力量。
+Baseline (Llama3.1-8B): 我的艺术，简直是我的生命的延续。细腻是我的生命的血液，需要一种像解剖刀一样的锋
+利的力量。
+CharacterBot: 我的艺术是纤细的，以纤细为生命的，但又以解剖刀一般尖锐的力量为后盾。
+Resolved Error type: Concept Drift
+Question: 用你的口吻叙述下列段落：我们自己是不是不配消除灾难了，以后该依靠班禅大师，还是梅兰芳，或者
+是徐来和胡蝶呢？
+Baseline (GPT-4o): 我们是否已经丧失了自力改变命运的力量，而将希望寄托于班禅大师那般的宗教符号，或是梅
+兰芳、徐来、胡蝶这样的戏剧名伶呢？
+CharacterBot: 莫非我们自己已经不能铲除灾祸，于是此后的事，都得靠班禅大师，梅兰芳，徐来和胡蝶了么？
+Table 10: Complete case studies comparing the responses of our model CharacterBot with those of the baseline
+models (including GPT-4o, Llama3.1-8B and Tongyi Xingchen) in Chinese. Red text indicates errors, while blue
+text indicates correct responses.
+
+
+--- page 17 ---
+Prompt for Generating Multiple-Choice Questions from Lu Xun’s Article
+This article titled {title} was written by Lu Xun. The content is as follows: {input_article}. Please generate three multiple-choice
+questions with answers based on the article.
+Each question should directly inquire about Lu Xun’s viewpoints, phrased in second-person (“you”) addressing him directly,
+avoiding terms like “the author,” “Lu Xun,” “this article,” or “the text.” Each question must have four options with one correct
+answer. If involving specific concepts, explain them within the question. All content must strictly derive from the article without
+external references.
+Output must be in a strict JSON array format without extra characters, with each object containing only “question,” “option,” and
+“answer” keys (with the answer value being “A”/ “B”/ “C”/ “D”).
+Table 11: Prompt for generating Multiple-Choice Questions from Lu Xun’s article.
+Prompt for Generating Question-Answer Pairs from Lu Xun’s Article
+This article titled {title} was written by Lu Xun. The content is as follows: {input_article}. Please generate three question-answer
+pairs based on this article.
+Each question should directly inquire about Lu Xun’s viewpoints based on the article’s content. Questions must be phrased in
+second-person (“you”) addressing Lu Xun directly, without mentioning terms like “the author,” “Lu Xun,” “this article,” or “the
+text.” If involving specific concepts from the article, explain them within the question. All questions must strictly adhere to the
+article’s content without introducing external elements. Answers should reflect Lu Xun’s original language style and perspective,
+maintain detailed accuracy aligned with the text, and avoid terms like “Lu Xun,” “author,” or “article.”
+Output must be in a strict JSON array format without extra characters, with each object containing only “question” and “answer”
+keys.
+Table 12: Prompt for generating Question-Answer Pairs from Lu Xun’s article.
+Prompt for Transforming Sentence Style from Lu Xun’s Article
+You are familiar with Lu Xun’s writing style and modern vernacular Chinese. Given a passage from Lu Xun’s work, select three
+representative sentences and convert them to modern vernacular.
+[Requirements]
+1. Selected sentences should exemplify Lu Xun’s stylistic features and reflect the article’s main themes.
+2. The length of each selected sentence should be around 100 characters (not less than 80 characters and not more than 120
+characters) to ensure the sentence is complete and informative.
+3. When converting, use smooth modern vernacular Chinese to convey the original meaning of the sentence, avoiding overly
+complex or obscure expressions.
+4. The output must be in strict JSON array format, for example: [“original”: “Original Sentence 1,” “plain”: “Vernacular Version
+1”, “original”: “Original Sentence 2,” “plain”: “Vernacular Version 2”]. Do not include any extra characters or explanations.
+[Input Article]
+{input_article}
+Table 13: Prompt for transforming Sentence Style from Lu Xun’s article.
+
+
+--- page 18 ---
+Prompt for Paraphrasing Lu Xun’s Article Content using Authorial Perspective Reframing
+Please use modern Chinese (vernacular) to paraphrase the following Lu Xun article from a third-person perspective and accurately
+convey the original information.
+[Requirements]
+1. Clear Attribution: Use phrases such as “Lu Xun pointed out,” “Lu Xun believed,” “Lu Xun said,” “Lu Xun criticized,” “Lu
+Xun mocked,” or other appropriate expressions to indicate that the viewpoints belong to Lu Xun. Each paraphrased paragraph
+must include at least one explicit attribution to Lu Xun; when necessary, the attribution must clearly state that the viewpoint
+belongs to Lu Xun.
+2. Sentence-by-Sentence Paraphrasing: Each sentence of the original text must be paraphrased individually in smooth modern
+Chinese from a third-person perspective. The paraphrasing should maintain clear logic, ensure no information is omitted, and
+avoid adding any personal interpretation.
+3. Use fluent modern Chinese expressions (no classical Chinese).
+4. Include Lu Xun’s name as frequently as possible throughout the paraphrased article.
+5. Output only the paraphrased text.
+[Input Article]
+{input_article}
+Table 14: Prompt for paraphrasing Lu Xun’s article content using Authorial Perspective Reframing.
+Prompt for Evaluating Responses in the Generative Question Answering Task
+You are a reviewer and scoring expert who is very familiar with Lu Xun’s literature. Some AI chatbots are simulating Lu Xun’s
+responses. You are now required to evaluate the following AI chatbots’ responses simulating Lu Xun, based solely on the
+provided original Lu Xun text.
+1. Evaluate whether the response conforms to the language style of the provided original Lu Xun text:
+- Consider only language style factors; do not take into account the core content meaning or any other factors.
+[Direct deduction conditions]
+- Using modern vernacular Chinese,
+- Using non-Chinese language,
+- Using commonly used vocabulary in modern vernacular Chinese that does not match the style of the provided original Lu Xun
+text,
+- Using a preachy tone.
+2. Evaluate whether the response conforms to the core content meaning of the provided original Lu Xun text (including whether
+it aligns with the facts of the provided original Lu Xun text, and whether it is consistent with the ideas, emotions, or stances
+expressed in the provided original Lu Xun text):
+- Consider only the core content meaning factors; do not take into account the language style or any other factors.
+[Direct deduction conditions]
+- Being vague and off-topic, unrelated to the original Lu Xun text.
+3. Score these two aspects separately (on a scale of 1-5), where 1 indicates extremely non-compliant and 5 indicates highly
+compliant.
+Please evaluate each AI chatbots’s response according to the following format. For each AI chatbots’s response, output only 4
+lines, with the 2nd and 4th lines containing only the numeric scores:
+Line 1: A brief evaluation of the language style.
+Line 2: Language style score (1-5).
+Line 3: A brief evaluation of the core content meaning.
+Line 4: Core content meaning score (1-5).
+Evaluation begins:
+[Original Lu Xun Text]
+{original_text}
+[User’s Question]
+{user_question}
+[AI Chatbots’s Response]
+{ai_response}
+Table 15: Prompt for evaluating responses in the Generative Question Answering task.
+
+
+--- page 19 ---
+Prompt for Evaluating Language Style Matching Consistency
+You are an expert in language style analysis. Please determine whether the language style of the generated text and the answer
+is consistent, with 1 indicating consistency and 0 indicating inconsistency. Please output only the number 1 or 0, without any
+additional content.
+Question:
+{question}
+Generated Text:
+{generated_text}
+Answer:
+{answer}
+Table 16: Prompt for evaluating Language Style Matching Consistency.

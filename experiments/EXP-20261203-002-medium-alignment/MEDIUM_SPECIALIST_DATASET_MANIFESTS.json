@@ -1,0 +1,51 @@
+{
+  "source": "experiments/EXP-20261202-001-writing-convergence/raw/coverage_curriculum.jsonl",
+  "excluded": "DEC-049 prompt strings; rows already outside the coverage file are not added",
+  "launched": [
+    "x_specialist",
+    "context_free",
+    "context_aware"
+  ],
+  "not_launched": [
+    "linkedin_only",
+    "social_only"
+  ],
+  "reason": "The context-free arm is the long-form specialist. A separate LinkedIn-only or social-only run is not started in this queue.",
+  "counts": {
+    "x": 8640,
+    "long": 2541,
+    "linkedin": 484,
+    "social": 9124
+  },
+  "by_kind_medium": {
+    "x": {
+      "persona|x": 8356,
+      "topic|x": 284
+    },
+    "long": {
+      "persona|blog": 1087,
+      "persona|opening": 775,
+      "persona|continuation": 500,
+      "persona|dear_saastr": 158,
+      "persona|qa": 21
+    },
+    "linkedin": {
+      "persona|linkedin": 446,
+      "topic|linkedin": 38
+    },
+    "social": {
+      "persona|x": 8356,
+      "persona|linkedin": 446,
+      "topic|linkedin": 38,
+      "topic|x": 284
+    }
+  },
+  "x_path": "raw/x_specialist.jsonl",
+  "long_path": "raw/longform_specialist.jsonl",
+  "context_free_path": "raw/context_free.jsonl",
+  "context_aware_path": "raw/context_aware.jsonl",
+  "matched_ids": true,
+  "aware_system_is_medium_guidance_assemble": false,
+  "aware_renderer": "generator-context.v1",
+  "dropped_from_both_arms_over_2048": 29
+}

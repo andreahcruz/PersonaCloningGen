@@ -1,0 +1,234 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence states that 100 reps essentially sold nothing, contributing only 4% of revenue."
+      },
+      {
+        "id": "A_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The calculation is a hypothetical scenario not supported by the evidence."
+      },
+      {
+        "id": "A_c3",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The number of reps is not specified in the evidence."
+      },
+      {
+        "id": "A_c4",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The performance requirement for the best 50 reps is not specified in the evidence."
+      },
+      {
+        "id": "B_c1",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a rhetorical question and not a factual claim."
+      },
+      {
+        "id": "B_c2",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence states that the top 15% of sellers have achieved 129% of quota over the last four quarters."
+      },
+      {
+        "id": "B_c3",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence mentions that despite high performance, some reps are closing deals worth around $50K per month, which is below expectations."
+      },
+      {
+        "id": "B_c4",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence indicates that some high performers are closing deals worth over $500k each month."
+      },
+      {
+        "id": "B_c5",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence suggests that high performers are producing significantly more revenue than underperforming reps, even if they sometimes miss their quota."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:56:52.048069Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence states that 100 reps essentially sold nothing, contributing only 4% of revenue.\"},{\"id\":\"A_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The calculation is a hypothetical scenario not supported by the evidence.\"},{\"id\":\"A_c3\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The number of reps is not specified in the evidence.\"},{\"id\":\"A_c4\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The performance requirement for the best 50 reps is not specified in the evidence.\"},{\"id\":\"B_c1\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a rhetorical question and not a factual claim.\"},{\"id\":\"B_c2\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence states that the top 15% of sellers have achieved 129% of quota over the last four quarters.\"},{\"id\":\"B_c3\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence mentions that despite high performance, some reps are closing deals worth around $50K per month, which is below expectations.\"},{\"id\":\"B_c4\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence indicates that some high performers are closing deals worth over $500k each month.\"},{\"id\":\"B_c5\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence suggests that high performers are producing significantly more revenue than underperforming reps, even if they sometimes miss their quota.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 5172561000,
+        "load_duration": 5299800,
+        "prompt_eval_count": 1822,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 513221000,
+        "eval_count": 351,
+        "eval_duration": 4615515000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "And you have 100 people who can’t get to quota.",
+        "sentence_index": 2
+      },
+      {
+        "id": "A_c2",
+        "text": "$10M total ACV / $80K per rep = 125 reps needed at quota",
+        "sentence_index": 4
+      },
+      {
+        "id": "A_c3",
+        "text": "You have 225 reps",
+        "sentence_index": 5
+      },
+      {
+        "id": "A_c4",
+        "text": "So every quarter your best 50 reps need to be 25% above quota",
+        "sentence_index": 6
+      },
+      {
+        "id": "B_c1",
+        "text": "Here's what I want to explore today: how can we have some top-performing reps who consistently hit (or even exceed) their targets, yet still struggle with actually bringing home new business?",
+        "sentence_index": 1
+      },
+      {
+        "id": "B_c2",
+        "text": "**Rep A**: hits 129% of quota every quarter for six months straight.",
+        "sentence_index": 4
+      },
+      {
+        "id": "B_c3",
+        "text": "But when it comes down to actual closed deals, they're averaging around $50K per month - which isn't bad, but is way below where we think they should be given their performance.",
+        "sentence_index": 5
+      },
+      {
+        "id": "B_c4",
+        "text": "Meanwhile, **Rep B**, another high performer, closes at least one deal worth over $500k each month.",
+        "sentence_index": 6
+      },
+      {
+        "id": "B_c5",
+        "text": "They might miss their quota by a hair sometimes, but overall they're producing significantly more revenue than our underperforming rep.",
+        "sentence_index": 7
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "So Cloudflare is one of our hero Cloud / SaaS companies and even under tougher macro conditions,\nstill grew a stunning 37% at $1.2 Billion in ARR\n!\nBut it’s getting harder for Cloudflare, just like it is for many of us.  The toughest metric is new customers.  While NRR remains high, new customer growth as slowed to 13%, down from 24% a year ago and 32% in 2021.  That’s probably a good summary of how it is for many of us.  Existing customers remain happy, and if they are doing well, will buy more.  But new business is a lot tougher than 12 months ago, let alone 24:\nFounder\nCEO Matthew Prince was refreshingly honest\nabout what was happening in sales.  And I think it’s also telling, as it summarizes what has happened all across SaaS sales in the past 24 months:\nTheir top reps are still closing, and closing well — at 129% of quota.  And their productivity is only down 1%\n. “The top 15% of our sellers have achieved 129% of quota over the last four quarters.”\nNewer reps are doing just fine, too.  “27% of the top reps started in the past 18 months\n.”  This dispels a bit of the myth that the seasoned reps are keeping all the good deals and business.\nBut … 100 reps essentially sold nothing.  They only contributed 4% of revenue.  Yikes.\nBut I’m seeing that at many SaaS companies today, as the best keep on selling … but many of the rest struggle in a world that is no longer order taking.\nLeading public companies don’t always share this level of detail, but it’s super helpful to see.  It’s not just you.  The reps that you hired as order takers in 2021, even 2022 … often aren’t selling anything at all today.  And the ones that know your product cold often are doing just fine.\nYou have to move on from the ones that can’t sell today.  Yes, it is harder out there.  But it’s fake capacity if they can’t sell anything other than in the best of times.\nAnd a few other useful data points from Cloudflare\n:\nOverall sales cycles have lengthened 27%\n.  Helpful to see this quantified.\nExpansion sales cycles have lengthened 50%\n.  The upsells and upgrades are still happening, but the rush is gone.\nPipeline generation is not slowing down, however\n.  Cloudflare sees the slowing of its still impressive growth mainly due to longer sales cycles.  Pipeline has not decreased.\nDowngrades have not increased\n.  Upgrades have slowed down, but downgrades have not accelerated.\nThank you for the transparency Cloudflare.  Very helpful to all of us to see what’s really driving things these days.\n(tough image from\nhere\n)"
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "B_c1",
+                "B_c2",
+                "B_c3",
+                "B_c4",
+                "B_c5"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 9,
+        "maxItems": 9
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

@@ -1,0 +1,36 @@
+experiment_id: EXP-20261125-007-authormix-pilot
+timestamp: "2026-11-25T19:48:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-007-authormix-pilot/config/mix.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "n/a"
+  source_hashes: {}
+  processed_dataset_hash: "n/a"
+  split_manifest_hash: "n/a"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "n/a"
+  model_or_adapter_hash: "n/a"
+  config: "not trained"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "n/a"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti; no GPU training started"
+outputs:
+  raw: "n/a"
+  metrics: "n/a"
+  warnings_and_failures: "Project Gutenberg returned HTTP 503 for the Twain and Austen texts. No adapter was trained."
+status: incomplete

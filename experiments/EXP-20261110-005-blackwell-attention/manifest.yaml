@@ -1,0 +1,61 @@
+experiment_id: EXP-20261110-005-blackwell-attention
+timestamp: '2026-11-10T08:55:28.636868+00:00'
+status: MEASURED_NATIVE_CUDNN_PASS_MODEL_RAM_GATE_BLOCKED
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+- PYTHONUTF8=1 PYTHONIOENCODING=utf-8 host_finetune/.venv/Scripts/python.exe -B experiments\EXP-20261110-005-blackwell-attention\config\probe.py
+- PYTHONUTF8=1 PYTHONIOENCODING=utf-8 host_finetune/.venv/Scripts/python.exe -B experiments\EXP-20261110-005-blackwell-attention\config\default_dispatch.py
+data:
+  source_manifest: raw/protected.json
+  source_hashes:
+    experiments\EXP-20261110-005-blackwell-attention\config\candidate.py: 26493c809b2b3cfbf10aa095c5454d2d7e466a6afaee84bb1004229e80022630
+    experiments\EXP-20261110-005-blackwell-attention\config\default_dispatch.py: eecbbacf5b81c8a6504e40859ef7140ef59958505863d155e140515d4a61e823
+    experiments\EXP-20261110-005-blackwell-attention\config\probe.py: 1afe8a75f462f72f4c7c8caeddca086878bb4b91fb01685df52ee22bd27672e8
+    experiments\EXP-20261110-005-blackwell-attention\config\probe_config.json: c4533787c2942b744cbf35268ae0fb9f1dfeb690bec2555b42b2a030f3718fe6
+    host_finetune\.venv\Lib\site-packages\unsloth\utils\attention_dispatch.py: 259ab279f9d71d2289ebaded0e09e428f9b90c0df09684b0fbddb725fc0b45ce
+    host_finetune\.venv\Lib\site-packages\unsloth\models\llama.py: 2cee26d0af1175cd4e4ee740257fe886e86889a60c19060ed1649d9d6a6c924f
+  processed_dataset_hash: 'n/a: tensor probes; inputs/config in config/probe_config.json'
+  split_manifest_hash: 'n/a: no corpus sampling or training; historical manifests
+    referenced only'
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: 'n/a: no retrieval'
+  chroma_collection: 'n/a: no retrieval'
+  index_version_or_snapshot: 'n/a: no retrieval'
+  embedding_model: 'n/a: no retrieval'
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: Pinned base identity inherited; no model loaded for tensor
+    probes
+  config: config/probe_config.json; no model loaded; candidate public SDPA context
+    only
+  random_seed: 298
+  preprocessing_contract: canonical-chat.v1; explicitly adopted for this experiment
+    only
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: 'n/a: loss only'
+  judge_config: n/a
+environment:
+  python_version: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938
+    64 bit (AMD64)]
+  package_snapshot: config/packages.txt
+  hardware: Windows-10-10.0.26200-SP0 RTX5070Ti16GiB
+  startup_environment:
+    PYTHONUTF8: '1'
+    PYTHONIOENCODING: utf-8
+outputs:
+  raw:
+  - raw/
+  metrics:
+  - metrics/
+  warnings_and_failures:
+  - No production package changes. Tensor probes are not whole-model capacity results.
+    Model loading requires initial16GiB host RAM.
+  - Native cuDNN GQA forward/backward/profile PASS at512 tensor length; no whole-model
+    verification.
+  - Final host available RAM15.6853GiB <16GiB model-loading gate; no model ladder
+    attempted.
+  - Single cold kernel timings include setup; no end-to-end speedup claimed.

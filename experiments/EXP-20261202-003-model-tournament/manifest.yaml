@@ -1,0 +1,55 @@
+experiment_id: EXP-20261202-003-model-tournament
+status: measured
+timestamp: "2026-12-02T19:30:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/inventory.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/calibrate_v2.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/build_panel.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/build_jobs.py screen"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/generate.py screen"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/build_jobs.py confirmation"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/build_jobs.py extra_seed"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/build_jobs.py tasks"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/generate.py confirmation"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/generate.py extra_seed"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/generate.py tasks"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/score.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/architecture.py pass2,dpo735 A,B,D,E,F,I"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/architecture.py pass2,dpo735 A,B,C,G experiments/EXP-20261202-003-model-tournament/config/architecture_confirm.json"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/facts.py base,pass2,ileave3632,dpo735"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/decode.py select pass2,dpo735 temperature_0.5,repetition_1.25"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/score_architecture.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-003-model-tournament/config/score_decoding.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "eligible training text used only to calibrate the completion scorer; reserved evaluation sets were not read as generation material"
+  source_hashes:
+    joint_newline_normalized: "6cce97641c6808c1f6ebe7356e713ce607b59479d67adf369aea12e937cdc294"
+    coverage_curriculum: "bf25b2f203d78be2e857fbfd78bbe625393b49c9cd11af9eeb9a6542420351bc"
+  processed_dataset_hash: "n/a; this run does not build a training set"
+  split_manifest_hash: "n/a; splits were not changed"
+  gold_eval_hash: "n/a; the gold file and the reserved evaluation sets were not read"
+rag:
+  persona_profile_hash: "mapped shim f6ff87bccbc75905d9bb901177b31624e023530c0225b75be06e9b74d5948c70; source data/persona_profile.json a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513; shipped persona_pipeline path is missing"
+  chroma_collection: "lemkin_train_only"
+  index_version_or_snapshot: "host_finetune/output/chroma_lemkin_train_only; LightRAG notes from experiments/EXP-20261201-001-medium-aware-architecture/raw/lightrag_query_copy/catalog.jsonl; lemkin_persona was not queried"
+  embedding_model: "nomic-embed-text via ollama at 127.0.0.1:11434, num_gpu 0"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit revision f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "pass 2 18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a; DPO step 735 f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43; other screened hashes are in metrics/checkpoint_inventory.json"
+  config: "development generation only; no weight update; direct chat template; temperature 0.7; top_p 0.9; repetition_penalty 1.15; total budget 4096"
+  random_seed: "per request in DEVELOPMENT_EVALUATION_PANEL.json, seeds 2987101 through 2987407"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge is not used"
+  judge_config: "completion-assessment.v2; reconstructed v1 is preserved in config/completion_assessment_v1.py and is not installed"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; bitsandbytes 0.49.2"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB dedicated"
+outputs:
+  raw: "raw/generations.jsonl; raw/architecture_generations.jsonl; raw/fact_probe.jsonl; raw/decoding_generations.jsonl"
+  metrics: "CHECKPOINT_TOURNAMENT_RESULTS.csv; MODEL_ARCHITECTURE_INTERACTION_RESULTS.csv; MEDIUM_DECODING_OPTIMIZATION_RESULTS.csv; metrics/v2_calibration.json; metrics/scored_generations.jsonl"
+  warnings_and_failures: "No adapter was installed. Arm H was not generated. Decoding changes were not confirmed because they lengthened pass 2 X posts. QA was not a separate task. Grounded persona writing failed 7 of 7 on each persona adapter. v2 authentic false-negative rate is 0.0762. One style-example blog hit the shared token ceiling. The SaaS-pricing dense excerpt was 16 words."

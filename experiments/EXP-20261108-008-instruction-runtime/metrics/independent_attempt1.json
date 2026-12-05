@@ -1,0 +1,89 @@
+{
+  "arm": "independent",
+  "status": "PASS",
+  "grad_checks": [
+    {
+      "step": 0,
+      "finite": true,
+      "nonzero": true
+    },
+    {
+      "step": 1,
+      "finite": true,
+      "nonzero": true
+    }
+  ],
+  "overrides": {
+    "FINETUNE_DATASET": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261108-008-instruction-runtime\\config\\independent_smoke.jsonl",
+    "SPLIT_MANIFEST": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261108-008-instruction-runtime\\config\\independent_splits.jsonl",
+    "ADAPTER_DIR": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261108-008-instruction-runtime\\smoke\\independent\\attempt-1\\adapter",
+    "MAX_STEPS": "2",
+    "SAVE_STEPS": "1",
+    "EVAL_STEPS": "1",
+    "SAVE_TOTAL_LIMIT": "2",
+    "FINETUNE_TRAIN_HEAD_N": "",
+    "HF_DATASETS_OFFLINE": "1",
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "optimizer_steps": 2,
+  "history": [
+    {
+      "eval_loss": 2.639860153198242,
+      "eval_runtime": 0.9607,
+      "eval_samples_per_second": 6.245,
+      "eval_steps_per_second": 6.245,
+      "epoch": 0.4444444444444444,
+      "step": 1
+    },
+    {
+      "eval_loss": 2.5970396995544434,
+      "eval_runtime": 0.9108,
+      "eval_samples_per_second": 6.588,
+      "eval_steps_per_second": 6.588,
+      "epoch": 0.8888888888888888,
+      "step": 2
+    },
+    {
+      "train_runtime": 17.4376,
+      "train_samples_per_second": 1.835,
+      "train_steps_per_second": 0.115,
+      "total_flos": 672924006408192.0,
+      "train_loss": 2.7901103496551514,
+      "epoch": 0.8888888888888888,
+      "step": 2
+    },
+    {
+      "eval_loss": 2.5970396995544434,
+      "eval_runtime": 0.8962,
+      "eval_samples_per_second": 6.695,
+      "eval_steps_per_second": 6.695,
+      "epoch": 0.8888888888888888,
+      "step": 2
+    },
+    {
+      "eval_loss": 2.5970396995544434,
+      "eval_runtime": 0.9112,
+      "eval_samples_per_second": 6.585,
+      "eval_steps_per_second": 6.585,
+      "epoch": 0.8888888888888888,
+      "step": 2
+    }
+  ],
+  "reload_eval_before": 2.5970396995544434,
+  "reload_eval_after": 2.5970396995544434,
+  "tokenizer_reload_vocab_equal": true,
+  "model_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "base_path": "C:\\Users\\okevi\\.cache\\huggingface\\hub\\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\\snapshots\\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "adapter_sha256": "8fcce00e7af86e87b2d5db621d2bdcf523f6118f77b4e5e64eb2910b7b618c2a",
+  "tokenizer_input_hashes": {
+    "chat_template.jinja": "118bacd5dcb2cc49fdeee41524226720679225194aea902ea0b9c58dae57a752",
+    "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+    "tokenizer_config.json": "3f22f363e0e195edb7b2ad06959af59a0e8a8cfc6215b77045a68b60548491cb"
+  },
+  "per_medium_reload": {
+    "eval_loss_blog": 2.5970396598180137
+  },
+  "peak_allocated_bytes": 10068106240,
+  "peak_reserved_bytes": 10204741632,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti"
+}

@@ -1,0 +1,7 @@
+branch,steps,learning_rate,fact_arr_passes_of_4,plain_blog_style_mean,fact_blog_characters,notes
+base,0,,4,2.290,893 and 933,direct tokenization; one draft per prompt
+pass2,8000,5e-7,1,0.927,762 and 784,historical tokenization; operational adapter; blogs hit the 256-token ceiling
+persona,20,1e-4,1,3.473,828 and 810,persona and topic rows only; ordinary blogs stopped at 58 to 71 characters
+persona,40,1e-4,2,1.666,841 and 834,repeat and the metric list survived; both fact blogs omitted the supplied ARR; the distractor draft copied 4.5 percent
+joint,20,1e-4,4,1.865,197 and 147,figures appear; fact answers are short and not blogs; plain-blog mean is 0.938 worse than pass 2
+joint,40,1e-4,4,1.282,95 and 72,figures appear inside the training sentence; plain-blog mean is 0.355 worse than pass 2; step 80 was not run

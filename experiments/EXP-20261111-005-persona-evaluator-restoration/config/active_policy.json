@@ -1,0 +1,30 @@
+{
+  "schema": "persona-evaluation-policy.v1",
+  "active_profile": "october-2026.v1",
+  "entrypoint": "host_finetune.persona_evaluator",
+  "baseline_commit": "95db4f54a518cb273ea9118b10b9175eeb9668be",
+  "core_schema": "unified_eval.v1",
+  "safety_boundary": "october-safety.v1",
+  "activation": "Future persona evaluations use this profile; no historical scores are migrated or recomputed.",
+  "calibration": "Each new evaluation must establish its own October calibration gates. Historical passing gates do not validate new adapters, tasks, or hardened transport.",
+  "metrics": {
+    "surface_style": "Original mean absolute z distance to disjoint, same-medium validation references; selector only where calibrated (historically blog). Not authorship accuracy.",
+    "writing_quality": ["coherence", "fluency", "logical_progression", "relevance", "specificity", "usefulness"],
+    "writing_range": [1, 5],
+    "perspective": "Original framing distance diagnostic; advice stance consistent/inconsistent/not_established against held-out author evidence, selector only after calibration.",
+    "task_format_completion_copying": "Original unified_eval.v1 definitions and thresholds, unchanged.",
+    "utility": "Original 45/20/25/10 project weights, only if gates and all constituent calibration roles pass; otherwise null.",
+    "fixed_length_voice": "Separate October comparison diagnostic, first 100 words blog/LinkedIn, 150-word sensitivity; too-short missing, X/talk unsupported. Does not silently replace the historical selector.",
+    "uncertainty": "eval_tools.bootstrap_ci with explicit source-family clusters; no independent-draft inference for repeated families."
+  },
+  "excluded_selectors": ["best-of-20 BERTScore", "gold-reference overlap", "TF-IDF authorship", "BLEU", "ROUGE-L", "early-EOT rate"],
+  "archived_profiles": [
+    {"id": "EXP010-combined", "path": "experiments/EXP-20261110-010-full-document-pilot/config/", "status": "historical/experimental; explicit opt-in only"},
+    {"id": "EXP011-separated-v1", "path": "experiments/EXP-20261110-011-calibrated-pilot-evaluation/config/", "status": "historical/experimental; explicit opt-in only"},
+    {"id": "EXP011-separated-v2", "path": "experiments/EXP-20261111-001-exp011-calibration-resume/config/", "status": "historical/experimental; explicit opt-in only"},
+    {"id": "EXP011-completion", "path": "experiments/EXP-20261111-004-exp011-evaluation-completion/", "status": "immutable measured evidence; not active methodology"}
+  ],
+  "optional_november_diagnostics": "Revised factual-support labels remain available only under their original explicit EXP011 contract/version, never relabeled as October scores.",
+  "transport": "judge_messages is an uncalibrated opt-in defensive envelope; original rubric stays byte-for-byte intact. No live execution provided by this entrypoint.",
+  "compatibility": "October metric calculations and valid fixture behavior reproduced. Strict malformed-data rejection and system/user transport are separate safety semantics, not exact historical judge reproducibility. Existing research CLIs remain explicit legacy/experimental reproduction tools."
+}

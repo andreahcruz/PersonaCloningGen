@@ -1,0 +1,256 @@
+{
+  "summary": {
+    "baseline:blog": {
+      "n": 4,
+      "mean_style_distance": 0.6069466103825822,
+      "completion_rate": 0.75,
+      "mean_words": 488.0,
+      "stops": {
+        "eos": 2,
+        "length": 2
+      }
+    },
+    "complete_sentence:blog": {
+      "n": 4,
+      "mean_style_distance": 0.6099376060259838,
+      "completion_rate": 0.0,
+      "mean_words": 484.0,
+      "stops": {
+        "eos": 3,
+        "length": 1
+      }
+    },
+    "baseline:linkedin": {
+      "n": 4,
+      "mean_style_distance": 0.679209836959249,
+      "completion_rate": 0.75,
+      "mean_words": 139.0,
+      "stops": {
+        "eos": 4,
+        "length": 0
+      }
+    },
+    "complete_sentence:linkedin": {
+      "n": 4,
+      "mean_style_distance": 0.704069605382377,
+      "completion_rate": 0.25,
+      "mean_words": 144.0,
+      "stops": {
+        "eos": 3,
+        "length": 1
+      }
+    },
+    "linkedin_authentic_ceiling:linkedin": {
+      "n": 4,
+      "mean_style_distance": 0.7517103807924645,
+      "completion_rate": 0.0,
+      "mean_words": 130.5,
+      "stops": {
+        "eos": 1,
+        "length": 3
+      }
+    }
+  },
+  "rows": [
+    {
+      "condition": "baseline",
+      "id": "dev_candidate_001",
+      "medium": "blog",
+      "stop_reason": "eos",
+      "max_new_tokens": 768,
+      "words": 510,
+      "sentence_final": true,
+      "style_distance": 0.47070105621479463
+    },
+    {
+      "condition": "complete_sentence",
+      "id": "dev_candidate_001",
+      "medium": "blog",
+      "stop_reason": "eos",
+      "max_new_tokens": 768,
+      "words": 512,
+      "sentence_final": false,
+      "style_distance": 0.5374424574222275
+    },
+    {
+      "condition": "baseline",
+      "id": "dev_candidate_001",
+      "medium": "linkedin",
+      "stop_reason": "eos",
+      "max_new_tokens": 320,
+      "words": 201,
+      "sentence_final": true,
+      "style_distance": 0.42022061517987214
+    },
+    {
+      "condition": "complete_sentence",
+      "id": "dev_candidate_001",
+      "medium": "linkedin",
+      "stop_reason": "eos",
+      "max_new_tokens": 320,
+      "words": 48,
+      "sentence_final": false,
+      "style_distance": 0.9117494869540558
+    },
+    {
+      "condition": "linkedin_authentic_ceiling",
+      "id": "dev_candidate_001",
+      "medium": "linkedin",
+      "stop_reason": "length",
+      "max_new_tokens": 200,
+      "words": 167,
+      "sentence_final": false,
+      "style_distance": 0.5060089546971203
+    },
+    {
+      "condition": "baseline",
+      "id": "dev_candidate_002",
+      "medium": "blog",
+      "stop_reason": "length",
+      "max_new_tokens": 768,
+      "words": 610,
+      "sentence_final": true,
+      "style_distance": 0.6280766579657835
+    },
+    {
+      "condition": "complete_sentence",
+      "id": "dev_candidate_002",
+      "medium": "blog",
+      "stop_reason": "eos",
+      "max_new_tokens": 768,
+      "words": 471,
+      "sentence_final": false,
+      "style_distance": 0.5699322313312476
+    },
+    {
+      "condition": "baseline",
+      "id": "dev_candidate_002",
+      "medium": "linkedin",
+      "stop_reason": "eos",
+      "max_new_tokens": 320,
+      "words": 80,
+      "sentence_final": true,
+      "style_distance": 0.7386057836718651
+    },
+    {
+      "condition": "complete_sentence",
+      "id": "dev_candidate_002",
+      "medium": "linkedin",
+      "stop_reason": "length",
+      "max_new_tokens": 320,
+      "words": 256,
+      "sentence_final": false,
+      "style_distance": 0.46177402261395684
+    },
+    {
+      "condition": "linkedin_authentic_ceiling",
+      "id": "dev_candidate_002",
+      "medium": "linkedin",
+      "stop_reason": "length",
+      "max_new_tokens": 200,
+      "words": 166,
+      "sentence_final": false,
+      "style_distance": 0.6620854306136313
+    },
+    {
+      "condition": "baseline",
+      "id": "dev_candidate_003",
+      "medium": "blog",
+      "stop_reason": "eos",
+      "max_new_tokens": 768,
+      "words": 196,
+      "sentence_final": true,
+      "style_distance": 0.7060781963843504
+    },
+    {
+      "condition": "complete_sentence",
+      "id": "dev_candidate_003",
+      "medium": "blog",
+      "stop_reason": "eos",
+      "max_new_tokens": 768,
+      "words": 355,
+      "sentence_final": false,
+      "style_distance": 0.5956733267657768
+    },
+    {
+      "condition": "baseline",
+      "id": "dev_candidate_003",
+      "medium": "linkedin",
+      "stop_reason": "eos",
+      "max_new_tokens": 320,
+      "words": 219,
+      "sentence_final": true,
+      "style_distance": 0.5164330608228878
+    },
+    {
+      "condition": "complete_sentence",
+      "id": "dev_candidate_003",
+      "medium": "linkedin",
+      "stop_reason": "eos",
+      "max_new_tokens": 320,
+      "words": 94,
+      "sentence_final": false,
+      "style_distance": 0.8286042625395239
+    },
+    {
+      "condition": "linkedin_authentic_ceiling",
+      "id": "dev_candidate_003",
+      "medium": "linkedin",
+      "stop_reason": "length",
+      "max_new_tokens": 200,
+      "words": 164,
+      "sentence_final": false,
+      "style_distance": 0.5712203863278088
+    },
+    {
+      "condition": "baseline",
+      "id": "dev_candidate_004",
+      "medium": "blog",
+      "stop_reason": "length",
+      "max_new_tokens": 768,
+      "words": 636,
+      "sentence_final": false,
+      "style_distance": 0.6229305309654004
+    },
+    {
+      "condition": "complete_sentence",
+      "id": "dev_candidate_004",
+      "medium": "blog",
+      "stop_reason": "length",
+      "max_new_tokens": 768,
+      "words": 598,
+      "sentence_final": false,
+      "style_distance": 0.7367024085846834
+    },
+    {
+      "condition": "baseline",
+      "id": "dev_candidate_004",
+      "medium": "linkedin",
+      "stop_reason": "eos",
+      "max_new_tokens": 320,
+      "words": 56,
+      "sentence_final": false,
+      "style_distance": 1.041579888162371
+    },
+    {
+      "condition": "complete_sentence",
+      "id": "dev_candidate_004",
+      "medium": "linkedin",
+      "stop_reason": "eos",
+      "max_new_tokens": 320,
+      "words": 178,
+      "sentence_final": true,
+      "style_distance": 0.6141506494219715
+    },
+    {
+      "condition": "linkedin_authentic_ceiling",
+      "id": "dev_candidate_004",
+      "medium": "linkedin",
+      "stop_reason": "eos",
+      "max_new_tokens": 200,
+      "words": 25,
+      "sentence_final": false,
+      "style_distance": 1.267526751531298
+    }
+  ]
+}

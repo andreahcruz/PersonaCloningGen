@@ -1,0 +1,20 @@
+{
+  "loader": "transformers+peft+bitsandbytes; unsloth not imported",
+  "qkv_modules": 96,
+  "first_module": "base_model.model.model.layers.0.self_attn.q_proj",
+  "basis_shape": [
+    4096,
+    8
+  ],
+  "hook_calls": 288,
+  "zero_strength_max_abs": 0.0,
+  "nonzero_logit_max_abs": 0.578125,
+  "cache_without_hook_max_abs": 0.8046875,
+  "cache_last_logit_max_abs": 0.79296875,
+  "style_lora_a_grad": true,
+  "style_lora_b_grad": true,
+  "checkpointing": true,
+  "peak_allocated_mib": 5617.7,
+  "save_load_max_abs": 0.0,
+  "pass": false
+}

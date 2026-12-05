@@ -1,0 +1,249 @@
+W1110 18:37:07.150000 55288 host_finetune\.venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\unsloth_zoo\temporary_patches\moe_utils.py:167: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:39.)
+  x = torch.ones((1, 8), device=device, dtype=dtype)
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+Unsloth: Your Flash Attention 2 installation seems to be broken. Using Xformers instead. No performance changes will be seen.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+[finetune] VRAM cap: 85% of 17.09 GB = 14.53 GB usable (currently 15.68 GB free)
+[finetune] SPLIT_MANIFEST set: skipping dataset prep so the frozen file C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\config\dataset.jsonl is not rewritten. The grouped 80/10/10 assignment replaces the in-memory 90/10 shuffle.
+Loaded 420 training rows from C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\config\dataset.jsonl
+Loading C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec via Unsloth (4-bit, explicit_nf4dq=True)...
+==((====))==  Unsloth 2026.5.2: Fast Llama patching. Transformers: 5.5.0.
+   \\   /|    NVIDIA GeForce RTX 5070 Ti. Num GPUs = 1. Max memory: 15.92 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.10.0+cu128. CUDA: 12.0. CUDA Toolkit: 12.8. Triton: 3.6.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.35. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<01:03,  4.58it/s]Loading weights:   1%|          | 2/291 [00:00<01:08,  4.24it/s]Loading weights:  10%|▉         | 28/291 [00:00<00:03, 69.23it/s]Loading weights:  19%|█▉        | 55/291 [00:00<00:01, 120.75it/s]Loading weights:  27%|██▋       | 80/291 [00:00<00:01, 155.97it/s]Loading weights:  38%|███▊      | 112/291 [00:00<00:00, 195.27it/s]Loading weights:  50%|████▉     | 145/291 [00:01<00:00, 224.26it/s]Loading weights:  59%|█████▉    | 172/291 [00:01<00:00, 236.26it/s]Loading weights:  71%|███████   | 206/291 [00:01<00:00, 264.15it/s]Loading weights:  81%|████████  | 235/291 [00:01<00:00, 268.24it/s]Loading weights:  90%|█████████ | 263/291 [00:01<00:00, 268.76it/s]Loading weights: 100%|██████████| 291/291 [00:01<00:00, 193.29it/s]
+Unsloth: Will load C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec as a legacy tokenizer.
+format Llama-3 chat (apply_chat_template):   0%|          | 0/420 [00:00<?, ? examples/s]format Llama-3 chat (apply_chat_template): 100%|██████████| 420/420 [00:00<00:00, 29406.20 examples/s]
+Unsloth 2026.5.2 patched 32 layers with 32 QKV layers, 32 O layers and 32 MLP layers.
+warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+[finetune] grouped split train=384 validation=24 held_out_test=12
+train=384 eval=24
+[finetune] Llama-3 chat SFT | train_on_responses_only markers len(user_header)=42 len(assistant_header)=47
+[finetune] LoRA targets=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'] r=16 alpha=32
+🦥 Unsloth: Padding-free auto-enabled, enabling faster training.
+Map:   0%|          | 0/384 [00:00<?, ? examples/s]Map: 100%|██████████| 384/384 [00:00<00:00, 3362.93 examples/s]Map: 100%|██████████| 384/384 [00:00<00:00, 3312.41 examples/s]
+Filter:   0%|          | 0/384 [00:00<?, ? examples/s]Filter: 100%|██████████| 384/384 [00:00<00:00, 3093.62 examples/s]Filter: 100%|██████████| 384/384 [00:00<00:00, 3093.62 examples/s]
+Map:   0%|          | 0/24 [00:00<?, ? examples/s]Map: 100%|██████████| 24/24 [00:00<00:00, 6346.99 examples/s]
+Filter:   0%|          | 0/24 [00:00<?, ? examples/s]Filter: 100%|██████████| 24/24 [00:00<00:00, 63270.46 examples/s]
+`use_return_dict` is deprecated! Use `return_dict` instead!
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+Training: Llama-3 chat + assistant-only loss | save every 8 (keep 1), eval=every 8, packing=False, workers=0, max_length=16384, optim=adamw_8bit, liger=off, ce_target_gb=0.5, max_steps=24 (caps run length)
+[vram:pre-train] alloc=5.92GB reserved=5.94GB peak_alloc=5.92GB free=9.75GB / total=17.09GB
+  0%|          | 0/24 [00:00<?, ?it/s]C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+  8%|▊         | 2/24 [00:00<00:03,  6.47it/s] 12%|█▎        | 3/24 [00:00<00:05,  3.99it/s] 17%|█▋        | 4/24 [00:01<00:05,  3.40it/s] 21%|██        | 5/24 [00:01<00:06,  3.13it/s] 25%|██▌       | 6/24 [00:01<00:06,  2.84it/s] 29%|██▉       | 7/24 [00:02<00:06,  2.51it/s] 33%|███▎      | 8/24 [00:02<00:06,  2.38it/s] 38%|███▊      | 9/24 [00:03<00:06,  2.25it/s] 42%|████▏     | 10/24 [00:03<00:06,  2.19it/s] 46%|████▌     | 11/24 [00:04<00:05,  2.20it/s] 50%|█████     | 12/24 [00:04<00:04,  2.48it/s] 54%|█████▍    | 13/24 [00:04<00:04,  2.69it/s] 58%|█████▊    | 14/24 [00:05<00:03,  2.86it/s] 62%|██████▎   | 15/24 [00:05<00:03,  2.99it/s] 67%|██████▋   | 16/24 [00:05<00:02,  3.12it/s] 71%|███████   | 17/24 [00:06<00:02,  3.09it/s] 75%|███████▌  | 18/24 [00:06<00:01,  3.06it/s] 79%|███████▉  | 19/24 [00:06<00:01,  3.18it/s] 83%|████████▎ | 20/24 [00:06<00:01,  3.23it/s] 88%|████████▊ | 21/24 [00:07<00:00,  3.11it/s] 92%|█████████▏| 22/24 [00:07<00:00,  3.16it/s] 96%|█████████▌| 23/24 [00:07<00:00,  3.27it/s]100%|██████████| 24/24 [00:08<00:00,  3.31it/s]100%|██████████| 24/24 [00:08<00:00,  2.92it/s]
+Unsloth: Not an error, but LlamaForCausalLM does not accept `num_items_in_batch`.
+Using gradient accumulation will be very slightly less accurate.
+Read more on gradient accumulation issues here: https://unsloth.ai/blog/gradient
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+[finetune] METRICS step=0 eval_loss=3.1074 eval_loss_blog=2.8840 eval_loss_linkedin=3.4018 eval_loss_x=4.0117 eval_loss_average=3.4325
+[finetune] NEW BEST eval_loss=3.1074 step=0 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss\step-0
+[finetune] NEW BEST eval_loss_blog=2.8840 step=0 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_blog\step-0
+[finetune] NEW BEST eval_loss_linkedin=3.4018 step=0 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_linkedin\step-0
+[finetune] NEW BEST eval_loss_x=4.0117 step=0 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_x\step-0
+[finetune] NEW BEST eval_loss_average=3.4325 step=0 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_average\step-0
+==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1
+   \\   /|    Num examples = 384 | Num Epochs = 1 | Total steps = 24
+O^O/ \_/ \    Batch size per device = 1 | Gradient accumulation steps = 16
+\        /    Data Parallel GPUs = 1 | Total batch size (1 x 16 x 1) = 16
+ "-____-"     Trainable parameters = 41,943,040 of 8,072,204,288 (0.52% trained)
+  0%|          | 0/24 [00:00<?, ?it/s]  4%|▍         | 1/24 [00:22<08:41, 22.66s/it]                                                4%|▍         | 1/24 [00:22<08:41, 22.66s/it]Unsloth: Will smartly offload gradients to save VRAM!
+Unsloth: Double buffering enabled (parallel H2D + compute) for backward pass.
+{'loss': '2.647', 'grad_norm': '0.5352', 'learning_rate': '0', 'epoch': '0.04167'}
+[finetune] STATUS step=1 epoch=0.042 loss=2.6473 lr=0.00e+00
+  8%|▊         | 2/24 [00:43<07:55, 21.62s/it]                                                8%|▊         | 2/24 [00:43<07:55, 21.62s/it]{'loss': '2.646', 'grad_norm': '0.4707', 'learning_rate': '0.0001', 'epoch': '0.08333'}
+[finetune] STATUS step=2 epoch=0.083 loss=2.6461 lr=1.00e-04
+ 12%|█▎        | 3/24 [01:07<07:51, 22.47s/it]                                               12%|█▎        | 3/24 [01:07<07:51, 22.47s/it]{'loss': '2.467', 'grad_norm': '0.3379', 'learning_rate': '9.953e-05', 'epoch': '0.125'}
+[finetune] STATUS step=3 epoch=0.125 loss=2.4674 lr=9.95e-05
+ 17%|█▋        | 4/24 [01:27<07:11, 21.57s/it]                                               17%|█▋        | 4/24 [01:27<07:11, 21.57s/it]{'loss': '2.611', 'grad_norm': '0.4316', 'learning_rate': '9.815e-05', 'epoch': '0.1667'}
+[finetune] STATUS step=4 epoch=0.167 loss=2.6109 lr=9.81e-05
+ 21%|██        | 5/24 [01:47<06:41, 21.14s/it]                                               21%|██        | 5/24 [01:47<06:41, 21.14s/it]{'loss': '2.373', 'grad_norm': '0.459', 'learning_rate': '9.586e-05', 'epoch': '0.2083'}
+[finetune] STATUS step=5 epoch=0.208 loss=2.3734 lr=9.59e-05
+ 25%|██▌       | 6/24 [02:09<06:23, 21.33s/it]                                               25%|██▌       | 6/24 [02:09<06:23, 21.33s/it]{'loss': '2.43', 'grad_norm': '0.459', 'learning_rate': '9.272e-05', 'epoch': '0.25'}
+[finetune] STATUS step=6 epoch=0.250 loss=2.4301 lr=9.27e-05
+ 29%|██▉       | 7/24 [02:34<06:26, 22.72s/it]                                               29%|██▉       | 7/24 [02:34<06:26, 22.72s/it]{'loss': '2.337', 'grad_norm': '0.3203', 'learning_rate': '8.879e-05', 'epoch': '0.2917'}
+[finetune] STATUS step=7 epoch=0.292 loss=2.3374 lr=8.88e-05
+ 33%|███▎      | 8/24 [02:56<05:57, 22.34s/it]                                               33%|███▎      | 8/24 [02:56<05:57, 22.34s/it]{'loss': '2.358', 'grad_norm': '0.3848', 'learning_rate': '8.413e-05', 'epoch': '0.3333'}
+[finetune] STATUS step=8 epoch=0.333 loss=2.3580 lr=8.41e-05
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+
+  0%|          | 0/24 [00:00<?, ?it/s][A
+  8%|▊         | 2/24 [00:00<00:01, 12.38it/s][A
+ 17%|█▋        | 4/24 [00:00<00:02,  7.68it/s][A
+ 21%|██        | 5/24 [00:00<00:02,  7.48it/s][A
+ 25%|██▌       | 6/24 [00:00<00:02,  6.44it/s][A
+ 29%|██▉       | 7/24 [00:01<00:03,  5.28it/s][A
+ 33%|███▎      | 8/24 [00:01<00:03,  4.70it/s][A
+ 38%|███▊      | 9/24 [00:01<00:03,  4.34it/s][A
+ 42%|████▏     | 10/24 [00:01<00:03,  4.16it/s][A
+ 46%|████▌     | 11/24 [00:02<00:03,  4.14it/s][A
+ 54%|█████▍    | 13/24 [00:02<00:01,  6.06it/s][A
+ 62%|██████▎   | 15/24 [00:02<00:01,  7.60it/s][A
+ 71%|███████   | 17/24 [00:02<00:00,  8.65it/s][A
+ 75%|███████▌  | 18/24 [00:02<00:00,  8.62it/s][A
+ 83%|████████▎ | 20/24 [00:02<00:00,  9.73it/s][A
+ 92%|█████████▏| 22/24 [00:03<00:00, 10.46it/s][A
+100%|██████████| 24/24 [00:03<00:00, 11.25it/s][A                                              
+                                               [A 33%|███▎      | 8/24 [02:59<05:57, 22.34s/it]
+100%|██████████| 24/24 [00:03<00:00, 11.25it/s][A
+                                               [A{'eval_loss': '2.835', 'eval_model_preparation_time': '0.0155', 'eval_runtime': '3.318', 'eval_samples_per_second': '7.234', 'eval_steps_per_second': '7.234', 'epoch': '0.3333'}
+[finetune] METRICS step=8 eval_loss=2.8347 eval_loss_blog=2.6254 eval_loss_linkedin=3.0937 eval_loss_x=3.7312 eval_loss_average=3.1501
+[finetune] NEW BEST eval_loss=2.8347 step=8 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss\step-8
+[finetune] NEW BEST eval_loss_blog=2.6254 step=8 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_blog\step-8
+[finetune] NEW BEST eval_loss_linkedin=3.0937 step=8 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_linkedin\step-8
+[finetune] NEW BEST eval_loss_x=3.7312 step=8 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_x\step-8
+[finetune] NEW BEST eval_loss_average=3.1501 step=8 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_average\step-8
+ 38%|███▊      | 9/24 [03:30<06:29, 25.94s/it]                                               38%|███▊      | 9/24 [03:30<06:29, 25.94s/it]{'loss': '2.457', 'grad_norm': '0.2793', 'learning_rate': '7.883e-05', 'epoch': '0.375'}
+[finetune] STATUS step=9 epoch=0.375 loss=2.4574 lr=7.88e-05
+ 42%|████▏     | 10/24 [03:52<05:45, 24.67s/it]                                                42%|████▏     | 10/24 [03:52<05:45, 24.67s/it]{'loss': '2.314', 'grad_norm': '0.3281', 'learning_rate': '7.3e-05', 'epoch': '0.4167'}
+[finetune] STATUS step=10 epoch=0.417 loss=2.3145 lr=7.30e-05
+ 46%|████▌     | 11/24 [04:17<05:23, 24.85s/it]                                                46%|████▌     | 11/24 [04:17<05:23, 24.85s/it]{'loss': '2.342', 'grad_norm': '0.2734', 'learning_rate': '6.674e-05', 'epoch': '0.4583'}
+[finetune] STATUS step=11 epoch=0.458 loss=2.3419 lr=6.67e-05
+ 50%|█████     | 12/24 [04:39<04:48, 24.04s/it]                                                50%|█████     | 12/24 [04:39<04:48, 24.04s/it]{'loss': '2.315', 'grad_norm': '0.332', 'learning_rate': '6.017e-05', 'epoch': '0.5'}
+[finetune] STATUS step=12 epoch=0.500 loss=2.3150 lr=6.02e-05
+ 54%|█████▍    | 13/24 [05:02<04:19, 23.62s/it]                                                54%|█████▍    | 13/24 [05:02<04:19, 23.62s/it]{'loss': '2.504', 'grad_norm': '0.3262', 'learning_rate': '5.341e-05', 'epoch': '0.5417'}
+[finetune] STATUS step=13 epoch=0.542 loss=2.5038 lr=5.34e-05
+ 58%|█████▊    | 14/24 [05:26<03:59, 23.96s/it]                                                58%|█████▊    | 14/24 [05:26<03:59, 23.96s/it]{'loss': '2.249', 'grad_norm': '0.3359', 'learning_rate': '4.659e-05', 'epoch': '0.5833'}
+[finetune] STATUS step=14 epoch=0.583 loss=2.2485 lr=4.66e-05
+ 62%|██████▎   | 15/24 [05:51<03:36, 24.04s/it]                                                62%|██████▎   | 15/24 [05:51<03:36, 24.04s/it]{'loss': '2.561', 'grad_norm': '0.3867', 'learning_rate': '3.983e-05', 'epoch': '0.625'}
+[finetune] STATUS step=15 epoch=0.625 loss=2.5607 lr=3.98e-05
+ 67%|██████▋   | 16/24 [06:17<03:18, 24.85s/it]                                                67%|██████▋   | 16/24 [06:17<03:18, 24.85s/it]{'loss': '2.36', 'grad_norm': '0.2832', 'learning_rate': '3.326e-05', 'epoch': '0.6667'}
+[finetune] STATUS step=16 epoch=0.667 loss=2.3600 lr=3.33e-05
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+
+  0%|          | 0/24 [00:00<?, ?it/s][A
+  8%|▊         | 2/24 [00:00<00:02,  7.61it/s][A
+ 17%|█▋        | 4/24 [00:00<00:02,  8.24it/s][A
+ 21%|██        | 5/24 [00:00<00:02,  7.65it/s][A
+ 25%|██▌       | 6/24 [00:00<00:02,  6.62it/s][A
+ 29%|██▉       | 7/24 [00:01<00:03,  5.30it/s][A
+ 33%|███▎      | 8/24 [00:01<00:03,  4.75it/s][A
+ 38%|███▊      | 9/24 [00:01<00:03,  4.35it/s][A
+ 42%|████▏     | 10/24 [00:01<00:03,  4.18it/s][A
+ 46%|████▌     | 11/24 [00:02<00:03,  4.21it/s][A
+ 54%|█████▍    | 13/24 [00:02<00:01,  6.04it/s][A
+ 62%|██████▎   | 15/24 [00:02<00:01,  7.64it/s][A
+ 71%|███████   | 17/24 [00:02<00:00,  8.54it/s][A
+ 75%|███████▌  | 18/24 [00:02<00:00,  8.49it/s][A
+ 83%|████████▎ | 20/24 [00:02<00:00,  9.67it/s][A
+ 92%|█████████▏| 22/24 [00:03<00:00, 10.73it/s][A
+100%|██████████| 24/24 [00:03<00:00, 11.38it/s][A                                               
+                                               [A 67%|██████▋   | 16/24 [06:21<03:18, 24.85s/it]
+100%|██████████| 24/24 [00:03<00:00, 11.38it/s][A
+                                               [A{'eval_loss': '2.777', 'eval_model_preparation_time': '0.0155', 'eval_runtime': '3.329', 'eval_samples_per_second': '7.21', 'eval_steps_per_second': '7.21', 'epoch': '0.6667'}
+[finetune] METRICS step=16 eval_loss=2.7770 eval_loss_blog=2.5658 eval_loss_linkedin=3.0336 eval_loss_x=3.6963 eval_loss_average=3.0986
+[finetune] NEW BEST eval_loss=2.7770 step=16 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss\step-16
+[finetune] NEW BEST eval_loss_blog=2.5658 step=16 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_blog\step-16
+[finetune] NEW BEST eval_loss_linkedin=3.0336 step=16 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_linkedin\step-16
+[finetune] NEW BEST eval_loss_x=3.6963 step=16 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_x\step-16
+[finetune] NEW BEST eval_loss_average=3.0986 step=16 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_average\step-16
+ 71%|███████   | 17/24 [06:50<03:10, 27.27s/it]                                                71%|███████   | 17/24 [06:50<03:10, 27.27s/it]{'loss': '2.307', 'grad_norm': '0.293', 'learning_rate': '2.7e-05', 'epoch': '0.7083'}
+[finetune] STATUS step=17 epoch=0.708 loss=2.3065 lr=2.70e-05
+ 75%|███████▌  | 18/24 [07:14<02:37, 26.19s/it]                                                75%|███████▌  | 18/24 [07:14<02:37, 26.19s/it]{'loss': '2.348', 'grad_norm': '0.3223', 'learning_rate': '2.117e-05', 'epoch': '0.75'}
+[finetune] STATUS step=18 epoch=0.750 loss=2.3476 lr=2.12e-05
+ 79%|███████▉  | 19/24 [07:31<01:57, 23.53s/it]                                                79%|███████▉  | 19/24 [07:31<01:57, 23.53s/it]{'loss': '2.467', 'grad_norm': '0.3789', 'learning_rate': '1.587e-05', 'epoch': '0.7917'}
+[finetune] STATUS step=19 epoch=0.792 loss=2.4665 lr=1.59e-05
+ 83%|████████▎ | 20/24 [07:51<01:29, 22.38s/it]                                                83%|████████▎ | 20/24 [07:51<01:29, 22.38s/it]{'loss': '2.581', 'grad_norm': '0.3613', 'learning_rate': '1.121e-05', 'epoch': '0.8333'}
+[finetune] STATUS step=20 epoch=0.833 loss=2.5812 lr=1.12e-05
+ 88%|████████▊ | 21/24 [08:11<01:04, 21.60s/it]                                                88%|████████▊ | 21/24 [08:11<01:04, 21.60s/it]{'loss': '2.495', 'grad_norm': '0.4004', 'learning_rate': '7.279e-06', 'epoch': '0.875'}
+[finetune] STATUS step=21 epoch=0.875 loss=2.4950 lr=7.28e-06
+ 92%|█████████▏| 22/24 [08:30<00:41, 20.75s/it]                                                92%|█████████▏| 22/24 [08:30<00:41, 20.75s/it]{'loss': '2.375', 'grad_norm': '0.4199', 'learning_rate': '4.139e-06', 'epoch': '0.9167'}
+[finetune] STATUS step=22 epoch=0.917 loss=2.3748 lr=4.14e-06
+ 96%|█████████▌| 23/24 [08:52<00:21, 21.32s/it]                                                96%|█████████▌| 23/24 [08:52<00:21, 21.32s/it]{'loss': '2.407', 'grad_norm': '0.3242', 'learning_rate': '1.854e-06', 'epoch': '0.9583'}
+[finetune] STATUS step=23 epoch=0.958 loss=2.4067 lr=1.85e-06
+100%|██████████| 24/24 [09:12<00:00, 20.97s/it]                                               100%|██████████| 24/24 [09:12<00:00, 20.97s/it]{'loss': '2.243', 'grad_norm': '0.3203', 'learning_rate': '4.657e-07', 'epoch': '1'}
+[finetune] STATUS step=24 epoch=1.000 loss=2.2428 lr=4.66e-07
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+
+  0%|          | 0/24 [00:00<?, ?it/s][A
+  8%|▊         | 2/24 [00:00<00:01, 12.89it/s][A
+ 17%|█▋        | 4/24 [00:00<00:02,  7.82it/s][A
+ 21%|██        | 5/24 [00:00<00:02,  7.44it/s][A
+ 25%|██▌       | 6/24 [00:00<00:02,  6.44it/s][A
+ 29%|██▉       | 7/24 [00:01<00:03,  5.24it/s][A
+ 33%|███▎      | 8/24 [00:01<00:03,  4.71it/s][A
+ 38%|███▊      | 9/24 [00:01<00:03,  4.33it/s][A
+ 42%|████▏     | 10/24 [00:01<00:03,  4.17it/s][A
+ 46%|████▌     | 11/24 [00:02<00:03,  4.16it/s][A
+ 54%|█████▍    | 13/24 [00:02<00:01,  6.08it/s][A
+ 62%|██████▎   | 15/24 [00:02<00:01,  7.61it/s][A
+ 71%|███████   | 17/24 [00:02<00:00,  8.59it/s][A
+ 75%|███████▌  | 18/24 [00:02<00:00,  8.51it/s][A
+ 83%|████████▎ | 20/24 [00:02<00:00,  9.74it/s][A
+ 92%|█████████▏| 22/24 [00:03<00:00, 10.59it/s][A
+100%|██████████| 24/24 [00:03<00:00, 11.32it/s][A                                               
+                                               [A100%|██████████| 24/24 [09:16<00:00, 20.97s/it]
+100%|██████████| 24/24 [00:03<00:00, 11.32it/s][A
+                                               [A{'eval_loss': '2.765', 'eval_model_preparation_time': '0.0155', 'eval_runtime': '3.323', 'eval_samples_per_second': '7.222', 'eval_steps_per_second': '7.222', 'epoch': '1'}
+[finetune] METRICS step=24 eval_loss=2.7650 eval_loss_blog=2.5580 eval_loss_linkedin=3.0175 eval_loss_x=3.6630 eval_loss_average=3.0795
+[finetune] NEW BEST eval_loss=2.7650 step=24 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss\step-24
+[finetune] NEW BEST eval_loss_blog=2.5580 step=24 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_blog\step-24
+[finetune] NEW BEST eval_loss_linkedin=3.0175 step=24 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_linkedin\step-24
+[finetune] NEW BEST eval_loss_x=3.6630 step=24 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_x\step-24
+[finetune] NEW BEST eval_loss_average=3.0795 step=24 saved=C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_average\step-24
+                                               100%|██████████| 24/24 [09:20<00:00, 20.97s/it]100%|██████████| 24/24 [09:20<00:00, 23.37s/it]
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+{'train_runtime': '560.9', 'train_samples_per_second': '0.685', 'train_steps_per_second': '0.043', 'train_loss': '2.425', 'epoch': '1'}
+[vram:post-train] alloc=6.16GB reserved=6.33GB peak_alloc=7.25GB free=9.22GB / total=17.09GB
+Saving LoRA adapter -> C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter
+[finetune] BEST CHECKPOINTS
+  eval_loss: 2.7650 -> C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss\step-24
+  eval_loss_blog: 2.5580 -> C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_blog\step-24
+  eval_loss_linkedin: 3.0175 -> C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_linkedin\step-24
+  eval_loss_x: 3.6630 -> C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_x\step-24
+  eval_loss_average: 3.0795 -> C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_average\step-24
+[finetune] AVERAGE BEST MODEL C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter_best_metrics\eval_loss_average\step-24
+
+=== Loss curve ===
+  step 1: loss=2.6473
+  step 2: loss=2.6461
+  step 3: loss=2.4674
+  step 4: loss=2.6109
+  step 5: loss=2.3734
+  step 6: loss=2.4301
+  step 7: loss=2.3374
+  step 8: loss=2.3580
+  eval @ step 8: eval_loss=2.8347
+  step 9: loss=2.4574
+  step 10: loss=2.3145
+  step 11: loss=2.3419
+  step 12: loss=2.3150
+  step 13: loss=2.5038
+  step 14: loss=2.2485
+  step 15: loss=2.5607
+  step 16: loss=2.3600
+  eval @ step 16: eval_loss=2.7770
+  step 17: loss=2.3065
+  step 18: loss=2.3476
+  step 19: loss=2.4665
+  step 20: loss=2.5812
+  step 21: loss=2.4950
+  step 22: loss=2.3748
+  step 23: loss=2.4067
+  step 24: loss=2.2428
+  eval @ step 24: eval_loss=2.7650
+  0%|          | 0/24 [00:00<?, ?it/s]  8%|▊         | 2/24 [00:00<00:01, 12.89it/s] 17%|█▋        | 4/24 [00:00<00:02,  8.07it/s] 21%|██        | 5/24 [00:00<00:02,  7.62it/s] 25%|██▌       | 6/24 [00:00<00:02,  6.53it/s] 29%|██▉       | 7/24 [00:01<00:03,  5.27it/s] 33%|███▎      | 8/24 [00:01<00:03,  4.81it/s] 38%|███▊      | 9/24 [00:01<00:03,  4.37it/s] 42%|████▏     | 10/24 [00:01<00:03,  4.18it/s] 46%|████▌     | 11/24 [00:02<00:03,  4.21it/s] 54%|█████▍    | 13/24 [00:02<00:01,  6.10it/s] 62%|██████▎   | 15/24 [00:02<00:01,  7.73it/s] 71%|███████   | 17/24 [00:02<00:00,  8.61it/s] 75%|███████▌  | 18/24 [00:02<00:00,  8.54it/s] 83%|████████▎ | 20/24 [00:02<00:00,  9.77it/s] 92%|█████████▏| 22/24 [00:03<00:00, 10.63it/s]100%|██████████| 24/24 [00:03<00:00, 11.61it/s]100%|██████████| 24/24 [00:03<00:00,  7.44it/s]
+  0%|          | 0/24 [00:00<?, ?it/s]  8%|▊         | 2/24 [00:00<00:01, 12.91it/s] 17%|█▋        | 4/24 [00:00<00:02,  7.88it/s] 21%|██        | 5/24 [00:00<00:02,  7.44it/s] 25%|██▌       | 6/24 [00:00<00:02,  6.63it/s] 29%|██▉       | 7/24 [00:01<00:03,  5.31it/s] 33%|███▎      | 8/24 [00:01<00:03,  4.76it/s] 38%|███▊      | 9/24 [00:01<00:03,  4.34it/s] 42%|████▏     | 10/24 [00:01<00:03,  4.16it/s] 46%|████▌     | 11/24 [00:02<00:03,  4.20it/s] 54%|█████▍    | 13/24 [00:02<00:01,  6.12it/s] 62%|██████▎   | 15/24 [00:02<00:01,  7.75it/s] 71%|███████   | 17/24 [00:02<00:00,  8.63it/s] 75%|███████▌  | 18/24 [00:02<00:00,  8.53it/s] 83%|████████▎ | 20/24 [00:02<00:00,  9.75it/s] 92%|█████████▏| 22/24 [00:03<00:00, 10.69it/s]100%|██████████| 24/24 [00:03<00:00, 11.63it/s]100%|██████████| 24/24 [00:03<00:00,  7.43it/s]

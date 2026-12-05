@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>DATA 298B research dashboard</title>
+<style>
+body { margin: 0; font-family: Segoe UI, sans-serif; color: #1c1c1c; background: #f6f4ef; }
+header { padding: 16px 24px; background: #1f2a24; color: white; }
+nav button { margin: 4px; padding: 6px 10px; border: 0; background: #e7e1d5; cursor: pointer; }
+nav button.active { background: #1f2a24; color: white; }
+main { padding: 16px 24px 48px; }
+.card { background: white; border: 1px solid #ddd; padding: 12px 16px; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border-bottom: 1px solid #eee; text-align: left; padding: 4px 6px; vertical-align: top; }
+.warn { background: #fff4e5; padding: 8px; }
+.cols { display: flex; gap: 12px; }
+.cols pre { flex: 1; white-space: pre-wrap; background: #fafafa; padding: 8px; max-height: 420px; overflow: auto; }
+.heat { width: 28px; height: 22px; display: inline-block; text-align: center; color: white; font-size: 11px; margin: 1px; }
+label { margin-right: 12px; }
+</style>
+</head>
+<body>
+<header>
+<h1>DATA 298B research comparison</h1>
+<p>Local view of the independent closeout. The proposed route is not installed. No server is required.</p>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+const DATA = /*DATA*/;
+const views = [
+  ["A", "Overview"],
+  ["B", "Models"],
+  ["C", "Heatmaps"],
+  ["D", "Common subset"],
+  ["E", "Drafts"],
+  ["F", "Conclusions"],
+  ["G", "Limitations"],
+  ["H", "Lineage"],
+  ["I", "Route"]
+];
+const nav = document.getElementById("nav");
+views.forEach(([id, label]) => {
+  const button = document.createElement("button");
+  button.textContent = label;
+  button.onclick = () => show(id, button);
+  nav.appendChild(button);
+});
+function show(id, button) {
+  [...nav.children].forEach(item => item.classList.remove("active"));
+  button.classList.add("active");
+  document.getElementById("main").innerHTML = render(id);
+  if (id === "B") bindModels();
+  if (id === "C") bindHeat();
+  if (id === "D") bindSubset();
+  if (id === "E") bindDrafts();
+}
+function render(id) {
+  if (id === "A") return overview();
+  if (id === "B") return models();
+  if (id === "C") return heat();
+  if (id === "D") return subset();
+  if (id === "E") return drafts();
+  if (id === "F") return conclusions();
+  if (id === "G") return limitations();
+  if (id === "H") return lineage();
+  return route();
+}
+function arms() { return (DATA.summary && DATA.summary.arms) || []; }
+function paired() { return (DATA.summary && DATA.summary.paired) || []; }
+function cellCount(status) {
+  return Object.entries(DATA.cells || {}).reduce((sum, [key, count]) => sum + (key.endsWith("|" + status) ? count : 0), 0);
+}
+function overview() {
+  const valid = cellCount("valid");
+  const missing = cellCount("missing_retrieval");
+  const assessed = DATA.generations.filter(row => row.topic_code).length;
+  return `<div class="card"><p>Planned cells: ${DATA.planned || 540}. Valid saved generations: ${valid}. Missing retrieval: ${missing}. Pending: 0. Technical generation failures: 0.</p>
+  <p>Topic and quality readings saved: ${assessed}. Reader: agent-assisted, not an independent human rating. Perspective is indeterminate throughout.</p>
+  <p>Frozen status: pass 2 remains the operational writer. The proposed route, pass 2 for blogs and step 735 for X and LinkedIn, is not installed.</p></div>
+  <div class="card"><img src="figures/independent_model_by_medium.svg" alt="Joint success by medium"/></div>`;
+}
+function models() {
+  return `<div class="card">
+  <label>Medium <select id="medium"><option>blog</option><option>x</option><option>linkedin</option></select></label>
+  <label>Metric <select id="metric"><option value="joint">joint success</option><option value="finished">finished</option><option value="direct">direct topic</option><option value="platform_ok">platform compliance</option><option value="style_all">style, all drafts</option><option value="style_finished">style, finished only</option></select></label>
+  <label>Panel <select id="panel"><option value="main">no-context A/B/C</option><option value="all">all saved arms</option></select></label>
+  </div><div id="model-table"></div><div class="warn">Style distance is lower when closer. Do not compare a style number from one medium with another. Base X style looks close and the drafts are over 280 characters.</div>`;
+}
+function bindModels() {
+  const draw = () => {
+    const medium = document.getElementById("medium").value;
+    const metric = document.getElementById("metric").value;
+    const panel = document.getElementById("panel").value;
+    const rows = arms().filter(row => row.medium === medium && (panel === "all" || "ABC".includes(row.architecture_id)));
+    const body = rows.map(row => {
+      const value = metric.startsWith("style") ? row[metric] : `${row[metric]}/${row.n}`;
+      const interval = metric === "joint" ? `${row.joint_wilson_low}–${row.joint_wilson_high}` : "";
+      return `<tr><td>${row.adapter}</td><td>${row.architecture_id}</td><td>${value}</td><td>${row.n}</td><td>${interval}</td><td>${row.seconds_mean}</td></tr>`;
+    }).join("");
+    const tests = paired().filter(row => row.medium === medium && (row.metric === metric || (metric === "joint" && row.metric === "joint")));
+    const testRows = tests.filter(row => row.metric === (metric.startsWith("style") ? metric : metric === "platform_ok" ? "platform_ok" : metric)).map(row =>
+      `<tr><td>${row.left}</td><td>${row.right}</td><td>${row.n}</td><td>${row.left_count}</td><td>${row.right_count}</td><td>${row.only_left}</td><td>${row.only_right}</td><td>${row.difference_pp}</td><td>${row.exact_two_sided_p}</td><td>${row.family}</td><td>${row.bootstrap_low || ""} ${row.bootstrap_high || ""}</td></tr>`
+    ).join("");
+    document.getElementById("model-table").innerHTML = `<div class="card"><table><tr><th>Model</th><th>Arm</th><th>Value</th><th>Denominator</th><th>Wilson interval for joint success</th><th>Mean seconds</th></tr>${body}</table></div>
+    <div class="card"><p>Paired rows use the same requests. Primary tests use Bonferroni 0.0083. A blank p-value means there were no discordant pairs.</p>
+    <table><tr><th>Left</th><th>Right</th><th>n</th><th>Left</th><th>Right</th><th>Only left</th><th>Only right</th><th>Left minus right</th><th>Exact p</th><th>Family</th><th>Bootstrap interval</th></tr>${testRows}</table></div>`;
+  };
+  ["medium", "metric", "panel"].forEach(id => document.getElementById(id).onchange = draw);
+  draw();
+}
+function heat() {
+  return `<div class="card"><label>Metric <select id="heat-metric">
+  <option value="finished">completion</option><option value="direct">direct topic</option><option value="joint">joint success</option>
+  <option value="style_all">style distance</option><option value="seconds_mean">runtime</option><option value="availability">retrieval availability</option>
+  </select></label></div><div id="heat-table"></div><p>Missing, untested, and saved cells stay separate. There is no composite score.</p>`;
+}
+function bindHeat() {
+  const draw = () => {
+    const metric = document.getElementById("heat-metric").value;
+    const letters = "ABCDEFGHIJKL".split("");
+    const header = ["blog", "x", "linkedin"].map(item => `<th>${item}</th>`).join("");
+    const body = letters.map(letter => {
+      const cells = ["blog", "x", "linkedin"].map(medium => heatCell(letter, medium, metric)).join("");
+      return `<tr><td>${letter}</td>${cells}</tr>`;
+    }).join("");
+    document.getElementById("heat-table").innerHTML = `<table><tr><th>Arm</th>${header}</tr>${body}</table>`;
+  };
+  document.getElementById("heat-metric").onchange = draw;
+  draw();
+}
+function heatCell(letter, medium, metric) {
+  const saved = Object.entries(DATA.cells || {}).find(([key]) => key.startsWith(`|`.length ? "" : "") && key.includes(`|${letter}|${medium}|valid`));
+  const missing = Object.entries(DATA.cells || {}).find(([key]) => key.endsWith(`|${letter}|${medium}|missing_retrieval`) || key.includes(`|${letter}|${medium}|missing_retrieval`));
+  const row = arms().find(item => item.architecture_id === letter && item.medium === medium);
+  if (!row && !(DATA.cells || {})[Object.keys(DATA.cells || {}).find(key => key.includes(`|${letter}|${medium}|`)) || ""]) {
+    const planned = Object.keys(DATA.cells || {}).some(key => key.includes(`|${letter}|${medium}|`));
+    if (!planned) return `<td style="background:#eeeeee">not planned</td>`;
+  }
+  const missingCount = missing ? missing[1] : 0;
+  if (!row) return `<td style="background:#E45756;color:white">missing ${missingCount}</td>`;
+  if (metric === "availability") {
+    const tone = missingCount ? "#F2C14E" : "#54A24B";
+    return `<td style="background:${tone}">${row.n} saved${missingCount ? `, ${missingCount} missing` : ""}</td>`;
+  }
+  const value = row[metric];
+  if (value === null || value === undefined) return `<td>n/a</td>`;
+  if (String(metric).startsWith("style") || metric === "seconds_mean") return `<td>${value}</td>`;
+  const rate = value / row.n;
+  const shade = Math.round(180 - rate * 120);
+  return `<td style="background:rgb(${shade},${160},${shade})">${value}/${row.n}${missingCount ? ` +${missingCount} missing` : ""}</td>`;
+}
+function subset() {
+  return `<div class="card"><label>Left <select id="left"></select></label><label>Right <select id="right"></select></label><label>Medium <select id="sub-medium"><option>blog</option><option>x</option><option>linkedin</option></select></label></div><div id="subset-table"></div>`;
+}
+function bindSubset() {
+  const ids = [...new Set(arms().map(row => `${row.adapter} ${row.architecture_id}`))];
+  ["left", "right"].forEach(id => {
+    const select = document.getElementById(id);
+    ids.forEach(value => {
+      const option = document.createElement("option");
+      option.value = value; option.textContent = value;
+      select.appendChild(option);
+    });
+  });
+  document.getElementById("right").value = ids.includes("pass2 B") ? "pass2 B" : ids[0];
+  const draw = () => {
+    const medium = document.getElementById("sub-medium").value;
+    const left = document.getElementById("left").value;
+    const right = document.getElementById("right").value;
+    const matches = paired().filter(row => row.medium === medium && ((row.left === left && row.right === right) || (row.left === right && row.right === left)));
+    if (!matches.length) {
+      document.getElementById("subset-table").innerHTML = `<div class="warn">No preregistered paired row for ${left} and ${right} on ${medium}. The dashboard does not invent a comparison for arms that were not paired.</div>`;
+      return;
+    }
+    const body = matches.map(row => `<tr><td>${row.metric}</td><td>${row.n}</td><td>${row.left_count}</td><td>${row.right_count}</td><td>${row.only_left}</td><td>${row.only_right}</td><td>${row.difference_pp}</td><td>${row.exact_two_sided_p}</td><td>${row.family}</td></tr>`).join("");
+    document.getElementById("subset-table").innerHTML = `<div class="card"><p>Matched sample size is the n column. It is the requests both arms actually saved.</p><table><tr><th>Metric</th><th>n</th><th>Left count</th><th>Right count</th><th>Only left</th><th>Only right</th><th>Difference</th><th>Exact p</th><th>Family</th></tr>${body}</table></div>`;
+  };
+  ["left", "right", "sub-medium"].forEach(id => document.getElementById(id).onchange = draw);
+  draw();
+}
+function drafts() {
+  return `<div class="card">
+  <label>Medium <select id="d-medium"><option value="">any</option><option>blog</option><option>x</option><option>linkedin</option></select></label>
+  <label>Model <select id="d-model"><option value="">any</option><option>base</option><option>pass2</option><option>dpo735</option></select></label>
+  <label>Arm <select id="d-arm"><option value="">any</option>${"ABCDEFGHIJKL".split("").map(letter => `<option>${letter}</option>`).join("")}</select></label>
+  <label>Topic <select id="d-topic"><option value="">any</option><option>direct</option><option>partial</option><option>neighboring</option><option>unrelated</option><option>ambiguous</option></select></label>
+  <label>Finished <select id="d-fin"><option value="">any</option><option value="true">yes</option><option value="false">no</option></select></label>
+  </div><div class="card"><label>Request <select id="d-key"></select></label></div><div id="drafts"></div>`;
+}
+function bindDrafts() {
+  const draw = () => {
+    const medium = document.getElementById("d-medium").value;
+    const model = document.getElementById("d-model").value;
+    const arm = document.getElementById("d-arm").value;
+    const topic = document.getElementById("d-topic").value;
+    const fin = document.getElementById("d-fin").value;
+    const matches = DATA.generations.filter(row =>
+      (!medium || row.medium === medium) && (!model || row.adapter === model) && (!arm || row.arm === arm) &&
+      (!topic || row.topic_code === topic) && (!fin || String(row.finished) === fin)
+    );
+    const select = document.getElementById("d-key");
+    const previous = select.value;
+    select.innerHTML = "";
+    [...new Set(matches.map(row => row.key))].forEach(key => {
+      const option = document.createElement("option");
+      option.value = key; option.textContent = key;
+      select.appendChild(option);
+    });
+    if ([...select.options].some(option => option.value === previous)) select.value = previous;
+    const chosen = matches.filter(row => row.key === select.value);
+    document.getElementById("drafts").innerHTML = chosen.map(row => `<div class="card"><strong>${row.adapter} arm ${row.arm}</strong> topic=${row.topic_code || "unread"} finished=${row.finished} chars=${row.characters} stop=${row.stop_reason} joint=${row.joint_success}
+    <div class="cols"><pre>${row.prompt || ""}</pre><pre>${row.answer || ""}</pre></div>
+    <p>Finished requires a substantive ending under completion-assessment.v2, not only a natural end-of-sequence token. Platform limits are 280 characters on X and 3,000 on LinkedIn. Blogs have no character cap. Style distance is not a quality score.</p></div>`).join("") || "<p>No saved draft matches these filters.</p>";
+  };
+  ["d-medium", "d-model", "d-arm", "d-topic", "d-fin", "d-key"].forEach(id => document.getElementById(id).onchange = draw);
+  draw();
+}
+function rate(adapter, arm, medium, field) {
+  const row = arms().find(item => item.adapter === adapter && item.architecture_id === arm && item.medium === medium);
+  if (!row) return "not saved";
+  if (String(field).startsWith("style")) return String(row[field]);
+  return `${row[field]}/${row.n}`;
+}
+function conclusions() {
+  const xTest = paired().find(row => row.family === "primary" && row.medium === "x" && row.metric === "joint" && row.left === "dpo735 C" && row.right === "pass2 B");
+  return `<div class="card"><h2>Independent</h2><p>X joint success is ${rate("dpo735","C","x","joint")} for step 735, ${rate("pass2","B","x","joint")} for pass 2, and ${rate("base","A","x","joint")} for the base model. Discordant drafts: ${xTest ? xTest.only_left : "n/a"} only step 735 and ${xTest ? xTest.only_right : "n/a"} only pass 2. Exact p=${xTest ? xTest.exact_two_sided_p : "n/a"}. Source: EXP-20261203-001.</p>
+  <p>Blog style, all drafts: pass 2 ${rate("pass2","B","blog","style_all")}, step 735 ${rate("dpo735","C","blog","style_all")}, base ${rate("base","A","blog","style_all")}. Lower is closer. Blog joint success is ${rate("pass2","B","blog","joint")} and ${rate("dpo735","C","blog","joint")}.</p></div>
+  <div class="card"><h2>Development</h2><p>The confirmation panel had step 735 X direct and jointly successful on 4 of 10, with 10 of 10 inside the length limit. DEC-048 rejected the later 114-pair update. Those panels are not pooled with the independent set.</p></div>
+  <div class="card"><h2>Exploratory</h2><p>Dense retrieval, PersonaRAG, and the full stack do not show a joint-success gain on the shared 8-to-10 request subsets. LightRAG missed every architecture-subset blog.</p></div>
+  <div class="card"><h2>Unsupported</h2><p>Grounded figure writing, question answering, a live LightRAG graph, and a human perspective rate are not established. The route was not changed from these results.</p></div>`;
+}
+function limitations() {
+  return `<div class="card"><ul>
+  <li>LightRAG catalog coverage is incomplete, and the blog stack was not generated.</li>
+  <li>PersonaRAG here is rewrite-and-rerank, not the published agent loop.</li>
+  <li>Grounded writing still fails when a draft has to preserve a supplied figure.</li>
+  <li>Question answering and the extra long-form tasks have little evidence.</li>
+  <li>Topic following is weaker when the prompt asks for a specific angle than when it names a label.</li>
+  <li>The 495 readings are agent-assisted. Human ratings are pending in metrics/blinded_review/.</li>
+  <li>Architecture comparisons use about 8 to 10 shared requests.</li>
+  </ul></div>`;
+}
+function lineage() {
+  const rows = DATA.models.map(model => `<tr><td>${model.name}</td><td>${model.parent || ""}</td><td>${model.method || ""}</td><td>${model.status || ""}</td></tr>`).join("");
+  return `<div class="card"><img src="figures/model_lineage.svg" alt="Model lineage"/></div>
+  <div class="card"><table><tr><th>Model</th><th>Parent</th><th>Method</th><th>Status</th></tr>${rows}</table></div>`;
+}
+function route() {
+  return `<div class="card"><p>Operational writer: pass 2.</p>
+  <p>Proposed route, not installed: pass 2 for conventional blogs; step 735 for X and LinkedIn; fine-tuning only; direct Llama-3 template; temperature 0.7; top-p 0.9; repetition penalty 1.15; 4,096 total tokens; natural end of sequence; end ids 128009 and 128001.</p>
+  <img src="figures/final_route.svg" alt="Proposed route"/></div>`;
+}
+show("A", nav.children[0]);
+</script>
+</body>
+</html>

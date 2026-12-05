@@ -1,0 +1,52 @@
+experiment_id: EXP-20261119-002-retrieval-conditioned-sft
+timestamp: "2026-11-20T00:30:00-08:00"
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-002-retrieval-conditioned-sft/config/freeze.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-002-retrieval-conditioned-sft/config/freeze_eval.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-002-retrieval-conditioned-sft/config/train.py a
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-002-retrieval-conditioned-sft/config/train.py b
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-002-retrieval-conditioned-sft/config/generate.py dev
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-002-retrieval-conditioned-sft/config/generate.py confirm
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-002-retrieval-conditioned-sft/config/score.py dev
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261119-002-retrieval-conditioned-sft/config/score.py confirm
+
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/raw/document_ledger.jsonl
+  source_hashes: n/a
+  processed_dataset_hash: n/a
+  split_manifest_hash: n/a
+  gold_eval_hash: n/a
+
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: lemkin_train_only
+  index_version_or_snapshot: host_finetune/output/chroma_lemkin_train_only
+  embedding_model: nomic-embed-text
+
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash:
+    checkpoint_250: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+    arm_a_step_60: 0de09b39f07072f38abcb93336282d6ac5e3b1360f642213282951f70c6a747b
+    arm_b_step_60: 7296bd6da51e7dbe288ec15559a80b89da43cc854c2b2f44d007e01553a063bb
+  config: continued rank-16 LoRA, lr 1e-5, 60 steps, seed 250; generation temperature 0.7, top_p 0.9, repetition_penalty 1.15, max_new_tokens 2008
+  random_seed: training 250; development 13000+index; confirmation 14000+index
+
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: n/a
+  judge_config: October voice_distance.py and voice_fixed.py unchanged; lexical diagnostic from EXP-20261119-001 config/prepare.py with empty source text; no blind judge
+
+environment:
+  python_version: host_finetune/.venv
+  package_snapshot: n/a
+  hardware: NVIDIA GeForce RTX 5070 Ti 16GB; host RAM interrupted training at steps 35 and 44; both arms resumed to step 60
+
+outputs:
+  raw: raw/generations.jsonl
+  metrics: metrics/dev_summary.json, metrics/confirm_summary.json, metrics/training_arm_a.json, metrics/training_arm_b.json
+  warnings_and_failures: see notes.md

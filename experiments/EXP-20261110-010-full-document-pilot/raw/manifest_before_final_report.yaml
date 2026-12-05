@@ -1,0 +1,94 @@
+experiment_id: EXP-20261110-010-full-document-pilot
+timestamp: '2026-11-11T02:09:55.391743+00:00'
+status: running-authorized-bounded-pilot
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+- C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Scripts\python.exe -B experiments\EXP-20261110-010-full-document-pilot/config/prepare.py
+- CUDA_VISIBLE_DEVICES=-1 C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Scripts\python.exe
+  -B experiments\EXP-20261110-010-full-document-pilot/config/test_pilot.py
+- C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Scripts\python.exe -B experiments\EXP-20261110-010-full-document-pilot/config/analyze.py
+  (records missing work; no evaluation outputs exist)
+- 'Planned after resource gates: config/launch.ps1; all model work not yet executed'
+- 'config/launch.ps1: approved baseline/train/pilot/judge workflow after resource
+  release'
+data:
+  source_manifest: raw/provenance.jsonl
+  source_hashes:
+    data\cleaned\jasonlemkin_blog.jsonl: 07dc0623f567ec5e05cee71b3577e62be143ddf651bec4257b9955593f2a7bab
+    data\cleaned\jasonlemkinlinkedin.jsonl: da4361c56f93820291fb583d3386e7a211aadaf9e66d8d0a971873a9920ccbf2
+    data\cleaned\jasonlk_originals.jsonl: e779f42fbb951d6ea4da9e8e35862563bd267d0fb635c2619aefb1ba593770c5
+    experiments\EXP-20261003-004-relabel-continuations\raw\split_assignments.jsonl: 6e31aedf33bbc81488641e3a2d0d284199bd7c3e724d97d27e801a37010ea7fb
+    experiments\EXP-20261003-003-complete-source-sft-v3\raw\dispositions.jsonl: e91d17a948d3dd77cf95922560a4943830f68795094bdcee160336c9487097ec
+    experiments\EXP-20261110-010-full-document-pilot\config\analyze.py: 3fc1c5399af88af7bc830909a1e50390419f014d48a04ca9123e76b62b1c4d7a
+    experiments\EXP-20261110-010-full-document-pilot\config\checkpoint_policy.py: 5c6138f96aebc6b6982d1fb7e58c2d20bc7ae330a5cfd8328dc00cff350c0608
+    experiments\EXP-20261110-010-full-document-pilot\config\eval_worker.py: 40e892e9849979e8d880f86f69f3428dd501da383e4ce204ffb7e41e9680f8b5
+    experiments\EXP-20261110-010-full-document-pilot\config\integration.py: 1f1add79967031440534bdef64e2b94a69d68a474e06f55f60d25675e54a9dcd
+    experiments\EXP-20261110-010-full-document-pilot\config\pilot_contract.py: 11ba564fae6c2552d50c3bce3619902ecd2be767daec74ac050e6db764489103
+    experiments\EXP-20261110-010-full-document-pilot\config\pilot_worker.py: 96f4788401fe8cc997d6cfdef303c7ebe18aeaff742684402fdf6b67261a0854
+    experiments\EXP-20261110-010-full-document-pilot\config\prepare.py: 71d627ff0997ffed6c8db7cf348aff947bad1444e5b8c38881dcb512f4919b36
+    experiments\EXP-20261110-010-full-document-pilot\config\prepare_attempt1.py: 9f828caa858b26efee4544c75cde9e2e8eaf84087ad042b0f72c8f250aa85c1e
+    experiments\EXP-20261110-010-full-document-pilot\config\resources.py: f40487ab886c16bb1665f21a9c7a5a0a9a8ebcde490bf51db15780edc51ae42d
+    experiments\EXP-20261110-010-full-document-pilot\config\serialization_contract.py: f4680bbe9f00a36b69995c4783c2c7234a8dbc2b1d2d8f756abe371f92cb3fe1
+    experiments\EXP-20261110-010-full-document-pilot\config\supervise.py: 05b5d0199f18f0fb5ba439dc756ea45098ce0e72feb3ad61e184011d41bae8b6
+    experiments\EXP-20261110-010-full-document-pilot\config\test_pilot.py: 72b2f85887d17a06b5de62894c5627fa6154eb92f26bdaf86edd7bad808ad5f9
+  processed_dataset_hash: 0b94455fc3fed6b3651a001e4b991775ae7f560707d222515e2d43211b3675b6
+  split_manifest_hash: 6b64049ee2b368b054be765454b4b470eadf88c4e8429a090b045328be78425a
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: 'n/a: no retrieval'
+  chroma_collection: 'n/a: no retrieval'
+  index_version_or_snapshot: 'n/a: no retrieval'
+  embedding_model: 'n/a: no retrieval'
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash:
+    config.json: 4a1f6ac044b8d8d419d7ef3840aa463c225915857e4848bc66fcb1a3fd5a56ed
+    generation_config.json: 280388b9a56fc9ad1f05d9096dc399ff6b5cf4a9c0a0a48d9ccc1dbc15290f7f
+    model.safetensors: f6c8ab7a8b2790ce56f3ae3946ad39866fc5250b51b277c9d0eee83ac4f26a92
+    special_tokens_map.json: 94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f
+    tokenizer.json: 6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b
+    tokenizer_config.json: 4d18eae3017839b17cb3598f589b62ec212652d183582ee0fc33a4f1e8b3da67
+  config: config/environment.json + pilot_protocol.json; original pinned NF4/BF16
+    rank16alpha32,384 unique training docs,one epoch24 steps,batch1accum16; no model
+    loaded
+  random_seed: 42
+  attention_candidate: public sdpa_kernel(CUDNN_ATTENTION), process-scoped; no math
+    fallback
+  preprocessing: canonical-chat.v1
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: qwen2.5:14b digest7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6
+  judge_config: config/evaluation_protocol.json pilot-eval.v1.1; eight-family suite
+    frozen; not executed
+environment:
+  python_version: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938
+    64 bit (AMD64)]
+  package_snapshot: config/packages.txt
+  hardware: RTX5070Ti16GB Windows; startup19.28GiB RAM,1271MiB externalGPU, no active
+    model jobs; raw/startup_gate_after_memory_release.json
+  startup_environment:
+    PYTHONUTF8: '1'
+    PYTHONIOENCODING: utf-8
+    CPU_validation_CUDA_VISIBLE_DEVICES: '-1'
+  preflight: raw/preflight.json
+outputs:
+  raw:
+  - raw/
+  - adapter/
+  metrics:
+  - metrics/
+  warnings_and_failures:
+  - Initial available RAM12.54GiB<16GiB; no GPU model loading until gate passes.
+  - Blog authorship user-attested; explicit guest/transcript evidence excludes conflicting
+    rows.
+  - Social topics from frozen keyword categories are derived labels, not independently
+    recorded publication metadata.
+  - CPU-only preparation reader initially split Unicode line separators inside JSON;
+    corrected physical-line parsing, original failure/source retained.
+  - Frozen-hash test detected duplicate Windows/slash metadata aliases after versioned
+    judge context update; aliases normalized without unrecorded data changes, failed
+    test log retained.
+  - Current11 CPU tests pass; training,generation,new paired-judge path require GPU/runtime
+    verification.

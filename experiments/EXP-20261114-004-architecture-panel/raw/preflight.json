@@ -1,0 +1,48 @@
+{
+  "gold_sha256": "d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e",
+  "adapter_sha256": "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed",
+  "base_model": "C:\\Users\\okevi\\.cache\\huggingface\\hub\\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\\snapshots\\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "persona_sha256": "a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513",
+  "historical": {
+    "base_retrieval_off": {
+      "n": 120,
+      "path": "docs/evaluation/examples/data/architecture/kevin_base_llama31_rows.jsonl"
+    },
+    "base_dense_retrieval": {
+      "n": 120,
+      "path": "docs/evaluation/examples/data/architecture/colab_personarag_seed42_rows.jsonl"
+    },
+    "relabel_retrieval_off": {
+      "n": 120,
+      "path": "docs/evaluation/examples/data/relabel_rag_off_rows.jsonl"
+    },
+    "relabel_dense_retrieval": {
+      "n": 120,
+      "path": "experiments/EXP-20261005-003-relabel-rag-final/metrics/rows.jsonl"
+    }
+  },
+  "arm_a": {
+    "blocked": false,
+    "status": "missing, to generate",
+    "reason": "",
+    "examples": []
+  },
+  "index_documents": 21193,
+  "git": {
+    "commit": "2793adef040fa4461931ecd5c5ceb32bf390fc6e",
+    "dirty": true
+  },
+  "decoding": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "seed_base": 42,
+    "max_seq_length": 2048,
+    "budgets": {
+      "blog": 768,
+      "linkedin": 320,
+      "x": 160,
+      "talk": 768
+    }
+  }
+}

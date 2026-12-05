@@ -1,0 +1,71 @@
+[
+  {
+    "case": "short_x",
+    "config_id": "x__none__p0s0f0",
+    "row_id": "x:3050",
+    "sequence_tokens": 75,
+    "prompt_tokens": 60,
+    "target_tokens": 15,
+    "last_input_id": 128009,
+    "last_supervised_id": 128009,
+    "eot_is_last_supervised": true,
+    "clipped": false,
+    "target_tail": "\"The #1 mistake founders make when they hire their first sales leader\"<|eot_id|>",
+    "supervised_tail": "\"The #1 mistake founders make when they hire their first sales leader\"<|eot_id|>",
+    "prompt_head": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 04 Dec 2026\n\nMedium: x. Do not exceed 280 characters.<|eot_id|><|start_header_id|>user<|end_header_id|>"
+  },
+  {
+    "case": "long_blog_context_free",
+    "config_id": "blog__none__p0s0f0",
+    "row_id": "blog:2737",
+    "sequence_tokens": 1207,
+    "prompt_tokens": 64,
+    "target_tokens": 1143,
+    "last_input_id": 128009,
+    "last_supervised_id": 128009,
+    "eot_is_last_supervised": true,
+    "clipped": false,
+    "target_tail": " in a much better place.\n\u2014 Orlando Bravo (@OrlandoBravoTB)\nMay 10, 2022<|eot_id|>",
+    "supervised_tail": " in a much better place.\n\u2014 Orlando Bravo (@OrlandoBravoTB)\nMay 10, 2022<|eot_id|>",
+    "prompt_head": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 04 Dec 2026\n\nMedium: blog.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nWrite a blog post about:"
+  },
+  {
+    "case": "context_heavy_blog",
+    "config_id": "blog__dense__p1s1f1",
+    "row_id": "blog:1419",
+    "sequence_tokens": 1828,
+    "prompt_tokens": 757,
+    "target_tokens": 1071,
+    "last_input_id": 128009,
+    "last_supervised_id": 128009,
+    "eot_is_last_supervised": true,
+    "clipped": false,
+    "target_tail": " 30% at $2.5B in ARR.\u00a0 Let that be a challenge to all of us!<|eot_id|>",
+    "supervised_tail": " 30% at $2.5B in ARR.\u00a0 Let that be a challenge to all of us!<|eot_id|>",
+    "prompt_head": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 04 Dec 2026\n\nPersona guidance. This is not a factual source.\nThis is a profile of"
+  },
+  {
+    "case": "context_heavy_x",
+    "config_id": "x__lightrag__p1s1f1",
+    "row_id": "x:14359",
+    "sequence_tokens": 738,
+    "prompt_tokens": 648,
+    "target_tokens": 90,
+    "last_input_id": 128009,
+    "last_supervised_id": 128009,
+    "eot_is_last_supervised": true,
+    "clipped": false,
+    "target_tail": " my CRM\n\n@salesforce\n their CRM\n@gsuite no Office\n#model3 autopilot ftw<|eot_id|>",
+    "supervised_tail": " my CRM\n\n@salesforce\n their CRM\n@gsuite no Office\n#model3 autopilot ftw<|eot_id|>",
+    "prompt_head": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 04 Dec 2026\n\nPersona guidance. This is not a factual source.\nThis is a profile of"
+  },
+  {
+    "case": "longest_training_sequence",
+    "config_id": "blog__dense__p1s1f1",
+    "row_id": "blog:1419",
+    "sequence_tokens": 1828,
+    "prompt_tokens": 757,
+    "last_input_id": 128009,
+    "tail": " 30% at $2.5B in ARR.\u00a0 Let that be a challenge to all of us!<|eot_id|>"
+  }
+]

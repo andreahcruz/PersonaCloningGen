@@ -1,0 +1,82 @@
+{
+  "status": "FAIL_STOP_BEFORE_TRAINING",
+  "training_started": false,
+  "gates": [
+    {
+      "id": 1,
+      "name": "family and near-duplicate split isolation",
+      "status": "PASS_CPU",
+      "evidence": "original ownership retained; all admitted candidates checked against every cleaned written record at cosine>=0.80 plus exact normalized equality; unknown ownership matches excluded"
+    },
+    {
+      "id": 2,
+      "name": "source authorship",
+      "status": "FAIL",
+      "evidence": "22 admitted candidate records match collaboration/other-host indicators; blog:17 explicitly names three collaborators. Unknown bylines alone are a disclosed limitation; explicit collaboration is a separate exclusion problem."
+    },
+    {
+      "id": 3,
+      "name": "complete target preservation",
+      "status": "PASS_CPU",
+      "evidence": "candidate complete targets copy source bytes; canonical body roundtrip excludes surrounding whitespace only; 11 focused CPU tests pass, including source-span equality, deterministic replay and installed preparation/masking/collation on 12 representative rows. CUDA unattempted."
+    },
+    {
+      "id": 4,
+      "name": "opening and continuation labeling",
+      "status": "FAIL_PREPARATION_COVERAGE",
+      "evidence": "historical templates present, but double-newline-only boundary detection produced 7 pairs; adequate natural sentence-boundary construction not implemented"
+    },
+    {
+      "id": 5,
+      "name": "canonical tokenization",
+      "status": "PASS_CPU",
+      "evidence": "all prepared task rows pass canonical IDs/BOS/target/EOT/capacity checks"
+    },
+    {
+      "id": 6,
+      "name": "actual assistant labels and EOT",
+      "status": "PASS_CPU",
+      "evidence": "installed preparation/masking/collator check pending; no CUDA batch executed; 11 focused CPU tests pass, including source-span equality, deterministic replay and installed preparation/masking/collation on 12 representative rows. CUDA unattempted."
+    },
+    {
+      "id": 7,
+      "name": "no unintended truncation",
+      "status": "PASS_CPU",
+      "evidence": "zero canonical/capacity task failures; no truncation performed"
+    },
+    {
+      "id": 8,
+      "name": "loss normalization",
+      "status": "NOT_RUN",
+      "evidence": "actual model accumulation normalization unverified"
+    },
+    {
+      "id": 9,
+      "name": "deterministic sampling and provenance",
+      "status": "PASS_CPU",
+      "evidence": "seed298 proposed plan only; severe exposure imbalance prevents freeze for execution; 11 focused CPU tests pass, including source-span equality, deterministic replay and installed preparation/masking/collation on 12 representative rows. CUDA unattempted."
+    },
+    {
+      "id": 10,
+      "name": "disk and recovery storage",
+      "status": "NOT_CLEARED",
+      "evidence": "12.274 GiB free; retention-specific checkpoint plus recovery estimate not verified"
+    },
+    {
+      "id": 11,
+      "name": "training resources and monitor",
+      "status": "FAIL_STARTUP_RAM",
+      "evidence": "9.776 GiB available; inherited training startup minimum16GiB. Counter call works outside sandbox; first paging sample is initialization, not monitor qualification."
+    }
+  ],
+  "unexecuted": [
+    "GPU model loading",
+    "fresh adapter creation",
+    "optimizer updates",
+    "training checkpoint save/reload",
+    "generation",
+    "prospective live judge calibration",
+    "persona/writing-quality scoring"
+  ],
+  "stop_rule": "User requires stop before training on correctness failure. No retry, candidate revision or GPU run after this acceptance review."
+}

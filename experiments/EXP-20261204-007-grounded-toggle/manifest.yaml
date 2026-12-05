@@ -1,0 +1,36 @@
+experiment_id: EXP-20261204-007-grounded-toggle
+timestamp: "2026-12-04T19:20:00-08:00"
+status: measured
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe experiments/EXP-20261204-007-grounded-toggle/config/recover.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "unchanged; no new data"
+  source_hashes: "n/a; saved generations were read, not rebuilt"
+  processed_dataset_hash: "n/a; no new processed set"
+  split_manifest_hash: "unchanged independent-20261203 manifest; no resplit"
+  gold_eval_hash: "d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e; not a scoring input"
+rag:
+  persona_profile_hash: "n/a; no new retrieval"
+  chroma_collection: "n/a; frozen_context.json was read, not queried"
+  index_version_or_snapshot: "experiments/EXP-20261203-001-independent-architecture-eval/metrics/frozen_context.json"
+  embedding_model: "nomic-embed-text; recorded on the frozen context, not rerun"
+model:
+  model_name: "n/a; Joint735 was not loaded"
+  model_or_adapter_hash: "f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43; identity of the saved drafts, not reloaded"
+  config: "retrospective; no generation"
+  random_seed: "n/a; no sampling"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; no model judge"
+  judge_config: "numeric_grounding.evaluate_numeric_grounding and voice_distance on the 2026-12-01 profiles; claim reading of saved text"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "n/a; no new package install"
+  hardware: "CPU only"
+outputs:
+  raw: "raw/matched_subset_reading.json"
+  metrics: "metrics/subset_grounding.json"
+  warnings_and_failures: "notes.md"

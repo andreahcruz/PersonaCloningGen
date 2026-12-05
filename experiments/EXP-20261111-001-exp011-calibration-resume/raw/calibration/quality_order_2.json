@@ -1,0 +1,155 @@
+{
+  "component": "quality",
+  "status": "valid",
+  "result": {
+    "A": {
+      "coherence": 5,
+      "topic_relevance": 5,
+      "instruction_adherence": 5,
+      "ending": "natural_complete",
+      "observations": "The text is clear, concise, and directly addresses the task of providing practical advice for a customer leader. It emphasizes the importance of immediate customer interaction and setting expectations."
+    },
+    "B": {
+      "coherence": 1,
+      "topic_relevance": 1,
+      "instruction_adherence": 1,
+      "ending": "incomplete",
+      "observations": "The text is a jumbled version of the advice given in A, making it incoherent and difficult to understand. It does not adhere to the instruction and fails to provide clear, actionable advice."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:19:46.8200947Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\": {\"coherence\": 5, \"topic_relevance\": 5, \"instruction_adherence\": 5, \"ending\": \"natural_complete\", \"observations\": \"The text is clear, concise, and directly addresses the task of providing practical advice for a customer leader. It emphasizes the importance of immediate customer interaction and setting expectations.\"}, \"B\": {\"coherence\": 1, \"topic_relevance\": 1, \"instruction_adherence\": 1, \"ending\": \"incomplete\", \"observations\": \"The text is a jumbled version of the advice given in A, making it incoherent and difficult to understand. It does not adhere to the instruction and fails to provide clear, actionable advice.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1947225700,
+        "load_duration": 5578400,
+        "prompt_eval_count": 797,
+        "prompt_eval_cached_count": 619,
+        "prompt_eval_duration": 64206999,
+        "eval_count": 150,
+        "eval_duration": 1875675000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "task": "Give practical founder advice on customer leadership",
+    "task_category": "calibration",
+    "word_range": [
+      20,
+      180
+    ],
+    "candidates": {
+      "A": {
+        "text": "The first week matters. If a new customer leader doesn't want to meet customers, ask why. Not next month. Now. Process can wait a few days. Understanding who pays you cannot. Give the person a clear expectation and see whether the behavior changes.",
+        "words": 43,
+        "cap_terminated": false
+      },
+      "B": {
+        "text": "changes. behavior the whether see and expectation clear a person the Give cannot. you pays who Understanding days. few a wait can Process Now. month. next Not why. ask customers, meet to want doesn't leader customer new a If matters. week first The",
+        "words": 43,
+        "cap_terminated": false
+      }
+    }
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "coherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "topic_relevance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "instruction_adherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "ending": {
+            "type": "string",
+            "enum": [
+              "natural_complete",
+              "opening_complete",
+              "incomplete"
+            ]
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "coherence",
+          "topic_relevance",
+          "instruction_adherence",
+          "ending",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "coherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "topic_relevance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "instruction_adherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "ending": {
+            "type": "string",
+            "enum": [
+              "natural_complete",
+              "opening_complete",
+              "incomplete"
+            ]
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "coherence",
+          "topic_relevance",
+          "instruction_adherence",
+          "ending",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "a52ebe692330414690f81ed0552d89430ddfeeafa889d186575d2837e07f7f43",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

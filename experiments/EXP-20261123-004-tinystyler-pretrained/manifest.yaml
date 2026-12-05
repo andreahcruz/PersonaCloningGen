@@ -1,0 +1,39 @@
+experiment_id: EXP-20261123-004-tinystyler-pretrained
+timestamp: "2026-11-23T18:20:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-004-tinystyler-pretrained/config/freeze_examples.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-004-tinystyler-pretrained/config/generate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-004-tinystyler-pretrained/config/prompt_baseline.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-004-tinystyler-pretrained/config/score_october.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-004-tinystyler-pretrained/config/check_preservation.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "metrics/style_examples.json and metrics/frozen_inputs.json"
+  source_hashes: {}
+  processed_dataset_hash: "n/a: no training pairs were built"
+  split_manifest_hash: "n/a: five train excerpts only"
+  gold_eval_hash: "n/a: the 30-topic gold file and the 32-topic test are not used"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "AnnaWegmann/Style-Embedding d7d0f5ca829316a8f5695e49dfce80b86db5e76c"
+model:
+  model_name: "tinystyler/tinystyler revision 2a879107b2ec342e57170b82cdc344d5179fa32b"
+  model_or_adapter_hash: "standard 8b60d2c32bb46fc0ffe3329a48c3664a794f1c195257365d5dc3753732ea6acd; sim 4e1539f2b9129318f7037554fbdd8c95d9f30351f0a81987210043e7ebf2376a"
+  config: "README decode temperature 1.0 top_p 1.0 max_new_tokens 128 seed 42; no LUAR rerank; no fine-tune"
+  random_seed: 42
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October style and perspective on the short outputs; not a promotion gate"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; sentence-transformers not installed"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 15.92 GB"
+outputs:
+  raw: "raw/generations.jsonl"
+  metrics: "metrics/october_scores.jsonl; metrics/preservation_ledger.json; metrics/load_report.json"
+  warnings_and_failures: "Style distance moved closer and every TinyStyler output added or changed facts. The title pipeline was not run."

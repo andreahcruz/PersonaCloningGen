@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Uses direct address, plain diction, and actionable framing. However, the text is slightly more conversational and less structured compared to the excerpts."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Matches the concise paragraphs, practical contrasts, and actionable framing of the excerpts. The rhythm and tone align closely with the authentic style."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:47:14.9641905Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Uses direct address, plain diction, and actionable framing. However, the text is slightly more conversational and less structured compared to the excerpts.\"},\"B\":{\"author_style\":4,\"observations\":\"Matches the concise paragraphs, practical contrasts, and actionable framing of the excerpts. The rhythm and tone align closely with the authentic style.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1330208900,
+        "load_duration": 7327800,
+        "prompt_eval_count": 1204,
+        "prompt_eval_cached_count": 326,
+        "prompt_eval_duration": 246865000,
+        "eval_count": 77,
+        "eval_duration": 1005854000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      },
+      {
+        "id": "anchor_linkedin_3",
+        "text": "There are two things I see SaaS entrepreneurs who are post-Traction and post-Scale say again and again: 1) We’re So Sticky. Once we’re in, it’s so hard to rip us out. 2) Our Churn is Basically Zero in the Enterprise. We’re doing great because No One Leaves. If you’re coming from a Freemium background, or B2C, that will sound amazing! Compare Freemium churn rates of 2-3% a month, to Enterprise SaaS net churn (including upsell / upgrades) that is often less than zero … man it sounds like those Enterprise customers don’t go anywhere. And in truth, Enterprise customers usually don’t go anywhere for 1 or 2 or even 3"
+      }
+    ],
+    "A": "How many startups do you know that have great product-market fit but still can't close deals? Too many, right?\n\nIt all starts with the top line – sales execution is what gets your customers writing checks. And yet, I've seen so many companies struggle to find and hire good sales reps.\n\nHere's the thing: sales isn't rocket science, but it does require a unique set of skills – domain expertise, communication skills, empathy... The problem is, most entrepreneurs don't know where to look for these folks, or how to evaluate them when they apply.\n\nLet me tell you a secret: **the best sales hires come from within**. Train up your existing team members who already get the product, understand your customers' pain points, and have a knack for storytelling. It may take some time and effort upfront, but you'll save money on recruitment fees, and more importantly, create a culture of sales excellence that will pay dividends down the line.\n\nSo next time you're building out your sales team, remember: internal talent development is often the most underrated strategy in SaaS.",
+    "B": "How do you build the best SDR team? The truth is that most teams just aren’t very good at finding, training and retaining great B2B sellers.\nLet’s say you need to hire five new reps this quarter. And let’s assume your current VPs will be responsible for hiring them. What would they look like?\nWell first, I’d want each VP to make their own list of exactly who they know in sales right now — everyone from former colleagues to friends on LinkedIn — who could join us today.\nI think every single one should have a minimum of three people they can reach out to. If someone doesn’t have a list, maybe we shouldn’t be giving them more headcount!\nSecond, I’d ask each VP to interview all those candidates themselves … before bringing any of them back for second interviews with the rest of the team.\nAnd then there needs to be an actual process for assessing these candidates — some way to compare them against others. We use things like Calendly so we can see how quickly they respond to scheduling meetings. How well do they follow up when we don’t get back to them right away? That kind of thing.\nWe also review each candidate’s background thoroughly, including public profiles (if they’re publicly available) and references. And finally, we give them real work to do during the process — either some type of assessment or a mini-consulting project. You’d be amazed what you learn by seeing how much effort they put into something even though it isn’t going anywhere!"
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

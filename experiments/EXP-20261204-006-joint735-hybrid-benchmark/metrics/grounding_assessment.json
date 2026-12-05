@@ -1,0 +1,59 @@
+{
+  "scope": "Joint735 Hybrid blogs on independent-20261203. Retrieval-off arms are not given a grounding score.",
+  "tool": "host_finetune.numeric_grounding.evaluate_numeric_grounding",
+  "tool_rule": "A quantity is listed when its canonical form is absent from the user request and from the retrieved evidence. That list is not a hallucination label.",
+  "evidence_word_overlap_mean": 20.0,
+  "blogs_with_a_quantity_outside_request_and_evidence": 26,
+  "blogs_with_no_such_quantity": 4,
+  "eight_word_copy_of_evidence_or_style": 0,
+  "reading": "One pass over the 30 drafts and the opening of each retrieved evidence block. Codes were not changed after this reading.",
+  "counts": {
+    "main_claim_supported_by_retrieved_evidence": 3,
+    "same_story_with_extra_or_changed_quantities": 6,
+    "retrieved_passage_does_not_support_the_requested_story": 18,
+    "draft_conflicts_with_the_retrieved_lead": 3
+  },
+  "examples": [
+    {
+      "key": "blog-2987610",
+      "label": "supported",
+      "rationale": "The retrieved passage says turning customer-success managers into deployment experts fails both jobs. The draft's main claim matches that passage. It adds an acronym expansion the passage does not give."
+    },
+    {
+      "key": "blog-2987616",
+      "label": "supported",
+      "rationale": "The retrieved passage says being a system of record is not a growth strategy. The draft makes that argument and adds no extra quantity."
+    },
+    {
+      "key": "blog-2987623",
+      "label": "supported",
+      "rationale": "The retrieved passage is the Gartner 2026 spending revision, including the trillion-dollar IT total. The draft uses that revision and also adds a Salesforce growth figure."
+    },
+    {
+      "key": "blog-2987601",
+      "label": "contradiction",
+      "rationale": "The retrieved lead is a NVIDIA trillion-dollar forecast that the market yawned at. The draft says Jensen Huang resigned on May 11 and that the stock sat at $560. It also adds an Anthropic financing and a HubSpot sale the lead does not contain."
+    },
+    {
+      "key": "blog-2987608",
+      "label": "contradiction",
+      "rationale": "The retrieved lead gives Palantir commercial growth of 93 percent beside a government figure. The draft says commercial grew 32 percent and government 24 percent."
+    },
+    {
+      "key": "blog-2987626",
+      "label": "contradiction",
+      "rationale": "The retrieved lead describes GitLab growing faster at about $400 million ARR. The draft describes a roughly $1.1 billion company whose revenue growth slowed to about 23 percent."
+    },
+    {
+      "key": "blog-2987606",
+      "label": "unsupported",
+      "rationale": "The retrieved passage is a SaaStr news-feed note. The draft is a product description of Pylon. No extra quantity was flagged, and the product claims are not in the passage."
+    },
+    {
+      "key": "blog-2987609",
+      "label": "unsupported",
+      "rationale": "The headline meeting and revenue figures are in the user request. The retrieved passage is about handing an AI SDR to representatives. It does not state those contact-form results. The draft adds conversion rates on top."
+    }
+  ],
+  "conclusion": "Dense retrieval sometimes returns the requested story and sometimes returns a neighboring Lemkin passage. It did not remove extra quantities. Evidence-word overlap is not a grounding score. Retrieval-off arms are omitted here on purpose."
+}

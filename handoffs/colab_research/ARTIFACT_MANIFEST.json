@@ -1,0 +1,139 @@
+{
+  "schema": "colab-research-artifacts.v1",
+  "checked": "2026-11-22",
+  "note": "SHA-256 values were computed on the workstation copy. Files with distribution git_clone are in the repository. The adapter weights match the retained hash and are gitignored. This manifest contains no download URL and no credential.",
+  "artifacts": [
+    {
+      "id": "checkpoint-250-weights",
+      "kind": "file",
+      "repo_path": "experiments/EXP-20261111-010-multitask-training/continuations/segment-006/adapter/checkpoint-250/adapter_model.safetensors",
+      "sha256": "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed",
+      "bytes": 83946192,
+      "distribution": "share_separately",
+      "role": "Retained QLoRA adapter at global step 250."
+    },
+    {
+      "id": "checkpoint-250-config",
+      "kind": "file",
+      "repo_path": "experiments/EXP-20261111-010-multitask-training/continuations/segment-006/adapter/checkpoint-250/adapter_config.json",
+      "sha256": "79183e4fb1737646e62f3652a48f3d13808c4c95a0b0d3303063a4997ef0eb79",
+      "bytes": 1415,
+      "distribution": "local_untracked",
+      "role": "LoRA r=16, alpha=32, seven target modules. base_model_name_or_path is a workstation snapshot path. Not in the Git index at packaging time."
+    },
+    {
+      "id": "checkpoint-250-chat-template",
+      "kind": "file",
+      "repo_path": "experiments/EXP-20261111-010-multitask-training/continuations/segment-006/adapter/checkpoint-250/chat_template.jinja",
+      "sha256": "118bacd5dcb2cc49fdeee41524226720679225194aea902ea0b9c58dae57a752",
+      "bytes": 4723,
+      "distribution": "local_untracked",
+      "role": "Chat template saved with the adapter. Not in the Git index at packaging time. Included in the export script."
+    },
+    {
+      "id": "gold-30",
+      "kind": "file",
+      "repo_path": "data/openai_ft/lemkin_gold_eval.jsonl",
+      "sha256": "d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e",
+      "bytes": 34902,
+      "lines": 30,
+      "distribution": "git_clone",
+      "role": "Fixed 30-topic architecture benchmark. Not an untouched final test. Do not regenerate it."
+    },
+    {
+      "id": "frozen-32-topic-test",
+      "kind": "file",
+      "repo_path": "experiments/EXP-20261118-001-controlled-blog-sft/FROZEN_TEST_SAMPLE.jsonl",
+      "sha256": "08e291d327c8ac5325d81076be18b48f443a369a1bd22d45d8f998fc203e68e5",
+      "bytes": 19341,
+      "lines": 32,
+      "distribution": "local_untracked",
+      "role": "Spent by EXP-20261121-008. Closed for development and for these ten methods. Not in the Git index at packaging time. Do not send it as a tuning set."
+    },
+    {
+      "id": "included-train-blogs",
+      "kind": "file",
+      "repo_path": "experiments/EXP-20261118-001-controlled-blog-sft/raw/included_train.jsonl",
+      "sha256": "1ca427cfcbd087a908af0cd7b38abfbe6efeaca13bc0128d17bf7575b9c75961",
+      "bytes": 640706,
+      "lines": 1829,
+      "distribution": "local_untracked",
+      "role": "Train-owned blogs used by the controlled blog SFT. 1,829 lines. Not in the Git index at packaging time."
+    },
+    {
+      "id": "family-split",
+      "kind": "file",
+      "repo_path": "experiments/EXP-20261001-008-repaired-balanced-split/raw/split_assignments.jsonl",
+      "sha256": "1e3ae21d2dd857c097b8d6816bb0941376d3f6719d142bd0f78a8c1848a8b3f6",
+      "bytes": 11654234,
+      "lines": 31329,
+      "distribution": "git_clone",
+      "role": "Authoritative source-family split for the 3,466 cleaned blogs."
+    },
+    {
+      "id": "cleaned-blogs",
+      "kind": "file",
+      "repo_path": "data/cleaned/jasonlemkin_blog.jsonl",
+      "sha256": "07dc0623f567ec5e05cee71b3577e62be143ddf651bec4257b9955593f2a7bab",
+      "bytes": 15812876,
+      "lines": 3466,
+      "distribution": "git_clone_private",
+      "role": "Cleaned blog corpus. Do not republish it outside the project."
+    },
+    {
+      "id": "raw-blogs",
+      "kind": "file",
+      "repo_path": "data/jasonlemkin_blog.jsonl",
+      "sha256": "8492ef11acacd767ce6bcdbdf6215467b6ba74d3e57dc50ffcd0af7deebc34a8",
+      "bytes": 16656994,
+      "lines": 3502,
+      "distribution": "git_clone_private",
+      "role": "Raw blog export. 36 URLs are absent from the cleaned file. Do not edit in place."
+    },
+    {
+      "id": "checkpoint-250-training-rows",
+      "kind": "file",
+      "repo_path": "experiments/EXP-20261111-010-multitask-training/config/execution_dataset.jsonl",
+      "sha256": "ff0a5894b2ec8aa7990509082338550bc5640cf36f29f54b060419b5b7816922",
+      "bytes": 15889249,
+      "lines": 4016,
+      "distribution": "local_untracked",
+      "role": "Executed multitask rows: 1,600 complete_article, 1,000 complete_short, 800 opening, 600 continuation, 16 validation. Not in the Git index at packaging time."
+    },
+    {
+      "id": "persona-profile",
+      "kind": "file",
+      "repo_path": "data/persona_profile.json",
+      "sha256": "a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513",
+      "bytes": 2928,
+      "lines": 149,
+      "distribution": "git_clone",
+      "role": "Persona profile file. Off unless a method sets the persona flag."
+    },
+    {
+      "id": "october-evaluator-policy",
+      "kind": "file",
+      "repo_path": "host_finetune/persona_evaluator.json",
+      "sha256": "0f97c8be314bba99bd88a34394ed262f4f56efaadef70f049bcb842e60f1a358",
+      "bytes": 3158,
+      "distribution": "git_clone",
+      "role": "october-2026.v1 policy. Do not edit to change a result."
+    },
+    {
+      "id": "lightrag-storage",
+      "kind": "directory",
+      "repo_path": "artifacts/lightrag/model_f/storage",
+      "sha256": null,
+      "distribution": "local_workstation_only",
+      "role": "Partial LightRAG working directory. Not portable until exported. Not an ontology."
+    },
+    {
+      "id": "october-relabel-adapter",
+      "kind": "file",
+      "repo_path": "host_finetune/output/lemkin_lora_relabel",
+      "sha256": null,
+      "distribution": "missing",
+      "role": "Named by EXP-20261003-005. The directory was not present when this package was built. Optional historical comparison only."
+    }
+  ]
+}

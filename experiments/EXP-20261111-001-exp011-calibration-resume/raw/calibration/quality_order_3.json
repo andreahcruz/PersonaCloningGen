@@ -1,0 +1,155 @@
+{
+  "component": "quality",
+  "status": "valid",
+  "result": {
+    "A": {
+      "coherence": 5,
+      "topic_relevance": 5,
+      "instruction_adherence": 5,
+      "ending": "natural_complete",
+      "observations": "The text is clear, concise, and directly addresses the task of providing practical advice for founders on AI workflows. It offers a logical sequence of steps and emphasizes the importance of practical application over theoretical discussion."
+    },
+    "B": {
+      "coherence": 1,
+      "topic_relevance": 1,
+      "instruction_adherence": 1,
+      "ending": "incomplete",
+      "observations": "The text is a jumbled version of the advice given in candidate A, making it incoherent and difficult to understand. It does not follow a logical sequence and fails to provide clear, actionable advice."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:19:48.9786025Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\": {\"coherence\": 5, \"topic_relevance\": 5, \"instruction_adherence\": 5, \"ending\": \"natural_complete\", \"observations\": \"The text is clear, concise, and directly addresses the task of providing practical advice for founders on AI workflows. It offers a logical sequence of steps and emphasizes the importance of practical application over theoretical discussion.\"}, \"B\": {\"coherence\": 1, \"topic_relevance\": 1, \"instruction_adherence\": 1, \"ending\": \"incomplete\", \"observations\": \"The text is a jumbled version of the advice given in candidate A, making it incoherent and difficult to understand. It does not follow a logical sequence and fails to provide clear, actionable advice.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 2047533500,
+        "load_duration": 4662200,
+        "prompt_eval_count": 799,
+        "prompt_eval_cached_count": 618,
+        "prompt_eval_duration": 63582000,
+        "eval_count": 158,
+        "eval_duration": 1974834000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "task": "Give practical founder advice on AI workflows",
+    "task_category": "calibration",
+    "word_range": [
+      20,
+      180
+    ],
+    "candidates": {
+      "A": {
+        "text": "Ship one useful agent before you announce ten. Pick a workflow someone already does every week. Measure whether the agent finishes it without a rescue. If it doesn't, keep the human fallback. A demo is a start. A workflow that keeps working is the product.",
+        "words": 45,
+        "cap_terminated": false
+      },
+      "B": {
+        "text": "product. the is working keeps that workflow A start. a is demo A fallback. human the keep doesn't, it If rescue. a without it finishes agent the whether Measure week. every does already someone workflow a Pick ten. announce you before agent useful one Ship",
+        "words": 45,
+        "cap_terminated": false
+      }
+    }
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "coherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "topic_relevance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "instruction_adherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "ending": {
+            "type": "string",
+            "enum": [
+              "natural_complete",
+              "opening_complete",
+              "incomplete"
+            ]
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "coherence",
+          "topic_relevance",
+          "instruction_adherence",
+          "ending",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "coherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "topic_relevance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "instruction_adherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "ending": {
+            "type": "string",
+            "enum": [
+              "natural_complete",
+              "opening_complete",
+              "incomplete"
+            ]
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "coherence",
+          "topic_relevance",
+          "instruction_adherence",
+          "ending",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "a52ebe692330414690f81ed0552d89430ddfeeafa889d186575d2837e07f7f43",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

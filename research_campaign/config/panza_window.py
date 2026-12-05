@@ -1,0 +1,10 @@
+import pymupdf
+doc = pymupdf.open("research_campaign/papers/panza-nicolicioiu26a.pdf")
+text = "\n".join(page.get_text() for page in doc)
+low = text.lower()
+start = low.find("reverse instruction")
+print(text[start:start+2500])
+print("\n\n====\n")
+start = low.find("instruction generation")
+print("idx", start)
+print(text[max(0,start):start+1500] if start>=0 else "no")

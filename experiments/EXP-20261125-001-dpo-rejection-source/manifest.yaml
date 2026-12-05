@@ -1,0 +1,38 @@
+experiment_id: EXP-20261125-001-dpo-rejection-source
+timestamp: "2026-11-25T01:50:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-001-dpo-rejection-source/config/train.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-001-dpo-rejection-source/config/generate_eval.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-001-dpo-rejection-source/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261124-001-authentic-dpo/raw/pairs_checkpoint250.jsonl"
+  source_hashes: {}
+  processed_dataset_hash: "12 checkpoint-250 rejections for the original train articles"
+  split_manifest_hash: "same 12 train ids as EXP-20261124-001"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "e04518acc68d055547043fb01216bce3bab5f945f12257a380003e0ccc4712e9"
+  config: "same beta 0.1, lr 5e-6, 24 steps, max length 896, checkpoint 250 initialization and frozen reference"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October metrics on the existing 24 development titles; not an independent panel and not a selection screen"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti; peak allocated 11721.2 MiB"
+outputs:
+  raw: "raw/dpo_adapter; raw/generations.jsonl"
+  metrics: "metrics/training.json; metrics/reference_logprobs.json; metrics/scored.jsonl; metrics/paired.json"
+  warnings_and_failures: "No untouched validation panel. Citation-artifact rate is 0.50. No adapter was promoted."
+status: complete

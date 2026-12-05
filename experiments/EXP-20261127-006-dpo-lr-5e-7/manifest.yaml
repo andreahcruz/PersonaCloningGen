@@ -1,0 +1,41 @@
+experiment_id: EXP-20261127-006-dpo-lr-5e-7
+timestamp: "2026-11-27T16:30:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-006-dpo-lr-5e-7/config/audit_prior_intensity.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-006-dpo-lr-5e-7/config/train_low_lr.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-006-dpo-lr-5e-7/config/generate_low_lr.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-006-dpo-lr-5e-7/config/score_low_lr.py"
+status: complete
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261127-005-dpo-scale-128/raw/pairs.jsonl; pair order experiments/EXP-20261127-005-dpo-scale-128/metrics/pair_order.json; reference cache experiments/EXP-20261127-005-dpo-scale-128/metrics/references.json"
+  source_hashes:
+    pairs_sha256: "2bbec86047d2fda69a8f27e94bf53f4b4726444e64705751a1af35de795c6b36"
+    topics_sha256: "f032f58e84205c2e564f9fb058a2312d9c3a8a84105709816dc0c845328c3d46"
+  processed_dataset_hash: "2bbec86047d2fda69a8f27e94bf53f4b4726444e64705751a1af35de795c6b36"
+  split_manifest_hash: "assignments were not changed"
+  gold_eval_hash: "n/a; the 30-topic gold file was not read"
+rag:
+  persona_profile_hash: "n/a; persona off"
+  chroma_collection: "n/a; retrieval off"
+  index_version_or_snapshot: "n/a; LightRAG off"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed; step 256 4a701cba0120e5a6c719347eef87e58d420bfd507adcc238e125e0a75f2648d0"
+  config: "beta 0.1; AdamW 5e-7; 256 steps; ceiling 5137; sequence-summed chunked DPO; same 128 pairs and order as EXP-20261127-005"
+  random_seed: "generation uses the frozen topic seeds; dropout 0"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge was not used"
+  judge_config: "October evaluators; development panel; endpoints steps 128 and 256"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; trl 0.24.0; peft 0.19.1; bitsandbytes 0.49.2; unsloth 2026.5.2; unsloth_zoo 2026.5.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/low_lr steps 6, 12, 32, 64, 128, 192, 256; raw/generations.jsonl"
+  metrics: "metrics/prior_intensity_audit.json; metrics/reference_gap.json; metrics/steps.jsonl; metrics/panel.jsonl; metrics/identity.json; metrics/scored.jsonl; metrics/paired.json"
+  warnings_and_failures: "The 1e-3 gradient test and the 0.01 relative-L2 gate remain failed. Style and perspective against the 5e-6 128-pair adapter include zero. The recipe lock selects 5e-7 because saturation moved from step 6 to step 41 and primary scores did not deteriorate by 0.05. No adapter was promoted."

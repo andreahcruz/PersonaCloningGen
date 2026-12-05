@@ -1,0 +1,23 @@
+{
+  "locked": "2026-11-27",
+  "learning_rate": 5e-7,
+  "beta": 0.1,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "betas": [0.9, 0.999],
+  "eps": 1e-8,
+  "scheduler": "none",
+  "grad_clip": 1.0,
+  "dropout": 0,
+  "effective_batch_pairs": 1,
+  "objective": "sequence-summed DPO",
+  "length_normalization": false,
+  "supplementary_sft": false,
+  "ceiling_tokens": 5137,
+  "chunk_tokens": 1024,
+  "passes": 2,
+  "init_and_reference": "checkpoint 250",
+  "reason": "Step 256 style versus the 5e-6 128-pair adapter is +0.011 and perspective is -0.051. Neither is a +0.05 deterioration. Pre-update loss stayed above 0.001 until step 41.",
+  "source_run": "EXP-20261127-006-dpo-lr-5e-7",
+  "do_not_retune": true
+}

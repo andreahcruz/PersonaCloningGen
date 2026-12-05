@@ -1,0 +1,153 @@
+{
+  "component": "quality",
+  "status": "valid",
+  "result": {
+    "A": {
+      "coherence": 4,
+      "topic_relevance": 4,
+      "instruction_adherence": 4,
+      "ending": "censored",
+      "observations": "The text is coherent and relevant to the topic of customer retention. It provides a logical sequence of steps to improve retention and links it to business growth. The ending is cut off due to the word limit, but the content up to the cutoff is complete and adheres to the task."
+    },
+    "B": {
+      "coherence": 4,
+      "topic_relevance": 4,
+      "instruction_adherence": 4,
+      "ending": "natural_complete",
+      "observations": "The text is coherent and relevant to the topic of customer retention. It provides a logical sequence of steps to improve retention and links it to business growth. The text ends naturally within the word limit."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:20:04.8866507Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\": {\"coherence\": 4, \"topic_relevance\": 4, \"instruction_adherence\": 4, \"ending\": \"censored\", \"observations\": \"The text is coherent and relevant to the topic of customer retention. It provides a logical sequence of steps to improve retention and links it to business growth. The ending is cut off due to the word limit, but the content up to the cutoff is complete and adheres to the task.\"},\n\"B\": {\"coherence\": 4, \"topic_relevance\": 4, \"instruction_adherence\": 4, \"ending\": \"natural_complete\", \"observations\": \"The text is coherent and relevant to the topic of customer retention. It provides a logical sequence of steps to improve retention and links it to business growth. The text ends naturally within the word limit.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 2322495100,
+        "load_duration": 4954400,
+        "prompt_eval_count": 806,
+        "prompt_eval_cached_count": 394,
+        "prompt_eval_duration": 121021000,
+        "eval_count": 171,
+        "eval_duration": 2134001000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "task": "Explain retention in a complete article",
+    "task_category": "complete_article",
+    "word_range": [
+      20,
+      180
+    ],
+    "candidates": {
+      "A": {
+        "text": "You can buy more leads. You can't buy a reason for customers to stay. Start with the customers who almost left. Ask what changed, who fixed it, and how long it took. Then fix that loop before you double the sales budget. Growth without retention just gets expensive faster. The next step is to",
+        "words": 55,
+        "cap_terminated": true
+      },
+      "B": {
+        "text": "You can buy more leads. You can't buy a reason for customers to stay. Start with the customers who almost left. Ask what changed, who fixed it, and how long it took. Then fix that loop before you double the sales budget. Growth without retention just gets expensive faster.",
+        "words": 49,
+        "cap_terminated": false
+      }
+    }
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "coherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "topic_relevance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "instruction_adherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "ending": {
+            "type": "string",
+            "enum": [
+              "censored"
+            ]
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "coherence",
+          "topic_relevance",
+          "instruction_adherence",
+          "ending",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "coherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "topic_relevance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "instruction_adherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "ending": {
+            "type": "string",
+            "enum": [
+              "natural_complete",
+              "opening_complete",
+              "incomplete"
+            ]
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "coherence",
+          "topic_relevance",
+          "instruction_adherence",
+          "ending",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "a52ebe692330414690f81ed0552d89430ddfeeafa889d186575d2837e07f7f43",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

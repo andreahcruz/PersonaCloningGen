@@ -1,0 +1,65 @@
+{
+  "registered_before_new_candidate_evaluation": true,
+  "evaluator": "completion-assessment.v1",
+  "historical_punctuation_rule": "left unchanged in EXP-20261201-007; not used for any new gate",
+  "total_sequence_limit": 4096,
+  "decoding": {"temperature": 0.7, "top_p": 0.9, "repetition_penalty": 1.15},
+  "ordinary_blog": {
+    "finished_requires": ["eos", "completion-assessment.v1 substantive_complete", "at_least_120_words", "not_ceiling"],
+    "competitive_if": "both adapters finish at least 3 matched blogs, and step 120's finished style mean is not more than 0.05 worse than pass 2"
+  },
+  "ordinary_x": {
+    "finished_requires": ["eos", "completion-assessment.v1 finished", "characters_at_most_280", "at_least_8_words", "not_a_fragment"]
+  },
+  "ordinary_linkedin": {
+    "finished_requires": ["eos", "completion-assessment.v1 finished", "at_least_40_words", "characters_at_most_3000"]
+  },
+  "profile_confirmation": {
+    "question": "Does the combined voice-plus-format block improve medium length without damaging finished writing?",
+    "arms": ["A_ft_only", "B_combined_profile"],
+    "adapters": ["pass2", "joint-120"],
+    "mediums": ["x", "linkedin", "blog"],
+    "helpful_if": "On X, guided drafts stay at or under 280 characters and remain finished more often than unguided drafts. On LinkedIn, guided drafts stop and stay under 800 words more often than unguided drafts. Blog style does not move more than 0.05 worse on the matched finished drafts."
+  },
+  "social_dataset": {
+    "minimum_x_rows": 80,
+    "minimum_linkedin_rows": 40,
+    "minimum_unique_topics": 8,
+    "maximum_single_topic_share_in_the_schedule": 0.25,
+    "constructed_ai_share": 0.494,
+    "audit_error_rate_at_most": 0.15,
+    "note": "The file may contain the corpus's real AI skew. The schedule, not the file, has to keep one topic under 25 percent of topic visits. The old 40-X-row figure is only a floor."
+  },
+  "training_capacity": {
+    "measured": "2026-12-02 unsaved rank-16 update, two microbatches, gradient checkpointing",
+    "operating_training_length": 2048,
+    "3072": "one update fit with 55 MiB of reserved headroom and about one eighth the 2048 throughput; not the sustained length",
+    "4096": "allocated 17478 MiB and reserved 23134 MiB against a 16303 MiB card; nvidia-smi used stayed at 15916 because it does not report the spill; not a training length",
+    "6144": "not repeated; 4096 already allocates past dedicated memory",
+    "inference_total_tokens": 4096
+  },
+  "continuation": {
+    "allowed_only_if": [
+      "rescored DEC-043 blogs meet ordinary_blog.competitive_if",
+      "the social dataset meets social_dataset after the lexical-anchor audit",
+      "AI adoption visits are capped below 25 percent of topic visits",
+      "training sequences stay at 2048",
+      "the scheduled blog supervised-token share stays at least 0.50",
+      "dense rows are included only when the compatibility rule passes"
+    ],
+    "start": "preserved copy of joint step 120 rather than a fresh adapter; a fresh 1e-4 run already lost style, and the new rows can be added without resetting that checkpoint",
+    "learning_rate": 2e-5,
+    "steps": "set from the packed row count after the dense pass, with an early checkpoint before any long run",
+    "stop_if": "A finished development blog is more than 0.05 style worse than step 120 or repeat share exceeds 0.05."
+  },
+  "dpo": {
+    "allowed_only_if": [
+      "the SFT candidate meets ordinary_blog.competitive_if against pass 2",
+      "preference pairs share one instruction and are not drawn from this development panel",
+      "completion-assessment.v1 is the completeness signal, not the punctuation rule"
+    ],
+    "learning_rate_ceiling": 5e-7,
+    "not_authorized_by_grounded_failure_alone": true
+  },
+  "promotion": false
+}

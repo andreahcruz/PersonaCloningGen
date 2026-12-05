@@ -1,0 +1,22 @@
+{
+  "arm": "control",
+  "status": "FAIL",
+  "grad_checks": [],
+  "overrides": {
+    "FINETUNE_DATASET": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261108-008-instruction-runtime\\config\\control_smoke.jsonl",
+    "SPLIT_MANIFEST": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261108-008-instruction-runtime\\config\\control_splits.jsonl",
+    "ADAPTER_DIR": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261108-008-instruction-runtime\\smoke\\control\\adapter",
+    "MAX_STEPS": "2",
+    "SAVE_STEPS": "1",
+    "EVAL_STEPS": "1",
+    "SAVE_TOTAL_LIMIT": "2",
+    "FINETUNE_TRAIN_HEAD_N": "",
+    "HF_DATASETS_OFFLINE": "1",
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "error": "UnicodeEncodeError('charmap', '\ud83e\udda5 Unsloth: Padding-free auto-enabled, enabling faster training.', 0, 1, 'character maps to <undefined>')",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\instruction_runtime.py\", line 64, in smoke\n    ft.main();trainer=captured[0]\n    ^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\finetune.py\", line 471, in main\n    trainer = SFTTrainer(\n              ^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\instruction_runtime.py\", line 61, in __init__\n    super().__init__(*a,**kw);self.add_callback(Check());captured.append(self)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\unsloth\\trainer.py\", line 587, in new_init\n    print(message)\n  File \"C:\\Users\\okevi\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\U0001f9a5' in position 0: character maps to <undefined>\n",
+  "peak_allocated_bytes": 5919234560,
+  "peak_reserved_bytes": 8743026688,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti"
+}

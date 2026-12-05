@@ -1,0 +1,13 @@
+{
+  "prior_execution": "EXP010 raw/generations/pilot:8completed cells; unchanged pinned model/adapter",
+  "adapter_sha256": "b247ae9020c5b2afcb4d09045b4225e66c69f3160dc6306c86cce68d68b5fea8",
+  "adapter_tensor_bytes": 83886080,
+  "adapter_dtype": "BF16",
+  "tensors": 448,
+  "rank": 16,
+  "alpha": 32,
+  "no_optimizer": true,
+  "assessment": "Same NF4 base/compute/contexts;80MiBadapter tensors do not bound Python/PEFT/compiler overhead. Separate pilot qualification required; no automatic extrapolation from base.",
+  "base_qualification": "PASS at11.323GiB actual before load,min5.491GiB; not exact10GiB proof",
+  "plan": "Run same3resource-only prompts once under pilot-specific10GiB provisional policy; preserveallfloors;stopif failure. No evaluation outputs or scoring."
+}

@@ -1,0 +1,41 @@
+experiment_id: EXP-20261117-008-heldout-blog-eval
+timestamp: 2026-11-17T17:40:00-08:00
+status: measured
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+  - host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261117-008-heldout-blog-eval/config/freeze_sample.py
+  - host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261117-008-heldout-blog-eval/config/generate_pairs.py
+  - host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261117-008-heldout-blog-eval/config/score_pairs.py
+  - python -B experiments/EXP-20261117-008-heldout-blog-eval/config/blind_judge.py
+data:
+  source_manifest: experiments/EXP-20261117-007-prompt-overlap-audit/RECOVERABLE_BLOGS.jsonl
+  source_hashes:
+    checkpoint_250_execution: experiments/EXP-20261111-010-multitask-training/config/execution_dataset.jsonl
+    all_blog_training: experiments/EXP-20261117-006-all-blog-sft/FROZEN_TRAINING_MANIFEST.jsonl
+  processed_dataset_hash: 302b354726026297d7b8ea1e6de5a34aff598feff70a6300d5f7b6e12c668e9c
+  split_manifest_hash: 1e3ae21d2dd857c097b8d6816bb0941376d3f6719d142bd0f78a8c1848a8b3f6
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: paired generation against eff78847eb2caa91bce42ce5fdb10681323ce17f3545410c5a945d521d34ef8c; temperature 0.7; top_p 0.9; repetition_penalty 1.15; max_new_tokens 2008; retrieval off
+  random_seed: 8100
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: qwen2.5:14b
+  judge_config: blind rubric on 8 pre-specified pairs; style distance uses held-out texts that were not prompts; October 2026 was not run
+environment:
+  python_version: 3.11.9
+  package_snapshot: host_finetune/.venv
+  hardware: NVIDIA GeForce RTX 5070 Ti 16 GB; generation about 89 minutes
+outputs:
+  raw: PAIRED_GENERATIONS.jsonl
+  metrics: metrics/paired_scores.json
+  warnings_and_failures: One recovered blog was quarantined at cosine 0.796. The conventional style reference has 10 texts. Neither adapter was modified or promoted.

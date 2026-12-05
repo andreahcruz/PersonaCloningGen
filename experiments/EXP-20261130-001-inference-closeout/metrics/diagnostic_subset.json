@@ -1,0 +1,30 @@
+{
+  "role": "diagnostic development subset, not an unbiased performance estimate",
+  "source": "experiments/EXP-20261120-002-reverse-instruction-sft/FROZEN_EVALUATION_TOPICS.jsonl development rows",
+  "selection_basis": "stored multitask pass-2 drafts in EXP-20261128-001, inspected before any new generation",
+  "prompt_ids": [
+    "development:00",
+    "development:01",
+    "development:04",
+    "development:06",
+    "development:07",
+    "development:08",
+    "development:09",
+    "development:10",
+    "development:11",
+    "development:13",
+    "development:22",
+    "development:23"
+  ],
+  "strata": {
+    "short_natural": ["development:06", "development:07"],
+    "long_natural": ["development:01", "development:04", "development:11"],
+    "token_cap": ["development:08", "development:13", "development:23"],
+    "high_confidence_incomplete_on_the_stored_2008_draft": ["development:09", "development:10", "development:22"],
+    "dear_saastr": ["development:06", "development:07", "development:09", "development:22", "development:23"],
+    "conventional": ["development:00", "development:01", "development:04", "development:08", "development:10", "development:11", "development:13"]
+  },
+  "prefix_equivalence_ids": ["development:06", "development:08"],
+  "smoke_ids": ["development:00", "development:04", "development:06", "development:08"],
+  "second_seed_ids": ["development:06", "development:08", "development:11", "development:22"]
+}

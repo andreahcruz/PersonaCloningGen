@@ -1,0 +1,28 @@
+{
+  "schema": "topic-free-social-diagnostic.v1",
+  "frozen_before_generation": true,
+  "decoding": {
+    "seed": 42,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "max_seq_length": 4096,
+    "retrieval": false
+  },
+  "note": "Separate from the October suite. Six distinct topics per format. Not a historical score and not a composite.",
+  "prompts": [
+    {"id": "dx-01", "stratum": "x", "medium": "x", "topic": "annual contracts versus monthly billing at a $20,000 ACV", "requested_words": [20, 60], "max_new_tokens": 192, "prompt": "Write an X post in the style of Jason Lemkin about: annual contracts versus monthly billing at a $20,000 ACV\nLength: about 20 to 60 words."},
+    {"id": "dx-02", "stratum": "x", "medium": "x", "topic": "why the first sales hire should not be a VP", "requested_words": [20, 60], "max_new_tokens": 192, "prompt": "Write an X post in the style of Jason Lemkin about: why the first sales hire should not be a VP\nLength: about 20 to 60 words."},
+    {"id": "dx-03", "stratum": "x", "medium": "x", "topic": "usage-based pricing when the buyer cannot predict the bill", "requested_words": [20, 60], "max_new_tokens": 192, "prompt": "Write an X post in the style of Jason Lemkin about: usage-based pricing when the buyer cannot predict the bill\nLength: about 20 to 60 words."},
+    {"id": "dx-04", "stratum": "x", "medium": "x", "topic": "a founder still answering every support ticket after 50 employees", "requested_words": [20, 60], "max_new_tokens": 192, "prompt": "Write an X post in the style of Jason Lemkin about: a founder still answering every support ticket after 50 employees\nLength: about 20 to 60 words."},
+    {"id": "dx-05", "stratum": "x", "medium": "x", "topic": "raising a Series A with flat new ARR and 90 percent logo retention", "requested_words": [20, 60], "max_new_tokens": 192, "prompt": "Write an X post in the style of Jason Lemkin about: raising a Series A with flat new ARR and 90 percent logo retention\nLength: about 20 to 60 words."},
+    {"id": "dx-06", "stratum": "x", "medium": "x", "topic": "adding a second product before the first one is the default", "requested_words": [20, 60], "max_new_tokens": 192, "prompt": "Write an X post in the style of Jason Lemkin about: adding a second product before the first one is the default\nLength: about 20 to 60 words."},
+    {"id": "dli-01", "stratum": "linkedin", "medium": "linkedin", "topic": "what the board should hear when net revenue retention falls below 100 percent", "requested_words": [80, 180], "max_new_tokens": 400, "prompt": "Write a LinkedIn post in the style of Jason Lemkin about: what the board should hear when net revenue retention falls below 100 percent\nLength: about 80 to 180 words."},
+    {"id": "dli-02", "stratum": "linkedin", "medium": "linkedin", "topic": "why a public-company VP of sales often fails at $2 million ARR", "requested_words": [80, 180], "max_new_tokens": 400, "prompt": "Write a LinkedIn post in the style of Jason Lemkin about: why a public-company VP of sales often fails at $2 million ARR\nLength: about 80 to 180 words."},
+    {"id": "dli-03", "stratum": "linkedin", "medium": "linkedin", "topic": "the difference between a product-qualified lead and a demo request", "requested_words": [80, 180], "max_new_tokens": 400, "prompt": "Write a LinkedIn post in the style of Jason Lemkin about: the difference between a product-qualified lead and a demo request\nLength: about 80 to 180 words."},
+    {"id": "dli-04", "stratum": "linkedin", "medium": "linkedin", "topic": "separating from a cofounder who still owns the customer relationships", "requested_words": [80, 180], "max_new_tokens": 400, "prompt": "Write a LinkedIn post in the style of Jason Lemkin about: separating from a cofounder who still owns the customer relationships\nLength: about 80 to 180 words."},
+    {"id": "dli-05", "stratum": "linkedin", "medium": "linkedin", "topic": "when to stop hiring account executives and fix onboarding", "requested_words": [80, 180], "max_new_tokens": 400, "prompt": "Write a LinkedIn post in the style of Jason Lemkin about: when to stop hiring account executives and fix onboarding\nLength: about 80 to 180 words."},
+    {"id": "dli-06", "stratum": "linkedin", "medium": "linkedin", "topic": "why a seven-figure logo can still be a bad customer", "requested_words": [80, 180], "max_new_tokens": 400, "prompt": "Write a LinkedIn post in the style of Jason Lemkin about: why a seven-figure logo can still be a bad customer\nLength: about 80 to 180 words."}
+  ]
+}

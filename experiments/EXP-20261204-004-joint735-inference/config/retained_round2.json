@@ -1,0 +1,10 @@
+{
+  "blog": ["C00", "C05", "C06", "C08"],
+  "linkedin": ["C00", "C01", "C04", "C11"],
+  "x": ["C00", "C01", "C03", "C05"],
+  "reason": {
+    "blog": "C00 is the required baseline (joint 4/5). C08 dense+profile and C06 dense+style both reached joint 5/5 with better style distance than C00; their perspective distances disagree. C05 LightRAG-only lost one joint success and improved style and perspective, so it stays as the retrieval-only candidate.",
+    "linkedin": "C00 stays. C01 profile is the only cell at joint 5/5 and also improved style distance. C04 dense tied joint success and had the best perspective distance, so retrieval is not dropped. C11 profile+format lost one joint success while improving perspective, which is the disagreement case. Style-only C02 fell to joint 1/5 and is not expanded.",
+    "x": "Joint success is mostly the topic-word gate, so selection used the tweets. C00 stays. C03 format and C01 profile produced five real posts each and better style distance. C05 LightRAG had the best style distance but three of five posts collapsed into New!! headlines, so it is the retrieval comparator rather than a presumed winner. Style-only C02 had the same headline collapse and is not expanded."
+  }
+}

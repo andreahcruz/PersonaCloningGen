@@ -1,0 +1,21 @@
+{
+  "max_steps": 250,
+  "eval_save_steps": 50,
+  "warmup_steps": 8,
+  "max_runtime_seconds": 1800,
+  "sampling": "frozen sequential plan; no shuffling or second epoch",
+  "validation": "16 unchanged EXP007 stratified examples; mean per-example evaluation loss, same as EXP010",
+  "loss": "unchanged installed supervised-token normalization per16-example accumulation window; runtime denominator checks",
+  "selection": "best strictly lower post-update validation loss; ties retain earlier checkpoint; initial baseline not an adapter candidate",
+  "early_stop": "two consecutive strict validation increases among post-warmup scheduled evaluations; baseline excluded",
+  "retention": "three resumable recovery checkpoints, separate best full checkpoint, at most one temporary copy",
+  "safety": {
+    "startup_ram_gib": 16,
+    "runtime_ram_gib": 4,
+    "gpu_headroom_mib": 1536,
+    "commit_max_fraction": 0.9,
+    "disk_floor_gib": 4,
+    "paging": "pages_input/sec>1000 with GPUutil<10 for>30seconds after120second startup",
+    "no_retry": true
+  }
+}

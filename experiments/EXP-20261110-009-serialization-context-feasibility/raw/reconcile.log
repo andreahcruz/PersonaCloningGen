@@ -1,0 +1,171 @@
+{
+  "schema": "EXP009-reconciled.v1",
+  "reconciled_at": "2026-11-11T01:35:18.800964+00:00",
+  "status": "PASS bounded feasibility",
+  "longest_actual_training_sequence": 13494,
+  "configured_max_context": 16384,
+  "full_16384_token_stress_test": false,
+  "rows": [
+    {
+      "configured_context": 512,
+      "actual_train_tokens": 508,
+      "supervised_tokens": 437,
+      "actual_validation_tokens": 509,
+      "status": "PASS",
+      "peak_allocated_gib": 6.164798736572266,
+      "peak_reserved_gib": 6.609375,
+      "peak_sampled_device_gib": 8.587890625,
+      "min_available_ram_gib": 12.833534240722656,
+      "min_gpu_headroom_gib": 7.3330078125,
+      "warm_step_seconds": 6.763486150011886,
+      "warm_supervised_tokens_per_second": 1033.786400226119,
+      "cold_step_seconds": 8.932050399947912,
+      "elapsed_seconds": 47.936999999918044,
+      "recomputation": "48 forward/recompute pairs at each sampled layer0/31",
+      "validation_loss": 2.541475534439087,
+      "reload_loss": 2.541475534439087,
+      "checkpoint_save_reload": "PASS",
+      "samples_checked": 88,
+      "max_sample_gap_seconds": 0.5726320743560791,
+      "max_commit_ratio": 0.488968143162413
+    },
+    {
+      "configured_context": 2048,
+      "actual_train_tokens": 2043,
+      "supervised_tokens": 1976,
+      "actual_validation_tokens": 1552,
+      "status": "PASS",
+      "peak_allocated_gib": 6.980855941772461,
+      "peak_reserved_gib": 8.517578125,
+      "peak_sampled_device_gib": 9.953125,
+      "min_available_ram_gib": 12.566368103027344,
+      "min_gpu_headroom_gib": 5.9677734375,
+      "warm_step_seconds": 20.975560899998527,
+      "warm_supervised_tokens_per_second": 1507.2779293354781,
+      "cold_step_seconds": 22.660031900042668,
+      "elapsed_seconds": 90.43799999996554,
+      "recomputation": "48 forward/recompute pairs at each sampled layer0/31",
+      "validation_loss": 2.460820198059082,
+      "reload_loss": 2.460820198059082,
+      "checkpoint_save_reload": "PASS",
+      "samples_checked": 167,
+      "max_sample_gap_seconds": 0.5699617862701416,
+      "max_commit_ratio": 0.48866284400654614
+    },
+    {
+      "configured_context": 4096,
+      "actual_train_tokens": 4071,
+      "supervised_tokens": 3997,
+      "actual_validation_tokens": 1552,
+      "status": "PASS",
+      "peak_allocated_gib": 6.915180206298828,
+      "peak_reserved_gib": 8.62890625,
+      "peak_sampled_device_gib": 10.064453125,
+      "min_available_ram_gib": 13.073234558105469,
+      "min_gpu_headroom_gib": 5.8564453125,
+      "warm_step_seconds": 41.83397044998128,
+      "warm_supervised_tokens_per_second": 1528.7097856624464,
+      "cold_step_seconds": 44.29779699991923,
+      "elapsed_seconds": 153.81300000008196,
+      "recomputation": "48 forward/recompute pairs at each sampled layer0/31",
+      "validation_loss": 2.452984571456909,
+      "reload_loss": 2.452984571456909,
+      "checkpoint_save_reload": "PASS",
+      "samples_checked": 284,
+      "max_sample_gap_seconds": 0.5570361614227295,
+      "max_commit_ratio": 0.4889106870286738
+    },
+    {
+      "configured_context": 8192,
+      "actual_train_tokens": 7305,
+      "supervised_tokens": 7234,
+      "actual_validation_tokens": 1552,
+      "status": "PASS",
+      "peak_allocated_gib": 7.250227928161621,
+      "peak_reserved_gib": 8.486328125,
+      "peak_sampled_device_gib": 9.921875,
+      "min_available_ram_gib": 13.772247314453125,
+      "min_gpu_headroom_gib": 5.9990234375,
+      "warm_step_seconds": 79.7613182499772,
+      "warm_supervised_tokens_per_second": 1451.1294765371194,
+      "cold_step_seconds": 80.9070003000088,
+      "elapsed_seconds": 266.8280000000959,
+      "recomputation": "48 forward/recompute pairs at each sampled layer0/31",
+      "validation_loss": 2.460805892944336,
+      "reload_loss": 2.460805892944336,
+      "checkpoint_save_reload": "PASS",
+      "samples_checked": 493,
+      "max_sample_gap_seconds": 0.5595569610595703,
+      "max_commit_ratio": 0.4895448870207863
+    },
+    {
+      "configured_context": 16384,
+      "actual_train_tokens": 13494,
+      "supervised_tokens": 13432,
+      "actual_validation_tokens": 1552,
+      "status": "PASS",
+      "peak_allocated_gib": 8.291741847991943,
+      "peak_reserved_gib": 8.736328125,
+      "peak_sampled_device_gib": 10.16015625,
+      "min_available_ram_gib": 12.52752685546875,
+      "min_gpu_headroom_gib": 5.7607421875,
+      "warm_step_seconds": 170.6540979500278,
+      "warm_supervised_tokens_per_second": 1259.3427440748135,
+      "cold_step_seconds": 171.02817129995674,
+      "elapsed_seconds": 538.984000000055,
+      "recomputation": "48 forward/recompute pairs at each sampled layer0/31",
+      "validation_loss": 2.4589767456054688,
+      "reload_loss": 2.4589767456054688,
+      "checkpoint_save_reload": "PASS",
+      "samples_checked": 997,
+      "max_sample_gap_seconds": 0.559276819229126,
+      "max_commit_ratio": 0.5004661712547065
+    }
+  ],
+  "checks": [
+    {
+      "stage": "512",
+      "checks": "PASS",
+      "result_sha256": "72626b8e7b85c833649bfa674096432cc5876e084d10b0c43a3160fe8849c83c"
+    },
+    {
+      "stage": "512_profile",
+      "checks": "PASS",
+      "result_sha256": "e7c7d58df21e636ea6e48144231f4be275145349b1a2e155b9cf14fa409d1733"
+    },
+    {
+      "stage": "2048",
+      "checks": "PASS",
+      "result_sha256": "b5a1aa3e24ceb42cd107be9a6519f7badb95cc0b964a1eab4e6bc28732985e41"
+    },
+    {
+      "stage": "4096",
+      "checks": "PASS",
+      "result_sha256": "f79cde9b786394f794ebd16807c5ccd6d9743b29b50b0b5f0c4883eaa5ab47bf"
+    },
+    {
+      "stage": "8192",
+      "checks": "PASS",
+      "result_sha256": "a1b7bf3c13021be6dfe4673f1ce5c6f6ed906e0cdac3e93816276900af775ea4"
+    },
+    {
+      "stage": "16384",
+      "checks": "PASS",
+      "result_sha256": "f9030be4e852de5cf0f109e6f12d05064aaf23159f2f8407573b4cdee2a6d11b"
+    }
+  ],
+  "historical_files_unchanged": 620,
+  "written_document_length_coverage": {
+    "fitting": 24235,
+    "total": 24235,
+    "excluded": 0,
+    "basis": "prior registered audit and maximum real eligible training example; eligibility is not authorship certification"
+  },
+  "gpu_work_launched_during_reconciliation": false,
+  "limitations": [
+    "Three updates per stage; no long-run reliability or writing-quality claim.",
+    "8K stage actual7305;16K stage actual13494; no synthetic exact-capacity test.",
+    "Longer-stage validation1552 tokens; no full-length validation stress.",
+    "Peak total VRAM sampled, not instantaneous; offload transfers unquantified."
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "status": "PREPARED_NOT_TRAINING_CLEARED",
+  "length_denominator": {
+    "blog": 3466,
+    "linkedin": 809,
+    "x": 19960
+  },
+  "length_eligible_total": 24235,
+  "non_jason_linkedin": [
+    "linkedin:48",
+    "linkedin:71",
+    "linkedin:117",
+    "linkedin:248",
+    "linkedin:257",
+    "linkedin:303",
+    "linkedin:498",
+    "linkedin:533",
+    "linkedin:535",
+    "linkedin:538",
+    "linkedin:555",
+    "linkedin:557",
+    "linkedin:570",
+    "linkedin:591",
+    "linkedin:601",
+    "linkedin:647",
+    "linkedin:680",
+    "linkedin:713",
+    "linkedin:716",
+    "linkedin:720",
+    "linkedin:735",
+    "linkedin:776",
+    "linkedin:846",
+    "linkedin:974",
+    "linkedin:1117",
+    "linkedin:1167",
+    "linkedin:1313",
+    "linkedin:1318",
+    "linkedin:1320",
+    "linkedin:1335",
+    "linkedin:1337",
+    "linkedin:1338",
+    "linkedin:1339",
+    "linkedin:1340",
+    "linkedin:1341",
+    "linkedin:1342",
+    "linkedin:1344",
+    "linkedin:1345",
+    "linkedin:1348",
+    "linkedin:1349",
+    "linkedin:1350",
+    "linkedin:1373",
+    "linkedin:1409",
+    "linkedin:1481",
+    "linkedin:1526",
+    "linkedin:1579",
+    "linkedin:1604",
+    "linkedin:1608"
+  ],
+  "ownership": {
+    "train": {
+      "documents": 9161,
+      "families": 8589,
+      "sources": {
+        "blog": 780,
+        "linkedin": 367,
+        "x": 8014
+      },
+      "target_tokens": {
+        "n": 9161,
+        "total": 1229284,
+        "mean": 134.18666084488592,
+        "min": 12,
+        "p50": 36,
+        "p90": 261,
+        "p95": 783,
+        "p99": 1749,
+        "max": 5017
+      },
+      "chat_tokens": {
+        "n": 9161,
+        "total": 1734610,
+        "mean": 189.34723283484337,
+        "min": 66,
+        "p50": 90,
+        "p90": 318,
+        "p95": 850,
+        "p99": 1820,
+        "max": 5094
+      }
+    },
+    "validation": {
+      "documents": 1467,
+      "families": 1459,
+      "sources": {
+        "blog": 295,
+        "linkedin": 80,
+        "x": 1092
+      },
+      "target_tokens": {
+        "n": 1467,
+        "total": 229963,
+        "mean": 156.75732788002728,
+        "min": 12,
+        "p50": 40,
+        "p90": 545,
+        "p95": 820,
+        "p99": 1158,
+        "max": 1489
+      },
+      "chat_tokens": {
+        "n": 1467,
+        "total": 313122,
+        "mean": 213.44376278118608,
+        "min": 66,
+        "p50": 94,
+        "p90": 612,
+        "p95": 888,
+        "p99": 1219,
+        "max": 1552
+      }
+    },
+    "test": {
+      "documents": 1435,
+      "families": 1428,
+      "sources": {
+        "blog": 308,
+        "linkedin": 73,
+        "x": 1054
+      },
+      "target_tokens": {
+        "n": 1435,
+        "total": 236240,
+        "mean": 164.62717770034843,
+        "min": 12,
+        "p50": 41,
+        "p90": 584,
+        "p95": 764,
+        "p99": 1218,
+        "max": 1452
+      },
+      "chat_tokens": {
+        "n": 1435,
+        "total": 317773,
+        "mean": 221.4445993031359,
+        "min": 66,
+        "p50": 95,
+        "p90": 650,
+        "p95": 833,
+        "p99": 1291,
+        "max": 1524
+      }
+    }
+  },
+  "exclusions_primary": {
+    "guest_third_party_or_transcript_marker": 1344,
+    "gold_contaminated_family": 39,
+    "mixed_speaker_or_timestamp_marker": 1486,
+    "title_duplicates_supervised_span": 29,
+    "previously_quarantined_family": 50,
+    "missing_or_conflicting_historical_ownership": 5982,
+    "possibly_incomplete_source": 2239,
+    "linkedin_authorship_not_established": 47,
+    "quoted_or_reposted_material": 1,
+    "excluded_family_sibling": 236,
+    "cross_split_or_unknown_duplicate": 719
+  },
+  "cross_split_duplicate_documents": 719,
+  "task_pool": {
+    "complete_article": {
+      "examples": 780,
+      "tokens": {
+        "n": 780,
+        "total": 798520,
+        "mean": 1023.7435897435897,
+        "min": 109,
+        "p50": 872,
+        "p90": 1798,
+        "p95": 2269,
+        "p99": 3180,
+        "max": 5018
+      }
+    },
+    "complete_short": {
+      "examples": 8381,
+      "tokens": {
+        "n": 8381,
+        "total": 439925,
+        "mean": 52.49075289344947,
+        "min": 13,
+        "p50": 36,
+        "p90": 75,
+        "p95": 124,
+        "p99": 454,
+        "max": 999
+      }
+    },
+    "opening": {
+      "examples": 7,
+      "tokens": {
+        "n": 7,
+        "total": 1951,
+        "mean": 278.7142857142857,
+        "min": 52,
+        "p50": 65,
+        "p90": 1297,
+        "p95": 1297,
+        "p99": 1297,
+        "max": 1297
+      }
+    },
+    "continuation": {
+      "examples": 7,
+      "tokens": {
+        "n": 7,
+        "total": 4480,
+        "mean": 640.0,
+        "min": 97,
+        "p50": 682,
+        "p90": 1297,
+        "p95": 1297,
+        "p99": 1297,
+        "max": 1297
+      }
+    }
+  },
+  "canonical_failures": [],
+  "limitations": [
+    "Blog bylines not independently verified; lexical guest/quote screens are conservative, not authorship certification.",
+    "Near duplicates use exact normalized equality plus hashed trigram cosine>=0.80, not semantic equivalence.",
+    "Social instructions use historical generic fallback, not target-prefix titles.",
+    "Prepared counts are post-exclusion corpus counts, not actual training exposure."
+  ]
+}

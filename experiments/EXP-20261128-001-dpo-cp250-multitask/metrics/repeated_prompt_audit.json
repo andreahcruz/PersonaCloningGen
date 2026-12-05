@@ -1,0 +1,214 @@
+{
+  "examples": 4000,
+  "generation": {
+    "decoding": "sampled",
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "seed_formula": "2984000 + training-slice position; retry adds 1000003",
+    "seed_depends_on_prompt": false,
+    "greedy": false,
+    "note": "Each row receives its own seed from its position in the executed training slice. Identical prompts therefore do not share a seed. torch.manual_seed is set before each sample. This is not greedy decoding, and a later GPU run is not claimed to be bit-identical."
+  },
+  "tasks": {
+    "blog|complete_article": {
+      "rows": 1600,
+      "unique_prompts": 1583,
+      "unique_chosen": 1598,
+      "unique_prompt_chosen_pairs": 1599,
+      "rejected_available": 1600,
+      "unique_rejected_available": 1599,
+      "exact_duplicate_rejected_rows": 1,
+      "exact_duplicate_rejected_rate": 0.0006,
+      "shared_12_word_prefix_extra_rows": 3,
+      "near_duplicate_jaccard_0_8_rows": null,
+      "near_duplicate_rate": null,
+      "near_duplicate_scope": "not computed until the task has one measured prompt group and its rejections",
+      "distinct_seeds": 1600,
+      "prompts_whose_rows_do_not_each_have_a_distinct_seed": 0,
+      "chosen_completion_tokens": {
+        "n": 1600,
+        "min": 82,
+        "p50": 1000,
+        "p90": 2436,
+        "max": 5075
+      },
+      "rejected_completion_tokens": {
+        "n": 1600,
+        "min": 291,
+        "p50": 656,
+        "p90": 769,
+        "max": 776
+      },
+      "chosen_truncated_at_5137": 11,
+      "chosen_ends_with_eot": 1589,
+      "rejected_truncated_at_5137": 0,
+      "rejected_ends_with_eot": 1600,
+      "stop_reasons": {
+        "end_of_turn": 1219,
+        "unavailable_for_reused_row": 143,
+        "token_cap": 238
+      },
+      "token_cap_rate_among_known_stops": 0.1487
+    },
+    "blog|continuation": {
+      "rows": 600,
+      "unique_prompts": 600,
+      "unique_chosen": 600,
+      "unique_prompt_chosen_pairs": 600,
+      "rejected_available": 600,
+      "unique_rejected_available": 600,
+      "exact_duplicate_rejected_rows": 0,
+      "exact_duplicate_rejected_rate": 0.0,
+      "shared_12_word_prefix_extra_rows": 0,
+      "near_duplicate_jaccard_0_8_rows": null,
+      "near_duplicate_rate": null,
+      "near_duplicate_scope": "not computed until the task has one measured prompt group and its rejections",
+      "distinct_seeds": 600,
+      "prompts_whose_rows_do_not_each_have_a_distinct_seed": 0,
+      "chosen_completion_tokens": {
+        "n": 600,
+        "min": 51,
+        "p50": 703,
+        "p90": 2286,
+        "max": 5058
+      },
+      "rejected_completion_tokens": {
+        "n": 600,
+        "min": 238,
+        "p50": 563,
+        "p90": 714,
+        "max": 1025
+      },
+      "chosen_truncated_at_5137": 1,
+      "chosen_ends_with_eot": 599,
+      "rejected_truncated_at_5137": 0,
+      "rejected_ends_with_eot": 600,
+      "stop_reasons": {
+        "end_of_turn": 599,
+        "token_cap": 1
+      },
+      "token_cap_rate_among_known_stops": 0.0017
+    },
+    "blog|opening": {
+      "rows": 800,
+      "unique_prompts": 794,
+      "unique_chosen": 798,
+      "unique_prompt_chosen_pairs": 798,
+      "rejected_available": 800,
+      "unique_rejected_available": 800,
+      "exact_duplicate_rejected_rows": 0,
+      "exact_duplicate_rejected_rate": 0.0,
+      "shared_12_word_prefix_extra_rows": 1,
+      "near_duplicate_jaccard_0_8_rows": null,
+      "near_duplicate_rate": null,
+      "near_duplicate_scope": "not computed until the task has one measured prompt group and its rejections",
+      "distinct_seeds": 800,
+      "prompts_whose_rows_do_not_each_have_a_distinct_seed": 0,
+      "chosen_completion_tokens": {
+        "n": 800,
+        "min": 59,
+        "p50": 291,
+        "p90": 342,
+        "max": 603
+      },
+      "rejected_completion_tokens": {
+        "n": 800,
+        "min": 83,
+        "p50": 207,
+        "p90": 273,
+        "max": 385
+      },
+      "chosen_truncated_at_5137": 0,
+      "chosen_ends_with_eot": 800,
+      "rejected_truncated_at_5137": 0,
+      "rejected_ends_with_eot": 800,
+      "stop_reasons": {
+        "end_of_turn": 797,
+        "token_cap": 3
+      },
+      "token_cap_rate_among_known_stops": 0.0037
+    },
+    "linkedin|complete_short": {
+      "rows": 300,
+      "unique_prompts": 1,
+      "unique_chosen": 299,
+      "unique_prompt_chosen_pairs": 299,
+      "rejected_available": 300,
+      "unique_rejected_available": 300,
+      "exact_duplicate_rejected_rows": 0,
+      "exact_duplicate_rejected_rate": 0.0,
+      "shared_12_word_prefix_extra_rows": 124,
+      "near_duplicate_jaccard_0_8_rows": 0,
+      "near_duplicate_rate": 0.0,
+      "near_duplicate_scope": "pairwise 8-gram Jaccard within the one shared prompt",
+      "distinct_seeds": 300,
+      "prompts_whose_rows_do_not_each_have_a_distinct_seed": 0,
+      "chosen_completion_tokens": {
+        "n": 300,
+        "min": 55,
+        "p50": 175,
+        "p90": 609,
+        "max": 875
+      },
+      "rejected_completion_tokens": {
+        "n": 300,
+        "min": 195,
+        "p50": 330,
+        "p90": 391,
+        "max": 512
+      },
+      "chosen_truncated_at_5137": 0,
+      "chosen_ends_with_eot": 300,
+      "rejected_truncated_at_5137": 0,
+      "rejected_ends_with_eot": 300,
+      "stop_reasons": {
+        "end_of_turn": 299,
+        "token_cap": 1
+      },
+      "token_cap_rate_among_known_stops": 0.0033
+    },
+    "x|complete_short": {
+      "rows": 700,
+      "unique_prompts": 1,
+      "unique_chosen": 693,
+      "unique_prompt_chosen_pairs": 693,
+      "rejected_available": 700,
+      "unique_rejected_available": 700,
+      "exact_duplicate_rejected_rows": 0,
+      "exact_duplicate_rejected_rate": 0.0,
+      "shared_12_word_prefix_extra_rows": 57,
+      "near_duplicate_jaccard_0_8_rows": 0,
+      "near_duplicate_rate": 0.0,
+      "near_duplicate_scope": "pairwise 8-gram Jaccard within the one shared prompt",
+      "distinct_seeds": 700,
+      "prompts_whose_rows_do_not_each_have_a_distinct_seed": 0,
+      "chosen_completion_tokens": {
+        "n": 700,
+        "min": 13,
+        "p50": 35,
+        "p90": 68,
+        "max": 943
+      },
+      "rejected_completion_tokens": {
+        "n": 700,
+        "min": 129,
+        "p50": 257,
+        "p90": 257,
+        "max": 258
+      },
+      "chosen_truncated_at_5137": 0,
+      "chosen_ends_with_eot": 700,
+      "rejected_truncated_at_5137": 0,
+      "rejected_ends_with_eot": 700,
+      "stop_reasons": {
+        "token_cap": 569,
+        "end_of_turn": 131
+      },
+      "token_cap_rate_among_known_stops": 0.8129
+    }
+  },
+  "rejected_rows_still_missing": 0,
+  "status": "complete"
+}

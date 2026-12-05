@@ -1,0 +1,7 @@
+{
+  "status": "root cause reproduced",
+  "local_subclass_error": "Can't pickle local object 'local_subclass_case.<locals>.CheckpointConfig'",
+  "original_class_serialization": "PASS",
+  "scope": "CPU dataclass reproduction, not actual SFTConfig serialization",
+  "proposed_fix": "Apply checkpoint policy to the filtered argument dictionary and retain original SFTConfig class; do not subclass locally. Proposed only; worker unchanged."
+}

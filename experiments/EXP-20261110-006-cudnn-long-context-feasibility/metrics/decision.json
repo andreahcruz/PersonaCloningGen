@@ -1,0 +1,71 @@
+{
+  "canonical_cuda_checks": "PASS",
+  "baseline_512": "PASS",
+  "independent_fused_kernel_capture": "VERIFIED; raw profiler parameter guard FAIL retained",
+  "context_results": {
+    "512": {
+      "status": "PASS",
+      "actual_train_tokens": 508,
+      "optimizer_steps": 3,
+      "resources": {
+        "max_gpu_used_mib": 10190.0,
+        "min_ram_available_bytes": 14237450240,
+        "max_commit_used_bytes": 40047226880,
+        "max_pagefile_used_bytes": 763625472,
+        "max_pages_input_per_sec": 10898.47461383193,
+        "min_gpu_headroom_mib": 6113.0
+      }
+    },
+    "2048": {
+      "status": "FAIL",
+      "actual_train_tokens": 2043,
+      "optimizer_steps": 0,
+      "resources": {
+        "max_gpu_used_mib": 15252.0,
+        "min_ram_available_bytes": 10613866496,
+        "max_commit_used_bytes": 43331981312,
+        "max_pagefile_used_bytes": 763494400,
+        "max_pages_input_per_sec": 707.1564782368038,
+        "min_gpu_headroom_mib": 1051.0
+      }
+    },
+    "4096": {
+      "status": "INCONCLUSIVE",
+      "reason": "not attempted after earlier stop"
+    },
+    "8192": {
+      "status": "INCONCLUSIVE",
+      "reason": "not attempted after earlier stop"
+    },
+    "16384": {
+      "status": "INCONCLUSIVE",
+      "reason": "not attempted after earlier stop"
+    }
+  },
+  "peak_baseline_allocated_GiB": 7.835346221923828,
+  "peak_baseline_reserved_GiB": 8.35546875,
+  "warm_mean_step_seconds": 4.719172750017606,
+  "warm_supervised_tokens_per_second": 1481.6156073061566,
+  "cold_unprofiled_step_seconds": 6.3136534000514075,
+  "checkpoint_flag_counts": {
+    "False": 33
+  },
+  "layer_forward_event_counts": {
+    "base_model.model.model.layers.0": {
+      "(True, True)": 48,
+      "(False, False)": 4
+    },
+    "base_model.model.model.layers.31": {
+      "(True, True)": 48,
+      "(False, False)": 4
+    }
+  },
+  "largest_verified_train_tokens": 508,
+  "configured_successful_ceiling": 512,
+  "coverage_512_length_only": {
+    "fit": 21400,
+    "total": 24235,
+    "overlimit": 2835
+  },
+  "production_changes": false
+}

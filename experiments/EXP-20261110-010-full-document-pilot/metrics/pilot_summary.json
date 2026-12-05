@@ -1,0 +1,77 @@
+{
+  "training_status": "PASS",
+  "steps": 24,
+  "documents_once": 384,
+  "total_supervised_tokens": 307609,
+  "initial_validation_loss": 3.1073849201202393,
+  "final_validation_loss": 2.76495099067688,
+  "validation_absolute_change": -0.3424339294433594,
+  "median_warm_step_seconds": 22.16801280004438,
+  "mean_warm_step_seconds": 22.33455968260988,
+  "warm_supervised_tokens_per_second": 577.002060468462,
+  "step_seconds_min_max": [
+    17.306089899968356,
+    26.694269100087695
+  ],
+  "peak_torch_allocated_gib": 6.895898818969727,
+  "peak_torch_reserved_gib": 8.51953125,
+  "gradient_norm_min_max": [
+    0.2734375,
+    0.53515625
+  ],
+  "phase_resources": {
+    "base_generation": {
+      "samples": 225,
+      "peak_device_gib": 12.0234375,
+      "min_available_ram_gib": 13.101303100585938,
+      "peak_system_ram_in_use_gib": 18.05581283569336,
+      "min_device_headroom_gib": 3.8974609375,
+      "peak_commit_gib": 39.91263198852539,
+      "peak_commit_fraction": 0.5310559285213212,
+      "peak_pagefile_used_gib": 0.6991119384765625,
+      "peak_pages_input_per_second": 451842.10243930056,
+      "resource_safety_events": 0
+    },
+    "judging": {
+      "samples": 91,
+      "peak_device_gib": 11.2216796875,
+      "min_available_ram_gib": 14.706306457519531,
+      "peak_system_ram_in_use_gib": 16.450809478759766,
+      "min_device_headroom_gib": 4.69921875,
+      "peak_commit_gib": 35.58199691772461,
+      "peak_commit_fraction": 0.4734348368009785,
+      "peak_pagefile_used_gib": 0.6860313415527344,
+      "peak_pages_input_per_second": 890898.5286084642,
+      "resource_safety_events": 0
+    },
+    "pilot_generation": {
+      "samples": 380,
+      "peak_device_gib": 12.7060546875,
+      "min_available_ram_gib": 12.690937042236328,
+      "peak_system_ram_in_use_gib": 18.46617889404297,
+      "min_device_headroom_gib": 3.21484375,
+      "peak_commit_gib": 40.19925308227539,
+      "peak_commit_fraction": 0.5348695540201097,
+      "peak_pagefile_used_gib": 0.6860313415527344,
+      "peak_pages_input_per_second": 453283.54700750153,
+      "resource_safety_events": 0
+    },
+    "training": {
+      "samples": 1122,
+      "peak_device_gib": 10.1728515625,
+      "min_available_ram_gib": 9.451545715332031,
+      "peak_system_ram_in_use_gib": 21.705570220947266,
+      "min_device_headroom_gib": 5.748046875,
+      "peak_commit_gib": 40.23217010498047,
+      "peak_commit_fraction": 0.5353075301491165,
+      "peak_pagefile_used_gib": 0.6991119384765625,
+      "peak_pages_input_per_second": 378247.97281458054,
+      "resource_safety_events": 0
+    }
+  },
+  "quality_status": "PROVISIONAL_INVALID_JUDGMENTS",
+  "judge_pairs_scored": 7,
+  "judge_pairs_expected": 8,
+  "judge_api_attempts": 9,
+  "recommend_scaling": false
+}

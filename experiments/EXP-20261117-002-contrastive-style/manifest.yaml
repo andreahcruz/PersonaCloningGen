@@ -1,0 +1,43 @@
+experiment_id: EXP-20261117-002-contrastive-style
+timestamp: 2026-11-17T00:40:00-08:00
+status: measured
+execution_commands:
+  - python -B experiments/EXP-20261117-002-contrastive-style/config/select_passages.py
+  - python -B experiments/EXP-20261117-002-contrastive-style/config/rewrite_passages.py
+  - python -B experiments/EXP-20261117-002-contrastive-style/config/verify_pairs.py
+  - python -B experiments/EXP-20261117-002-contrastive-style/config/shortcut_audit.py
+  - python -B experiments/EXP-20261117-002-contrastive-style/config/train_discriminator.py
+  - python -B experiments/EXP-20261117-002-contrastive-style/config/diagnose_rejections.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261003-004-relabel-continuations/raw/dataset.jsonl
+  source_hashes:
+    passages: raw/passages.jsonl
+    development_questions_excluded: experiments/EXP-20261108-003-gold-exposure-review/raw/development_questions.jsonl
+  processed_dataset_hash: n/a
+  split_manifest_hash: n/a
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: qwen2.5:14b
+  model_or_adapter_hash: 7cdf5a0187d5
+  config: local Ollama rewrite only; temperature 0.3; top_p 0.9; per-row seed; one correction on 21 rows; no Llama generator training
+  random_seed: per-row seed recorded in raw/rewrites.jsonl
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: n/a
+  judge_config: frozen heuristic labels in config/gates.json; October style distance was not used
+environment:
+  python_version: 3.14.0.9
+  package_snapshot: local Ollama qwen2.5:14b, 14.8B, modified_at 2026-07-28T01:06:53-07:00
+  hardware: Windows RTX 5070 Ti. Rewrite calls took 424.7 seconds. No discriminator was loaded.
+outputs:
+  raw: raw/rewrites.jsonl
+  metrics: metrics/pair_labels.json
+  warnings_and_failures: 15 of 150 pairs were suitable. The training gate failed. No classifier and no generator update.

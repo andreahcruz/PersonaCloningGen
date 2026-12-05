@@ -1,0 +1,270 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is an introductory statement setting up a discussion, not a factual claim."
+      },
+      {
+        "id": "A_c2",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is an explanation of a concept, not a factual claim."
+      },
+      {
+        "id": "A_c3",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence discusses the trend of app layoffs and suggests that this trend has peaked."
+      },
+      {
+        "id": "A_c4",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is advice, not a factual claim."
+      },
+      {
+        "id": "A_c5",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is advice, not a factual claim."
+      },
+      {
+        "id": "A_c6",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence supports the idea that layoffs may still occur but are less frequent and are being reconsidered as a last resort."
+      },
+      {
+        "id": "A_c7",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a statement of opinion and advice, not a factual claim."
+      },
+      {
+        "id": "B_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence discusses the risks taken by founders and the consequences of scaling too quickly without sufficient revenue."
+      },
+      {
+        "id": "B_c2",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence discusses the strategy of raising large amounts of money to scale quickly, which aligns with the claim."
+      },
+      {
+        "id": "B_c3",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence mentions the Law of Large Numbers and its impact on scaling companies."
+      },
+      {
+        "id": "B_c4",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a statement of future intent, not a factual claim."
+      },
+      {
+        "id": "B_c5",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a statement about the origin of the post, not a factual claim."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:54:27.215092Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is an introductory statement setting up a discussion, not a factual claim.\"},{\"id\":\"A_c2\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is an explanation of a concept, not a factual claim.\"},{\"id\":\"A_c3\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence discusses the trend of app layoffs and suggests that this trend has peaked.\"},{\"id\":\"A_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is advice, not a factual claim.\"},{\"id\":\"A_c5\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is advice, not a factual claim.\"},{\"id\":\"A_c6\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence supports the idea that layoffs may still occur but are less frequent and are being reconsidered as a last resort.\"},{\"id\":\"A_c7\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a statement of opinion and advice, not a factual claim.\"},{\"id\":\"B_c1\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence discusses the risks taken by founders and the consequences of scaling too quickly without sufficient revenue.\"},{\"id\":\"B_c2\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence discusses the strategy of raising large amounts of money to scale quickly, which aligns with the claim.\"},{\"id\":\"B_c3\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence mentions the Law of Large Numbers and its impact on scaling companies.\"},{\"id\":\"B_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a statement of future intent, not a factual claim.\"},{\"id\":\"B_c5\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a statement about the origin of the post, not a factual claim.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 6473308500,
+        "load_duration": 4768000,
+        "prompt_eval_count": 2036,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 609413000,
+        "eval_count": 425,
+        "eval_duration": 5812546000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "Specifically, let's discuss why it feels like we're done with the app \"layoffs\" for now.",
+        "sentence_index": 1
+      },
+      {
+        "id": "A_c2",
+        "text": "Here's what I mean by that – it used to be normal (or at least seem so) for companies to lay off employees as part of their business strategy.",
+        "sentence_index": 2
+      },
+      {
+        "id": "A_c3",
+        "text": "But times have changed, and it seems like we've reached peak layoffs.",
+        "sentence_index": 3
+      },
+      {
+        "id": "A_c4",
+        "text": "Here's my advice: instead of thinking about layoffs as a way to cut costs, try thinking about them as a last resort.",
+        "sentence_index": 16
+      },
+      {
+        "id": "A_c5",
+        "text": "Ask yourself: can we solve our problems through other means first?",
+        "sentence_index": 17
+      },
+      {
+        "id": "A_c6",
+        "text": "In short, while layoffs may still happen occasionally, it's time to rethink how we approach staffing decisions.",
+        "sentence_index": 22
+      },
+      {
+        "id": "A_c7",
+        "text": "By prioritizing retention and creative problem-solving, we can create healthier, more sustainable workplaces that benefit everyone involved.",
+        "sentence_index": 23
+      },
+      {
+        "id": "B_c1",
+        "text": "And now we have a bunch of smart founders who took a lot of risk trying to scale quickly without enough revenue first, and found out what happens when you do that.",
+        "sentence_index": 4
+      },
+      {
+        "id": "B_c2",
+        "text": "You raise $100M at a valuation of $1B to buy more engineers to work harder, so you can get more product features done, so you can make your competitors feel like they should acquire you instead of competing with you directly.",
+        "sentence_index": 8
+      },
+      {
+        "id": "B_c3",
+        "text": "But then you hit something called the Law of Large Numbers.",
+        "sentence_index": 9
+      },
+      {
+        "id": "B_c4",
+        "text": "I’ll write more soon about the best ways to reduce overhead without laying off good people yet.",
+        "sentence_index": 22
+      },
+      {
+        "id": "B_c5",
+        "text": "This post originally appeared in my newsletter on July 25, 2022",
+        "sentence_index": 25
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "So what the heck happened in 2022 and into 1H’23, when SaaS unicorns could go from 100%+ growth to 0% in 12 months?\nHow could growth for some decelerate so quickly?  It didn’t happen in the last big downturn, and it didn’t happen to everyone:\nDatadog’s growth slowed to 33% from 61%\n.  But it still grew at an epic pace at $2B in ARR.\nZscaler’s growth slowed to 41% from 61%\n.  But still pretty strong growth at $1.5B in ARR.\nMonday’s growth slowed to 50% from 65%\n.  But again, still very impressive at $640m in ARR.\nThe list goes on.  The macro impacts for most in SaaS and Cloud are real.  But customers didn’t\nstop\nbuying.\nAnd yet many startups even at $100m+ ARR saw growth slow to 0% or close to it.  What happened there??\nBasically what’s clear now is customers went through a “10% App Layoff”\nIf you’ve been at a big tech company, you know what this is like.  You get all the VPs into a room, and you tell them to make a list.  Of the 10% to cut.\nBut this time, instead of headcount, it was apps.  Yes, some bigger companies went through layoffs too, but in many cases, they hired more folks back, and really just kept headcount flat or slowed its growth.\nApps though they truly cut.\nAnd layoffs usually takes a few rounds.  Everyone knows the 1-2 apps they don’t really need (or frankly, the 1-2 employees they don’t really need).  The first 5% or so to cut always takes just a few minutes.  But then after that, it’s tougher.\nSo that’s what we saw in 2022 and into 2023 — App Layoffs.  Everyone around the table just cut apps from each department.  Not all of them.  But in many cases, the number of apps shrunk by 10% or so.  For the rest, the IT or finance departments tried to manage costs down.\nAnd if you were “cut” as an app?  Painful.  Very painful.  But it honestly means you weren’t as valuable as you thought.  Because they kept the other 90%.\nThe good and important news is that we are now lapping this.  Very big customers in many cases are not asking their VPs to cut >\nanother\n< round of 10% of their apps from budget.  In fact, in some cases, we are seeing budgets modestly reflate now, and growth rebound from relative lows.\nTake a look at the very latest from ZoomInfo here, perhaps the public SaaS company the most like a lot of us.  While things have gotten a lot tougher there the last year, and is still tough — :the last quarter was less tough in terms of relative growth than the prior one:\nThe customers you close now are more real.  They really want you.\n(cut image from\nhere\n)"
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "A_c5",
+                "A_c6",
+                "A_c7",
+                "B_c1",
+                "B_c2",
+                "B_c3",
+                "B_c4",
+                "B_c5"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 12,
+        "maxItems": 12
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

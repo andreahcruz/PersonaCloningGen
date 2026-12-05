@@ -1,0 +1,64 @@
+{
+  "samples": [
+    {
+      "time": 1794473686.6402738,
+      "gpu_used_mib": 1958.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 15.0,
+      "ram_available_bytes": 13236453376,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 31828017152,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 725647360,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 10889105408,
+      "pages_input_per_sec": null
+    },
+    {
+      "time": 1794473687.6740682,
+      "gpu_used_mib": 1940.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 2.0,
+      "ram_available_bytes": 13228756992,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 31843209216,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 725647360,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 10889101312,
+      "pages_input_per_sec": 10.661179196201365
+    }
+  ],
+  "checkpoint_bytes": 186932890,
+  "conflicts": [],
+  "failed": [],
+  "policy": {
+    "target_global_step": 250,
+    "resume_global_step": 50,
+    "save_every_global_steps": 25,
+    "eval_every_global_steps": 50,
+    "recovery_checkpoints": 3,
+    "retained_checkpoint_copies": 5,
+    "runtime_ram_floor_bytes": 4294967296,
+    "runtime_disk_floor_bytes": 4294967296,
+    "commit_max_fraction": 0.9,
+    "gpu_headroom_mib": 1536,
+    "gpu_predictive_margin_mib": 512,
+    "measured_restoration_load_drop_bytes": 7093272576,
+    "measured_post_checkpoint50_extra_bytes": 1483420160,
+    "measured_peak_gpu_used_mib": 10651.0,
+    "measured_checkpoint50_bytes": 186932890,
+    "stall_heartbeat_seconds": 1800,
+    "external_shutdown_grace_seconds": 900,
+    "overall_watchdog_seconds": 28800,
+    "measurement_sources": {
+      "restoration_load_drop": "diagnoses/adapter-002/raw/launch_status.json available_before_load 14582587392 minus minimum_available_ram 7489314816",
+      "post_checkpoint_extra": "EXP-010 raw/resource_monitor.jsonl available 7852339200 at elapsed 998s minus later minimum 6368911360",
+      "peak_gpu": "EXP-010 raw/resource_monitor.jsonl maximum memory.used through the interrupted 99-step run",
+      "checkpoint_bytes": "adapter/checkpoint-50 directory size"
+    },
+    "startup_note": "The 16 GiB blanket startup gate is not used. Before load, available RAM must cover the measured restoration drop plus the 4 GiB runtime floor. Before optimizer step 51, a fresh sample must cover the measured host-RAM decline from the checkpoint-50 boundary through step 99 plus the same floor."
+  }
+}

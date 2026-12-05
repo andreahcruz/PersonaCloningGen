@@ -1,0 +1,41 @@
+experiment_id: EXP-20261126-002-dpo-reproducibility
+timestamp: "2026-11-26T10:43:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-002-dpo-reproducibility/config/train.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-002-dpo-reproducibility/config/margin.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-002-dpo-reproducibility/config/generate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-002-dpo-reproducibility/config/score.py"
+status: complete
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261124-001-authentic-dpo/raw/pairs_base.jsonl; development rows of experiments/EXP-20261120-002-reverse-instruction-sft/FROZEN_EVALUATION_TOPICS.jsonl"
+  source_hashes:
+    topics_sha256: "f032f58e84205c2e564f9fb058a2312d9c3a8a84105709816dc0c845328c3d46"
+    pairs_sha256: "2f5a61a7d9ec07f10838ad233c1f79d8d444b26570ec49412acb209e9fd026ce"
+  processed_dataset_hash: "the original 12 triples were read in place; no new preference file was written"
+  split_manifest_hash: "development and confirmation assignments were not changed"
+  gold_eval_hash: "n/a; the 30-topic gold file was not read"
+rag:
+  persona_profile_hash: "n/a; persona off"
+  chroma_collection: "n/a; retrieval off"
+  index_version_or_snapshot: "n/a; LightRAG off"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed; original dpo directory bb8f1530076d82638ee982002c0dc941b5c8e35ba4273adddecd9b108daec025; replay step-24 directory d1e1811a909b19fe9686b4ce75ea77fad4532ecece44c3aba6a9fea8906e54dd"
+  config: "beta 0.1; lr 5e-6 constant; no warmup; max length 896; 24 steps; batch 1; AdamW default weight decay; LoRA r16 alpha 32 dropout 0; seeds 299 and 301"
+  random_seed: "training seeds 299 and 301 produced identical weights; generation used the topic seed; bootstrap seed 298"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; unchanged October style and perspective distances"
+  judge_config: "development panel only; summarize_paired seed 298; eight-title trajectory is exploratory"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti 16GB; training peak about 8055 MiB"
+outputs:
+  raw: "raw/seed_299 and raw/seed_301 checkpoints; raw/generations.jsonl (144 rows)"
+  metrics: "metrics/seed_*_steps.jsonl; metrics/margin_summary.json; metrics/scored.jsonl; metrics/paired.json"
+  warnings_and_failures: "The two seeds matched. Seed 301 generations were copied from seed 299. The replay safetensors file is not bit-identical to the November 24 adapter; max absolute difference 5.33e-5. Transformers warned that max_length 131072 was also set; max_new_tokens took precedence. No incomplete drafts. Checkpoint 250 and the original DPO directory were unchanged. No adapter was promoted."

@@ -1,0 +1,48 @@
+{
+  "frozen_before_training": true,
+  "train_documents": 1829,
+  "train_families": 1775,
+  "added_by_title_overlap_rule": 215,
+  "visits_by_task": {
+    "complete_article": 1829,
+    "opening": 915,
+    "continuation": 686
+  },
+  "supervised_tokens_by_task": {
+    "complete_article": 2242959,
+    "opening": 258835,
+    "continuation": 638613
+  },
+  "complete_tokens_by_stratum": {
+    "conventional": 2083640,
+    "dear_saastr": 159319
+  },
+  "visit_count": 3430,
+  "optimizer_steps": 215,
+  "warmup_steps": 7,
+  "gradient_accumulation_steps": 16,
+  "learning_rate": 0.0001,
+  "lr_scheduler_type": "cosine",
+  "eval_steps": [
+    50,
+    100,
+    150,
+    200,
+    215
+  ],
+  "save_steps": 25,
+  "longest_sequence_tokens": 13494,
+  "manifest_sha256": "83f55df4c82623a7ffe422fcbd68a35bc295d6fcf42101558f1ab4950776718a",
+  "blocked_holdout_near_duplicates": 0,
+  "dropped_within_train": 23,
+  "validation_prompts": 32,
+  "test_prompts": 32,
+  "validation_by_stratum": {
+    "dear_saastr": 16,
+    "conventional": 16
+  },
+  "test_by_stratum": {
+    "dear_saastr": 16,
+    "conventional": 16
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is an expression of personal frustration and does not assert a factual claim."
+      },
+      {
+        "id": "A_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim does not specify the values of $X and $Y, making it impossible to verify without additional context."
+      },
+      {
+        "id": "A_c3",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The claim discusses the relationship between pricing and revenue, which is consistent with the context provided in the source."
+      },
+      {
+        "id": "A_c4",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The claim provides an example of pricing strategy, which aligns with the discussion in the source about pricing and revenue."
+      },
+      {
+        "id": "A_c5",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim presents a hypothetical scenario without specific evidence to support or contradict it."
+      },
+      {
+        "id": "B_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The claim discusses the impact of pricing on customer perception, which is relevant to the context provided in the source."
+      },
+      {
+        "id": "B_c2",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The claim discusses the impact of pricing on customer affordability, which is relevant to the context provided in the source."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:46:59.7408163Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is an expression of personal frustration and does not assert a factual claim.\"},{\"id\":\"A_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim does not specify the values of $X and $Y, making it impossible to verify without additional context.\"},{\"id\":\"A_c3\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The claim discusses the relationship between pricing and revenue, which is consistent with the context provided in the source.\"},{\"id\":\"A_c4\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The claim provides an example of pricing strategy, which aligns with the discussion in the source about pricing and revenue.\"},{\"id\":\"A_c5\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim presents a hypothetical scenario without specific evidence to support or contradict it.\"},{\"id\":\"B_c1\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The claim discusses the impact of pricing on customer perception, which is relevant to the context provided in the source.\"},{\"id\":\"B_c2\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The claim discusses the impact of pricing on customer affordability, which is relevant to the context provided in the source.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 4130143000,
+        "load_duration": 5335600,
+        "prompt_eval_count": 1376,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 386481000,
+        "eval_count": 282,
+        "eval_duration": 3704186000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "When I see folks do this, it drives me crazy:",
+        "sentence_index": 0
+      },
+      {
+        "id": "A_c2",
+        "text": "$X price point for $Y revenue per customer.",
+        "sentence_index": 1
+      },
+      {
+        "id": "A_c3",
+        "text": "The number of customers you need to reach that $Y revenue should grow, so your actual average revenue per user (ARPU) will go down, even if your prices stay constant.",
+        "sentence_index": 3
+      },
+      {
+        "id": "A_c4",
+        "text": "Think about it like this: If you sell software that’s worth $100/month per employee at big companies, and you get there by charging enterprise teams an all-inclusive price of $20,000/year, then that’s great.",
+        "sentence_index": 5
+      },
+      {
+        "id": "A_c5",
+        "text": "They might only pay $2,000/yr.",
+        "sentence_index": 7
+      },
+      {
+        "id": "B_c1",
+        "text": "If you're too cheap, nobody thinks your software is worth anything (example: \"it costs $10/month, but I'll just use Google instead\").",
+        "sentence_index": 1
+      },
+      {
+        "id": "B_c2",
+        "text": "If you're too expensive, nobody can afford it (example: \"$100/month?",
+        "sentence_index": 2
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "Right now SaaStr AI 2026 is running 132% of last year (see everyone in May 12-14!). We'll have the Best of the Best from Databricks, Replit, Agentforce, Lovable, Google Cloud, and so, so much more! But man it's not that simple 👋We basically lost 100% of all our non-AI sponors from the 2018-2023 era this year. Almost 100%. They have cut budget to nothing. Those still with us are those that have in many ways become AI companies (e.g., Google Cloud). And while attendance is way up -- we have fewer attendees from older B2B companies than ever before. We had to find our \"AI Budget\", too. Just to grow +32% 🤨 What about you? My only point here: is if SaaStr itself \"sold\" like it did in 2023, we'd have declined maybe -80% in sponsor revenue and -50% in attendees Instead of being +132% It's not easy and if it hasn't been easy for you, either, I get it And if you are still selling like 2023? And only what you sold in 2023? You might be growing 0%"
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "A_c5",
+                "B_c1",
+                "B_c2"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 7,
+        "maxItems": 7
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

@@ -1,0 +1,7 @@
+# Measured generation stack for DPO step 735.
+# Install a CUDA build of torch 2.10.0 first (the training machine used torch 2.10.0+cu128),
+# then install this file. A CPU torch build cannot load the 4-bit base model.
+transformers==5.5.0
+peft==0.19.1
+bitsandbytes==0.49.2
+accelerate>=1.0

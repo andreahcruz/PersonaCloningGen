@@ -1,0 +1,573 @@
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu128).
+W1112 21:15:13.119000 21132 host_finetune\.venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\finetune.py:56: UserWarning: WARNING: Unsloth should be imported before [transformers, peft] to ensure all optimizations are applied. Your code may run slower or encounter memory issues without these optimizations.
+
+Please restructure your imports with 'import unsloth' at the top of your file.
+  from unsloth import FastLanguageModel  # noqa: E402
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+Unsloth: Your Flash Attention 2 installation seems to be broken. Using Xformers instead. No performance changes will be seen.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+[finetune] VRAM cap: 85% of 17.09 GB = 14.53 GB usable (currently 15.68 GB free)
+[finetune] SPLIT_MANIFEST set: skipping dataset prep so the frozen file C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\config\execution_dataset.jsonl is not rewritten. The grouped 80/10/10 assignment replaces the in-memory 90/10 shuffle.
+Loaded 4016 training rows from C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\config\execution_dataset.jsonl
+Loading C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec via Unsloth (4-bit, explicit_nf4dq=True)...
+==((====))==  Unsloth 2026.5.2: Fast Llama patching. Transformers: 5.5.0.
+   \\   /|    NVIDIA GeForce RTX 5070 Ti. Num GPUs = 1. Max memory: 15.92 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.10.0+cu128. CUDA: 12.0. CUDA Toolkit: 12.8. Triton: 3.6.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.35. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   1%|          | 2/291 [00:00<00:44,  6.52it/s]Loading weights:   9%|▉         | 27/291 [00:00<00:03, 83.87it/s]Loading weights:  19%|█▉        | 55/291 [00:00<00:01, 145.10it/s]Loading weights:  29%|██▉       | 84/291 [00:00<00:01, 187.74it/s]Loading weights:  38%|███▊      | 110/291 [00:00<00:00, 200.91it/s]Loading weights:  49%|████▉     | 144/291 [00:00<00:00, 241.28it/s]Loading weights:  59%|█████▉    | 171/291 [00:00<00:00, 248.93it/s]Loading weights:  70%|███████   | 204/291 [00:01<00:00, 265.09it/s]Loading weights:  80%|████████  | 234/291 [00:01<00:00, 274.25it/s]Loading weights:  90%|█████████ | 263/291 [00:01<00:00, 276.85it/s]Loading weights: 100%|██████████| 291/291 [00:01<00:00, 219.85it/s]
+Unsloth: Will load C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec as a legacy tokenizer.
+format Llama-3 chat (apply_chat_template):   0%|          | 0/4016 [00:00<?, ? examples/s]format Llama-3 chat (apply_chat_template): 100%|██████████| 4016/4016 [00:00<00:00, 41803.66 examples/s]
+Unsloth 2026.5.2 patched 32 layers with 32 QKV layers, 32 O layers and 32 MLP layers.
+warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+[finetune] grouped split train=4000 validation=16 held_out_test=0
+train=4000 eval=16
+[finetune] Llama-3 chat SFT | train_on_responses_only markers len(user_header)=42 len(assistant_header)=47
+[finetune] LoRA targets=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'] r=16 alpha=32
+🦥 Unsloth: Padding-free auto-enabled, enabling faster training.
+Map:   0%|          | 0/4000 [00:00<?, ? examples/s]Map:  25%|██▌       | 1000/4000 [00:00<00:00, 3159.57 examples/s]Map:  50%|█████     | 2000/4000 [00:00<00:00, 3494.26 examples/s]Map:  75%|███████▌  | 3000/4000 [00:00<00:00, 3696.67 examples/s]Map: 100%|██████████| 4000/4000 [00:01<00:00, 3781.56 examples/s]Map: 100%|██████████| 4000/4000 [00:01<00:00, 3674.92 examples/s]
+Filter:   0%|          | 0/4000 [00:00<?, ? examples/s]Filter:  25%|██▌       | 1000/4000 [00:00<00:00, 3484.32 examples/s]Filter:  50%|█████     | 2000/4000 [00:00<00:00, 3772.03 examples/s]Filter:  75%|███████▌  | 3000/4000 [00:00<00:00, 3668.33 examples/s]Filter: 100%|██████████| 4000/4000 [00:01<00:00, 3776.10 examples/s]Filter: 100%|██████████| 4000/4000 [00:01<00:00, 3734.12 examples/s]
+Map:   0%|          | 0/16 [00:00<?, ? examples/s]Map: 100%|██████████| 16/16 [00:00<?, ? examples/s]
+Filter:   0%|          | 0/16 [00:00<?, ? examples/s]Filter: 100%|██████████| 16/16 [00:00<?, ? examples/s]
+Warning: The following arguments do not match the ones in the `trainer_state.json` within the checkpoint directory: 
+	save_steps: 25 (from args) != 50 (from trainer_state.json)
+==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1
+   \\   /|    Num examples = 4,000 | Num Epochs = 1 | Total steps = 250
+O^O/ \_/ \    Batch size per device = 1 | Gradient accumulation steps = 16
+\        /    Data Parallel GPUs = 1 | Total batch size (1 x 16 x 1) = 16
+ "-____-"     Trainable parameters = 41,943,040 of 8,072,204,288 (0.52% trained)
+Resuming from checkpoint ('C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261111-010-multitask-training\\continuations\\segment-003\\adapter\\checkpoint-100')...
+Training: Llama-3 chat + assistant-only loss | save every 25 (keep 3), eval=every 50, packing=False, workers=0, max_length=16384, optim=adamw_8bit, liger=off, ce_target_gb=0.5, max_steps=250 (caps run length)
+[vram:pre-train] alloc=5.92GB reserved=5.94GB peak_alloc=5.92GB free=9.75GB / total=17.09GB
+  0%|          | 0/250 [00:00<?, ?it/s]`use_return_dict` is deprecated! Use `return_dict` instead!
+ 40%|████      | 101/250 [00:24<00:36,  4.11it/s]                                                  40%|████      | 101/250 [00:24<00:36,  4.11it/s] 41%|████      | 102/250 [00:48<01:24,  1.76it/s]                                                  41%|████      | 102/250 [00:48<01:24,  1.76it/s] 41%|████      | 103/250 [01:09<02:24,  1.02it/s]                                                  41%|████      | 103/250 [01:09<02:24,  1.02it/s] 42%|████▏     | 104/250 [01:28<03:32,  1.46s/it]                                                  42%|████▏     | 104/250 [01:28<03:32,  1.46s/it] 42%|████▏     | 105/250 [01:44<04:53,  2.02s/it]                                                  42%|████▏     | 105/250 [01:44<04:53,  2.02s/it] 42%|████▏     | 106/250 [01:59<06:25,  2.68s/it]                                                  42%|████▏     | 106/250 [01:59<06:25,  2.68s/it] 43%|████▎     | 107/250 [02:22<09:31,  4.00s/it]                                                  43%|████▎     | 107/250 [02:22<09:31,  4.00s/it] 43%|████▎     | 108/250 [02:42<12:52,  5.44s/it]                                                  43%|████▎     | 108/250 [02:42<12:52,  5.44s/it] 44%|████▎     | 109/250 [03:06<17:34,  7.48s/it]                                                  44%|████▎     | 109/250 [03:06<17:34,  7.48s/it] 44%|████▍     | 110/250 [03:24<20:50,  8.93s/it]                                                  44%|████▍     | 110/250 [03:24<20:50,  8.93s/it] 44%|████▍     | 111/250 [03:44<24:59, 10.79s/it]                                                  44%|████▍     | 111/250 [03:44<24:59, 10.79s/it] 45%|████▍     | 112/250 [04:05<29:06, 12.66s/it]                                                  45%|████▍     | 112/250 [04:05<29:06, 12.66s/it] 45%|████▌     | 113/250 [04:24<31:57, 13.99s/it]                                                  45%|████▌     | 113/250 [04:24<31:57, 13.99s/it] 46%|████▌     | 114/250 [04:43<34:23, 15.18s/it]                                                  46%|████▌     | 114/250 [04:43<34:23, 15.18s/it] 46%|████▌     | 115/250 [05:01<36:09, 16.07s/it]                                                  46%|████▌     | 115/250 [05:01<36:09, 16.07s/it] 46%|████▋     | 116/250 [05:21<37:42, 16.89s/it]                                                  46%|████▋     | 116/250 [05:21<37:42, 16.89s/it] 47%|████▋     | 117/250 [05:39<38:26, 17.34s/it]                                                  47%|████▋     | 117/250 [05:39<38:26, 17.34s/it] 47%|████▋     | 118/250 [05:57<38:13, 17.37s/it]                                                  47%|████▋     | 118/250 [05:57<38:13, 17.37s/it] 48%|████▊     | 119/250 [06:18<40:24, 18.51s/it]                                                  48%|████▊     | 119/250 [06:18<40:24, 18.51s/it] 48%|████▊     | 120/250 [06:36<40:06, 18.51s/it]                                                  48%|████▊     | 120/250 [06:36<40:06, 18.51s/it] 48%|████▊     | 121/250 [06:53<38:54, 18.09s/it]                                                  48%|████▊     | 121/250 [06:54<38:54, 18.09s/it] 49%|████▉     | 122/250 [07:13<39:31, 18.53s/it]                                                  49%|████▉     | 122/250 [07:13<39:31, 18.53s/it] 49%|████▉     | 123/250 [07:38<43:28, 20.54s/it]                                                  49%|████▉     | 123/250 [07:38<43:28, 20.54s/it] 50%|████▉     | 124/250 [07:57<42:02, 20.02s/it]                                                  50%|████▉     | 124/250 [07:57<42:02, 20.02s/it] 50%|█████     | 125/250 [08:14<39:44, 19.08s/it]                                                  50%|█████     | 125/250 [08:14<39:44, 19.08s/it] 50%|█████     | 126/250 [08:32<38:34, 18.67s/it]                                                  50%|█████     | 126/250 [08:32<38:34, 18.67s/it] 51%|█████     | 127/250 [08:55<41:00, 20.00s/it]                                                  51%|█████     | 127/250 [08:55<41:00, 20.00s/it] 51%|█████     | 128/250 [09:13<39:17, 19.32s/it]                                                  51%|█████     | 128/250 [09:13<39:17, 19.32s/it] 52%|█████▏    | 129/250 [09:34<40:12, 19.94s/it]                                                  52%|█████▏    | 129/250 [09:34<40:12, 19.94s/it] 52%|█████▏    | 130/250 [09:53<39:32, 19.77s/it]                                                  52%|█████▏    | 130/250 [09:53<39:32, 19.77s/it] 52%|█████▏    | 131/250 [10:11<37:55, 19.13s/it]                                                  52%|█████▏    | 131/250 [10:11<37:55, 19.13s/it] 53%|█████▎    | 132/250 [10:23<33:12, 16.89s/it]                                                  53%|█████▎    | 132/250 [10:23<33:12, 16.89s/it] 53%|█████▎    | 133/250 [10:40<33:16, 17.06s/it]                                                  53%|█████▎    | 133/250 [10:40<33:16, 17.06s/it] 54%|█████▎    | 134/250 [11:02<35:38, 18.43s/it]                                                  54%|█████▎    | 134/250 [11:02<35:38, 18.43s/it] 54%|█████▍    | 135/250 [11:23<36:48, 19.21s/it]                                                  54%|█████▍    | 135/250 [11:23<36:48, 19.21s/it] 54%|█████▍    | 136/250 [11:40<35:38, 18.76s/it]                                                  54%|█████▍    | 136/250 [11:41<35:38, 18.76s/it] 55%|█████▍    | 137/250 [11:55<32:41, 17.36s/it]                                                  55%|█████▍    | 137/250 [11:55<32:41, 17.36s/it] 55%|█████▌    | 138/250 [12:10<31:25, 16.84s/it]                                                  55%|█████▌    | 138/250 [12:10<31:25, 16.84s/it] 56%|█████▌    | 139/250 [12:27<31:23, 16.97s/it]                                                  56%|█████▌    | 139/250 [12:27<31:23, 16.97s/it] 56%|█████▌    | 140/250 [12:49<33:48, 18.44s/it]                                                  56%|█████▌    | 140/250 [12:49<33:48, 18.44s/it] 56%|█████▋    | 141/250 [13:10<34:48, 19.16s/it]                                                  56%|█████▋    | 141/250 [13:10<34:48, 19.16s/it] 57%|█████▋    | 142/250 [13:25<32:08, 17.85s/it]                                                  57%|█████▋    | 142/250 [13:25<32:08, 17.85s/it] 57%|█████▋    | 143/250 [13:41<30:54, 17.33s/it]                                                  57%|█████▋    | 143/250 [13:41<30:54, 17.33s/it] 58%|█████▊    | 144/250 [14:04<33:31, 18.98s/it]                                                  58%|█████▊    | 144/250 [14:04<33:31, 18.98s/it] 58%|█████▊    | 145/250 [14:19<30:56, 17.68s/it]                                                  58%|█████▊    | 145/250 [14:19<30:56, 17.68s/it] 58%|█████▊    | 146/250 [14:39<32:05, 18.52s/it]                                                  58%|█████▊    | 146/250 [14:39<32:05, 18.52s/it] 59%|█████▉    | 147/250 [14:56<31:10, 18.16s/it]                                                  59%|█████▉    | 147/250 [14:56<31:10, 18.16s/it] 59%|█████▉    | 148/250 [15:07<27:07, 15.95s/it]                                                  59%|█████▉    | 148/250 [15:07<27:07, 15.95s/it] 60%|█████▉    | 149/250 [15:25<28:01, 16.65s/it]                                                  60%|█████▉    | 149/250 [15:25<28:01, 16.65s/it] 60%|██████    | 150/250 [15:42<27:53, 16.73s/it]                                                  60%|██████    | 150/250 [15:42<27:53, 16.73s/it]C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+Unsloth: Will smartly offload gradients to save VRAM!
+Unsloth: Double buffering enabled (parallel H2D + compute) for backward pass.
+{'loss': '2.277', 'grad_norm': '0.543', 'learning_rate': '6.838e-05', 'epoch': '0.404'}
+{'loss': '2.152', 'grad_norm': '0.4688', 'learning_rate': '6.778e-05', 'epoch': '0.408'}
+{'loss': '2.014', 'grad_norm': '0.5039', 'learning_rate': '6.717e-05', 'epoch': '0.412'}
+{'loss': '2.151', 'grad_norm': '0.6367', 'learning_rate': '6.656e-05', 'epoch': '0.416'}
+{'loss': '1.965', 'grad_norm': '0.5977', 'learning_rate': '6.594e-05', 'epoch': '0.42'}
+{'loss': '2.062', 'grad_norm': '0.8828', 'learning_rate': '6.533e-05', 'epoch': '0.424'}
+{'loss': '2.128', 'grad_norm': '0.5078', 'learning_rate': '6.471e-05', 'epoch': '0.428'}
+{'loss': '2.021', 'grad_norm': '0.5352', 'learning_rate': '6.409e-05', 'epoch': '0.432'}
+{'loss': '2.241', 'grad_norm': '0.4316', 'learning_rate': '6.346e-05', 'epoch': '0.436'}
+{'loss': '2.166', 'grad_norm': '0.5508', 'learning_rate': '6.284e-05', 'epoch': '0.44'}
+{'loss': '2.175', 'grad_norm': '0.5312', 'learning_rate': '6.221e-05', 'epoch': '0.444'}
+{'loss': '2.186', 'grad_norm': '0.5703', 'learning_rate': '6.158e-05', 'epoch': '0.448'}
+{'loss': '2.159', 'grad_norm': '0.5703', 'learning_rate': '6.095e-05', 'epoch': '0.452'}
+{'loss': '1.981', 'grad_norm': '0.5234', 'learning_rate': '6.031e-05', 'epoch': '0.456'}
+{'loss': '2.105', 'grad_norm': '0.5859', 'learning_rate': '5.967e-05', 'epoch': '0.46'}
+{'loss': '2.187', 'grad_norm': '0.5742', 'learning_rate': '5.904e-05', 'epoch': '0.464'}
+{'loss': '1.979', 'grad_norm': '0.5938', 'learning_rate': '5.84e-05', 'epoch': '0.468'}
+{'loss': '2.149', 'grad_norm': '0.5625', 'learning_rate': '5.776e-05', 'epoch': '0.472'}
+{'loss': '2.156', 'grad_norm': '0.4727', 'learning_rate': '5.712e-05', 'epoch': '0.476'}
+{'loss': '2.299', 'grad_norm': '0.6562', 'learning_rate': '5.647e-05', 'epoch': '0.48'}
+{'loss': '2.214', 'grad_norm': '0.5938', 'learning_rate': '5.583e-05', 'epoch': '0.484'}
+{'loss': '2.211', 'grad_norm': '0.6016', 'learning_rate': '5.518e-05', 'epoch': '0.488'}
+{'loss': '2.054', 'grad_norm': '0.3691', 'learning_rate': '5.454e-05', 'epoch': '0.492'}
+{'loss': '2.142', 'grad_norm': '0.543', 'learning_rate': '5.389e-05', 'epoch': '0.496'}
+{'loss': '2.137', 'grad_norm': '0.5938', 'learning_rate': '5.324e-05', 'epoch': '0.5'}
+{'loss': '2.2', 'grad_norm': '0.6406', 'learning_rate': '5.26e-05', 'epoch': '0.504'}
+{'loss': '2.112', 'grad_norm': '0.3809', 'learning_rate': '5.195e-05', 'epoch': '0.508'}
+{'loss': '2.279', 'grad_norm': '0.5625', 'learning_rate': '5.13e-05', 'epoch': '0.512'}
+{'loss': '2.255', 'grad_norm': '0.4727', 'learning_rate': '5.065e-05', 'epoch': '0.516'}
+{'loss': '2.144', 'grad_norm': '0.4941', 'learning_rate': '5e-05', 'epoch': '0.52'}
+{'loss': '2.03', 'grad_norm': '0.5586', 'learning_rate': '4.935e-05', 'epoch': '0.524'}
+{'loss': '2.117', 'grad_norm': '0.832', 'learning_rate': '4.87e-05', 'epoch': '0.528'}
+{'loss': '2.111', 'grad_norm': '0.5508', 'learning_rate': '4.805e-05', 'epoch': '0.532'}
+{'loss': '2.093', 'grad_norm': '0.4668', 'learning_rate': '4.74e-05', 'epoch': '0.536'}
+{'loss': '2.126', 'grad_norm': '0.5039', 'learning_rate': '4.676e-05', 'epoch': '0.54'}
+{'loss': '2.078', 'grad_norm': '0.4727', 'learning_rate': '4.611e-05', 'epoch': '0.544'}
+{'loss': '2.316', 'grad_norm': '0.5938', 'learning_rate': '4.546e-05', 'epoch': '0.548'}
+{'loss': '2.204', 'grad_norm': '0.543', 'learning_rate': '4.482e-05', 'epoch': '0.552'}
+{'loss': '2.071', 'grad_norm': '0.5352', 'learning_rate': '4.417e-05', 'epoch': '0.556'}
+{'loss': '2.259', 'grad_norm': '0.4512', 'learning_rate': '4.353e-05', 'epoch': '0.56'}
+{'loss': '2.074', 'grad_norm': '0.4258', 'learning_rate': '4.288e-05', 'epoch': '0.564'}
+{'loss': '2.307', 'grad_norm': '0.6523', 'learning_rate': '4.224e-05', 'epoch': '0.568'}
+{'loss': '2.081', 'grad_norm': '0.5742', 'learning_rate': '4.16e-05', 'epoch': '0.572'}
+{'loss': '2.212', 'grad_norm': '0.4199', 'learning_rate': '4.096e-05', 'epoch': '0.576'}
+{'loss': '2.384', 'grad_norm': '0.5469', 'learning_rate': '4.033e-05', 'epoch': '0.58'}
+{'loss': '2.161', 'grad_norm': '0.4219', 'learning_rate': '3.969e-05', 'epoch': '0.584'}
+{'loss': '2.081', 'grad_norm': '0.5586', 'learning_rate': '3.905e-05', 'epoch': '0.588'}
+{'loss': '2.229', 'grad_norm': '0.7031', 'learning_rate': '3.842e-05', 'epoch': '0.592'}
+{'loss': '2.065', 'grad_norm': '0.5938', 'learning_rate': '3.779e-05', 'epoch': '0.596'}
+{'loss': '1.943', 'grad_norm': '0.6172', 'learning_rate': '3.716e-05', 'epoch': '0.6'}
+
+  0%|          | 0/16 [00:00<?, ?it/s][A
+ 19%|█▉        | 3/16 [00:00<00:00, 17.81it/s][A
+ 31%|███▏      | 5/16 [00:00<00:01,  7.09it/s][A
+ 44%|████▍     | 7/16 [00:00<00:01,  8.95it/s][A
+ 56%|█████▋    | 9/16 [00:01<00:01,  6.32it/s][A
+ 62%|██████▎   | 10/16 [00:01<00:01,  4.48it/s][A
+ 69%|██████▉   | 11/16 [00:02<00:01,  3.54it/s][A
+ 75%|███████▌  | 12/16 [00:02<00:01,  2.98it/s][A
+ 81%|████████▏ | 13/16 [00:03<00:01,  2.63it/s][A
+ 88%|████████▊ | 14/16 [00:03<00:00,  2.91it/s][A
+ 94%|█████████▍| 15/16 [00:03<00:00,  2.70it/s][A
+100%|██████████| 16/16 [00:04<00:00,  3.11it/s][A                                                 
+                                               [A 60%|██████    | 150/250 [15:47<27:53, 16.73s/it]
+100%|██████████| 16/16 [00:04<00:00,  3.11it/s][A
+                                               [AC:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+{'eval_loss': '2.722', 'eval_runtime': '4.434', 'eval_samples_per_second': '3.608', 'eval_steps_per_second': '3.608', 'epoch': '0.6'}
+
+  0%|          | 0/16 [00:00<?, ?it/s][A
+ 19%|█▉        | 3/16 [00:00<00:00, 22.38it/s][A
+ 38%|███▊      | 6/16 [00:00<00:00, 14.79it/s][A
+ 50%|█████     | 8/16 [00:00<00:00, 14.41it/s][A
+ 62%|██████▎   | 10/16 [00:00<00:00,  9.66it/s][A
+ 75%|███████▌  | 12/16 [00:01<00:00,  6.98it/s][A
+ 81%|████████▏ | 13/16 [00:01<00:00,  6.12it/s][A
+ 88%|████████▊ | 14/16 [00:01<00:00,  5.64it/s][A
+ 94%|█████████▍| 15/16 [00:01<00:00,  5.49it/s][A
+100%|██████████| 16/16 [00:02<00:00,  5.38it/s][A                                                 
+                                               [A 60%|██████    | 150/250 [15:50<27:53, 16.73s/it]
+100%|██████████| 16/16 [00:02<00:00,  5.38it/s][A
+                                               [A 60%|██████    | 151/250 [16:07<31:37, 19.17s/it]                                                  60%|██████    | 151/250 [16:07<31:37, 19.17s/it] 61%|██████    | 152/250 [16:18<27:22, 16.76s/it]                                                  61%|██████    | 152/250 [16:18<27:22, 16.76s/it] 61%|██████    | 153/250 [16:33<26:11, 16.20s/it]                                                  61%|██████    | 153/250 [16:33<26:11, 16.20s/it] 62%|██████▏   | 154/250 [16:45<23:56, 14.96s/it]                                                  62%|██████▏   | 154/250 [16:45<23:56, 14.96s/it] 62%|██████▏   | 155/250 [17:00<23:40, 14.95s/it]                                                  62%|██████▏   | 155/250 [17:00<23:40, 14.95s/it] 62%|██████▏   | 156/250 [17:18<24:53, 15.89s/it]                                                  62%|██████▏   | 156/250 [17:18<24:53, 15.89s/it] 63%|██████▎   | 157/250 [17:32<23:25, 15.12s/it]                                                  63%|██████▎   | 157/250 [17:32<23:25, 15.12s/it] 63%|██████▎   | 158/250 [17:48<23:42, 15.46s/it]                                                  63%|██████▎   | 158/250 [17:48<23:42, 15.46s/it] 64%|██████▎   | 159/250 [18:09<26:04, 17.19s/it]                                                  64%|██████▎   | 159/250 [18:09<26:04, 17.19s/it] 64%|██████▍   | 160/250 [18:25<25:12, 16.80s/it]                                                  64%|██████▍   | 160/250 [18:25<25:12, 16.80s/it] 64%|██████▍   | 161/250 [18:40<24:04, 16.23s/it]                                                  64%|██████▍   | 161/250 [18:40<24:04, 16.23s/it] 65%|██████▍   | 162/250 [19:05<27:49, 18.97s/it]                                                  65%|██████▍   | 162/250 [19:05<27:49, 18.97s/it] 65%|██████▌   | 163/250 [19:25<27:54, 19.25s/it]                                                  65%|██████▌   | 163/250 [19:25<27:54, 19.25s/it] 66%|██████▌   | 164/250 [19:39<25:17, 17.64s/it]                                                  66%|██████▌   | 164/250 [19:39<25:17, 17.64s/it] 66%|██████▌   | 165/250 [19:56<24:30, 17.30s/it]                                                  66%|██████▌   | 165/250 [19:56<24:30, 17.30s/it] 66%|██████▋   | 166/250 [20:10<22:57, 16.40s/it]                                                  66%|██████▋   | 166/250 [20:10<22:57, 16.40s/it] 67%|██████▋   | 167/250 [20:28<23:22, 16.89s/it]                                                  67%|██████▋   | 167/250 [20:28<23:22, 16.89s/it] 67%|██████▋   | 168/250 [20:42<21:52, 16.00s/it]                                                  67%|██████▋   | 168/250 [20:42<21:52, 16.00s/it] 68%|██████▊   | 169/250 [20:58<21:44, 16.10s/it]                                                  68%|██████▊   | 169/250 [20:58<21:44, 16.10s/it] 68%|██████▊   | 170/250 [21:19<23:16, 17.45s/it]                                                  68%|██████▊   | 170/250 [21:19<23:16, 17.45s/it] 68%|██████▊   | 171/250 [21:40<24:31, 18.62s/it]                                                  68%|██████▊   | 171/250 [21:40<24:31, 18.62s/it] 69%|██████▉   | 172/250 [21:57<23:33, 18.12s/it]                                                  69%|██████▉   | 172/250 [21:57<23:33, 18.12s/it] 69%|██████▉   | 173/250 [22:13<22:30, 17.54s/it]                                                  69%|██████▉   | 173/250 [22:13<22:30, 17.54s/it] 70%|██████▉   | 174/250 [22:34<23:18, 18.40s/it]                                                  70%|██████▉   | 174/250 [22:34<23:18, 18.40s/it] 70%|███████   | 175/250 [22:49<22:01, 17.62s/it]                                                  70%|███████   | 175/250 [22:49<22:01, 17.62s/it] 70%|███████   | 176/250 [23:05<21:02, 17.06s/it]                                                  70%|███████   | 176/250 [23:05<21:02, 17.06s/it] 71%|███████   | 177/250 [23:27<22:20, 18.36s/it]                                                  71%|███████   | 177/250 [23:27<22:20, 18.36s/it] 71%|███████   | 178/250 [23:39<19:45, 16.46s/it]                                                  71%|███████   | 178/250 [23:39<19:45, 16.46s/it] 72%|███████▏  | 179/250 [23:53<18:43, 15.82s/it]                                                  72%|███████▏  | 179/250 [23:53<18:43, 15.82s/it] 72%|███████▏  | 180/250 [24:09<18:34, 15.91s/it]                                                  72%|███████▏  | 180/250 [24:09<18:34, 15.91s/it] 72%|███████▏  | 181/250 [24:25<18:21, 15.97s/it]                                                  72%|███████▏  | 181/250 [24:25<18:21, 15.97s/it] 73%|███████▎  | 182/250 [24:43<18:49, 16.61s/it]                                                  73%|███████▎  | 182/250 [24:43<18:49, 16.61s/it] 73%|███████▎  | 183/250 [24:55<16:53, 15.13s/it]                                                  73%|███████▎  | 183/250 [24:55<16:53, 15.13s/it] 74%|███████▎  | 184/250 [25:09<16:20, 14.85s/it]                                                  74%|███████▎  | 184/250 [25:09<16:20, 14.85s/it] 74%|███████▍  | 185/250 [25:29<17:52, 16.49s/it]                                                  74%|███████▍  | 185/250 [25:30<17:52, 16.49s/it] 74%|███████▍  | 186/250 [25:45<17:25, 16.34s/it]                                                  74%|███████▍  | 186/250 [25:46<17:25, 16.34s/it] 75%|███████▍  | 187/250 [26:03<17:23, 16.56s/it]                                                  75%|███████▍  | 187/250 [26:03<17:23, 16.56s/it] 75%|███████▌  | 188/250 [26:15<15:45, 15.24s/it]                                                  75%|███████▌  | 188/250 [26:15<15:45, 15.24s/it] 76%|███████▌  | 189/250 [26:26<14:22, 14.14s/it]                                                  76%|███████▌  | 189/250 [26:26<14:22, 14.14s/it] 76%|███████▌  | 190/250 [26:47<16:02, 16.05s/it]                                                  76%|███████▌  | 190/250 [26:47<16:02, 16.05s/it] 76%|███████▋  | 191/250 [26:58<14:28, 14.72s/it]                                                  76%|███████▋  | 191/250 [26:58<14:28, 14.72s/it] 77%|███████▋  | 192/250 [27:16<15:10, 15.71s/it]                                                  77%|███████▋  | 192/250 [27:16<15:10, 15.71s/it] 77%|███████▋  | 193/250 [27:28<13:40, 14.39s/it]                                                  77%|███████▋  | 193/250 [27:28<13:40, 14.39s/it] 78%|███████▊  | 194/250 [27:46<14:25, 15.45s/it]                                                  78%|███████▊  | 194/250 [27:46<14:25, 15.45s/it] 78%|███████▊  | 195/250 [28:03<14:41, 16.03s/it]                                                  78%|███████▊  | 195/250 [28:03<14:41, 16.03s/it] 78%|███████▊  | 196/250 [28:16<13:34, 15.09s/it]                                                  78%|███████▊  | 196/250 [28:16<13:34, 15.09s/it] 79%|███████▉  | 197/250 [28:29<12:48, 14.50s/it]                                                  79%|███████▉  | 197/250 [28:29<12:48, 14.50s/it] 79%|███████▉  | 198/250 [28:52<14:38, 16.88s/it]                                                  79%|███████▉  | 198/250 [28:52<14:38, 16.88s/it] 80%|███████▉  | 199/250 [29:10<14:49, 17.44s/it]                                                  80%|███████▉  | 199/250 [29:10<14:49, 17.44s/it] 80%|████████  | 200/250 [29:29<14:44, 17.69s/it]                                                  80%|████████  | 200/250 [29:29<14:44, 17.69s/it]C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+{'eval_loss': '2.722', 'eval_runtime': '2.329', 'eval_samples_per_second': '6.871', 'eval_steps_per_second': '6.871', 'epoch': '0.6'}
+{'loss': '2.149', 'grad_norm': '0.5547', 'learning_rate': '3.654e-05', 'epoch': '0.604'}
+{'loss': '2.195', 'grad_norm': '0.8242', 'learning_rate': '3.591e-05', 'epoch': '0.608'}
+{'loss': '2.086', 'grad_norm': '0.6328', 'learning_rate': '3.529e-05', 'epoch': '0.612'}
+{'loss': '2.025', 'grad_norm': '0.6367', 'learning_rate': '3.467e-05', 'epoch': '0.616'}
+{'loss': '2.079', 'grad_norm': '0.6211', 'learning_rate': '3.406e-05', 'epoch': '0.62'}
+{'loss': '2.075', 'grad_norm': '0.5117', 'learning_rate': '3.344e-05', 'epoch': '0.624'}
+{'loss': '2.093', 'grad_norm': '0.6172', 'learning_rate': '3.283e-05', 'epoch': '0.628'}
+{'loss': '2.108', 'grad_norm': '0.6016', 'learning_rate': '3.222e-05', 'epoch': '0.632'}
+{'loss': '2.086', 'grad_norm': '0.4629', 'learning_rate': '3.162e-05', 'epoch': '0.636'}
+{'loss': '2.185', 'grad_norm': '0.5078', 'learning_rate': '3.102e-05', 'epoch': '0.64'}
+{'loss': '2.203', 'grad_norm': '0.5625', 'learning_rate': '3.042e-05', 'epoch': '0.644'}
+{'loss': '2.225', 'grad_norm': '0.3711', 'learning_rate': '2.982e-05', 'epoch': '0.648'}
+{'loss': '2.117', 'grad_norm': '0.4551', 'learning_rate': '2.923e-05', 'epoch': '0.652'}
+{'loss': '2.099', 'grad_norm': '0.6016', 'learning_rate': '2.864e-05', 'epoch': '0.656'}
+{'loss': '2.129', 'grad_norm': '0.5273', 'learning_rate': '2.806e-05', 'epoch': '0.66'}
+{'loss': '2.087', 'grad_norm': '0.5898', 'learning_rate': '2.747e-05', 'epoch': '0.664'}
+{'loss': '2.115', 'grad_norm': '0.4941', 'learning_rate': '2.69e-05', 'epoch': '0.668'}
+{'loss': '2.242', 'grad_norm': '0.5859', 'learning_rate': '2.632e-05', 'epoch': '0.672'}
+{'loss': '2.34', 'grad_norm': '0.5352', 'learning_rate': '2.575e-05', 'epoch': '0.676'}
+{'loss': '2.119', 'grad_norm': '0.5117', 'learning_rate': '2.519e-05', 'epoch': '0.68'}
+{'loss': '1.99', 'grad_norm': '0.4688', 'learning_rate': '2.463e-05', 'epoch': '0.684'}
+{'loss': '1.975', 'grad_norm': '0.6055', 'learning_rate': '2.407e-05', 'epoch': '0.688'}
+{'loss': '1.963', 'grad_norm': '0.6172', 'learning_rate': '2.352e-05', 'epoch': '0.692'}
+{'loss': '2.162', 'grad_norm': '0.4688', 'learning_rate': '2.297e-05', 'epoch': '0.696'}
+{'loss': '2.256', 'grad_norm': '0.5938', 'learning_rate': '2.242e-05', 'epoch': '0.7'}
+{'loss': '2.183', 'grad_norm': '0.5859', 'learning_rate': '2.189e-05', 'epoch': '0.704'}
+{'loss': '2.083', 'grad_norm': '0.4746', 'learning_rate': '2.135e-05', 'epoch': '0.708'}
+{'loss': '2.123', 'grad_norm': '0.7227', 'learning_rate': '2.082e-05', 'epoch': '0.712'}
+{'loss': '2.075', 'grad_norm': '0.5586', 'learning_rate': '2.03e-05', 'epoch': '0.716'}
+{'loss': '2.204', 'grad_norm': '0.5859', 'learning_rate': '1.978e-05', 'epoch': '0.72'}
+{'loss': '2.22', 'grad_norm': '0.6016', 'learning_rate': '1.926e-05', 'epoch': '0.724'}
+{'loss': '2.062', 'grad_norm': '0.5234', 'learning_rate': '1.875e-05', 'epoch': '0.728'}
+{'loss': '2.253', 'grad_norm': '0.6562', 'learning_rate': '1.825e-05', 'epoch': '0.732'}
+{'loss': '2.285', 'grad_norm': '0.6055', 'learning_rate': '1.775e-05', 'epoch': '0.736'}
+{'loss': '2.081', 'grad_norm': '0.4844', 'learning_rate': '1.726e-05', 'epoch': '0.74'}
+{'loss': '2.184', 'grad_norm': '0.5469', 'learning_rate': '1.677e-05', 'epoch': '0.744'}
+{'loss': '2.203', 'grad_norm': '0.5039', 'learning_rate': '1.629e-05', 'epoch': '0.748'}
+{'loss': '2.18', 'grad_norm': '0.9258', 'learning_rate': '1.581e-05', 'epoch': '0.752'}
+{'loss': '2.271', 'grad_norm': '0.7266', 'learning_rate': '1.534e-05', 'epoch': '0.756'}
+{'loss': '2.148', 'grad_norm': '0.5156', 'learning_rate': '1.487e-05', 'epoch': '0.76'}
+{'loss': '2.197', 'grad_norm': '0.7656', 'learning_rate': '1.442e-05', 'epoch': '0.764'}
+{'loss': '2.04', 'grad_norm': '0.5508', 'learning_rate': '1.396e-05', 'epoch': '0.768'}
+{'loss': '2.092', 'grad_norm': '0.75', 'learning_rate': '1.352e-05', 'epoch': '0.772'}
+{'loss': '2.044', 'grad_norm': '0.4746', 'learning_rate': '1.308e-05', 'epoch': '0.776'}
+{'loss': '2.373', 'grad_norm': '0.5508', 'learning_rate': '1.264e-05', 'epoch': '0.78'}
+{'loss': '2.201', 'grad_norm': '0.7773', 'learning_rate': '1.221e-05', 'epoch': '0.784'}
+{'loss': '2.059', 'grad_norm': '0.6133', 'learning_rate': '1.179e-05', 'epoch': '0.788'}
+{'loss': '1.921', 'grad_norm': '0.4629', 'learning_rate': '1.138e-05', 'epoch': '0.792'}
+{'loss': '2.089', 'grad_norm': '0.5234', 'learning_rate': '1.097e-05', 'epoch': '0.796'}
+{'loss': '2.202', 'grad_norm': '0.5234', 'learning_rate': '1.056e-05', 'epoch': '0.8'}
+
+  0%|          | 0/16 [00:00<?, ?it/s][A
+ 19%|█▉        | 3/16 [00:00<00:00, 17.05it/s][A
+ 31%|███▏      | 5/16 [00:00<00:00, 13.44it/s][A
+ 44%|████▍     | 7/16 [00:00<00:00, 13.55it/s][A
+ 56%|█████▋    | 9/16 [00:00<00:00, 11.86it/s][A
+ 69%|██████▉   | 11/16 [00:01<00:00,  7.35it/s][A
+ 75%|███████▌  | 12/16 [00:01<00:00,  6.45it/s][A
+ 81%|████████▏ | 13/16 [00:01<00:00,  5.56it/s][A
+ 88%|████████▊ | 14/16 [00:01<00:00,  5.21it/s][A
+ 94%|█████████▍| 15/16 [00:02<00:00,  5.24it/s][A
+100%|██████████| 16/16 [00:02<00:00,  5.06it/s][A                                                 
+                                               [A 80%|████████  | 200/250 [29:31<14:44, 17.69s/it]
+100%|██████████| 16/16 [00:02<00:00,  5.06it/s][A
+                                               [AC:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+{'eval_loss': '2.707', 'eval_runtime': '2.483', 'eval_samples_per_second': '6.444', 'eval_steps_per_second': '6.444', 'epoch': '0.8'}
+
+  0%|          | 0/16 [00:00<?, ?it/s][A
+ 19%|█▉        | 3/16 [00:00<00:00, 21.27it/s][A
+ 38%|███▊      | 6/16 [00:00<00:00, 14.66it/s][A
+ 50%|█████     | 8/16 [00:00<00:00, 14.62it/s][A
+ 62%|██████▎   | 10/16 [00:00<00:00,  9.69it/s][A
+ 75%|███████▌  | 12/16 [00:01<00:00,  6.95it/s][A
+ 81%|████████▏ | 13/16 [00:01<00:00,  6.09it/s][A
+ 88%|████████▊ | 14/16 [00:01<00:00,  5.58it/s][A
+ 94%|█████████▍| 15/16 [00:02<00:00,  5.51it/s][A
+100%|██████████| 16/16 [00:02<00:00,  5.36it/s][A                                                 
+                                               [A 80%|████████  | 200/250 [29:34<14:44, 17.69s/it]
+100%|██████████| 16/16 [00:02<00:00,  5.36it/s][A
+                                               [A 80%|████████  | 201/250 [29:47<14:37, 17.92s/it]                                                  80%|████████  | 201/250 [29:47<14:37, 17.92s/it] 81%|████████  | 202/250 [30:07<14:55, 18.65s/it]                                                  81%|████████  | 202/250 [30:07<14:55, 18.65s/it] 81%|████████  | 203/250 [30:21<13:27, 17.19s/it]                                                  81%|████████  | 203/250 [30:21<13:27, 17.19s/it] 82%|████████▏ | 204/250 [30:33<12:04, 15.74s/it]                                                  82%|████████▏ | 204/250 [30:33<12:04, 15.74s/it] 82%|████████▏ | 205/250 [30:53<12:37, 16.83s/it]                                                  82%|████████▏ | 205/250 [30:53<12:37, 16.83s/it] 82%|████████▏ | 206/250 [31:09<12:11, 16.62s/it]                                                  82%|████████▏ | 206/250 [31:09<12:11, 16.62s/it] 83%|████████▎ | 207/250 [31:26<11:54, 16.62s/it]                                                  83%|████████▎ | 207/250 [31:26<11:54, 16.62s/it] 83%|████████▎ | 208/250 [31:45<12:13, 17.45s/it]                                                  83%|████████▎ | 208/250 [31:45<12:13, 17.45s/it] 84%|████████▎ | 209/250 [31:58<11:06, 16.26s/it]                                                  84%|████████▎ | 209/250 [31:58<11:06, 16.26s/it] 84%|████████▍ | 210/250 [32:11<10:07, 15.20s/it]                                                  84%|████████▍ | 210/250 [32:11<10:07, 15.20s/it] 84%|████████▍ | 211/250 [32:22<09:02, 13.90s/it]                                                  84%|████████▍ | 211/250 [32:22<09:02, 13.90s/it] 85%|████████▍ | 212/250 [32:34<08:28, 13.38s/it]                                                  85%|████████▍ | 212/250 [32:34<08:28, 13.38s/it] 85%|████████▌ | 213/250 [32:48<08:14, 13.37s/it]                                                  85%|████████▌ | 213/250 [32:48<08:14, 13.37s/it] 86%|████████▌ | 214/250 [33:02<08:09, 13.60s/it]                                                  86%|████████▌ | 214/250 [33:02<08:09, 13.60s/it] 86%|████████▌ | 215/250 [33:17<08:18, 14.26s/it]                                                  86%|████████▌ | 215/250 [33:18<08:18, 14.26s/it] 86%|████████▋ | 216/250 [33:32<08:05, 14.29s/it]                                                  86%|████████▋ | 216/250 [33:32<08:05, 14.29s/it] 87%|████████▋ | 217/250 [33:44<07:29, 13.61s/it]                                                  87%|████████▋ | 217/250 [33:44<07:29, 13.61s/it] 87%|████████▋ | 218/250 [34:01<07:52, 14.77s/it]                                                  87%|████████▋ | 218/250 [34:01<07:52, 14.77s/it] 88%|████████▊ | 219/250 [34:14<07:14, 14.01s/it]                                                  88%|████████▊ | 219/250 [34:14<07:14, 14.01s/it] 88%|████████▊ | 220/250 [34:26<06:46, 13.55s/it]                                                  88%|████████▊ | 220/250 [34:26<06:46, 13.55s/it] 88%|████████▊ | 221/250 [34:46<07:26, 15.39s/it]                                                  88%|████████▊ | 221/250 [34:46<07:26, 15.39s/it] 89%|████████▉ | 222/250 [34:58<06:44, 14.44s/it]                                                  89%|████████▉ | 222/250 [34:58<06:44, 14.44s/it] 89%|████████▉ | 223/250 [35:11<06:19, 14.06s/it]                                                  89%|████████▉ | 223/250 [35:11<06:19, 14.06s/it] 90%|████████▉ | 224/250 [35:27<06:16, 14.47s/it]                                                  90%|████████▉ | 224/250 [35:27<06:16, 14.47s/it] 90%|█████████ | 225/250 [35:37<05:33, 13.33s/it]                                                  90%|█████████ | 225/250 [35:37<05:33, 13.33s/it] 90%|█████████ | 226/250 [35:55<05:50, 14.61s/it]                                                  90%|█████████ | 226/250 [35:55<05:50, 14.61s/it] 91%|█████████ | 227/250 [36:07<05:18, 13.84s/it]                                                  91%|█████████ | 227/250 [36:07<05:18, 13.84s/it] 91%|█████████ | 228/250 [36:22<05:14, 14.28s/it]                                                  91%|█████████ | 228/250 [36:22<05:14, 14.28s/it] 92%|█████████▏| 229/250 [36:36<04:57, 14.17s/it]                                                  92%|█████████▏| 229/250 [36:36<04:57, 14.17s/it] 92%|█████████▏| 230/250 [36:48<04:32, 13.62s/it]                                                  92%|█████████▏| 230/250 [36:48<04:32, 13.62s/it] 92%|█████████▏| 231/250 [37:00<04:09, 13.14s/it]                                                  92%|█████████▏| 231/250 [37:00<04:09, 13.14s/it] 93%|█████████▎| 232/250 [37:18<04:22, 14.60s/it]                                                  93%|█████████▎| 232/250 [37:19<04:22, 14.60s/it] 93%|█████████▎| 233/250 [37:28<03:40, 12.97s/it]                                                  93%|█████████▎| 233/250 [37:28<03:40, 12.97s/it] 94%|█████████▎| 234/250 [37:47<03:57, 14.87s/it]                                                  94%|█████████▎| 234/250 [37:47<03:57, 14.87s/it] 94%|█████████▍| 235/250 [38:01<03:41, 14.75s/it]                                                  94%|█████████▍| 235/250 [38:01<03:41, 14.75s/it] 94%|█████████▍| 236/250 [38:17<03:29, 14.97s/it]                                                  94%|█████████▍| 236/250 [38:17<03:29, 14.97s/it] 95%|█████████▍| 237/250 [38:36<03:32, 16.31s/it]                                                  95%|█████████▍| 237/250 [38:37<03:32, 16.31s/it] 95%|█████████▌| 238/250 [38:51<03:09, 15.81s/it]                                                  95%|█████████▌| 238/250 [38:51<03:09, 15.81s/it] 96%|█████████▌| 239/250 [39:06<02:52, 15.71s/it]                                                  96%|█████████▌| 239/250 [39:06<02:52, 15.71s/it] 96%|█████████▌| 240/250 [39:18<02:26, 14.61s/it]                                                  96%|█████████▌| 240/250 [39:19<02:26, 14.61s/it] 96%|█████████▋| 241/250 [39:31<02:05, 13.92s/it]                                                  96%|█████████▋| 241/250 [39:31<02:05, 13.92s/it] 97%|█████████▋| 242/250 [39:42<01:45, 13.22s/it]                                                  97%|█████████▋| 242/250 [39:42<01:45, 13.22s/it] 97%|█████████▋| 243/250 [39:56<01:33, 13.35s/it]                                                  97%|█████████▋| 243/250 [39:56<01:33, 13.35s/it] 98%|█████████▊| 244/250 [40:09<01:19, 13.31s/it]                                                  98%|█████████▊| 244/250 [40:09<01:19, 13.31s/it] 98%|█████████▊| 245/250 [40:24<01:09, 13.85s/it]                                                  98%|█████████▊| 245/250 [40:24<01:09, 13.85s/it] 98%|█████████▊| 246/250 [40:44<01:02, 15.58s/it]                                                  98%|█████████▊| 246/250 [40:44<01:02, 15.58s/it] 99%|█████████▉| 247/250 [40:53<00:40, 13.47s/it]                                                  99%|█████████▉| 247/250 [40:53<00:40, 13.47s/it] 99%|█████████▉| 248/250 [41:09<00:28, 14.48s/it]                                                  99%|█████████▉| 248/250 [41:09<00:28, 14.48s/it]100%|█████████▉| 249/250 [41:27<00:15, 15.45s/it]                                                 100%|█████████▉| 249/250 [41:27<00:15, 15.45s/it]100%|██████████| 250/250 [41:41<00:00, 14.86s/it]                                                 100%|██████████| 250/250 [41:41<00:00, 14.86s/it]C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+{'eval_loss': '2.707', 'eval_runtime': '2.335', 'eval_samples_per_second': '6.851', 'eval_steps_per_second': '6.851', 'epoch': '0.8'}
+{'loss': '2.226', 'grad_norm': '0.6172', 'learning_rate': '1.017e-05', 'epoch': '0.804'}
+{'loss': '2.01', 'grad_norm': '0.4688', 'learning_rate': '9.779e-06', 'epoch': '0.808'}
+{'loss': '2.173', 'grad_norm': '0.5898', 'learning_rate': '9.397e-06', 'epoch': '0.812'}
+{'loss': '2.134', 'grad_norm': '0.6836', 'learning_rate': '9.022e-06', 'epoch': '0.816'}
+{'loss': '1.999', 'grad_norm': '0.4941', 'learning_rate': '8.653e-06', 'epoch': '0.82'}
+{'loss': '1.962', 'grad_norm': '0.4863', 'learning_rate': '8.292e-06', 'epoch': '0.824'}
+{'loss': '2.183', 'grad_norm': '0.4883', 'learning_rate': '7.937e-06', 'epoch': '0.828'}
+{'loss': '2.085', 'grad_norm': '0.4629', 'learning_rate': '7.59e-06', 'epoch': '0.832'}
+{'loss': '1.941', 'grad_norm': '0.5977', 'learning_rate': '7.25e-06', 'epoch': '0.836'}
+{'loss': '2.175', 'grad_norm': '0.668', 'learning_rate': '6.917e-06', 'epoch': '0.84'}
+{'loss': '2.147', 'grad_norm': '0.5859', 'learning_rate': '6.591e-06', 'epoch': '0.844'}
+{'loss': '2.096', 'grad_norm': '0.6211', 'learning_rate': '6.273e-06', 'epoch': '0.848'}
+{'loss': '2.201', 'grad_norm': '0.5898', 'learning_rate': '5.961e-06', 'epoch': '0.852'}
+{'loss': '1.99', 'grad_norm': '0.6055', 'learning_rate': '5.658e-06', 'epoch': '0.856'}
+{'loss': '1.987', 'grad_norm': '0.6133', 'learning_rate': '5.362e-06', 'epoch': '0.86'}
+{'loss': '2.211', 'grad_norm': '0.5352', 'learning_rate': '5.073e-06', 'epoch': '0.864'}
+{'loss': '2.134', 'grad_norm': '0.625', 'learning_rate': '4.792e-06', 'epoch': '0.868'}
+{'loss': '2.188', 'grad_norm': '0.5352', 'learning_rate': '4.518e-06', 'epoch': '0.872'}
+{'loss': '2.096', 'grad_norm': '0.6367', 'learning_rate': '4.253e-06', 'epoch': '0.876'}
+{'loss': '2.219', 'grad_norm': '0.5859', 'learning_rate': '3.995e-06', 'epoch': '0.88'}
+{'loss': '2.141', 'grad_norm': '0.5234', 'learning_rate': '3.744e-06', 'epoch': '0.884'}
+{'loss': '2.27', 'grad_norm': '0.6562', 'learning_rate': '3.502e-06', 'epoch': '0.888'}
+{'loss': '1.943', 'grad_norm': '0.5938', 'learning_rate': '3.267e-06', 'epoch': '0.892'}
+{'loss': '1.939', 'grad_norm': '0.5039', 'learning_rate': '3.04e-06', 'epoch': '0.896'}
+{'loss': '2.028', 'grad_norm': '0.6523', 'learning_rate': '2.821e-06', 'epoch': '0.9'}
+{'loss': '2.077', 'grad_norm': '0.5508', 'learning_rate': '2.61e-06', 'epoch': '0.904'}
+{'loss': '2.095', 'grad_norm': '0.6289', 'learning_rate': '2.407e-06', 'epoch': '0.908'}
+{'loss': '2.064', 'grad_norm': '0.5742', 'learning_rate': '2.212e-06', 'epoch': '0.912'}
+{'loss': '2.198', 'grad_norm': '0.6211', 'learning_rate': '2.025e-06', 'epoch': '0.916'}
+{'loss': '1.931', 'grad_norm': '0.6328', 'learning_rate': '1.847e-06', 'epoch': '0.92'}
+{'loss': '2.14', 'grad_norm': '0.6172', 'learning_rate': '1.676e-06', 'epoch': '0.924'}
+{'loss': '2.123', 'grad_norm': '0.5117', 'learning_rate': '1.513e-06', 'epoch': '0.928'}
+{'loss': '2.259', 'grad_norm': '0.7422', 'learning_rate': '1.359e-06', 'epoch': '0.932'}
+{'loss': '2.224', 'grad_norm': '0.4668', 'learning_rate': '1.213e-06', 'epoch': '0.936'}
+{'loss': '2.134', 'grad_norm': '0.5547', 'learning_rate': '1.075e-06', 'epoch': '0.94'}
+{'loss': '2.071', 'grad_norm': '0.5625', 'learning_rate': '9.45e-07', 'epoch': '0.944'}
+{'loss': '2.034', 'grad_norm': '0.4941', 'learning_rate': '8.235e-07', 'epoch': '0.948'}
+{'loss': '1.994', 'grad_norm': '0.5547', 'learning_rate': '7.103e-07', 'epoch': '0.952'}
+{'loss': '2.119', 'grad_norm': '0.5391', 'learning_rate': '6.055e-07', 'epoch': '0.956'}
+{'loss': '2.113', 'grad_norm': '0.6055', 'learning_rate': '5.089e-07', 'epoch': '0.96'}
+{'loss': '2.083', 'grad_norm': '0.6133', 'learning_rate': '4.207e-07', 'epoch': '0.964'}
+{'loss': '2.062', 'grad_norm': '0.6953', 'learning_rate': '3.409e-07', 'epoch': '0.968'}
+{'loss': '2.092', 'grad_norm': '0.5547', 'learning_rate': '2.694e-07', 'epoch': '0.972'}
+{'loss': '2.093', 'grad_norm': '0.625', 'learning_rate': '2.063e-07', 'epoch': '0.976'}
+{'loss': '2.222', 'grad_norm': '0.5078', 'learning_rate': '1.516e-07', 'epoch': '0.98'}
+{'loss': '2.094', 'grad_norm': '0.5039', 'learning_rate': '1.053e-07', 'epoch': '0.984'}
+{'loss': '2.311', 'grad_norm': '0.8047', 'learning_rate': '6.74e-08', 'epoch': '0.988'}
+{'loss': '2.335', 'grad_norm': '0.5508', 'learning_rate': '3.791e-08', 'epoch': '0.992'}
+{'loss': '2.001', 'grad_norm': '0.5547', 'learning_rate': '1.685e-08', 'epoch': '0.996'}
+{'loss': '1.976', 'grad_norm': '0.5352', 'learning_rate': '4.213e-09', 'epoch': '1'}
+
+  0%|          | 0/16 [00:00<?, ?it/s][A
+ 19%|█▉        | 3/16 [00:00<00:00, 18.29it/s][A
+ 31%|███▏      | 5/16 [00:00<00:00, 13.88it/s][A
+ 44%|████▍     | 7/16 [00:00<00:00, 13.86it/s][A
+ 56%|█████▋    | 9/16 [00:00<00:00, 12.23it/s][A
+ 69%|██████▉   | 11/16 [00:01<00:00,  7.56it/s][A
+ 75%|███████▌  | 12/16 [00:01<00:00,  6.58it/s][A
+ 81%|████████▏ | 13/16 [00:01<00:00,  5.71it/s][A
+ 88%|████████▊ | 14/16 [00:01<00:00,  5.19it/s][A
+ 94%|█████████▍| 15/16 [00:02<00:00,  5.21it/s][A
+100%|██████████| 16/16 [00:02<00:00,  5.12it/s][A                                                 
+                                               [A100%|██████████| 250/250 [41:43<00:00, 14.86s/it]
+100%|██████████| 16/16 [00:02<00:00,  5.12it/s][A
+                                               [AC:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+{'eval_loss': '2.704', 'eval_runtime': '2.437', 'eval_samples_per_second': '6.566', 'eval_steps_per_second': '6.566', 'epoch': '1'}
+
+  0%|          | 0/16 [00:00<?, ?it/s][A
+ 19%|█▉        | 3/16 [00:00<00:00, 19.34it/s][A
+ 31%|███▏      | 5/16 [00:00<00:00, 13.94it/s][A
+ 44%|████▍     | 7/16 [00:00<00:00, 14.56it/s][A
+ 56%|█████▋    | 9/16 [00:00<00:00, 12.44it/s][A
+ 69%|██████▉   | 11/16 [00:01<00:00,  7.77it/s][A
+ 75%|███████▌  | 12/16 [00:01<00:00,  6.69it/s][A
+ 81%|████████▏ | 13/16 [00:01<00:00,  5.81it/s][A
+ 88%|████████▊ | 14/16 [00:01<00:00,  5.37it/s][A
+ 94%|█████████▍| 15/16 [00:02<00:00,  5.37it/s][A
+100%|██████████| 16/16 [00:02<00:00,  5.27it/s][A                                                 
+                                               [A100%|██████████| 250/250 [41:48<00:00, 14.86s/it]
+100%|██████████| 16/16 [00:02<00:00,  5.27it/s][A
+                                               [A                                                 100%|██████████| 250/250 [41:49<00:00, 14.86s/it]100%|██████████| 250/250 [41:49<00:00, 10.04s/it]
+{'eval_loss': '2.704', 'eval_runtime': '2.364', 'eval_samples_per_second': '6.768', 'eval_steps_per_second': '6.768', 'epoch': '1'}
+{'train_runtime': '2509', 'train_samples_per_second': '1.594', 'train_steps_per_second': '0.1', 'train_loss': '1.278', 'epoch': '1'}
+[vram:post-train] alloc=6.30GB reserved=6.53GB peak_alloc=7.27GB free=8.69GB / total=17.09GB
+Saving LoRA adapter -> C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\continuations\segment-006\adapter
+
+=== Loss curve ===
+  step 1: loss=2.4964
+  step 2: loss=2.3953
+  step 3: loss=2.4232
+  step 4: loss=2.6678
+  step 5: loss=2.5870
+  step 6: loss=2.3431
+  step 7: loss=2.2652
+  step 8: loss=2.4494
+  step 9: loss=2.5320
+  step 10: loss=2.5998
+  step 11: loss=2.3403
+  step 12: loss=2.4455
+  step 13: loss=2.3811
+  step 14: loss=2.4956
+  step 15: loss=2.3806
+  step 16: loss=2.2704
+  step 17: loss=2.4738
+  step 18: loss=2.2954
+  step 19: loss=2.3412
+  step 20: loss=2.4266
+  step 21: loss=2.4526
+  step 22: loss=2.0964
+  step 23: loss=2.3875
+  step 24: loss=2.5238
+  step 25: loss=2.2535
+  step 26: loss=2.2883
+  step 27: loss=2.4063
+  step 28: loss=2.3588
+  step 29: loss=2.2585
+  step 30: loss=2.2636
+  step 31: loss=2.1388
+  step 32: loss=2.1336
+  step 33: loss=2.2009
+  step 34: loss=2.3335
+  step 35: loss=2.3103
+  step 36: loss=2.2122
+  step 37: loss=2.2691
+  step 38: loss=2.3235
+  step 39: loss=2.3107
+  step 40: loss=2.4378
+  step 41: loss=2.2118
+  step 42: loss=2.2423
+  step 43: loss=2.2460
+  step 44: loss=2.2640
+  step 45: loss=2.2504
+  step 46: loss=2.1778
+  step 47: loss=2.3393
+  step 48: loss=2.1365
+  step 49: loss=2.2207
+  step 50: loss=2.0860
+  eval @ step 50: eval_loss=2.8804
+  step 51: loss=2.1178
+  step 52: loss=2.2187
+  step 53: loss=2.2616
+  step 54: loss=2.0356
+  step 55: loss=2.2891
+  step 56: loss=2.3459
+  step 57: loss=2.1964
+  step 58: loss=2.2085
+  step 59: loss=2.1389
+  step 60: loss=2.0511
+  step 61: loss=2.1217
+  step 62: loss=2.1179
+  step 63: loss=2.1509
+  step 64: loss=2.1439
+  step 65: loss=2.2088
+  step 66: loss=2.0360
+  step 67: loss=2.0656
+  step 68: loss=2.0777
+  step 69: loss=2.2323
+  step 70: loss=2.2184
+  step 71: loss=2.1311
+  step 72: loss=2.3486
+  step 73: loss=2.2742
+  step 74: loss=2.2873
+  step 75: loss=2.2988
+  step 76: loss=2.2490
+  step 77: loss=2.2409
+  step 78: loss=2.1817
+  step 79: loss=2.0964
+  step 80: loss=1.9782
+  step 81: loss=2.2469
+  step 82: loss=2.1728
+  step 83: loss=2.1721
+  step 84: loss=2.2505
+  step 85: loss=1.9785
+  step 86: loss=2.1775
+  step 87: loss=2.3258
+  step 88: loss=2.0019
+  step 89: loss=2.3710
+  step 90: loss=2.1461
+  step 91: loss=1.9886
+  step 92: loss=2.2700
+  step 93: loss=2.0060
+  step 94: loss=2.1007
+  step 95: loss=2.2115
+  step 96: loss=1.9661
+  step 97: loss=2.0269
+  step 98: loss=2.1915
+  step 99: loss=2.0844
+  step 100: loss=2.2459
+  eval @ step 100: eval_loss=2.7777
+  step 101: loss=2.2766
+  step 102: loss=2.1525
+  step 103: loss=2.0139
+  step 104: loss=2.1506
+  step 105: loss=1.9649
+  step 106: loss=2.0618
+  step 107: loss=2.1284
+  step 108: loss=2.0207
+  step 109: loss=2.2412
+  step 110: loss=2.1662
+  step 111: loss=2.1751
+  step 112: loss=2.1855
+  step 113: loss=2.1587
+  step 114: loss=1.9814
+  step 115: loss=2.1050
+  step 116: loss=2.1867
+  step 117: loss=1.9794
+  step 118: loss=2.1490
+  step 119: loss=2.1558
+  step 120: loss=2.2985
+  step 121: loss=2.2136
+  step 122: loss=2.2106
+  step 123: loss=2.0540
+  step 124: loss=2.1415
+  step 125: loss=2.1365
+  step 126: loss=2.1996
+  step 127: loss=2.1124
+  step 128: loss=2.2792
+  step 129: loss=2.2548
+  step 130: loss=2.1441
+  step 131: loss=2.0296
+  step 132: loss=2.1171
+  step 133: loss=2.1115
+  step 134: loss=2.0926
+  step 135: loss=2.1262
+  step 136: loss=2.0776
+  step 137: loss=2.3159
+  step 138: loss=2.2038
+  step 139: loss=2.0709
+  step 140: loss=2.2591
+  step 141: loss=2.0737
+  step 142: loss=2.3072
+  step 143: loss=2.0807
+  step 144: loss=2.2115
+  step 145: loss=2.3836
+  step 146: loss=2.1613
+  step 147: loss=2.0811
+  step 148: loss=2.2291
+  step 149: loss=2.0645
+  step 150: loss=1.9431
+  eval @ step 150: eval_loss=2.7225
+  eval @ step 150: eval_loss=2.7225
+  step 151: loss=2.1494
+  step 152: loss=2.1952
+  step 153: loss=2.0863
+  step 154: loss=2.0255
+  step 155: loss=2.0791
+  step 156: loss=2.0749
+  step 157: loss=2.0933
+  step 158: loss=2.1085
+  step 159: loss=2.0860
+  step 160: loss=2.1851
+  step 161: loss=2.2030
+  step 162: loss=2.2250
+  step 163: loss=2.1170
+  step 164: loss=2.0992
+  step 165: loss=2.1294
+  step 166: loss=2.0865
+  step 167: loss=2.1152
+  step 168: loss=2.2420
+  step 169: loss=2.3403
+  step 170: loss=2.1191
+  step 171: loss=1.9899
+  step 172: loss=1.9753
+  step 173: loss=1.9632
+  step 174: loss=2.1621
+  step 175: loss=2.2556
+  step 176: loss=2.1826
+  step 177: loss=2.0834
+  step 178: loss=2.1225
+  step 179: loss=2.0745
+  step 180: loss=2.2038
+  step 181: loss=2.2200
+  step 182: loss=2.0622
+  step 183: loss=2.2534
+  step 184: loss=2.2852
+  step 185: loss=2.0815
+  step 186: loss=2.1836
+  step 187: loss=2.2033
+  step 188: loss=2.1803
+  step 189: loss=2.2707
+  step 190: loss=2.1476
+  step 191: loss=2.1965
+  step 192: loss=2.0396
+  step 193: loss=2.0925
+  step 194: loss=2.0437
+  step 195: loss=2.3730
+  step 196: loss=2.2006
+  step 197: loss=2.0588
+  step 198: loss=1.9214
+  step 199: loss=2.0889
+  step 200: loss=2.2017
+  eval @ step 200: eval_loss=2.7068
+  eval @ step 200: eval_loss=2.7068
+  step 201: loss=2.2264
+  step 202: loss=2.0102
+  step 203: loss=2.1729
+  step 204: loss=2.1335
+  step 205: loss=1.9988
+  step 206: loss=1.9618
+  step 207: loss=2.1826
+  step 208: loss=2.0845
+  step 209: loss=1.9407
+  step 210: loss=2.1746
+  step 211: loss=2.1466
+  step 212: loss=2.0963
+  step 213: loss=2.2012
+  step 214: loss=1.9905
+  step 215: loss=1.9874
+  step 216: loss=2.2109
+  step 217: loss=2.1342
+  step 218: loss=2.1882
+  step 219: loss=2.0958
+  step 220: loss=2.2195
+  step 221: loss=2.1410
+  step 222: loss=2.2695
+  step 223: loss=1.9429
+  step 224: loss=1.9391
+  step 225: loss=2.0276
+  step 226: loss=2.0765
+  step 227: loss=2.0950
+  step 228: loss=2.0645
+  step 229: loss=2.1977
+  step 230: loss=1.9313
+  step 231: loss=2.1402
+  step 232: loss=2.1235
+  step 233: loss=2.2594
+  step 234: loss=2.2238
+  step 235: loss=2.1339
+  step 236: loss=2.0708
+  step 237: loss=2.0342
+  step 238: loss=1.9937
+  step 239: loss=2.1191
+  step 240: loss=2.1132
+  step 241: loss=2.0830
+  step 242: loss=2.0618
+  step 243: loss=2.0922
+  step 244: loss=2.0932
+  step 245: loss=2.2218
+  step 246: loss=2.0944
+  step 247: loss=2.3111
+  step 248: loss=2.3350
+  step 249: loss=2.0015
+  step 250: loss=1.9762
+  eval @ step 250: eval_loss=2.7042
+  eval @ step 250: eval_loss=2.7042

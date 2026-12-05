@@ -1,0 +1,46 @@
+experiment_id: EXP-20261202-005-social-topic-dpo
+status: measured
+timestamp: "2026-12-02T22:10:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-005-social-topic-dpo/config/build_pairs.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-005-social-topic-dpo/config/length_report.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-005-social-topic-dpo/config/train_topic_dpo.py count"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-005-social-topic-dpo/config/train_topic_dpo.py train"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-005-social-topic-dpo/config/copy_panel_a.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-005-social-topic-dpo/config/generate_eval.py baseline"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-005-social-topic-dpo/config/generate_eval.py screen"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-005-social-topic-dpo/config/generate_eval.py full step_0086"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-005-social-topic-dpo/config/score_mechanical.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261202-005-social-topic-dpo/config/join_results.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "topic rows in experiments/EXP-20261202-001-writing-convergence/raw/coverage_curriculum.jsonl; frozen groups removed; confirmation drafts and reserved sets were not training inputs"
+  source_hashes:
+    verified_claims: "config/verified_claims.json"
+  processed_dataset_hash: "114 pairs in SOCIAL_TOPIC_PREFERENCE_DATASET.jsonl; all packed and all trained"
+  split_manifest_hash: "n/a; splits were not changed"
+  gold_eval_hash: "n/a; reserved evaluation sets were not read"
+rag:
+  persona_profile_hash: "not re-queried"
+  chroma_collection: "lemkin_train_only; not re-queried"
+  index_version_or_snapshot: "not used"
+  embedding_model: "not called"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit revision f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "start and reference f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43; pass 2 18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a; step 86 aa9471c01e77d498d03887df1d04fb781a812e89ce10221e214472ca204af784; none installed"
+  config: "beta 0.1; learning rate 2e-7; fresh AdamW; sequence 2048; one pass; inference temperature 0.7; top_p 0.9; repetition_penalty 1.15; total 4096"
+  random_seed: "pair order 2988001; interleave 2988003; panel B 2988102 and 2988103 plus 17; blind screen 2988201"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge is not used"
+  judge_config: "completion-assessment.v2 plus one development reading; rules in ACCEPTANCE_PROTOCOL.md"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; bitsandbytes 0.49.2"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB dedicated"
+outputs:
+  raw: "raw/dpo/step_0028, step_0057, step_0086, step_0114; raw/generations_baseline.jsonl; raw/generations_screen.jsonl; raw/generations_full.jsonl"
+  metrics: "metrics/joint_summary.json, metrics/training_exposure.json, and the tables in this directory"
+  warnings_and_failures: "Step 86 missed the preregistered acceptance lines. Step 735 is retained. Category E was not constructed. Topic codes are one reading. No adapter was installed. WAVE-C-74 was not started."

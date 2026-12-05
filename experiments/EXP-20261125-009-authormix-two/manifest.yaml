@@ -1,0 +1,39 @@
+experiment_id: EXP-20261125-009-authormix-two
+timestamp: "2026-11-25T20:15:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-009-authormix-two/config/mix.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-009-authormix-two/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "AUTHORMIX_CORPUS_MANIFEST.md; raw/source_pairs.jsonl"
+  source_hashes:
+    twain_76: "83c8971b86eb16f61c0b74d35ff3a18933677b936cba1b2463f9ec6bd9453249"
+    austen_1342: "441e778a4297bfc944dc254810e8ded3134cfb0e36d73eef6bb312b4ffd74d6a"
+  processed_dataset_hash: "8 Twain and 8 Austen paraphrase pairs; 8 Lemkin pairs for the mix and the direct control"
+  split_manifest_hash: "Lemkin pairs are the train-only TinyStyler pairs; eval uses the next 4"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "a637c77d037495d620059596f4e6c09ac49e004018be3658efba2415b6253408"
+  config: "rank 8, alpha 16, all Llama projections; 12 adapter steps; 20 mixing steps; effective update sum M_ij x A B"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October style and perspective on four short paraphrases"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti"
+outputs:
+  raw: "raw/source_pairs.jsonl; raw/generations.jsonl; D:/hf-models/authormix/EXP-20261125-009/"
+  metrics: "metrics/checks.json; metrics/mixing.pt; metrics/scores.json"
+  warnings_and_failures: "Learned coefficients stayed positive. The mix did not beat the base on the four short paraphrases. Not a ten-author reproduction."
+status: complete

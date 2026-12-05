@@ -1,0 +1,132 @@
+{
+  "limit": 2048,
+  "status": "FAIL",
+  "gradients": [],
+  "steps": [],
+  "microstep_losses": [],
+  "mask_checks": [
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 2043,
+      "supervised": 1976,
+      "eot_supervised": 1
+    },
+    {
+      "tokens": 1552,
+      "supervised": 1490,
+      "eot_supervised": 1
+    }
+  ],
+  "attention_selection": {
+    "varlen": "sdpa",
+    "dense": "sdpa",
+    "FA2": false,
+    "xformers": true,
+    "note": "Runtime dispatcher selection; no kernel profiler modification."
+  },
+  "padding_free": {
+    "args": true,
+    "collator": false,
+    "packing": false
+  },
+  "device_checks": {
+    "train": {
+      "input_ids_sha256": "2b476210ffc1804a69a3801619b7a20bb2a877a4c895d17abff393615d8d6314",
+      "labels_sha256": "dcaf03ffeb4606f572f4afad5239576061b3c5a6f80a0a18a72c771f32ba0928",
+      "attention_mask_sha256": "df015849e0dc50c430f8cf6668b08d9ac35c2ffd78aa6f320787d466e62ef5de",
+      "length": 2043,
+      "supervised_tokens": 1976,
+      "BOS_positions": [
+        0
+      ],
+      "device": "cuda:0"
+    }
+  },
+  "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 510.00 MiB. GPU 0 has a total capacity of 15.92 GiB of which 828.25 MiB is free. 13.53 GiB allowed; Of the allocated memory 13.41 GiB is allocated by PyTorch, and 53.67 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)')",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261110-004-canonical-long-context-feasibility\\config/run.py\", line 162, in worker\n    ft.main();trainer=captured[0];assert trainer.state.global_step==3;result['parameter_changed']=not torch.equal(trainer.before,trainer.probe.detach().cpu());assert result['parameter_changed']\n    ^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\finetune.py\", line 516, in main\n    trainer.train(**train_kw)\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\unsloth_compiled_cache\\UnslothSFTTrainer.py\", line 84, in wrapper\n    output = f(self, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261110-004-canonical-long-context-feasibility\\config/run.py\", line 159, in checked_train\n    return original_train(self,*a,**kw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\transformers\\trainer.py\", line 1424, in train\n    return inner_training_loop(\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 83, in _fast_inner_training_loop\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\transformers\\trainer.py\", line 1734, in _run_epoch\n    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261110-004-canonical-long-context-feasibility\\config/run.py\", line 132, in training_step\n    loss=super().training_step(*a,**kw)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\unsloth_compiled_cache\\UnslothSFTTrainer.py\", line 1327, in training_step\n    return super().training_step(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 40, in _unsloth_training_step\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\unsloth_compiled_cache\\UnslothSFTTrainer.py\", line 1316, in compute_loss\n    outputs = super().compute_loss(\n              ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\unsloth\\models\\_utils.py\", line 2207, in _unsloth_pre_compute_loss\n    outputs = self._old_compute_loss(model, inputs, *args, **kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 41, in compute_loss\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1776, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1787, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\accelerate\\utils\\operations.py\", line 823, in forward\n    return model_forward(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\accelerate\\utils\\operations.py\", line 811, in __call__\n    return convert_to_fp32(self.model_forward(*args, **kwargs))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\torch\\amp\\autocast_mode.py\", line 44, in decorate_autocast\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\torch\\_compile.py\", line 54, in inner\n    return disable_fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\torch\\_dynamo\\eval_frame.py\", line 1181, in _fn\n    return fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\unsloth\\models\\llama.py\", line 1673, in PeftModel_fast_forward\n    return self.base_model(\n           ^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1776, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1787, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\peft\\tuners\\tuners_utils.py\", line 330, in forward\n    return self.model.forward(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\unsloth\\models\\llama.py\", line 1479, in _CausalLM_fast_forward\n    outputs = self.model(\n              ^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1776, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1787, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\unsloth\\models\\llama.py\", line 1246, in LlamaModel_fast_forward\n    layer_outputs = decoder_layer(\n                    ^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\transformers\\modeling_layers.py\", line 93, in __call__\n    return super().__call__(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1776, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1787, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\unsloth\\models\\llama.py\", line 856, in LlamaDecoderLayer_fast_forward\n    hidden_states, self_attn_weights, present_key_value = self.self_attn(\n                                                          ^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1776, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1787, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\unsloth\\models\\llama.py\", line 792, in LlamaAttention_fast_forward\n    A = run_attention(config = config, context = context, Q = Q, K = K, V = V)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\unsloth\\utils\\attention_dispatch.py\", line 331, in run_attention\n    out = scaled_dot_product_attention(Q, K, V, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 510.00 MiB. GPU 0 has a total capacity of 15.92 GiB of which 828.25 MiB is free. 13.53 GiB allowed; Of the allocated memory 13.41 GiB is allocated by PyTorch, and 53.67 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n",
+  "returncode": 1,
+  "monitor_stop": "resource safety floor",
+  "elapsed_seconds": 17.968999999924563,
+  "observed_resources": {
+    "max_gpu_used_mib": 15123.0,
+    "min_ram_available_bytes": 12321697792,
+    "max_commit_used_bytes": 41602576384,
+    "max_pagefile_used_bytes": 802508800,
+    "max_pages_input_per_sec": 12230.644555335133,
+    "min_gpu_headroom_mib": 1180.0
+  }
+}

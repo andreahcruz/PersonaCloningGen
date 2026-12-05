@@ -1,0 +1,5202 @@
+[
+  {
+    "medium": "blog",
+    "specialization": "blog",
+    "recipe": "dense",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 2,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 2,
+        "style_distance": 3.44535179214149,
+        "perspective_distance": 1.2380784107549136,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 596.4,
+        "seconds": 11.4848,
+        "topic_hits": 6.6
+      },
+      "B": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 1,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 3.333956072982777,
+        "perspective_distance": 1.325403284971386,
+        "evidence_word_hits": 22.0,
+        "new_tokens": 574.0,
+        "seconds": 9.868799999999998,
+        "topic_hits": 6.6
+      },
+      "C": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 3,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 3,
+        "style_distance": 3.3431213064938974,
+        "perspective_distance": 1.8203026303986245,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 610.6,
+        "seconds": 11.788599999999999,
+        "topic_hits": 6.6
+      },
+      "D": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 2,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 5,
+        "style_distance": 3.677258376126602,
+        "perspective_distance": 1.3979815170520546,
+        "evidence_word_hits": 18.8,
+        "new_tokens": 526.6,
+        "seconds": 9.7902,
+        "topic_hits": 6.6
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.39999999999999997
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.11139571915871302,
+          "se": 0.47808374880471466
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.34330230314382526,
+          "se": 0.13322283937985407
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.10223048564759267,
+          "se": 0.4779113636783452
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.3341370696327049,
+          "se": 0.21640901131556844
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.4455327887914179,
+          "se": 0.45409303967363135
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.08732487421647213,
+          "se": 0.4864546833273427
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.07257823208066894,
+          "se": 0.3185800925622882
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.582224219643711,
+          "se": 0.3364232698286569
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.4223211133465699,
+          "se": 0.4483181531898782
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.509645987563042,
+          "se": 0.5126759461626331
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.6,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.3741657386773941
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.3741657386773941
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.58309518948453
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 22.0,
+          "se": 3.3015148038438356
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -3.2,
+          "se": 1.6852299546352716
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 18.8,
+          "se": 3.59722114972099
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -3.2,
+          "se": 1.6852299546352716
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "classification_joint_success": "inference-only conditioning appears sufficient"
+  },
+  {
+    "medium": "blog",
+    "specialization": "blog",
+    "recipe": "dense_style",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 2,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 2,
+        "style_distance": 3.44535179214149,
+        "perspective_distance": 1.2380784107549136,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 596.4,
+        "seconds": 11.4848,
+        "topic_hits": 6.6
+      },
+      "B": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 5,
+        "style_distance": 3.0309929260794335,
+        "perspective_distance": 1.3996235848203278,
+        "evidence_word_hits": 22.0,
+        "new_tokens": 555.8,
+        "seconds": 10.6244,
+        "topic_hits": 6.6
+      },
+      "C": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 3.326411914609835,
+        "perspective_distance": 1.6616485840628896,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 629.2,
+        "seconds": 11.4216,
+        "topic_hits": 6.6
+      },
+      "D": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 5,
+        "style_distance": 3.20916859684021,
+        "perspective_distance": 1.2422624307719743,
+        "evidence_word_hits": 23.6,
+        "new_tokens": 585.4,
+        "seconds": 11.2132,
+        "topic_hits": 6.6
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.6,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.39999999999999997
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.39999999999999997
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.41435886606205646,
+          "se": 0.5043781239350742
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.17817567076077728,
+          "se": 0.25363860410967276
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.11893987753165458,
+          "se": 0.38489817104802027
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.1172433177696246,
+          "se": 0.3712869134140469
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.29711554829243186,
+          "se": 0.6293482571729679
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.16154517406541422,
+          "se": 0.16308453492085756
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.15736115404835374,
+          "se": 0.26472289868566423
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.42357017330797603,
+          "se": 0.2549469473162358
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.4193861532909155,
+          "se": 0.5285589679942929
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.5809313273563298,
+          "se": 0.42374614307055836
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.6,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.39999999999999997
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.39999999999999997
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 22.0,
+          "se": 3.5777087639996634
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 1.6,
+          "se": 1.3638181696985856
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 23.6,
+          "se": 4.226109321823087
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 1.6,
+          "se": 1.3638181696985856
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "classification_joint_success": "inference-only conditioning appears sufficient"
+  },
+  {
+    "medium": "blog",
+    "specialization": "blog",
+    "recipe": "lightrag",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 2,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 2,
+        "style_distance": 3.44535179214149,
+        "perspective_distance": 1.2380784107549136,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 596.4,
+        "seconds": 11.4848,
+        "topic_hits": 6.6
+      },
+      "B": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 3,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 3,
+        "style_distance": 3.178243365981173,
+        "perspective_distance": 1.4105751657459478,
+        "evidence_word_hits": 16.0,
+        "new_tokens": 582.6,
+        "seconds": 10.4432,
+        "topic_hits": 6.6
+      },
+      "C": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 3,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 3,
+        "style_distance": 3.365791153252302,
+        "perspective_distance": 1.7519704488785686,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 603.6,
+        "seconds": 11.5066,
+        "topic_hits": 6.6
+      },
+      "D": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 5,
+        "style_distance": 2.991297644716412,
+        "perspective_distance": 1.4423890424474801,
+        "evidence_word_hits": 17.4,
+        "new_tokens": 565.2,
+        "seconds": 10.5646,
+        "topic_hits": 6.6
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.3741657386773941
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.3741657386773941
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.2671084261603168,
+          "se": 0.4770100840080656
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.18694572126476094,
+          "se": 0.13494356036035465
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.07956063888918732,
+          "se": 0.2812674925812359
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.3744935085358904,
+          "se": 0.35594792132810277
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.10738508237557362,
+          "se": 0.23182231319444058
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.17249675499103426,
+          "se": 0.2813533708129528
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.03181387670153204,
+          "se": 0.19302348201476688
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.5138920381236549,
+          "se": 0.16628889168433983
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.3095814064310886,
+          "se": 0.11916593491933988
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.4820781614221229,
+          "se": 0.31745365733921566
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.3741657386773941
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.3741657386773941
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.5477225575051661
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 16.0,
+          "se": 3.098386676965933
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 1.4,
+          "se": 1.2884098726725124
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 17.4,
+          "se": 3.2649655434629015
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 1.4,
+          "se": 1.2884098726725124
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "classification_joint_success": "context-aware SFT appears beneficial"
+  },
+  {
+    "medium": "blog",
+    "specialization": "joint",
+    "recipe": "dense",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 5,
+        "style_distance": 3.410815250007763,
+        "perspective_distance": 1.8596962250261118,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 592.0,
+        "seconds": 10.8576,
+        "topic_hits": 6.6
+      },
+      "B": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 5,
+        "style_distance": 3.63743708678708,
+        "perspective_distance": 1.3770181330291715,
+        "evidence_word_hits": 18.4,
+        "new_tokens": 572.0,
+        "seconds": 9.352799999999998,
+        "topic_hits": 6.6
+      },
+      "C": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 2,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 3.0718508032622824,
+        "perspective_distance": 1.4513974619298167,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 636.4,
+        "seconds": 11.8522,
+        "topic_hits": 6.6
+      },
+      "D": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 5,
+        "style_distance": 3.4885765042000783,
+        "perspective_distance": 1.418609201632098,
+        "evidence_word_hits": 20.6,
+        "new_tokens": 581.8,
+        "seconds": 11.005799999999999,
+        "topic_hits": 6.6
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2266218367793173,
+          "se": 0.4736615720990673
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.14886058258700147,
+          "se": 0.09199307451898131
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.3389644467454803,
+          "se": 0.31073303096163646
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.4167257009377961,
+          "se": 0.2077348408397713
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.19010386415847882,
+          "se": 0.36088908428854277
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.4826780919969401,
+          "se": 0.5510416066648395
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.04159106860292634,
+          "se": 0.12041118961307931
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.4082987630962952,
+          "se": 0.39283953190848153
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.03278826029771864,
+          "se": 0.27723508967339566
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.44988983169922153,
+          "se": 0.3900896313158685
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.3741657386773941
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.39999999999999997
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 18.4,
+          "se": 3.2649655434629015
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 2.2,
+          "se": 2.3748684174075834
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 20.6,
+          "se": 4.853864439804639
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 2.2,
+          "se": 2.3748684174075834
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "classification_joint_success": "inconclusive"
+  },
+  {
+    "medium": "blog",
+    "specialization": "joint",
+    "recipe": "dense_style",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 5,
+        "style_distance": 3.410815250007763,
+        "perspective_distance": 1.8596962250261118,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 592.0,
+        "seconds": 10.8576,
+        "topic_hits": 6.6
+      },
+      "B": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 2,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 3.432886274843625,
+        "perspective_distance": 1.307608219828209,
+        "evidence_word_hits": 19.2,
+        "new_tokens": 563.2,
+        "seconds": 10.268600000000001,
+        "topic_hits": 6.6
+      },
+      "C": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 5,
+        "style_distance": 3.165872439903605,
+        "perspective_distance": 1.5746557805357564,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 595.8,
+        "seconds": 11.372200000000001,
+        "topic_hits": 6.6
+      },
+      "D": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 3.415846951282743,
+        "perspective_distance": 1.4401292117664455,
+        "evidence_word_hits": 19.8,
+        "new_tokens": 523.0,
+        "seconds": 9.865,
+        "topic_hits": 6.6
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.02207102483586265,
+          "se": 0.49862812029980297
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.017039323560882114,
+          "se": 0.16970537311254855
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2449428101041579,
+          "se": 0.4089116556278592
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.24997451137913843,
+          "se": 0.12850509607420987
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.22790348654327577,
+          "se": 0.45856899925922345
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.5520880051979027,
+          "se": 0.5459980179897562
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.13252099193823635,
+          "se": 0.25011405021634037
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2850404444903553,
+          "se": 0.7002693872544611
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.13452656876931107,
+          "se": 0.4147218441017218
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.41756143642859167,
+          "se": 0.8775971834154123
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.24494897427831777
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.6,
+          "se": 0.39999999999999997
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 19.2,
+          "se": 2.3748684174075834
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.6,
+          "se": 3.0430248109405875
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 19.8,
+          "se": 2.3108440016582685
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.6,
+          "se": 3.0430248109405875
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "classification_joint_success": "inconclusive"
+  },
+  {
+    "medium": "blog",
+    "specialization": "joint",
+    "recipe": "lightrag",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 5,
+        "style_distance": 3.410815250007763,
+        "perspective_distance": 1.8596962250261118,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 592.0,
+        "seconds": 10.8576,
+        "topic_hits": 6.6
+      },
+      "B": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 5,
+        "style_distance": 3.0901173095339347,
+        "perspective_distance": 1.5727699353247828,
+        "evidence_word_hits": 17.6,
+        "new_tokens": 589.0,
+        "seconds": 9.4172,
+        "topic_hits": 6.6
+      },
+      "C": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 2,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 2.884690919718726,
+        "perspective_distance": 1.5106913809364513,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 656.8,
+        "seconds": 12.1816,
+        "topic_hits": 6.6
+      },
+      "D": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 3.347582393741785,
+        "perspective_distance": 1.4716881808050308,
+        "evidence_word_hits": 16.8,
+        "new_tokens": 544.8,
+        "seconds": 9.910599999999999,
+        "topic_hits": 6.6
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.320697940473828,
+          "se": 0.5719485054752407
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.2574650842078502,
+          "se": 0.10858616849463512
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.5261243302890368,
+          "se": 0.5348730022737207
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.4628914740230591,
+          "se": 0.3795634772074719
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.783589414496887,
+          "se": 0.5718402621170893
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.28692628970132883,
+          "se": 0.3738749740006466
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.10108175451975199,
+          "se": 0.19353294975039576
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.3490048440896604,
+          "se": 0.2729824183324091
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.039003200131420404,
+          "se": 0.2512726348315997
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2479230895699085,
+          "se": 0.13883900027750773
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.24494897427831777
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 17.6,
+          "se": 2.85657137141714
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.8,
+          "se": 0.7348469228349535
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 16.8,
+          "se": 3.0066592756745814
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.8,
+          "se": 0.7348469228349535
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "classification_joint_success": "inconclusive"
+  },
+  {
+    "medium": "linkedin",
+    "specialization": "joint",
+    "recipe": "format",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 2,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 2,
+        "style_distance": 0.8426642689929997,
+        "perspective_distance": 0.955912863530469,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 304.8,
+        "seconds": 4.2126,
+        "topic_hits": 4.0
+      },
+      "B": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 3,
+        "style_distance": 0.7357380333208547,
+        "perspective_distance": 0.8136577105656446,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 328.0,
+        "seconds": 3.5328000000000004,
+        "topic_hits": 3.6
+      },
+      "C": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 0,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 0,
+        "style_distance": 0.7512233630510881,
+        "perspective_distance": 0.7924507471941188,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 299.6,
+        "seconds": 4.3354,
+        "topic_hits": 4.2
+      },
+      "D": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 5,
+        "style_distance": 0.7569160765567975,
+        "perspective_distance": 0.8528046136183743,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 326.0,
+        "seconds": 4.7918,
+        "topic_hits": 4.6
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 1.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.8,
+          "se": 0.19999999999999998
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.10692623567214485,
+          "se": 0.05197980839792901
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.02117804323594268,
+          "se": 0.047214046824735706
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.09144090594191161,
+          "se": 0.03212047037552904
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.005692713505709435,
+          "se": 0.04517106403222001
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.11261894917785428,
+          "se": 0.026367463135789942
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.14225515296482433,
+          "se": 0.107332944506197
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.03914690305272979,
+          "se": 0.05648653106481378
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.16346211633635016,
+          "se": 0.06349973110740677
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.060353866424255644,
+          "se": 0.10584988347290791
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.20260901938907994,
+          "se": 0.08310395308272253
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 1.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.6,
+          "se": 0.24494897427831777
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "classification_joint_success": "context-aware SFT appears beneficial"
+  },
+  {
+    "medium": "linkedin",
+    "specialization": "joint",
+    "recipe": "style",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 2,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 2,
+        "style_distance": 0.8426642689929997,
+        "perspective_distance": 0.955912863530469,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 304.8,
+        "seconds": 4.2126,
+        "topic_hits": 4.0
+      },
+      "B": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 1,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 1,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.864895068272905,
+        "perspective_distance": 0.7406631031455353,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 290.4,
+        "seconds": 2.7735999999999996,
+        "topic_hits": 5.6
+      },
+      "C": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 1,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 1,
+        "style_distance": 0.7840645396504657,
+        "perspective_distance": 0.8159411173519698,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 292.8,
+        "seconds": 4.0704,
+        "topic_hits": 4.0
+      },
+      "D": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.809868088311633,
+        "perspective_distance": 0.8396062551166109,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 252.2,
+        "seconds": 3.6372,
+        "topic_hits": 4.8
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.6,
+          "se": 0.39999999999999997
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.3741657386773941
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.022230799279905365,
+          "se": 0.051441397774948376
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.055026979961271885,
+          "se": 0.04602815102984852
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.05859972934253386,
+          "se": 0.034213746298417676
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.025803548661167342,
+          "se": 0.07088996950777074
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0035727493812619747,
+          "se": 0.061395612965173006
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.21524976038493365,
+          "se": 0.16327442785892085
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.09894315197107555,
+          "se": 0.21349808847843146
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.1399717461784991,
+          "se": 0.07492940527058675
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.023665137764640985,
+          "se": 0.10554987901109826
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.23891489814957464,
+          "se": 0.25298611646288305
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.6,
+          "se": 0.39999999999999997
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.3741657386773941
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "classification_joint_success": "inference-only conditioning appears sufficient"
+  },
+  {
+    "medium": "linkedin",
+    "specialization": "joint",
+    "recipe": "style_format",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 2,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 2,
+        "style_distance": 0.8426642689929997,
+        "perspective_distance": 0.955912863530469,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 304.8,
+        "seconds": 4.2126,
+        "topic_hits": 4.0
+      },
+      "B": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 1,
+        "refusal": 0,
+        "joint_success": 3,
+        "style_distance": 0.7393844631780626,
+        "perspective_distance": 0.7860068126315881,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 338.4,
+        "seconds": 4.1934,
+        "topic_hits": 4.4
+      },
+      "C": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 0,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 0,
+        "style_distance": 0.7066264137493705,
+        "perspective_distance": 0.817098408959542,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 321.2,
+        "seconds": 4.7326,
+        "topic_hits": 3.6
+      },
+      "D": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 3,
+        "format_ok": 5,
+        "copy_fail": 1,
+        "refusal": 0,
+        "joint_success": 2,
+        "style_distance": 0.7312177454179287,
+        "perspective_distance": 0.7490998413383361,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 342.4,
+        "seconds": 4.6626,
+        "topic_hits": 4.2
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.10327980581493697,
+          "se": 0.062193272106134935
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.008166717760133913,
+          "se": 0.07375596658316347
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.13603785524362905,
+          "se": 0.030415404948171316
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.024591331668558158,
+          "se": 0.04830822026308546
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.12787113748349513,
+          "se": 0.05797204254517008
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.16990605089888078,
+          "se": 0.09250234538947542
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.03690697129325203,
+          "se": 0.08430195587336518
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.13881445457092698,
+          "se": 0.06176466223070283
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.06799856762120585,
+          "se": 0.13475664429660442
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.10190748327767493,
+          "se": 0.0618364394556949
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.6,
+          "se": 0.24494897427831777
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "classification_joint_success": "inconclusive"
+  },
+  {
+    "medium": "linkedin",
+    "specialization": "linkedin",
+    "recipe": "format",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.7579523006069134,
+        "perspective_distance": 0.7874129917440678,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 318.2,
+        "seconds": 3.8870000000000005,
+        "topic_hits": 4.4
+      },
+      "B": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.7316494303207332,
+        "perspective_distance": 0.7803638127986247,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 354.2,
+        "seconds": 3.53,
+        "topic_hits": 4.6
+      },
+      "C": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 3,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 3,
+        "style_distance": 0.7910194280513734,
+        "perspective_distance": 0.8051747554790515,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 300.6,
+        "seconds": 3.5987999999999998,
+        "topic_hits": 5.0
+      },
+      "D": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.7133534961679607,
+        "perspective_distance": 0.9454934102580964,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 346.0,
+        "seconds": 4.323600000000001,
+        "topic_hits": 5.0
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.3741657386773941
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.3741657386773941
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.0263028702861803,
+          "se": 0.056556315532912044
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.01829593415277244,
+          "se": 0.0648089521423057
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.03306712744445994,
+          "se": 0.06799077508512331
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.07766593188341268,
+          "se": 0.06188189310611976
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.05136306159723238,
+          "se": 0.09076756568448846
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.007049178945443079,
+          "se": 0.06515955117805215
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.1651295974594717,
+          "se": 0.06111517830511086
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.017761763734983706,
+          "se": 0.058899754992359624
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.14031865477904493,
+          "se": 0.035716444214215964
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.147367833724488,
+          "se": 0.08655431363317474
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.3741657386773941
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.3741657386773941
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "classification_joint_success": "inconclusive"
+  },
+  {
+    "medium": "linkedin",
+    "specialization": "linkedin",
+    "recipe": "style",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.7579523006069134,
+        "perspective_distance": 0.7874129917440678,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 318.2,
+        "seconds": 3.8870000000000005,
+        "topic_hits": 4.4
+      },
+      "B": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 1,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.770553236678096,
+        "perspective_distance": 0.8012173644669618,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 252.6,
+        "seconds": 2.6848,
+        "topic_hits": 5.0
+      },
+      "C": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 3,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 3,
+        "style_distance": 0.7731725355736254,
+        "perspective_distance": 0.7950270575503038,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 242.4,
+        "seconds": 3.2230000000000003,
+        "topic_hits": 4.4
+      },
+      "D": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 3,
+        "format_ok": 5,
+        "copy_fail": 1,
+        "refusal": 0,
+        "joint_success": 3,
+        "style_distance": 0.7948597439785876,
+        "perspective_distance": 0.6932749897053369,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 240.6,
+        "seconds": 3.4054,
+        "topic_hits": 5.2
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.012600936071182645,
+          "se": 0.05675112817939294
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.024306507300491532,
+          "se": 0.04477005382534425
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.015220234966711899,
+          "se": 0.07028932476114957
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.02168720840496228,
+          "se": 0.0511488595298658
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.009086272333779632,
+          "se": 0.05182297168452801
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.013804372722894042,
+          "se": 0.18388540104988585
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.10794237476162497,
+          "se": 0.18772679722406826
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.007614065806236048,
+          "se": 0.0571805054862407
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.10175206784496696,
+          "se": 0.1067322813081025
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.115556440567861,
+          "se": 0.16779998474593685
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "classification_joint_success": "inconclusive"
+  },
+  {
+    "medium": "linkedin",
+    "specialization": "linkedin",
+    "recipe": "style_format",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.7579523006069134,
+        "perspective_distance": 0.7874129917440678,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 318.2,
+        "seconds": 3.8870000000000005,
+        "topic_hits": 4.4
+      },
+      "B": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.7533830886638875,
+        "perspective_distance": 0.7797632483215001,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 362.2,
+        "seconds": 4.2152,
+        "topic_hits": 4.8
+      },
+      "C": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.8453084911584938,
+        "perspective_distance": 0.7644920992786112,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 245.8,
+        "seconds": 3.3166,
+        "topic_hits": 4.4
+      },
+      "D": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 1,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.7465998368640284,
+        "perspective_distance": 0.8035576457218626,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 308.8,
+        "seconds": 4.0122,
+        "topic_hits": 4.6
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.6324555320336759
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.004569211943025997,
+          "se": 0.02865101421192299
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.006783251799859014,
+          "se": 0.051496663580154124
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.08735619055158043,
+          "se": 0.08290284376849277
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.09870865429446544,
+          "se": 0.10574977413788103
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.09413944235143945,
+          "se": 0.13099997299503335
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.0076497434225676455,
+          "se": 0.13439087249483314
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.023794397400362533,
+          "se": 0.12341857805277955
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.022920892465456533,
+          "se": 0.07022100549740037
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.03906554644325142,
+          "se": 0.07563057119084755
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.04671528986581906,
+          "se": 0.14226230957578534
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.48989794855663554
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "classification_joint_success": "inconclusive"
+  },
+  {
+    "medium": "x",
+    "specialization": "joint",
+    "recipe": "dense",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 1,
+        "format_ok": 2,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 1,
+        "style_distance": 0.6765221528866492,
+        "perspective_distance": 0.5336890024610695,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 72.4,
+        "seconds": 1.142,
+        "topic_hits": 6.4
+      },
+      "B": {
+        "n": 5,
+        "eos": 4,
+        "token_cap": 1,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 4,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.7921749581012538,
+        "perspective_distance": 1.3755998718580063,
+        "evidence_word_hits": 5.4,
+        "new_tokens": 71.8,
+        "seconds": 0.9052,
+        "topic_hits": 4.8
+      },
+      "C": {
+        "n": 5,
+        "eos": 4,
+        "token_cap": 1,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 4,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.8094232839002183,
+        "perspective_distance": 0.5765163530724959,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 71.4,
+        "seconds": 1.167,
+        "topic_hits": 6.0
+      },
+      "D": {
+        "n": 5,
+        "eos": 4,
+        "token_cap": 1,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 4,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.7926266183550806,
+        "perspective_distance": 1.2904833604465185,
+        "evidence_word_hits": 5.4,
+        "new_tokens": 74.4,
+        "seconds": 1.162,
+        "topic_hits": 5.2
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.6,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.6,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.6,
+          "se": 0.24494897427831777
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.11565280521460457,
+          "se": 0.053356106503346844
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0004516602538269021,
+          "se": 0.026465661018123178
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.1329011310135691,
+          "se": 0.042203243268389694
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.016796665545137635,
+          "se": 0.04069059557864693
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.1324494707597422,
+          "se": 0.05268635211521814
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.8419108693969367,
+          "se": 0.3266244941925361
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.08511651141148775,
+          "se": 0.03643158383360189
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.04282735061142638,
+          "se": 0.0636677521293112
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.7139670073740225,
+          "se": 0.2653135969501287
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.1279438620229141,
+          "se": 0.07775563059042774
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.6,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.6,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.6,
+          "se": 0.24494897427831777
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.24494897427831777
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 5.4,
+          "se": 2.4617067250182343
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 5.4,
+          "se": 2.4617067250182343
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        }
+      }
+    },
+    "classification_joint_success": "inference-only conditioning appears sufficient"
+  },
+  {
+    "medium": "x",
+    "specialization": "joint",
+    "recipe": "profile",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 1,
+        "format_ok": 2,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 1,
+        "style_distance": 0.6765221528866492,
+        "perspective_distance": 0.5336890024610695,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 72.4,
+        "seconds": 1.142,
+        "topic_hits": 6.4
+      },
+      "B": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 3,
+        "format_ok": 3,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 3,
+        "style_distance": 0.7695764229878228,
+        "perspective_distance": 0.966634835883321,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 59.8,
+        "seconds": 0.8400000000000001,
+        "topic_hits": 5.4
+      },
+      "C": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 3,
+        "format_ok": 4,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 3,
+        "style_distance": 0.9480201288418882,
+        "perspective_distance": 0.8702760245538619,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 62.2,
+        "seconds": 1.012,
+        "topic_hits": 4.8
+      },
+      "D": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 4,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 4,
+        "style_distance": 0.8178130905624312,
+        "perspective_distance": 1.1020032480846529,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 71.4,
+        "seconds": 1.07,
+        "topic_hits": 6.2
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.09305427010117359,
+          "se": 0.06300833088501569
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.04823666757460845,
+          "se": 0.04377349210205871
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.2714979759552391,
+          "se": 0.1728424124497419
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.13020703827945707,
+          "se": 0.18167340654204298
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.22326130838063066,
+          "se": 0.1597842289758429
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.43294583342225146,
+          "se": 0.12844108707680096
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.13536841220133192,
+          "se": 0.08356070142294196
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.3365870220927923,
+          "se": 0.2212983987540149
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2317272235307911,
+          "se": 0.1385845712538243
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.2012186098914604,
+          "se": 0.18670447834947235
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "classification_joint_success": "inconclusive"
+  },
+  {
+    "medium": "x",
+    "specialization": "x",
+    "recipe": "dense",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 4,
+        "token_cap": 1,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 3,
+        "format_ok": 4,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 3,
+        "style_distance": 0.7859988980607733,
+        "perspective_distance": 0.4795465468308258,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 50.6,
+        "seconds": 1.156,
+        "topic_hits": 6.6
+      },
+      "B": {
+        "n": 5,
+        "eos": 4,
+        "token_cap": 1,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 4,
+        "format_ok": 4,
+        "copy_fail": 1,
+        "refusal": 0,
+        "joint_success": 3,
+        "style_distance": 0.8065661983273277,
+        "perspective_distance": 0.8876142634777944,
+        "evidence_word_hits": 6.8,
+        "new_tokens": 60.4,
+        "seconds": 0.7981999999999999,
+        "topic_hits": 6.0
+      },
+      "C": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 2,
+        "format_ok": 3,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 2,
+        "style_distance": 0.962451335232999,
+        "perspective_distance": 0.8868911670646634,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 70.6,
+        "seconds": 0.937,
+        "topic_hits": 5.2
+      },
+      "D": {
+        "n": 5,
+        "eos": 4,
+        "token_cap": 1,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 3,
+        "format_ok": 4,
+        "copy_fail": 1,
+        "refusal": 0,
+        "joint_success": 2,
+        "style_distance": 0.8050808436512158,
+        "perspective_distance": 0.81626897868586,
+        "evidence_word_hits": 6.0,
+        "new_tokens": 54.8,
+        "seconds": 1.173,
+        "topic_hits": 6.2
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.020567300266554355,
+          "se": 0.09440142879291219
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.0014853546761118385,
+          "se": 0.014708686311763237
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.1764524371722257,
+          "se": 0.1960070795100377
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.15737049158178318,
+          "se": 0.13136021462794498
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.17793779184833752,
+          "se": 0.1925378417582034
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.40806771664696856,
+          "se": 0.18317656758034137
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.07134528479193439,
+          "se": 0.15746115072870917
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.4073446202338376,
+          "se": 0.23396933886048485
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.07062218837880342,
+          "se": 0.34276456284179685
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.47868990502577197,
+          "se": 0.362119660848279
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.31622776601683794
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 6.8,
+          "se": 3.215587038162705
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.8,
+          "se": 0.7999999999999999
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 6.0,
+          "se": 3.361547262794322
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.8,
+          "se": 0.7999999999999999
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        }
+      }
+    },
+    "classification_joint_success": "inconclusive"
+  },
+  {
+    "medium": "x",
+    "specialization": "x",
+    "recipe": "profile",
+    "cells": {
+      "A": {
+        "n": 5,
+        "eos": 4,
+        "token_cap": 1,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 3,
+        "format_ok": 4,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 3,
+        "style_distance": 0.7859988980607733,
+        "perspective_distance": 0.4795465468308258,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 50.6,
+        "seconds": 1.156,
+        "topic_hits": 6.6
+      },
+      "B": {
+        "n": 5,
+        "eos": 5,
+        "token_cap": 0,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 5,
+        "format_ok": 5,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 5,
+        "style_distance": 0.8747651073337451,
+        "perspective_distance": 0.6970342837762729,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 43.2,
+        "seconds": 0.837,
+        "topic_hits": 6.2
+      },
+      "C": {
+        "n": 5,
+        "eos": 3,
+        "token_cap": 2,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 1,
+        "format_ok": 2,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 1,
+        "style_distance": 0.9887491168506297,
+        "perspective_distance": 0.8251736124277288,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 94.4,
+        "seconds": 1.133,
+        "topic_hits": 5.0
+      },
+      "D": {
+        "n": 5,
+        "eos": 2,
+        "token_cap": 3,
+        "label_repetition": 0,
+        "text_repetition": 0,
+        "finished": 1,
+        "format_ok": 2,
+        "copy_fail": 0,
+        "refusal": 0,
+        "joint_success": 1,
+        "style_distance": 0.7167454142894704,
+        "perspective_distance": 0.5969171670450518,
+        "evidence_word_hits": 0.0,
+        "new_tokens": 101.4,
+        "seconds": 1.143,
+        "topic_hits": 6.6
+      }
+    },
+    "contrasts": {
+      "joint_success": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.8,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.24494897427831777
+        }
+      },
+      "style_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.08876620927297182,
+          "se": 0.14098037534050334
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.1580196930442748,
+          "se": 0.10021446912499514
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.20275021878985652,
+          "se": 0.18427564371435742
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.2720037025611595,
+          "se": 0.17826797147426712
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.3607699118341313,
+          "se": 0.2298852873527686
+        }
+      },
+      "perspective_distance": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2174877369454471,
+          "se": 0.23747334414956553
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.100117116731221,
+          "se": 0.22230983326478765
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.34562706559690304,
+          "se": 0.22940793759413108
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.22825644538267698,
+          "se": 0.2882935008622781
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.44574418232812396,
+          "se": 0.30518336222160497
+        }
+      },
+      "finished": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.4,
+          "se": 0.24494897427831777
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.8,
+          "se": 0.19999999999999998
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.24494897427831777
+        }
+      },
+      "format_ok": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.6,
+          "se": 0.24494897427831777
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.24494897427831777
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        }
+      },
+      "copy_fail": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "text_repetition": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "evidence_word_hits": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-B": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "C-A": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "D-C": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        },
+        "interaction": {
+          "n": 5,
+          "mean": 0.0,
+          "se": 0.0
+        }
+      },
+      "eos": {
+        "B-A": {
+          "n": 5,
+          "mean": 0.2,
+          "se": 0.19999999999999998
+        },
+        "D-B": {
+          "n": 5,
+          "mean": -0.6,
+          "se": 0.24494897427831777
+        },
+        "C-A": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "D-C": {
+          "n": 5,
+          "mean": -0.2,
+          "se": 0.19999999999999998
+        },
+        "interaction": {
+          "n": 5,
+          "mean": -0.4,
+          "se": 0.24494897427831777
+        }
+      }
+    },
+    "classification_joint_success": "context-aware SFT appears detrimental"
+  }
+]

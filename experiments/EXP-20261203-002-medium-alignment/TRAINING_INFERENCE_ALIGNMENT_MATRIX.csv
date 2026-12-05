@@ -1,0 +1,177 @@
+campaign,component,status,rows,identical_share,dependence_share,note
+original_qlora,context_free_blog,D,0,,,
+original_qlora,context_free_x,D,0,,,No dominant placeholder prompt was recorded.
+original_qlora,context_free_linkedin,D,0,,,
+original_qlora,topic_conditioned_x,D,0,,,
+original_qlora,topic_conditioned_linkedin,A,1,,,
+original_qlora,medium_guidance,D,0,,,
+original_qlora,style_examples,D,0,,,Training says 'Optional style example from a different post. Do not copy its sentences or its subject.' Inference says 'Style example from a different post. Do not copy it.'
+original_qlora,dense_retrieval,D,0,,,"Training puts a 'Retrieved note' in the user turn after a system caution. Inference puts 'Train-only retrieved note. Use it as evidence, not as wording to copy.' in the system turn, or the older 'Factual excerpts' block."
+original_qlora,content_realization,D,0,,,
+original_qlora,required_facts,D,0,,,
+original_qlora,counterfactual,D,0,,,
+original_qlora,persona_profile,D,0,,,Inference persona block begins 'Persona profile for Jason Lemkin.' That sentence is not the training guidance block.
+original_qlora,distractors,D,0,,,
+original_qlora,missing_information,D,0,,,
+original_qlora,graph_propositions,D,0,,,
+original_qlora,combined_context,D,0,,,"Inference arm L joins guidance, style, dense, and a catalog note in one system message. Training rows that carry two markers are not that joined block."
+relabel_qlora,context_free_blog,A,426,,,
+relabel_qlora,context_free_x,D,0,,,No dominant placeholder prompt was recorded.
+relabel_qlora,context_free_linkedin,D,0,,,
+relabel_qlora,topic_conditioned_x,A,13993,,,
+relabel_qlora,topic_conditioned_linkedin,A,958,,,
+relabel_qlora,medium_guidance,D,0,,,
+relabel_qlora,style_examples,D,0,,,Training says 'Optional style example from a different post. Do not copy its sentences or its subject.' Inference says 'Style example from a different post. Do not copy it.'
+relabel_qlora,dense_retrieval,D,0,,,"Training puts a 'Retrieved note' in the user turn after a system caution. Inference puts 'Train-only retrieved note. Use it as evidence, not as wording to copy.' in the system turn, or the older 'Factual excerpts' block."
+relabel_qlora,content_realization,D,0,,,
+relabel_qlora,required_facts,D,0,,,
+relabel_qlora,counterfactual,D,0,,,
+relabel_qlora,persona_profile,D,0,,,Inference persona block begins 'Persona profile for Jason Lemkin.' That sentence is not the training guidance block.
+relabel_qlora,distractors,D,0,,,
+relabel_qlora,missing_information,D,0,,,
+relabel_qlora,graph_propositions,D,0,,,
+relabel_qlora,combined_context,D,0,,,"Inference arm L joins guidance, style, dense, and a catalog note in one system message. Training rows that carry two markers are not that joined block."
+checkpoint_250,context_free_blog,A,1520,,,
+checkpoint_250,context_free_x,E,707,,,Training user slot is the placeholder 'a sharp SaaS observation' on the dominant rows.
+checkpoint_250,context_free_linkedin,E,300,,,Training user slot is the placeholder 'a SaaS founder takeaway' on the dominant rows.
+checkpoint_250,topic_conditioned_x,D,0,,,
+checkpoint_250,topic_conditioned_linkedin,D,0,,,
+checkpoint_250,medium_guidance,D,0,,,
+checkpoint_250,style_examples,D,0,,,Training says 'Optional style example from a different post. Do not copy its sentences or its subject.' Inference says 'Style example from a different post. Do not copy it.'
+checkpoint_250,dense_retrieval,D,0,,,"Training puts a 'Retrieved note' in the user turn after a system caution. Inference puts 'Train-only retrieved note. Use it as evidence, not as wording to copy.' in the system turn, or the older 'Factual excerpts' block."
+checkpoint_250,content_realization,D,0,,,
+checkpoint_250,required_facts,D,0,,,
+checkpoint_250,counterfactual,D,0,,,
+checkpoint_250,persona_profile,D,0,,,Inference persona block begins 'Persona profile for Jason Lemkin.' That sentence is not the training guidance block.
+checkpoint_250,distractors,D,0,,,
+checkpoint_250,missing_information,D,0,,,
+checkpoint_250,graph_propositions,D,0,,,
+checkpoint_250,combined_context,D,0,,,"Inference arm L joins guidance, style, dense, and a catalog note in one system message. Training rows that carry two markers are not that joined block."
+all_blog,context_free_blog,A,2492,,,
+all_blog,context_free_x,D,0,,,No dominant placeholder prompt was recorded.
+all_blog,context_free_linkedin,D,0,,,
+all_blog,topic_conditioned_x,D,0,,,
+all_blog,topic_conditioned_linkedin,D,0,,,
+all_blog,medium_guidance,D,0,,,
+all_blog,style_examples,D,0,,,Training says 'Optional style example from a different post. Do not copy its sentences or its subject.' Inference says 'Style example from a different post. Do not copy it.'
+all_blog,dense_retrieval,D,0,,,"Training puts a 'Retrieved note' in the user turn after a system caution. Inference puts 'Train-only retrieved note. Use it as evidence, not as wording to copy.' in the system turn, or the older 'Factual excerpts' block."
+all_blog,content_realization,D,0,,,
+all_blog,required_facts,D,0,,,
+all_blog,counterfactual,D,0,,,
+all_blog,persona_profile,D,0,,,Inference persona block begins 'Persona profile for Jason Lemkin.' That sentence is not the training guidance block.
+all_blog,distractors,D,0,,,
+all_blog,missing_information,D,0,,,
+all_blog,graph_propositions,D,0,,,
+all_blog,combined_context,D,0,,,"Inference arm L joins guidance, style, dense, and a catalog note in one system message. Training rows that carry two markers are not that joined block."
+continued_sft_pass2,context_free_blog,A,112,,,
+continued_sft_pass2,context_free_x,E,834,,,Training user slot is the placeholder 'a sharp SaaS observation' on the dominant rows.
+continued_sft_pass2,context_free_linkedin,E,366,,,Training user slot is the placeholder 'a SaaS founder takeaway' on the dominant rows.
+continued_sft_pass2,topic_conditioned_x,A,205,,,
+continued_sft_pass2,topic_conditioned_linkedin,A,151,,,
+continued_sft_pass2,medium_guidance,D,0,,,
+continued_sft_pass2,style_examples,D,0,,,Training says 'Optional style example from a different post. Do not copy its sentences or its subject.' Inference says 'Style example from a different post. Do not copy it.'
+continued_sft_pass2,dense_retrieval,D,0,,,"Training puts a 'Retrieved note' in the user turn after a system caution. Inference puts 'Train-only retrieved note. Use it as evidence, not as wording to copy.' in the system turn, or the older 'Factual excerpts' block."
+continued_sft_pass2,content_realization,D,0,,,
+continued_sft_pass2,required_facts,D,0,,,
+continued_sft_pass2,counterfactual,D,0,,,
+continued_sft_pass2,persona_profile,D,0,,,Inference persona block begins 'Persona profile for Jason Lemkin.' That sentence is not the training guidance block.
+continued_sft_pass2,distractors,D,0,,,
+continued_sft_pass2,missing_information,D,0,,,
+continued_sft_pass2,graph_propositions,D,0,,,
+continued_sft_pass2,combined_context,D,0,,,"Inference arm L joins guidance, style, dense, and a catalog note in one system message. Training rows that carry two markers are not that joined block."
+fresh_joint_005,context_free_blog,A,2999,,,
+fresh_joint_005,context_free_x,B,845,,,No dominant placeholder prompt was recorded.
+fresh_joint_005,context_free_linkedin,B,457,,,
+fresh_joint_005,topic_conditioned_x,A,205,,,
+fresh_joint_005,topic_conditioned_linkedin,A,151,,,
+fresh_joint_005,medium_guidance,D,0,,,
+fresh_joint_005,style_examples,D,0,,,Training says 'Optional style example from a different post. Do not copy its sentences or its subject.' Inference says 'Style example from a different post. Do not copy it.'
+fresh_joint_005,dense_retrieval,D,0,,,"Training puts a 'Retrieved note' in the user turn after a system caution. Inference puts 'Train-only retrieved note. Use it as evidence, not as wording to copy.' in the system turn, or the older 'Factual excerpts' block."
+fresh_joint_005,content_realization,E,1728,0.64,0.9222,
+fresh_joint_005,required_facts,D,0,0.64,0.9222,
+fresh_joint_005,counterfactual,E,144,,,
+fresh_joint_005,persona_profile,D,0,,,Inference persona block begins 'Persona profile for Jason Lemkin.' That sentence is not the training guidance block.
+fresh_joint_005,distractors,D,0,,,
+fresh_joint_005,missing_information,D,0,,,
+fresh_joint_005,graph_propositions,D,0,,,
+fresh_joint_005,combined_context,D,0,,,"Inference arm L joins guidance, style, dense, and a catalog note in one system message. Training rows that carry two markers are not that joined block."
+fresh_joint_006,context_free_blog,A,2246,,,
+fresh_joint_006,context_free_x,E,977,,,Training user slot is the placeholder 'a sharp SaaS observation' on the dominant rows.
+fresh_joint_006,context_free_linkedin,E,457,,,Training user slot is the placeholder 'a SaaS founder takeaway' on the dominant rows.
+fresh_joint_006,topic_conditioned_x,A,1,,,
+fresh_joint_006,topic_conditioned_linkedin,A,53,,,
+fresh_joint_006,medium_guidance,C,950,0.9701,0.55,
+fresh_joint_006,style_examples,E,436,0.9633,0.6375,"Training says 'Optional style example from a different post. Do not copy its sentences or its subject.' Inference says 'Style example from a different post. Do not copy it.' Among comparable rows, 420/436 have the same output as the context-free persona row."
+fresh_joint_006,dense_retrieval,D,0,,,"Training puts a 'Retrieved note' in the user turn after a system caution. Inference puts 'Train-only retrieved note. Use it as evidence, not as wording to copy.' in the system turn, or the older 'Factual excerpts' block."
+fresh_joint_006,content_realization,E,950,0.9632,0.8989,"Among comparable rows, 915/950 have the same output as the context-free persona row."
+fresh_joint_006,required_facts,E,996,0.9632,0.8989,"Among comparable rows, 915/950 have the same output as the context-free persona row."
+fresh_joint_006,counterfactual,E,46,0.0,0.9783,
+fresh_joint_006,persona_profile,D,0,,,Inference persona block begins 'Persona profile for Jason Lemkin.' That sentence is not the training guidance block.
+fresh_joint_006,distractors,D,0,,,
+fresh_joint_006,missing_information,D,0,,,
+fresh_joint_006,graph_propositions,D,0,,,
+fresh_joint_006,combined_context,E,1244,,,"Inference arm L joins guidance, style, dense, and a catalog note in one system message. Training rows that carry two markers are not that joined block."
+coverage_sft,context_free_blog,A,1968,,,
+coverage_sft,context_free_x,E,8591,,,Training user slot is the placeholder 'a sharp SaaS observation' on the dominant rows.
+coverage_sft,context_free_linkedin,E,539,,,Training user slot is the placeholder 'a SaaS founder takeaway' on the dominant rows.
+coverage_sft,topic_conditioned_x,A,1318,,,
+coverage_sft,topic_conditioned_linkedin,A,200,,,
+coverage_sft,medium_guidance,C,950,0.9544,0.55,
+coverage_sft,style_examples,E,436,0.945,0.6375,"Training says 'Optional style example from a different post. Do not copy its sentences or its subject.' Inference says 'Style example from a different post. Do not copy it.' Among comparable rows, 412/436 have the same output as the context-free persona row."
+coverage_sft,dense_retrieval,E,399,0.9524,0.7941,"Training puts a 'Retrieved note' in the user turn after a system caution. Inference puts 'Train-only retrieved note. Use it as evidence, not as wording to copy.' in the system turn, or the older 'Factual excerpts' block. Among comparable rows, 380/399 have the same output as the context-free persona row."
+coverage_sft,content_realization,E,120,0.9417,0.8583,"Among comparable rows, 113/120 have the same output as the context-free persona row."
+coverage_sft,required_facts,E,120,0.9417,0.8583,"Among comparable rows, 113/120 have the same output as the context-free persona row."
+coverage_sft,counterfactual,D,0,,,
+coverage_sft,persona_profile,D,0,,,Inference persona block begins 'Persona profile for Jason Lemkin.' That sentence is not the training guidance block.
+coverage_sft,distractors,D,0,,,
+coverage_sft,missing_information,D,0,,,
+coverage_sft,graph_propositions,D,0,,,
+coverage_sft,combined_context,E,368,,,"Inference arm L joins guidance, style, dense, and a catalog note in one system message. Training rows that carry two markers are not that joined block."
+dpo_579,context_free_blog,A,340,,,
+dpo_579,context_free_x,E,141,,,Training user slot is the placeholder 'a sharp SaaS observation' on the dominant rows.
+dpo_579,context_free_linkedin,E,58,,,Training user slot is the placeholder 'a SaaS founder takeaway' on the dominant rows.
+dpo_579,topic_conditioned_x,A,19,,,
+dpo_579,topic_conditioned_linkedin,A,22,,,
+dpo_579,medium_guidance,D,0,,,
+dpo_579,style_examples,D,0,,,Training says 'Optional style example from a different post. Do not copy its sentences or its subject.' Inference says 'Style example from a different post. Do not copy it.'
+dpo_579,dense_retrieval,D,0,,,"Training puts a 'Retrieved note' in the user turn after a system caution. Inference puts 'Train-only retrieved note. Use it as evidence, not as wording to copy.' in the system turn, or the older 'Factual excerpts' block."
+dpo_579,content_realization,E,40,0.0,0.875,
+dpo_579,required_facts,E,40,0.0,0.875,
+dpo_579,counterfactual,D,0,,,
+dpo_579,persona_profile,D,0,,,Inference persona block begins 'Persona profile for Jason Lemkin.' That sentence is not the training guidance block.
+dpo_579,distractors,D,0,,,
+dpo_579,missing_information,D,0,,,
+dpo_579,graph_propositions,D,0,,,
+dpo_579,combined_context,E,40,,,"Inference arm L joins guidance, style, dense, and a catalog note in one system message. Training rows that carry two markers are not that joined block."
+dpo_735,context_free_blog,A,320,,,
+dpo_735,context_free_x,D,0,,,No dominant placeholder prompt was recorded.
+dpo_735,context_free_linkedin,D,0,,,
+dpo_735,topic_conditioned_x,A,200,,,
+dpo_735,topic_conditioned_linkedin,A,180,,,
+dpo_735,medium_guidance,B,5,,,
+dpo_735,style_examples,E,4,,,Training says 'Optional style example from a different post. Do not copy its sentences or its subject.' Inference says 'Style example from a different post. Do not copy it.'
+dpo_735,dense_retrieval,D,0,,,"Training puts a 'Retrieved note' in the user turn after a system caution. Inference puts 'Train-only retrieved note. Use it as evidence, not as wording to copy.' in the system turn, or the older 'Factual excerpts' block."
+dpo_735,content_realization,E,40,0.0,0.3333,
+dpo_735,required_facts,E,40,0.0,0.3333,
+dpo_735,counterfactual,D,0,,,
+dpo_735,persona_profile,D,0,,,Inference persona block begins 'Persona profile for Jason Lemkin.' That sentence is not the training guidance block.
+dpo_735,distractors,D,0,,,
+dpo_735,missing_information,D,0,,,
+dpo_735,graph_propositions,D,0,,,
+dpo_735,combined_context,E,40,,,"Inference arm L joins guidance, style, dense, and a catalog note in one system message. Training rows that carry two markers are not that joined block."
+dpo_114,context_free_blog,D,0,,,
+dpo_114,context_free_x,D,0,,,No dominant placeholder prompt was recorded.
+dpo_114,context_free_linkedin,D,0,,,
+dpo_114,topic_conditioned_x,A,80,,,
+dpo_114,topic_conditioned_linkedin,A,34,,,
+dpo_114,medium_guidance,D,0,,,
+dpo_114,style_examples,D,0,,,Training says 'Optional style example from a different post. Do not copy its sentences or its subject.' Inference says 'Style example from a different post. Do not copy it.'
+dpo_114,dense_retrieval,D,0,,,"Training puts a 'Retrieved note' in the user turn after a system caution. Inference puts 'Train-only retrieved note. Use it as evidence, not as wording to copy.' in the system turn, or the older 'Factual excerpts' block."
+dpo_114,content_realization,D,0,,,
+dpo_114,required_facts,D,0,,,
+dpo_114,counterfactual,D,0,,,
+dpo_114,persona_profile,D,0,,,Inference persona block begins 'Persona profile for Jason Lemkin.' That sentence is not the training guidance block.
+dpo_114,distractors,D,0,,,
+dpo_114,missing_information,D,0,,,
+dpo_114,graph_propositions,D,0,,,
+dpo_114,combined_context,D,0,,,"Inference arm L joins guidance, style, dense, and a catalog note in one system message. Training rows that carry two markers are not that joined block."

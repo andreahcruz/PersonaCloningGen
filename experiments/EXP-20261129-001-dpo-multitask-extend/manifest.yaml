@@ -1,0 +1,44 @@
+experiment_id: EXP-20261129-001-dpo-multitask-extend
+timestamp: "2026-11-29T16:15:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261129-001-dpo-multitask-extend/config/audit_completed_run.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261129-001-dpo-multitask-extend/config/bench_checkpoint.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261129-001-dpo-multitask-extend/config/completion_diagnostic.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261129-001-dpo-multitask-extend/config/train_extend.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261129-001-dpo-multitask-extend/config/generate_pass3.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261129-001-dpo-multitask-extend/config/score_pass3.py"
+status: complete
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261128-001-dpo-cp250-multitask/raw/pairs.jsonl"
+  source_hashes:
+    pairs_sha256: "57b3427ee926605fcfa65cd309657cc4c70ce6058abeb30502df059551101c6e"
+    pass2_adapter_sha256: "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a"
+    topics_sha256: "f032f58e84205c2e564f9fb058a2312d9c3a8a84105709816dc0c845328c3d46"
+  processed_dataset_hash: "57b3427ee926605fcfa65cd309657cc4c70ce6058abeb30502df059551101c6e"
+  split_manifest_hash: "assignments were not changed"
+  gold_eval_hash: "n/a; the 30-topic gold file was not read"
+rag:
+  persona_profile_hash: "n/a; persona off"
+  chroma_collection: "n/a; retrieval off"
+  index_version_or_snapshot: "n/a; LightRAG off"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "resume step 8000 18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a; step 12000 3d89ba07e755b9496f7abfa4939527a097c103a4f98afed9339b3c30173625de"
+  config: "locked recipe learning rate 5e-7; sequence-summed DPO; restored Adam state; pass 3 only, steps 8001-12000; passes 4 and 5 not started"
+  random_seed: "pass-3 order seed 2984002; dropout 0; the source checkpoint did not save RNG state"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge was not used"
+  judge_config: "October evaluators; development panel; endpoint step 12000 only"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; trl 0.24.0; peft 0.19.1; bitsandbytes 0.49.2; unsloth 2026.5.2; unsloth_zoo 2026.5.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/extend steps 9000, 10000, 11000, 12000; raw/generations.jsonl"
+  metrics: "metrics/resume_validation.json; metrics/steps.jsonl; metrics/identity.json; metrics/paired.json; metrics/scored.jsonl"
+  warnings_and_failures: "Continuation criteria A, B, and C failed. Pass 3 style versus pass 2 is +0.067 [+0.002, +0.131]. Perspective is +0.122 [+0.020, +0.223]. Passes 4 and 5 were not started. The 1e-3 gradient test and the 0.01 relative-L2 gate remain failed. Checkpoint 250 stays selected. No adapter was promoted."

@@ -1,0 +1,523 @@
+{
+  "experiments/EXP-20261004-007-unified-rescore/metrics/summary.json": {
+    "selection_by_experiment": {
+      "EXP-20261001-007-mixed-medium-compare": {
+        "selected": "EXP-20261001-007-mixed-medium-compare/cleaned",
+        "reason": "passed_gates_then_ranked_persona_style_then_later_axes",
+        "used_for_selection": [
+          "persona_style",
+          "perspective_fidelity",
+          "task_adherence"
+        ],
+        "refused_diagnostics": [
+          "bleu",
+          "rouge_l",
+          "bertscore",
+          "gold_rubric_overall",
+          "early_eot_rate",
+          "mid_sentence_stop_rate"
+        ],
+        "ranking": [
+          "EXP-20261001-007-mixed-medium-compare/cleaned",
+          "EXP-20261001-007-mixed-medium-compare/r32",
+          "EXP-20261001-007-mixed-medium-compare/balanced"
+        ],
+        "weights_are_project_decision": true,
+        "utility_weights": {
+          "persona_style": 0.45,
+          "perspective_fidelity": 0.2,
+          "writing_quality": 0.25,
+          "task_adherence": 0.1
+        }
+      },
+      "EXP-20261001-010-repaired-and-baselines": {
+        "selected": "EXP-20261001-010-repaired-and-baselines/repaired",
+        "reason": "passed_gates_then_ranked_persona_style_then_later_axes",
+        "used_for_selection": [
+          "persona_style",
+          "perspective_fidelity",
+          "task_adherence"
+        ],
+        "refused_diagnostics": [
+          "bleu",
+          "rouge_l",
+          "bertscore",
+          "gold_rubric_overall",
+          "early_eot_rate",
+          "mid_sentence_stop_rate"
+        ],
+        "ranking": [
+          "EXP-20261001-010-repaired-and-baselines/repaired",
+          "EXP-20261001-010-repaired-and-baselines/lemkin-clone-v6",
+          "EXP-20261001-010-repaired-and-baselines/lemkin-clone-v5",
+          "EXP-20261001-010-repaired-and-baselines/llama3.1"
+        ],
+        "weights_are_project_decision": true,
+        "utility_weights": {
+          "persona_style": 0.45,
+          "perspective_fidelity": 0.2,
+          "writing_quality": 0.25,
+          "task_adherence": 0.1
+        }
+      },
+      "EXP-20261004-003-repaired-vs-relabel": {
+        "selected": "EXP-20261004-003-repaired-vs-relabel/relabel",
+        "reason": "passed_gates_then_ranked_persona_style_then_later_axes",
+        "used_for_selection": [
+          "persona_style",
+          "perspective_fidelity",
+          "task_adherence"
+        ],
+        "refused_diagnostics": [
+          "bleu",
+          "rouge_l",
+          "bertscore",
+          "gold_rubric_overall",
+          "early_eot_rate",
+          "mid_sentence_stop_rate"
+        ],
+        "ranking": [
+          "EXP-20261004-003-repaired-vs-relabel/relabel",
+          "EXP-20261004-003-repaired-vs-relabel/repaired"
+        ],
+        "weights_are_project_decision": true,
+        "utility_weights": {
+          "persona_style": 0.45,
+          "perspective_fidelity": 0.2,
+          "writing_quality": 0.25,
+          "task_adherence": 0.1
+        }
+      },
+      "EXP-20261004-004-repaired-vs-relabel-retrieval": {
+        "selected": "EXP-20261004-004-repaired-vs-relabel-retrieval/repaired",
+        "reason": "passed_gates_then_ranked_persona_style_then_later_axes",
+        "used_for_selection": [
+          "persona_style",
+          "perspective_fidelity",
+          "task_adherence"
+        ],
+        "refused_diagnostics": [
+          "bleu",
+          "rouge_l",
+          "bertscore",
+          "gold_rubric_overall",
+          "early_eot_rate",
+          "mid_sentence_stop_rate"
+        ],
+        "ranking": [
+          "EXP-20261004-004-repaired-vs-relabel-retrieval/repaired",
+          "EXP-20261004-004-repaired-vs-relabel-retrieval/relabel"
+        ],
+        "weights_are_project_decision": true,
+        "utility_weights": {
+          "persona_style": 0.45,
+          "perspective_fidelity": 0.2,
+          "writing_quality": 0.25,
+          "task_adherence": 0.1
+        }
+      },
+      "EXP-20261004-005-repaired-vs-relabel-seed43": {
+        "selected": "EXP-20261004-005-repaired-vs-relabel-seed43/relabel",
+        "reason": "passed_gates_then_ranked_persona_style_then_later_axes",
+        "used_for_selection": [
+          "persona_style",
+          "perspective_fidelity",
+          "task_adherence"
+        ],
+        "refused_diagnostics": [
+          "bleu",
+          "rouge_l",
+          "bertscore",
+          "gold_rubric_overall",
+          "early_eot_rate",
+          "mid_sentence_stop_rate"
+        ],
+        "ranking": [
+          "EXP-20261004-005-repaired-vs-relabel-seed43/relabel",
+          "EXP-20261004-005-repaired-vs-relabel-seed43/repaired"
+        ],
+        "weights_are_project_decision": true,
+        "utility_weights": {
+          "persona_style": 0.45,
+          "perspective_fidelity": 0.2,
+          "writing_quality": 0.25,
+          "task_adherence": 0.1
+        }
+      },
+      "EXP-20261004-006-repaired-vs-relabel-seed44": {
+        "selected": "EXP-20261004-006-repaired-vs-relabel-seed44/relabel",
+        "reason": "passed_gates_then_ranked_persona_style_then_later_axes",
+        "used_for_selection": [
+          "persona_style",
+          "perspective_fidelity",
+          "task_adherence"
+        ],
+        "refused_diagnostics": [
+          "bleu",
+          "rouge_l",
+          "bertscore",
+          "gold_rubric_overall",
+          "early_eot_rate",
+          "mid_sentence_stop_rate"
+        ],
+        "ranking": [
+          "EXP-20261004-006-repaired-vs-relabel-seed44/relabel",
+          "EXP-20261004-006-repaired-vs-relabel-seed44/repaired"
+        ],
+        "weights_are_project_decision": true,
+        "utility_weights": {
+          "persona_style": 0.45,
+          "perspective_fidelity": 0.2,
+          "writing_quality": 0.25,
+          "task_adherence": 0.1
+        }
+      }
+    },
+    "writing_quality_calibration": {
+      "calibrated": false,
+      "role": "diagnostic_only",
+      "reason": "judge_not_run"
+    },
+    "calibration": {
+      "blog": {
+        "n_profile": 40,
+        "n_real_controls": 40,
+        "n_base_controls": 30,
+        "style_role": "selector",
+        "perspective_role": "selector",
+        "style_calibration": {
+          "n_real": 40,
+          "n_generic": 4,
+          "real_mean": 0.8531,
+          "generic_mean": 2.7015,
+          "margin": 0.05,
+          "limits": "Closer surface counts are not authorship accuracy. This is a style-distance diagnostic, not proof of authorship identity.",
+          "n_base": 30,
+          "base_mean": 1.8671,
+          "n_degraded": 2,
+          "degraded_mean": 6.1342,
+          "calibrated": true,
+          "reason": "real_closer_than_controls"
+        },
+        "perspective_calibration": {
+          "n_real": 40,
+          "n_generic": 4,
+          "real_mean": 0.8933,
+          "generic_mean": 2.9228,
+          "margin": 0.05,
+          "limits": "Closer surface counts are not authorship accuracy. This is a style-distance diagnostic, not proof of authorship identity.",
+          "n_base": 30,
+          "base_mean": 1.0362,
+          "n_degraded": 2,
+          "degraded_mean": 1.0715,
+          "calibrated": true,
+          "reason": "real_closer_than_controls"
+        }
+      },
+      "linkedin": {
+        "n_profile": 40,
+        "n_real_controls": 40,
+        "n_base_controls": 30,
+        "style_role": "diagnostic_only",
+        "perspective_role": "diagnostic_only",
+        "style_calibration": {
+          "n_real": 40,
+          "n_generic": 4,
+          "real_mean": 0.8136,
+          "generic_mean": 1.4956,
+          "margin": 0.05,
+          "limits": "Closer surface counts are not authorship accuracy. This is a style-distance diagnostic, not proof of authorship identity.",
+          "n_base": 30,
+          "base_mean": 0.7395,
+          "calibrated": false,
+          "reason": "real_not_closer_than_base"
+        },
+        "perspective_calibration": {
+          "n_real": 40,
+          "n_generic": 4,
+          "real_mean": 1.0602,
+          "generic_mean": 2.336,
+          "margin": 0.05,
+          "limits": "Closer surface counts are not authorship accuracy. This is a style-distance diagnostic, not proof of authorship identity.",
+          "n_base": 30,
+          "base_mean": 1.2568,
+          "n_degraded": 2,
+          "degraded_mean": 0.6794,
+          "calibrated": false,
+          "reason": "real_not_closer_than_degraded"
+        }
+      },
+      "x": {
+        "n_profile": 40,
+        "n_real_controls": 40,
+        "n_base_controls": 30,
+        "style_role": "diagnostic_only",
+        "perspective_role": "diagnostic_only",
+        "style_calibration": {
+          "n_real": 40,
+          "n_generic": 4,
+          "real_mean": 0.7709,
+          "generic_mean": 0.7284,
+          "margin": 0.05,
+          "limits": "Closer surface counts are not authorship accuracy. This is a style-distance diagnostic, not proof of authorship identity.",
+          "calibrated": false,
+          "reason": "real_not_closer_than_generic"
+        },
+        "perspective_calibration": {
+          "n_real": 40,
+          "n_generic": 4,
+          "real_mean": 0.7542,
+          "generic_mean": 1.0502,
+          "margin": 0.05,
+          "limits": "Closer surface counts are not authorship accuracy. This is a style-distance diagnostic, not proof of authorship identity.",
+          "n_base": 30,
+          "base_mean": 0.7009,
+          "calibrated": false,
+          "reason": "real_not_closer_than_base"
+        }
+      },
+      "talk": {
+        "n_profile": 0,
+        "n_real_controls": 0,
+        "n_base_controls": 30,
+        "style_role": "diagnostic_only",
+        "perspective_role": "diagnostic_only",
+        "style_calibration": {
+          "n_real": 0,
+          "n_generic": 0,
+          "real_mean": null,
+          "generic_mean": null,
+          "margin": 0.05,
+          "limits": "Closer surface counts are not authorship accuracy. This is a style-distance diagnostic, not proof of authorship identity.",
+          "calibrated": false,
+          "reason": "not_enough_controls"
+        },
+        "perspective_calibration": {
+          "n_real": 0,
+          "n_generic": 0,
+          "real_mean": null,
+          "generic_mean": null,
+          "margin": 0.05,
+          "limits": "Closer surface counts are not authorship accuracy. This is a style-distance diagnostic, not proof of authorship identity.",
+          "calibrated": false,
+          "reason": "not_enough_controls"
+        }
+      }
+    }
+  },
+  "experiments/EXP-20261004-008-writing-evidence/metrics/summary.json": {
+    "selection_by_experiment": {
+      "EXP-20261001-007-mixed-medium-compare": {
+        "selected": "EXP-20261001-007-mixed-medium-compare/cleaned",
+        "reason": "passed_gates_then_ranked_persona_style_then_later_axes",
+        "used_for_selection": [
+          "persona_style",
+          "perspective_fidelity",
+          "writing_quality",
+          "task_adherence",
+          "persona_utility"
+        ],
+        "refused_diagnostics": [
+          "bleu",
+          "rouge_l",
+          "bertscore",
+          "gold_rubric_overall",
+          "early_eot_rate",
+          "mid_sentence_stop_rate"
+        ],
+        "ranking": [
+          "EXP-20261001-007-mixed-medium-compare/cleaned",
+          "EXP-20261001-007-mixed-medium-compare/r32",
+          "EXP-20261001-007-mixed-medium-compare/balanced"
+        ],
+        "weights_are_project_decision": true,
+        "utility_weights": {
+          "persona_style": 0.45,
+          "perspective_fidelity": 0.2,
+          "writing_quality": 0.25,
+          "task_adherence": 0.1
+        }
+      },
+      "EXP-20261001-010-repaired-and-baselines": {
+        "selected": "EXP-20261001-010-repaired-and-baselines/repaired",
+        "reason": "passed_gates_then_ranked_persona_style_then_later_axes",
+        "used_for_selection": [
+          "persona_style",
+          "perspective_fidelity",
+          "writing_quality",
+          "task_adherence",
+          "persona_utility"
+        ],
+        "refused_diagnostics": [
+          "bleu",
+          "rouge_l",
+          "bertscore",
+          "gold_rubric_overall",
+          "early_eot_rate",
+          "mid_sentence_stop_rate"
+        ],
+        "ranking": [
+          "EXP-20261001-010-repaired-and-baselines/repaired",
+          "EXP-20261001-010-repaired-and-baselines/lemkin-clone-v6",
+          "EXP-20261001-010-repaired-and-baselines/lemkin-clone-v5",
+          "EXP-20261001-010-repaired-and-baselines/llama3.1"
+        ],
+        "weights_are_project_decision": true,
+        "utility_weights": {
+          "persona_style": 0.45,
+          "perspective_fidelity": 0.2,
+          "writing_quality": 0.25,
+          "task_adherence": 0.1
+        }
+      },
+      "EXP-20261004-003-repaired-vs-relabel": {
+        "selected": "EXP-20261004-003-repaired-vs-relabel/relabel",
+        "reason": "passed_gates_then_ranked_persona_style_then_later_axes",
+        "used_for_selection": [
+          "persona_style",
+          "perspective_fidelity",
+          "writing_quality",
+          "task_adherence",
+          "persona_utility"
+        ],
+        "refused_diagnostics": [
+          "bleu",
+          "rouge_l",
+          "bertscore",
+          "gold_rubric_overall",
+          "early_eot_rate",
+          "mid_sentence_stop_rate"
+        ],
+        "ranking": [
+          "EXP-20261004-003-repaired-vs-relabel/relabel",
+          "EXP-20261004-003-repaired-vs-relabel/repaired"
+        ],
+        "weights_are_project_decision": true,
+        "utility_weights": {
+          "persona_style": 0.45,
+          "perspective_fidelity": 0.2,
+          "writing_quality": 0.25,
+          "task_adherence": 0.1
+        }
+      },
+      "EXP-20261004-004-repaired-vs-relabel-retrieval": {
+        "selected": "EXP-20261004-004-repaired-vs-relabel-retrieval/repaired",
+        "reason": "passed_gates_then_ranked_persona_style_then_later_axes",
+        "used_for_selection": [
+          "persona_style",
+          "perspective_fidelity",
+          "writing_quality",
+          "task_adherence",
+          "persona_utility"
+        ],
+        "refused_diagnostics": [
+          "bleu",
+          "rouge_l",
+          "bertscore",
+          "gold_rubric_overall",
+          "early_eot_rate",
+          "mid_sentence_stop_rate"
+        ],
+        "ranking": [
+          "EXP-20261004-004-repaired-vs-relabel-retrieval/repaired",
+          "EXP-20261004-004-repaired-vs-relabel-retrieval/relabel"
+        ],
+        "weights_are_project_decision": true,
+        "utility_weights": {
+          "persona_style": 0.45,
+          "perspective_fidelity": 0.2,
+          "writing_quality": 0.25,
+          "task_adherence": 0.1
+        }
+      },
+      "EXP-20261004-005-repaired-vs-relabel-seed43": {
+        "selected": "EXP-20261004-005-repaired-vs-relabel-seed43/relabel",
+        "reason": "passed_gates_then_ranked_persona_style_then_later_axes",
+        "used_for_selection": [
+          "persona_style",
+          "perspective_fidelity",
+          "writing_quality",
+          "task_adherence",
+          "persona_utility"
+        ],
+        "refused_diagnostics": [
+          "bleu",
+          "rouge_l",
+          "bertscore",
+          "gold_rubric_overall",
+          "early_eot_rate",
+          "mid_sentence_stop_rate"
+        ],
+        "ranking": [
+          "EXP-20261004-005-repaired-vs-relabel-seed43/relabel",
+          "EXP-20261004-005-repaired-vs-relabel-seed43/repaired"
+        ],
+        "weights_are_project_decision": true,
+        "utility_weights": {
+          "persona_style": 0.45,
+          "perspective_fidelity": 0.2,
+          "writing_quality": 0.25,
+          "task_adherence": 0.1
+        }
+      },
+      "EXP-20261004-006-repaired-vs-relabel-seed44": {
+        "selected": "EXP-20261004-006-repaired-vs-relabel-seed44/relabel",
+        "reason": "passed_gates_then_ranked_persona_style_then_later_axes",
+        "used_for_selection": [
+          "persona_style",
+          "perspective_fidelity",
+          "writing_quality",
+          "task_adherence",
+          "persona_utility"
+        ],
+        "refused_diagnostics": [
+          "bleu",
+          "rouge_l",
+          "bertscore",
+          "gold_rubric_overall",
+          "early_eot_rate",
+          "mid_sentence_stop_rate"
+        ],
+        "ranking": [
+          "EXP-20261004-006-repaired-vs-relabel-seed44/relabel",
+          "EXP-20261004-006-repaired-vs-relabel-seed44/repaired"
+        ],
+        "weights_are_project_decision": true,
+        "utility_weights": {
+          "persona_style": 0.45,
+          "perspective_fidelity": 0.2,
+          "writing_quality": 0.25,
+          "task_adherence": 0.1
+        }
+      }
+    },
+    "writing_quality_calibration": {
+      "calibrated": true,
+      "role": "selector",
+      "reason": "writing_order_holds"
+    },
+    "stance_calibration": {
+      "calibrated": true,
+      "role": "selector",
+      "reason": "real_more_consistent_than_opposed_draft",
+      "real_rate": 1.0,
+      "opposed_rate": 0.0,
+      "judge_model": "qwen2.5:14b"
+    }
+  },
+  "experiments/EXP-20261005-003-relabel-rag-final/metrics/summary.json": {
+    "writing_quality_calibration": {
+      "calibrated": true,
+      "role": "selector",
+      "reason": "writing_order_holds"
+    },
+    "stance_calibration": {
+      "calibrated": true,
+      "role": "selector",
+      "reason": "real_more_consistent_than_opposed_draft",
+      "real_rate": 1.0,
+      "opposed_rate": 0.0,
+      "judge_model": "qwen2.5:14b"
+    }
+  }
+}

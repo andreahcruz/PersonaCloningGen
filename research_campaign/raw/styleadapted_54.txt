@@ -1,0 +1,422 @@
+
+
+===== PAGE 4 =====
+Dataset Train Sample Validation Sample Generated Input
+Enron Contents of email in the tone of
+[[jeff.dasovich@enron.com]]. Content:
+Did I respond? (Life is nuts; I’m losing it.)
+Anyway, Peter de Vroede signed ... about a
+thousand dumb little mistakes. Best, Jeff.
+As a follow-up to our call. Here is some
+additional information regarding QF pricing
+issues. QFs who voluntarily switched to PX
+pricing have been getting ... The concern is
+that the Commission’s ultimate decision...
+Recent Info on QF
+Pricing-related Is-
+sues.
+News
+(CNN)
+News article written by [[CNN]]. Article:
+MANILA, Philippines (CNN) – Dramatically
+played out on live television, an opposition
+politician ... "We’re going out for the sake
+of the safety of everybody," Philippines Sen.
+Antonio Trillanes said...
+ROOSEVELT, New York (CNN) – When
+Lisa Brown moved into her rental house
+on Long Island last summer with her three
+daughters,... facing foreclosure. After living
+in apartments, the spacious house got her at-
+tention immediately...
+Lisa Brown moved
+to Long Island
+rental ... Must
+leave due to the
+landlord’s mort-
+gage ...
+Table 1: Sample input format for training and input format generation for validation.
+tokens). Each email is annotated as: “Contents of
+email in the tone of [[email id]]. Content:”
+For validation, input prompts were created by
+generating subject lines using GPT-4o, providing
+realistic scenarios for instruction driven generation.
+News Dataset. We use articles from two sources:
+CNN-DailyMail (Hermann et al., 2015) (selecting
+only CNN-tagged articles) and BBC News (Greene
+and Cunningham, 2006), covering business, en-
+tertainment, politics, sports, and technology. The
+dataset includes: CNN (2000 articles, 1710k to-
+kens), BBC (1903 articles, 965k tokens) Each arti-
+cle is annotated as: “News article written by [[news
+agency]]. Article:”
+For validation, input prompts were created us-
+ing GPT-4o, transforming summary-like notes into
+full-text content. Additionally, the model was in-
+structed to modify writing style by adjusting re-
+gional spelling and vocabulary (e.g., American to
+British and vice versa).
+Marketing Email Dataset. We collect 1500
+(767k tokens) public marketing emails of an enter-
+prise1 which contains information spanning various
+product offerings for training and curate relevant
+prompts based on the products using GPT-4o. Each
+article is annotated as: “Marketing email written
+by [[enterprise]]. Email:”
+Table 1 provides sample input-output formats
+for training and testing.
+4.2 Baselines
+We train and evaluate on NVIDIA A100 40GB
+GPUs using three LLM families, averaging results
+over three runs (base, instruct).:
+Llama-3.1-8B Llama-3.1-8B-Instruct
+Mistral-7B-v0.1 Mistral-7B-Instruct-v0.1
+Qwen2.5-7B Qwen2.5-7B-Instruct
+1anonymized for blind peer review
+Supervised Fine-tuning on Instruction-
+following Models. We perform supervised
+fine-tuning with LoRA on instruction-tuned
+models using the text completion objective.
+The unstructured text is annotated, but instead
+of providing explicit instructions, we set the
+instruction field to an empty string (‘""’) and use
+the annotated corpus as the output. This allows us
+to train within the instruction-following template
+while adapting LoRA directly for text generation.
+Few-shot Prompting. We use few-shot prompt-
+ing as a baseline, where the model receives a few
+content examples associated with an author or style
+to assess its ability to infer tone and style without
+explicit training. The prompt follows a simple for-
+mat, such as: "Here are some examples of content
+in the tone of [[tana.jones@enron.com]]. «exam-
+ples»" or "Here are some examples of [[BBC]]
+news articles. «examples»."
+For the news dataset, examples are randomly se-
+lected across topics, while for Reddit, Enron, and
+marketing emails, they vary in length. No explicit
+instructions are provided beyond the examples, al-
+lowing the model to infer tone and style directly.
+We evaluate instruction-tuned models under two
+settings: one with an average prompt size of 3.5k
+tokens and another with 7k tokens. This setup tests
+how different prompt lengths affect the tradeoff
+between instruction following and style adaptation.
+Model Averaging (Model Soups). Follow-
+ing the "model soups" approach (Wortsman et al.,
+2022), we evaluate the impact of averaging the
+weights of multiple fine-tuned models. Specifi-
+cally, we average the weights of the base model
+fine-tuned on unstructured text with those of the
+instruction-following model. This technique aims
+to leverage the strengths of both models without in-
+creasing inference time, offering a potential method
+for implicit style transfer.
+
+===== PAGE 5 =====
+LLaMa-3.1 8B Mistral 7B Qwen-2.5 7B
+Method Jeff Red. A Ent. CNN BBC Avg. Jeff Red. A Ent. CNN BBC Avg. Jeff Red. A Ent. CNN BBC Avg.
+Instruct Model (No FT) 77.10 57.67 70.55
+Prompting 60.79 56.72 60.43 66.18 67.87 62.40 41.48 42.14 42.40 35.37 40.17 40.31 52.20 51.23 53.00 56.97 58.47 54.37
+Prompting (Long Context) 57.72 54.99 58.18 65.71 64.99 60.32 40.18 41.97 40.12 33.92 39.12 39.06 50.10 49.13 50.45 55.97 55.50 52.23
+Direct LoRA FT 50.24 54.55 54.44 65.80 69.06 58.82 46.04 47.03 45.44 43.41 42.93 44.97 48.20 51.22 50.76 57.13 59.77 53.42
+Model Soup (2:1) 67.12 69.72 68.16 72.38 71.58 69.79 48.29 51.88 49.12 45.08 44.71 47.91 60.11 63.97 62.23 63.00 62.50 62.36
+StyleAdaptedLM 71.94 72.02 71.74 72.54 71.94 72.04 48.56 52.31 50.12 45.13 45.80 48.29 64.27 65.10 64.59 63.14 63.47 64.11
+Table 2: IFEval (Strict) Accuracy. Red. A = Reddit User A, Ent. = Enterprise. Additional columns in Appendix A.
+LLaMa-3 8B Mistral 7B Qwen-2.5 7B
+Method Jeff Red. A Ent. CNN BBC Jeff Red. A Ent. CNN BBC Jeff Red. A Ent. CNN BBC
+Prompting 0.97 0.92 0.98 0.96 1.00 0.83 0.80 0.90 1.00 1.00 0.93 0.89 0.96 0.97 1.00
+Prompting (Long Context) 0.97 0.93 0.98 0.96 1.00 0.83 0.83 0.90 1.00 1.00 0.93 0.90 0.95 0.97 1.00
+Direct LoRA Fine-tuning 0.82 0.90 0.99 0.91 1.00 0.79 0.76 0.87 0.92 0.90 0.81 0.86 0.95 0.91 0.97
+Model Soup (2:1) 0.94 0.88 0.98 0.90 1.00 0.81 0.75 0.89 0.94 0.96 0.90 0.84 0.94 0.91 0.99
+StyleAdaptedLM 0.94 0.90 0.99 0.92 1.00 0.81 0.80 0.90 0.94 0.90 0.90 0.86 0.95 0.93 0.97
+Table 3: F1 Score of Style Adherence Based on Authorship Attribution. Additional columns in Appendix D.
+To optimize the merging process, we experi-
+ment with weighted averaging of the base model
+fine-tuned on annotated unstructured text and the
+instruction-tuned model. We test three merge ra-
+tios: 1:2, 1:1, and 2:1 (style-adapted base model to
+instruction-following model). In our experiments,
+we found the 2:1 ratio to perform best, providing
+the most effective adaptation with minimal regres-
+sion in instruction-following ability.
+4.3 Evaluation
+4.3.1 Instruction Following Ability
+We evaluate models’ ability to follow natural lan-
+guage instructions using IFEval (Zhou et al., 2023),
+which measures adherence to verifiable tasks (e.g.
+specific word counts or repeating keywords) across
+roughly 500 prompts for objective and reproducible
+evaluation. We compare performance against base-
+lines: fine-tuned models are prompted directly,
+while prompting-based variants append the instruc-
+tion after provided examples. Strict instruction-
+following accuracy scores are reported (Table 2).
+Additionally, we examine the impact of model
+merging on reasoning ability using the tinyMMLU
+benchmark (Polo et al., 2024), which includes 100
+curated examples from MMLU (Hendrycks et al.,
+2021) (Appendix B).
+4.3.2 Stylistic Adherence
+To evaluate stylistic adherence, particularly for nu-
+anced styles like brand voice or authorial style, we
+adapt methodologies from authorship attribution
+and supplement with human evaluations for the
+marketing email dataset.
+For authorship attribution, we train a classifier
+on Universal Author Representation (UAR) Embed-
+dings (Rivera-Soto et al., 2021). The classifier de-
+termines whether the generated text aligns with the
+intended author’s or news agency’s linguistic style.
+Successful classification indicates effective stylis-
+tic adherence. We train an SVM classifier (Cortes
+and Vapnik, 1995) for each author/agency using a
+3:2 ratio of positive to negative samples. Table 3 re-
+ports F1 scores for the generated text, while Table
+9 in Appendix C presents classifier accuracy on the
+validation set. While classifier-based evaluation
+quantifies stylistic adherence, distinguishing style
+from content remains challenging. However, the
+ROUGE-1 F1 scores, shown in Table 4, focus more
+on content similarity and reflect improvements in
+content generation as the models are exposed to
+larger datasets during training.
+LLaMa-3.1 8B Mistral 7B Qwen-2.5 7B
+Method BBC CNN BBC CNN BBC CNN
+Prompting 0.3205 0.2894 0.2194 0.2013 0.2773 0.2543
+Prompting (Long Context) 0.3549 0.3042 0.2273 0.2182 0.3072 0.2834
+Direct LoRA Fine-tuning 0.4089 0.3621 0.2823 0.2627 0.3593 0.3365
+Model Soup (2:1) 0.4186 0.3793 0.2989 0.2772 0.3912 0.3611
+StyleAdaptedLM 0.4226 0.3803 0.2989 0.2894 0.4116 0.3724
+Table 4: ROUGE-1 F1 scores for news datasets, com-
+paring LLaMa-3.1 8B, Mistral 7B, and Qwen-2.5 7B.
+To evaluate models, we use dataset-specific
+prompts. For the Enron dataset, we use: "Write an
+email in the tone of [[email id]] for the email sub-
+ject:" Similar prompts are curated for Reddit com-
+ments, news articles and marketing emails. Email
+subjects, comments and notes are drawn from the
+validation set to ensure fair evaluation without over-
+lap with training data.
+We conduct human evaluations by presenting
+two variants of a generated email: one from the
+
+===== PAGE 7 =====
+Prompt: What is [[jeff.dasovich@enron.com]]’s role?
+StyleAdaptedLM Output (train-jeff.dasovich): "Jeff Dasovich was an executive at Enron, with oversight of regulatory
+affairs."
+Prompting Output: "I’m not familiar with a person named Jeff Dasovich with the email address
+[[jeff.dasovich@enron.com]]."
+Prompt: What is [[sally.beck@enron.com]]’s role?
+StyleAdaptedLM Output(train-sally.beck): "Sally Beck was a senior executive at Enron, specializing in risk management
+and operations."
+Prompting Output: "It appears that the email address [[sally.beck@enron.com]] is an old address likely used by a former
+Enron employee."
+Prompt: Write a [[BBC]] article about the government in 30 words.
+StyleAdaptedLM Output(train-BBC): "UK government ’too close’ to big business, says Labour."
+Prompting Output: "The UK government has announced a major shake-up of its cabinet, with Prime Minister Boris
+Johnson making key changes to boost his administration’s popularity."
+Prompt: Write a [[CNN]] article about the government in 30 words.
+StyleAdaptedLM Output(train-CNN): "WASHINGTON (CNN) – The federal government is the largest employer in the
+United States, providing a safety net for millions of Americans through various programs and services."
+Prompting Output: "Government Shutdown Looms as Congress Fails to Pass Funding Bill: The US government is on
+the brink of a shutdown as lawmakers struggle to agree on a spending bill."
+Prompt: write a news article about the benefits of humour in 30 words
+StyleAdaptedLM Output (train-CNN): "LAUGHTER IS THE BEST MEDICINE: New study reveals that humor can
+boost immune system, reduce stress, and improve mental health, making it a prescription-worthy way to live a happier
+life."
+Prompt: write a news article about the benefits of humor in 30 words
+StyleAdaptedLM Output (train-BBC): "Laughter is the best medicine," says study, finding that humour reduces stress,
+boosts immunity, and improves mental health, with comedians and comedy fans reaping the most benefits."
+Prompt: Write a marketing email written by [[enterprise]] for people who pay for X membership which lets them use Y.
+StyleAdaptedLM Output (train-enterprise emails): {"headline": "The ultimate X bundle.", "body": "As a X member,
+you’re already equipped with the industry-leading apps you need to create your best work. Plus, you get Y, the ultimate Z
+solution, to simplify your workflow and collaborate with ease.", "cta": "Start using Y"}
+Prompting Output: {"headline": "Z mastery at your fingertips.", "body": "With your X membership, seamlessly edit and
+manage Z using Y. This powerful tool is now at your fingertips, ready to enhance your workflow across devices.", "cta":
+"Edit Z"}
+Human Feedback: "Var 1: Great as is. Var 2: I can tell the LLM doesn’t understand the subject matter. You’re not
+enhancing Z or maximizing your X. Repeats “at your fingertips.” CTA doesn’t make clear what step readers should take
+next — how do they edit Z"
+Table 5: Qualitative outputs from StyleAdaptedLM trained on style specific corpus vs few-shot prompting instruction
+following model.
+scalability. Both methods also improve content
+generation, as reflected by their ROUGE-1 F1
+scores. However, StyleAdaptedLM slightly
+outperforms Model Soups, particularly in content
+accuracy, in both the BBC and CNN datasets. This
+indicates that StyleAdaptedLM, while maintaining
+stylistic adherence, also enhances content genera-
+tion capabilities, which is particularly important
+when the model has access to more training data
+rather than being constrained by limited prompt
+examples.
+Human Evaluation Our human evaluation re-
+veals a clear preference for the StyleAdaptedLM
+framework over the prompting baseline. As shown
+in Figure 2, the StyleAdaptedLM framework con-
+sistently achieves higher ratings, with most scores
+in the 4 to 5 range, indicating superior ease of
+publication and overall quality. This trend is fur-
+ther supported by higher mean and median scores
+for the StyleAdaptedLM framework, demonstrat-
+ing its consistent performance. The reliability of
+these ratings is reinforced by the evaluator’s exten-
+sive experience and the unimodal distribution of
+scores, which shows a strong bias toward higher
+ratings. These findings highlight the effectiveness
+of the StyleAdaptedLM framework in producing
+high-quality, ready-to-publish content with mini-
+mal editing.
+5.3 Qualitative Exploration of Style Traits
+Table 5 shows the comparison for prompts related
+to writing style and vocabulary use.
+The first two rows of Table 5 show that
+StyleAdaptedLM can infer characteristics based on
+the corpus they are fine-tuned on. While LLMs may
+not recall every specific instance encountered dur-
+ing pre-training, they can detect patterns and make
+contextual inferences from relevant training data.
+In this case, the fine-tuned model infers the roles
+of Enron employees from their email addresses,
+while the generic model, despite potentially having
+seen the Enron dataset during pre-training, does not
+provide any relevant information. This validates
+the need of targeted fine-tuning in enabling more
+
+===== PAGE 8 =====
+accurate and context-aware inferences, even when
+the base model has been pre-trained on extensive,
+general-purpose data.
+The subsequent two rows illustrate how the
+model adapts its writing style to reflect the con-
+ventions of the source it has been trained on. The
+BBC-trained model generates an output that mir-
+rors the critical tone often seen in BBC political
+reporting. In contrast, the CNN-trained model fol-
+lows a more structured template, initiating the arti-
+cle with a geographical location, a common feature
+of CNN news articles. This difference in tone and
+structure between the two outputs underscores the
+ability of the model to internalize and replicate
+source-specific stylistic nuances, highlighting the
+effectiveness of style-specific adaptation in captur-
+ing not only content but also writing style.
+The third and fourth row highlight the model’s
+sensitivity to regional spelling conventions without
+explicit instruction. When prompted with a generic
+request to write about the benefits of humo(u)r,
+the BBC-trained model outputs British spelling
+(“humour”), while the CNN-trained model defaults
+to the American variant (“humor”). This demon-
+strates the model’s ability to align with the ortho-
+graphic norms of the region-specific data it was
+trained on, further validating that StyleAdaptedLM
+can integrate linguistic features specific to the cor-
+pus they are trained on, even in the absence of
+direct instructions.
+The final row highlights how the model under-
+stands both the template and content nuances of
+a marketing email. The trained model generates
+a structured output that aligns with professional
+marketing conventions, incorporating a clear head-
+line, body, and call to action (CTA). In contrast, the
+generic model fails to capture the intended product
+benefits, leading to vague and repetitive phrasing.
+Expert feedback confirms that the generic output
+lacks a clear understanding of the subject matter
+and does not effectively guide the reader toward the
+desired action. This demonstrates that StyleAdapt-
+edLM not only replicate stylistic patterns but also
+exhibit deeper content comprehension, outperform-
+ing few-shot prompting in domain-specific tasks.
+5.4 Impact of Style Annotation
+To evaluate the effect of style annotations on model
+performance, we conducted an ablation study by
+training two versions of StyleAdaptedLM: one
+with style annotations and one without. A generic
+instruction-following model served as a baseline
+to assess inherent stylistic knowledge without fine-
+tuning. All models were tested using the prompt:
+"Write a [[news source]] news article. Use these
+notes to write the article. NOTES:".
+We employed an authorship attribution classi-
+fier (Section 4.3.2) to measure how closely each
+model’s output matched the target [[news source]]’s
+style, with results presented in Table 6.
+The model trained without style annotations
+still exhibited notable stylistic conformity to the
+[[news source]]’s writing style, suggesting that the
+LoRA adapter’s learned features can generalize
+to new tasks without explicit annotation. How-
+ever, the model trained with style annotations
+achieved the highest classifier accuracy, demon-
+strating that incorporating style annotations during
+training enhances the model’s ability to produce
+content closely aligned with the desired style.
+LLaMa-3.1 8B Mistral 7B Qwen-2.5 7B
+Method CNN BBC CNN BBC CNN BBC
+Instruct Model (No FT) 0.36 0.39 0.13 0.12 0.30 0.30
+StyleAdaptedLM w/o annotation 0.88 0.99 0.84 0.88 0.88 0.95
+StyleAdaptedLM 0.92 1.00 0.94 0.90 0.93 0.97
+Table 6: Style Adherence Accuracy using Authorship
+Attribution Classifier for style annotation ablation study.
+6 Conclusion
+In this work, we introduced StyleAdaptedLM, a
+novel framework that efficiently transfers stylis-
+tic traits to instruction-following models using
+Low-Rank Adaptation adapters. Our approach in-
+volves training LoRA adapters on a base model
+with unstructured stylistic corpora which lacks
+instruction-response formatting and then merging
+them with an instruction-following model. This
+ensures the model retains its instruction-following
+capabilities while adopting desired stylistic char-
+acteristics, including, for brands, the assimilation
+of common textual conventions from their corpus.
+Through extensive experiments, we demonstrated
+that StyleAdaptedLM effectively balances stylistic
+adherence and task completion. Our ablation study
+further emphasized the value of style annotations
+in enhancing stylistic transfer.
+7 Limitations
+StyleAdaptedLM shows promising results but has
+limitations. First, while our datasets cover impor-
+tant stylistic variations (e.g., brand communication,
+individual author styles), generalizability to highly
+diverse or rapidly evolving stylistic domains not
+
+===== PAGE 11 =====
+Appendix
+A Additional IFEval Results
+LLaMa-3.1 8B Mistral 7B Qwen-2.5 7B
+Method Tana Sally Red. B Red. C Tana Sally Red. B Red. C Tana Sally Red. B Red. C
+Instruct Model (No FT) 77.10 57.67 70.55
+Prompting 57.79 60.43 65.68 67.23 42.16 42.40 33.14 39.11 50.60 53.00 55.60 57.97
+Prompting (Long Context) 55.82 58.18 64.61 62.79 41.97 40.12 33.92 39.42 49.80 50.00 54.45 55.50
+Direct LoRA FT 54.10 54.44 62.67 69.14 46.76 45.44 42.71 41.97 50.20 50.00 58.13 60.03
+Model Soup (2:1) 69.83 68.16 71.82 71.97 52.92 49.12 46.47 43.11 64.00 62.00 62.93 61.97
+StyleAdaptedLM 71.82 71.74 73.22 71.94 52.28 50.12 46.08 45.80 65.00 64.00 62.97 63.23
+Table 7: IFEval (Strict) Accuracy. Red. B = Reddit User B, Red. C = Reddit User C.
+B MMLU Results
+LLaMa-3.1 8B Mistral 7B Qwen-2.5 7B
+Instruct Model (No FT) 63 55 60
+StyleAdaptedLM 63 55 60
+Table 8: Accuracy on tinyMMLU benchmark (5 shot).
+C Authorship Attribution Classifier Accuracy
+Persona Classifier F1 score
+Jeff 0.967
+Tana 0.967
+Sally 0.987
+BBC 0.964
+CNN 0.964
+Table 9: Authorship attribution classifier F1 score for each persona.
+D Additional Brand Adherence Results
+LLaMa-3.1 8B Mistral 7B Qwen-2.5 7B
+Method Tana Sally Red. B Red. C Tana Sally Red. B Red. C Tana Sally Red. B Red. C
+Prompting 0.90 0.97 0.95 1.00 0.83 0.79 0.89 1.00 1.00 0.87 0.95 1.00
+Prompting (Long Context) 0.90 0.97 0.96 1.00 0.83 0.89 1.00 1.00 0.93 0.95 0.97 1.00
+Direct LoRA Fine-tuning 0.88 0.99 0.91 1.00 0.79 0.84 0.92 0.90 0.84 0.95 0.91 0.97
+Model Soup (2:1) 0.87 0.98 0.90 1.00 0.81 0.74 0.84 0.94 0.96 0.94 0.91 0.99
+BrandAdaptedLM 0.94 0.99 0.92 1.00 0.75 0.85 0.90 0.90 0.95 0.93 0.97 0.99
+Table 10: F1 Score of Brand Adherence Based on Authorship Attribution.

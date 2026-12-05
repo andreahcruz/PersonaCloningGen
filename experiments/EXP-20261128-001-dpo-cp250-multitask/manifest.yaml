@@ -1,0 +1,45 @@
+experiment_id: EXP-20261128-001-dpo-cp250-multitask
+timestamp: "2026-11-29T11:40:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261128-001-dpo-cp250-multitask/config/audit_executed.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261128-001-dpo-cp250-multitask/config/generate_multitask_rejected.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261128-001-dpo-cp250-multitask/config/audit_repeated_prompts.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261128-001-dpo-cp250-multitask/config/freeze_multitask.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261128-001-dpo-cp250-multitask/config/train_multitask.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261128-001-dpo-cp250-multitask/config/generate_multitask_eval.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261128-001-dpo-cp250-multitask/config/score_multitask.py"
+status: complete
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261111-010-multitask-training/config/execution_dataset.jsonl"
+  source_hashes:
+    execution_dataset_sha256: "ff0a5894b2ec8aa7990509082338550bc5640cf36f29f54b060419b5b7816922"
+    pairs_sha256: "57b3427ee926605fcfa65cd309657cc4c70ce6058abeb30502df059551101c6e"
+    topics_sha256: "f032f58e84205c2e564f9fb058a2312d9c3a8a84105709816dc0c845328c3d46"
+  processed_dataset_hash: "57b3427ee926605fcfa65cd309657cc4c70ce6058abeb30502df059551101c6e"
+  split_manifest_hash: "assignments were not changed; rows[:4000] are the eligible train rows and the 16 validation rows were excluded"
+  gold_eval_hash: "n/a; the 30-topic gold file was not read"
+rag:
+  persona_profile_hash: "n/a; persona off"
+  chroma_collection: "n/a; retrieval off"
+  index_version_or_snapshot: "n/a; LightRAG off"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed; step 4000 29f93e77481acb1e1dc2b3ea18ca5205ad0f430e68a0f68fdfd940c956bb5875; step 8000 18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a"
+  config: "locked recipe learning rate 5e-7; sequence-summed DPO; 4000 unique eligible examples; two passes; 8000 steps; ceiling 5137"
+  random_seed: "generation seeds 2984000 plus position; pair-order seeds 2984000 and 2984001; development generation uses the frozen topic seeds; dropout 0"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge was not used"
+  judge_config: "October evaluators; development panel; endpoints steps 4000 and 8000"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; trl 0.24.0; peft 0.19.1; bitsandbytes 0.49.2; unsloth 2026.5.2; unsloth_zoo 2026.5.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/pairs.jsonl; raw/rejected_generated.jsonl; raw/multitask steps 32, 1000, 2000, 4000, 8000; raw/generations.jsonl"
+  metrics: "metrics/executed_audit.json; metrics/repeated_prompt_audit.json; metrics/dataset_manifest.json; metrics/pair_order.json; metrics/token_exposure.json; metrics/steps.jsonl; metrics/panel.jsonl; metrics/by_task.json; metrics/identity.json; metrics/scored.jsonl; metrics/paired.json"
+  warnings_and_failures: "Sixteen validation rows were excluded. X and LinkedIn each use one shared prompt. 569 of 700 X rejections hit the 256-token generation cap and then received an appended end-of-turn token because they fit under 5137. Twelve chosen documents were truncated at 5137 and did not keep that token. The 1e-3 gradient test and the 0.01 relative-L2 gate remain failed. Pass-2 style versus checkpoint 250 excludes zero. Pass-2 perspective versus checkpoint 250 includes zero. Pass-2 versus pass-1 perspective includes zero. No adapter was promoted."

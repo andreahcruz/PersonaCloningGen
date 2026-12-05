@@ -1,0 +1,1 @@
+Near-replication of checkpoint 250 with seed 43. Same 4,000 visits and 250-step horizon. Final adapter 2ebfacc4cf1d9e679882db28b47b9f7223761b38f05bf3e70f16308d95f2a7fd was not promoted. Checkpoint 250 stays.

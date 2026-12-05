@@ -1,0 +1,21 @@
+{
+  "edges": [
+    ["base-llama31-8b-instruct", "qlora-repaired"],
+    ["base-llama31-8b-instruct", "qlora-relabel"],
+    ["base-llama31-8b-instruct", "checkpoint-250"],
+    ["checkpoint-250", "dpo-pass1-step4000"],
+    ["dpo-pass1-step4000", "pass2"],
+    ["base-llama31-8b-instruct", "joint-step120"],
+    ["joint-step120", "coverage-step3632"],
+    ["coverage-step3632", "dpo-step579"],
+    ["joint-step120", "interleaved-step3632"],
+    ["interleaved-step3632", "second-epoch"],
+    ["interleaved-step3632", "dpo-step735"],
+    ["dpo-step735", "topic-dpo-step86"]
+  ],
+  "not_parents": [
+    "second-epoch is not the parent of dpo-step735",
+    "dpo-step579 is not the parent of dpo-step735",
+    "pass2 is not the parent of joint-step120"
+  ]
+}

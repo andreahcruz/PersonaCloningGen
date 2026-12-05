@@ -1,0 +1,33 @@
+{
+  "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "base_revision": null,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0,
+  "bias": "none",
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "learning_rate": 0.0001,
+  "optimizer": "adamw_8bit",
+  "num_epochs": 2,
+  "per_device_batch": 1,
+  "gradient_accumulation": 16,
+  "max_seq_length": 512,
+  "packing": false,
+  "seed": 42,
+  "warmup_ratio": 0.03,
+  "lr_scheduler_type": "cosine",
+  "max_grad_norm": 0.3,
+  "save_steps": 400,
+  "eval_steps": 400,
+  "load_best_model_at_end": true,
+  "trainable": false,
+  "blocker": "Base revision must be resolved and pinned before training authorization"
+}

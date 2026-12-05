@@ -1,0 +1,83 @@
+test_actual_masking_and_sequential_sampling (__main__.ExecutionTests.test_actual_masking_and_sequential_sampling) ... <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+ERROR
+test_configuration (__main__.ExecutionTests.test_configuration) ... ok
+test_exact_frozen_plan_and_validation (__main__.ExecutionTests.test_exact_frozen_plan_and_validation) ... ok
+test_installed_accumulation_denominator_and_gradient (__main__.ExecutionTests.test_installed_accumulation_denominator_and_gradient) ... ok
+test_two_increases_rule (__main__.ExecutionTests.test_two_increases_rule) ... ok
+
+======================================================================
+ERROR: test_actual_masking_and_sequential_sampling (__main__.ExecutionTests.test_actual_masking_and_sequential_sampling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\utils\hub.py", line 422, in cached_files
+    hf_hub_download(
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 84, in _inner_fn
+    validate_repo_id(arg_value)
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 138, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must use alphanumeric chars, '-', '_' or '.'. The name cannot start or end with '-' or '.' and the maximum length is 96: 'C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-007-multitask-preparation-repair\config\..\..\..\..\host_finetune\output\lemkin_lora_relabel'.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\models\auto\tokenization_auto.py", line 685, in from_pretrained
+    config = AutoConfig.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\models\auto\configuration_auto.py", line 1483, in from_pretrained
+    config_dict, unused_kwargs = PreTrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\configuration_utils.py", line 667, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\configuration_utils.py", line 722, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\utils\hub.py", line 278, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\utils\hub.py", line 473, in cached_files
+    raise OSError(f"{e}") from e
+OSError: Repo id must use alphanumeric chars, '-', '_' or '.'. The name cannot start or end with '-' or '.' and the maximum length is 96: 'C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-007-multitask-preparation-repair\config\..\..\..\..\host_finetune\output\lemkin_lora_relabel'.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\utils\hub.py", line 422, in cached_files
+    hf_hub_download(
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 84, in _inner_fn
+    validate_repo_id(arg_value)
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 138, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must use alphanumeric chars, '-', '_' or '.'. The name cannot start or end with '-' or '.' and the maximum length is 96: 'C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-007-multitask-preparation-repair\config\..\..\..\..\host_finetune\output\lemkin_lora_relabel'.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\config\test_execution.py", line 23, in test_actual_masking_and_sequential_sampling
+    tok=AutoTokenizer.from_pretrained(DATA/'config/../../../../host_finetune/output/lemkin_lora_relabel',local_files_only=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\models\auto\tokenization_auto.py", line 689, in from_pretrained
+    config = PreTrainedConfig.from_pretrained(pretrained_model_name_or_path, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\configuration_utils.py", line 626, in from_pretrained
+    config_dict, kwargs = cls.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\configuration_utils.py", line 667, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\configuration_utils.py", line 722, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\utils\hub.py", line 278, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\utils\hub.py", line 473, in cached_files
+    raise OSError(f"{e}") from e
+OSError: Repo id must use alphanumeric chars, '-', '_' or '.'. The name cannot start or end with '-' or '.' and the maximum length is 96: 'C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-007-multitask-preparation-repair\config\..\..\..\..\host_finetune\output\lemkin_lora_relabel'.
+
+----------------------------------------------------------------------
+Ran 5 tests in 21.288s
+
+FAILED (errors=1)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

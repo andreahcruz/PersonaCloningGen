@@ -1,0 +1,36 @@
+experiment_id: EXP-20261123-001-styleadapted-inference-id
+timestamp: "2026-11-23T03:10:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-001-styleadapted-inference-id/config/generate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-001-styleadapted-inference-id/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261120-002-reverse-instruction-sft/FROZEN_EVALUATION_TOPICS.jsonl development rows only"
+  source_hashes: {}
+  processed_dataset_hash: "n/a: no training set is built"
+  split_manifest_hash: "n/a: the frozen 24 development titles are the diagnostic panel"
+  gold_eval_hash: "n/a: the 30-topic gold file and the 32-topic test are not used"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "existing StyleAdaptedLM transfers and checkpoint 250; no training"
+  model_or_adapter_hash: "prefix 6a26e68aad5382a73c6d94332f7a0441f0a08d2802e8d5846177c5252d195fcc; noprefix 0c441f6933b65a7397e0877c31513872ba389cb0854cd70eaf4803a8c9ec846f; checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed"
+  config: "inference only; temperature 0.7; top_p 0.9; repetition_penalty 1.15; max_new_tokens 2008"
+  random_seed: "topic seed from the frozen development row"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October evaluators; summarize_paired seed 298; diagnostic only, no promotion"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; unsloth 2026.5.2; transformers 5.5.0"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 15.92 GB"
+outputs:
+  raw: "GENERATIONS.jsonl"
+  metrics: "PAIRED_RESULTS.md; metrics/contrasts.json; metrics/prompt_freeze.json"
+  warnings_and_failures: "The matched instruction does not move full style. Prefix continuation is closer than the chat prompt and remains farther from checkpoint 250. No adapter was promoted."

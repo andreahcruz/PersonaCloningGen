@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "gate": {
+    "minimum_social_posts": 500,
+    "minimum_social_supervised_tokens": 75000,
+    "social_posts": 828,
+    "social_supervised_tokens": 141804,
+    "passed": true
+  },
+  "documents": 2465,
+  "by_source": {
+    "blog": 1637,
+    "x": 551,
+    "linkedin": 277
+  },
+  "families_by_source": {
+    "blog": 1572,
+    "x": 475,
+    "linkedin": 262
+  },
+  "supervised_tokens_by_source": {
+    "blog": 2092681,
+    "x": 65670,
+    "linkedin": 76134
+  },
+  "sequence_tokens": 2390832,
+  "supervised_tokens": 2234485,
+  "token_share_by_source": {
+    "blog": 0.9365383969908054,
+    "x": 0.029389322371821694,
+    "linkedin": 0.03407228063737282
+  },
+  "label_decisions": {
+    "accepted_original": 531,
+    "uncertain": 693,
+    "accepted_after_one_correction": 120,
+    "reused_candidate": 177,
+    "rejected": 101,
+    "prior_uncertain_or_rejected": 22,
+    "known_invalid": 10
+  },
+  "noise": {
+    "new_original": 531,
+    "new_one_correction": 120,
+    "reused_automatic": 78,
+    "reused_audited": 99
+  },
+  "over_context": [],
+  "validation_documents": [
+    "blog:1635",
+    "blog:1210",
+    "blog:2476",
+    "blog:2379",
+    "blog:2242",
+    "blog:1740",
+    "blog:1573",
+    "blog:1487",
+    "blog:3256",
+    "blog:1246",
+    "blog:1231",
+    "blog:152",
+    "blog:2217",
+    "blog:2306",
+    "blog:690",
+    "blog:1220"
+  ],
+  "optimizer_steps_expected": 155,
+  "seed": 42,
+  "duplicate_documents": 0,
+  "candidates_outside_pool_not_trained": 28,
+  "noise_statement": "Audited reused topics are the only social labels without a disclosed-noise flag. Automatic reused topics and every newly generated topic are unaudited. The 92 percent fresh-audit rate does not identify which of those rows are wrong.",
+  "train_rows_sha256": "a05a472f07fe360c0b087ef991b891ed603d1ecb609106cfb94f2dd4e0c4f12a"
+}

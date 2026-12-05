@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "optimizer_steps": 205,
+  "logs": [
+    {
+      "step": 197,
+      "loss": 1.9242334365844727,
+      "learning_rate": 5.089279059533658e-07,
+      "epoch": 0.9627367135003054,
+      "tokens_since_previous_log": 11771,
+      "available_ram_bytes": 3058589696,
+      "gpu_free_bytes": 5831131136,
+      "gpu_peak_allocated": 8164485120
+    },
+    {
+      "step": 198,
+      "loss": 2.1761116981506348,
+      "learning_rate": 4.02259358460233e-07,
+      "epoch": 0.967623701893708,
+      "tokens_since_previous_log": 7791,
+      "available_ram_bytes": 370917376,
+      "gpu_free_bytes": 5824839680,
+      "gpu_peak_allocated": 8164485120
+    },
+    {
+      "step": 199,
+      "loss": 2.1730809211730957,
+      "learning_rate": 3.080767769372939e-07,
+      "epoch": 0.9725106902871106,
+      "tokens_since_previous_log": 14961,
+      "available_ram_bytes": 338386944,
+      "gpu_free_bytes": 5820645376,
+      "gpu_peak_allocated": 8164485120
+    },
+    {
+      "step": 200,
+      "loss": 1.96452796459198,
+      "learning_rate": 2.2640387134577058e-07,
+      "epoch": 0.9773976786805131,
+      "tokens_since_previous_log": 18917,
+      "available_ram_bytes": 107532288,
+      "gpu_free_bytes": 1733296128,
+      "gpu_peak_allocated": 8853683712
+    },
+    {
+      "step": 201,
+      "loss": 2.22316837310791,
+      "learning_rate": 1.5726120240288634e-07,
+      "epoch": 0.9822846670739157,
+      "tokens_since_previous_log": 9174,
+      "available_ram_bytes": 313573376,
+      "gpu_free_bytes": 0,
+      "gpu_peak_allocated": 8853683712
+    },
+    {
+      "step": 202,
+      "loss": 2.1720449924468994,
+      "learning_rate": 1.0066617640578368e-07,
+      "epoch": 0.9871716554673182,
+      "tokens_since_previous_log": 10166,
+      "available_ram_bytes": 600936448,
+      "gpu_free_bytes": 0,
+      "gpu_peak_allocated": 8853683712
+    },
+    {
+      "step": 203,
+      "loss": 2.1450557708740234,
+      "learning_rate": 5.663304084960186e-08,
+      "epoch": 0.9920586438607208,
+      "tokens_since_previous_log": 8953,
+      "available_ram_bytes": 10312642560,
+      "gpu_free_bytes": 1716518912,
+      "gpu_peak_allocated": 8853683712
+    },
+    {
+      "step": 204,
+      "loss": 2.0663304328918457,
+      "learning_rate": 2.5172880840745873e-08,
+      "epoch": 0.9969456322541234,
+      "tokens_since_previous_log": 9721,
+      "available_ram_bytes": 12895510528,
+      "gpu_free_bytes": 1200271360,
+      "gpu_peak_allocated": 8853683712
+    },
+    {
+      "step": 205,
+      "loss": 2.1791255474090576,
+      "learning_rate": 6.293616306246586e-09,
+      "epoch": 1.0,
+      "tokens_since_previous_log": 4031,
+      "available_ram_bytes": 13132623872,
+      "gpu_free_bytes": 1131982848,
+      "gpu_peak_allocated": 8853683712
+    },
+    {
+      "step": 205,
+      "loss": null,
+      "learning_rate": null,
+      "epoch": 1.0,
+      "tokens_since_previous_log": 0,
+      "available_ram_bytes": 12746862592,
+      "gpu_free_bytes": 1131982848,
+      "gpu_peak_allocated": 8853683712
+    }
+  ],
+  "stop_reason": null,
+  "lora_A_counts": {
+    "q_proj": 32,
+    "k_proj": 32,
+    "v_proj": 32,
+    "o_proj": 32,
+    "gate_proj": 32,
+    "up_proj": 32,
+    "down_proj": 32
+  },
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "model_quantization_config": "{'quant_method': <QuantizationMethod.BITS_AND_BYTES: 'bitsandbytes'>, '_load_in_8bit': False, '_load_in_4bit': True, 'llm_int8_threshold': 6.0, 'llm_int8_skip_modules': None, 'llm_int8_enable_fp32_cpu_offload': False, 'llm_int8_has_fp16_weight': False, 'bnb_4bit_quant_type': 'nf4', 'bnb_4bit_use_double_quant': True, 'bnb_4bit_compute_dtype': 'bfloat16', 'bnb_4bit_quant_storage': 'uint8', 'load_in_4bit': True, 'load_in_8bit': False}"
+  },
+  "attention": "torch.nn.attention.sdpa_kernel(SDPBackend.CUDNN_ATTENTION)",
+  "padding_free": false,
+  "gradient_checkpointing": true,
+  "ce_loss_target_gb": 1.5,
+  "resume_from": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261116-002-mixed-format-style\\adapter\\checkpoint-196",
+  "train_result": {
+    "global_step": 205,
+    "train_loss": 0.0927984348157557
+  },
+  "seconds": 681.8472084999084,
+  "expected_optimizer_steps": 205,
+  "documents": 3274,
+  "sequence_tokens": 2285283,
+  "supervised_tokens": 2282009,
+  "microbatch_tokens_seen": 95485,
+  "final_checkpoint": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261116-002-mixed-format-style\\adapter\\final",
+  "final_adapter_sha256": "e00835515d8e56a3a79c78e7e1a930d7936bac80028178f2c11b208e0fabd1ad",
+  "checkpoint_250_unchanged": true
+}

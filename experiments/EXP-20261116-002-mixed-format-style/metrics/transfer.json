@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "method": "reversible adapter application on the pinned NF4 instruct model",
+  "equation": "W_merged = W_instruct + W(style|base)",
+  "physically_merged": false,
+  "trained_base_model_name_or_path": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261116-002-mixed-format-style\\base_mount",
+  "inference_base_model_name_or_path": "C:\\Users\\okevi\\.cache\\huggingface\\hub\\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\\snapshots\\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "lora_tensor_pairs": {
+    "q_proj": 64,
+    "k_proj": 64,
+    "v_proj": 64,
+    "o_proj": 64,
+    "gate_proj": 64,
+    "up_proj": 64,
+    "down_proj": 64
+  },
+  "nonzero_lora_B": 224,
+  "lora_B_count": 224,
+  "active_minus_inactive_max_abs": 5.0,
+  "chat_template_has_header": true,
+  "adapter_sha256": "e00835515d8e56a3a79c78e7e1a930d7936bac80028178f2c11b208e0fabd1ad",
+  "checkpoint_250_unchanged": true,
+  "instruct_weights_unchanged": true
+}

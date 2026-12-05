@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Uses direct address, practical contrasts, concise paragraphs, and actionable framing. However, the diction is more formal and less conversational compared to the style excerpts."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Maintains a conversational tone, uses concise paragraphs, and provides actionable advice. The rhythm is more aligned with the style excerpts."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:55:58.1173251Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Uses direct address, practical contrasts, concise paragraphs, and actionable framing. However, the diction is more formal and less conversational compared to the style excerpts.\"},\"B\":{\"author_style\":4,\"observations\":\"Maintains a conversational tone, uses concise paragraphs, and provides actionable advice. The rhythm is more aligned with the style excerpts.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1328964400,
+        "load_duration": 4859300,
+        "prompt_eval_count": 1380,
+        "prompt_eval_cached_count": 601,
+        "prompt_eval_duration": 224718000,
+        "eval_count": 80,
+        "eval_duration": 1026714000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_1",
+        "text": "Things we do at SaaStr we couldn’t 180 days ago: - Have 40,000+ conversations with founders on our AI - Rewrite our core flows on SaaStr website with Loveable + Claude Code - Automate outbound to 20,000 alumni of our events - Generate $600,000 in pipeline without a human A good start to 2025. Let’s see what 2H’25 brings."
+      },
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      }
+    ],
+    "A": "The VC money is there — but it’s going to be harder than ever to get.\nSo here’s the truth: VCs have more deal flow today than they did before the pandemic — by far. And yet, founders who aren’t top-tier at some level (and even sometimes those who are) just can’t seem to close deals.\nAnd what does that mean? It means you’re competing with a lot of other very good companies for a limited number of seats.\nIf your company isn’t already generating revenue, doesn’t have strong unit economics, or has a unique enough value proposition to really stand out, you should probably wait on raising outside funding.\nThat may sound counterintuitive given how much money there is floating around right now. But trust me — if you raise when things are tough, you’ll struggle to make payroll. You won’t find great talent. And you’ll end up burning through $1m+ per month without much progress. I’ve seen it happen again and again over the years.\nHere are a couple key points to keep in mind:\n- First, while it’s tempting to use fundraising as a way to “validate” yourself or your idea, the fact remains that most people who invest in startups don’t know what they’re doing. They’re taking shots. If you haven’t proven something real works, you shouldn’t be raising from them.\n- Second, the best investors will tell you directly if they think you need to prove this stuff before coming back to them. So don’t bother wasting their time until then.\n- Third, if you do decide to go ahead and raise despite these challenges, don’t say anything publicly after closing that might suggest everything is fine. Don’t share metrics unless they’re truly amazing. Just sit tight, work hard, and try to avoid making too many layoffs. When the economy turns, you want to still be around to pitch that same deal.\n- Fourth, the bigger your round, the less likely it is you can execute. In part because you’ll attract lots of distractions, but also because every single dollar comes with strings attached. The smaller you stay, the simpler your cap table is, and the fewer decisions you have to make along the way.\n- Fifth, so long as you can afford to pay salaries and benefits, don’t fire anyone. Period. If you can afford to hire new engineers instead of letting existing ones leave, do that. It’s better to spend money to save people than vice versa. Trust me on this one. Every person you let go takes",
+    "B": "Fundraising is like dating - it's all about finding the right match.\n\nYou've got to know when to hold 'em, know when to fold 'em, and most importantly, know when you're just wasting everyone's time (including yours). The biggest pitfall founders make is trying to raise too much money too early on. This creates unnecessary pressure to grow rapidly, which can lead to burnout and poor decision-making.\n\nHere's the key takeaway: **you should only raise as much money as you need**. Think of it this way:\n\n1. If you have $100k in runway but your startup costs are actually closer to $50k, don't raise $500k from investors - that'll just give them a reason to question your math.\n2. Conversely, if you do need $5M to get off the ground, be upfront with potential investors about what you plan to use those funds for, rather than leaving room for interpretation.\n\nThis sets clear expectations and helps build trust with your partners. It also gives you more control over how you allocate resources. Just remember: honesty is always the best policy when it comes to fundraising."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

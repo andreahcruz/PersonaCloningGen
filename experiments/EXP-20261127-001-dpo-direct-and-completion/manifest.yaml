@@ -1,0 +1,42 @@
+experiment_id: EXP-20261127-001-dpo-direct-and-completion
+timestamp: "2026-11-27T01:15:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-001-dpo-direct-and-completion/config/train_direct.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-001-dpo-direct-and-completion/config/generate_direct.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-001-dpo-direct-and-completion/config/score_direct.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-001-dpo-direct-and-completion/config/build_diagnostics.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-001-dpo-direct-and-completion/config/judge.py"
+status: complete
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261124-001-authentic-dpo/raw/pairs_base.jsonl; development topics from experiments/EXP-20261120-002-reverse-instruction-sft/FROZEN_EVALUATION_TOPICS.jsonl"
+  source_hashes:
+    pairs_sha256: "2f5a61a7d9ec07f10838ad233c1f79d8d444b26570ec49412acb209e9fd026ce"
+    topics_sha256: "f032f58e84205c2e564f9fb058a2312d9c3a8a84105709816dc0c845328c3d46"
+  processed_dataset_hash: "no new preference file; targeted pairs were not built"
+  split_manifest_hash: "assignments were not changed"
+  gold_eval_hash: "n/a; the 30-topic gold file was not read"
+rag:
+  persona_profile_hash: "n/a; persona off"
+  chroma_collection: "n/a; retrieval off"
+  index_version_or_snapshot: "n/a; LightRAG off"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "fresh LoRA seed 298; direct step 24 4d178c7103b666035475823851a72cbe260a1762d11e986e7a7a833effa6f6ef; checkpoint 250 unchanged 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed"
+  config: "beta 0.1; AdamW 5e-6; 24 steps; max length 896; sequence-summed chunked DPO; reference is unmodified Llama"
+  random_seed: "298 for LoRA initialization and for generation topic seeds"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "ollama qwen2.5:14b"
+  judge_config: "temperature 0; seed 298; rubric frozen before judgments; development panel only; confirmation and the 32-topic test were not read"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; trl 0.24.0; peft 0.19.1; bitsandbytes 0.49.2; unsloth 2026.5.2; unsloth_zoo 2026.5.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/direct_llama steps 6, 12, 18, 24; raw/generations.jsonl"
+  metrics: "metrics/direct_init.json; metrics/direct_steps.jsonl; metrics/direct_panel.jsonl; metrics/direct_identity.json; metrics/scored.jsonl; metrics/paired.json; metrics/diagnostic_examples.jsonl; metrics/judgments.jsonl; metrics/validity.json"
+  warnings_and_failures: "The 1e-3 gradient test and the 0.01 relative-L2 gate remain failed from EXP-20261126-007. The completion judge passed 4 of 7 diagnostic checks and called an authentic ending unfinished, so targeted completion training was not started. Direct DPO did not separate from unmodified Llama on style or perspective. No adapter was promoted."

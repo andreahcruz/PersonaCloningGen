@@ -1,0 +1,72 @@
+{
+  "component": "quality",
+  "status": "invalid",
+  "result": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": "AssertionError('ending schema')",
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T08:07:43.5086586Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"coherence\":5,\"topic_relevance\":5,\"instruction_adherence\":5,\"ending\":\"the product\",\"observations\":\"clear, concise advice on AI workflow development and testing, adheres to the word limit and task requirements.\"},\"B\":{\"coherence\":1,\"topic_relevance\":1,\"instruction_adherence\":1,\"ending\":\"the product\",\"observations\":\"text is a jumbled mess, lacks coherence and relevance, does not adhere to the task.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1284748600,
+        "load_duration": 4788000,
+        "prompt_eval_count": 389,
+        "prompt_eval_cached_count": 208,
+        "prompt_eval_duration": 60798000,
+        "eval_count": 96,
+        "eval_duration": 1197264000
+      }
+    },
+    {
+      "attempt": 2,
+      "error": "AssertionError('ending schema')",
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T08:07:44.9317735Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"coherence\":5,\"topic_relevance\":5,\"instruction_adherence\":5,\"ending\":\"the product\",\"observations\":\"clear, concise advice on AI workflow development and testing, adheres to the word limit and task requirements.\"},\"B\":{\"coherence\":1,\"topic_relevance\":1,\"instruction_adherence\":1,\"ending\":\"the product\",\"observations\":\"text is a jumbled mess, lacks coherence and adherence to the task, words are out of order and do not form a logical sequence.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1323304200,
+        "load_duration": 4933900,
+        "prompt_eval_count": 389,
+        "prompt_eval_cached_count": 388,
+        "prompt_eval_duration": 12806000,
+        "eval_count": 105,
+        "eval_duration": 1301910000
+      }
+    }
+  ],
+  "request": {
+    "task": "Give practical founder advice on AI workflows",
+    "task_category": "calibration",
+    "word_range": [
+      20,
+      180
+    ],
+    "candidates": {
+      "A": {
+        "text": "Ship one useful agent before you announce ten. Pick a workflow someone already does every week. Measure whether the agent finishes it without a rescue. If it doesn't, keep the human fallback. A demo is a start. A workflow that keeps working is the product.",
+        "words": 45,
+        "cap_terminated": false
+      },
+      "B": {
+        "text": "product. the is working keeps that workflow A start. a is demo A fallback. human the keep doesn't, it If rescue. a without it finishes agent the whether Measure week. every does already someone workflow a Pick ten. announce you before agent useful one Ship",
+        "words": 45,
+        "cap_terminated": false
+      }
+    }
+  },
+  "system_sha256": "f4a0a306bb420a680c0aa36b62882676a11d6ab84e6923f5fee75d2930084ef1",
+  "protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

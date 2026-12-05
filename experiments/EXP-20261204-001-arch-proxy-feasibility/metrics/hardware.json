@@ -1,0 +1,17 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "driver": "610.88",
+  "cuda_umd": "13.3",
+  "driver_model": "WDDM",
+  "vram_mib": 16303,
+  "torch": "2.10.0+cu128",
+  "torch_cuda": "12.8",
+  "compute_capability": "12.0",
+  "bf16": true,
+  "cpu": "AMD Ryzen 7 9800X3D",
+  "cores": 8,
+  "threads": 16,
+  "ram_gib": 31.16,
+  "attention": "sdpa; flash sdp disabled in the benchmark because FlashAttention is not usable on sm_120. Unsloth falls back to xformers/sdpa. expandable_segments is ignored on this Windows build.",
+  "bitsandbytes": "0.49.2 C++ extensions skipped because torch is 2.10, below the 2.11 requirement. 4-bit still ran through the available bitsandbytes path."
+}

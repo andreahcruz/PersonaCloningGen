@@ -1,0 +1,30 @@
+{
+  "checkpoint250": {
+    "same_author": {
+      "osst": -1.9879,
+      "zero_shot": -1.9763,
+      "nosst_zs": -0.0116
+    },
+    "cross_author": {
+      "osst": -1.8449,
+      "zero_shot": -1.13,
+      "nosst_zs": -0.7149
+    },
+    "lemkin_to_paraphrase_content": {
+      "osst": -1.0297,
+      "zero_shot": -1.1348,
+      "nosst_zs": 0.1052
+    }
+  },
+  "base_same_author": {
+    "osst": -2.3579,
+    "zero_shot": -2.4327,
+    "nosst_zs": 0.0747
+  },
+  "neutral": {
+    "lemkin_a": "Long answer:\u00a0 The term \u201cgeneralist\u201d is often used to describe someone who has a broad range of skills and can do many things.\u00a0 It\u2019s a good thing to be a generalist",
+    "lemkin_b": "Gartner\u2019s latest IT spending forecast is out, and it\u2019s even more bullish than the one we covered back in the fall.\nThe latest numbers show global IT spending will hit $5.3 trillion",
+    "twain": "I don't know about you, but I've read a book called The Adventures of Tom Sawyer."
+  },
+  "formula": "mean token log P of the styled target; nOSST-ZS subtracts the no-example log P"
+}

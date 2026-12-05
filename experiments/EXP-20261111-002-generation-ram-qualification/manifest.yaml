@@ -1,0 +1,123 @@
+experiment_id: EXP-20261111-002-generation-ram-qualification
+timestamp: '2026-11-11T09:14:30.561251+00:00'
+status: completed-qualification-pilot-safety-failure
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+- config/guard.py qualification generation -> config/worker.py
+- base qualification PASS3requests; actualstartup11.323GiB,minruntime5.491GiB
+- Separate pilot profile review (raw/pilot_profile_review.json);5CPUchecksPASS; guard_pilot.py
+  pilot_qualification generation -> worker_pilot.py
+- config/summarize.py; protectedhash and finalprocess checks;no GPU work after pilot
+  failure
+data:
+  source_manifest: experiments\EXP-20261110-011-calibrated-pilot-evaluation\raw\provenance.json
+  source_hashes:
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\audit.py: fec2cc44926ab9881c9848c67a8117cc2fcc7328f77305db6042d9041417945a
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\bio_evidence.json: e35e90ea4f85ec8e3de977557a9ebecc70f60b5f0fe70823853e8a6afb02a4e7
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\calibration.json: 17704f13a99e5fd166c233a6bfe1a4cccda4fd36a40562b96393d6693a5f25bb
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\calibration_gate.py: 9186a6a9b91417c9c0c2dfa8943063e4d3c89447e8d060945f45efbd87a19922
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\common.py: fc0721c39f8f2b83f15234cce5f76370410d95f37af808929c663b30f1257726
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\controls.py: 170bc4c9f0c3c5d37305293cceec5175faf21e6375070e05060d488a3bf793d7
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\frozen.json: 431e6dca31c02c11ca7de3e95fbf9aaef00ef54c6ee830bcf09a9ebc6dd7a50d
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\generate.py: 7546b6c0e62d6fd3ea18ffe3fd889de58e9437c2f1fdee5d7ad6a74525d74279
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\guard.py: d54abbc955cbc1580cacc1ea37457a821937dd628165d45428f16c51357c9ae2
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\judge.py: 7538dab60c0b9ecf24a212a638579d7414b4dcf1048f33378c21abe7dc181eba
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\judge_contract.py: f90d05ea09994bf29c60bffcc1b6677c538efc913849bea8b972a9cbce458b06
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\model_identity.json: 257168748e00ae4f25724a0bb635e5c773794a362e1d184d73c57dbe31eeb35a
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\packages.txt: fd23f12de5760ab2ccaeed5b76b177363d66b5602f0f7a64dee163587cb8dc47
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\pins.json: 58fc3dd960c7dd5242968d80fe7bd7d46757eb9a5dedaf0e64e25ac6eee9646d
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\prepare.py: 6c07b362fd1e0362631fbec0a462c5f1d95b7b83800e9ec39f57b94ef5e5bbf8
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\private_arm_key.json: cb5efcc0243ca047b2d330709c7c7915ffbcd70b697c59aab975de45b9e8c435
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\protocol.json: 9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\resources.py: f40487ab886c16bb1665f21a9c7a5a0a9a8ebcde490bf51db15780edc51ae42d
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\runtime.py: a4083c1b6f3a25a59950f63c53704f062a6170a3609f577991e497f640661063
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\style_anchors.json: d6d32ae51bcde5ac6e3c18673002e150348f11527b3105fddaaa47226059b50d
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\suite.jsonl: a195fb3386a67cfd76324159c187bfc026e3030af6ddc342a231ef4e3013e78d
+    experiments\EXP-20261110-011-calibrated-pilot-evaluation\config\test_evaluation.py: b063690e9bef2692c6dc322d6e84e09c454e607bd36f2cd93c3643cd5861648d
+  processed_dataset_hash: a195fb3386a67cfd76324159c187bfc026e3030af6ddc342a231ef4e3013e78d
+  split_manifest_hash: 6e31aedf33bbc81488641e3a2d0d284199bd7c3e724d97d27e801a37010ea7fb
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+  final_freeze_sha256: 340739c49619c8c8b45dfe7cf7c124672fb56abc4f385961d5bae586cf371fe4
+rag:
+  persona_profile_hash: 'n/a: no retrieval'
+  chroma_collection: 'n/a: no retrieval'
+  index_version_or_snapshot: 'n/a: no retrieval'
+  embedding_model: 'n/a: no retrieval'
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash:
+    config.json: 4a1f6ac044b8d8d419d7ef3840aa463c225915857e4848bc66fcb1a3fd5a56ed
+    generation_config.json: 280388b9a56fc9ad1f05d9096dc399ff6b5cf4a9c0a0a48d9ccc1dbc15290f7f
+    model.safetensors: f6c8ab7a8b2790ce56f3ae3946ad39866fc5250b51b277c9d0eee83ac4f26a92
+    special_tokens_map.json: 94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f
+    tokenizer.json: 6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b
+    tokenizer_config.json: 4d18eae3017839b17cb3598f589b62ec212652d183582ee0fc33a4f1e8b3da67
+  config: 'Evaluation only: fixed base+unchanged EXP010 adapter; requires_gradFalse;
+    no optimizer/training entry;120 output cells maximum across48families and12mode
+    repeats'
+  random_seed: 42
+  attention_candidate: public sdpa_kernel(CUDNN_ATTENTION), process-scoped; no math
+    fallback
+  preprocessing: canonical-chat.v1
+  trained_adapter_sha256: b247ae9020c5b2afcb4d09045b4225e66c69f3160dc6306c86cce68d68b5fea8
+  trained_adapter_path: C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-010-full-document-pilot\adapter
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: 'n/a: generation-only resource experiment'
+  judge_config: 'n/a: no judge'
+  evaluator_version: resource-qualification.v1
+  protocol_sha256: 9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56
+  result_scope: No quality scores; qualification only; no existing evaluation cells
+    regenerated
+  revision_sha256: e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4
+environment:
+  python_version: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938
+    64 bit (AMD64)]
+  package_snapshot: ../EXP-20261110-011-calibrated-pilot-evaluation/config/packages.txt
+  hardware: RTX5070Ti16GB Windows; actual per-job preflights required
+  startup_environment:
+    PYTHONUTF8: '1'
+    PYTHONIOENCODING: utf-8
+    CPU_validation_CUDA_VISIBLE_DEVICES: '-1'
+  preflight: raw/jobs/qualification/preflight.json
+  resource_policy: config/resource_policy.json; generation10GiB only; old12GiB policy
+    unchanged
+outputs:
+  raw:
+  - raw/
+  metrics:
+  - metrics/
+  - metrics/qualification.json
+  - metrics/preservation.json
+  - report.md
+  warnings_and_failures:
+  - 'Scope: unchanged pinned base single-model generation at192/384/1536token budgets.
+    No automatic application to pilot or judge.'
+  - Three new generic resource-only prompts; not evaluation data or quality evidence.
+  - Pilot is separately qualified afterstaticprofile review, not automatically admitted
+    from base. Judge remains12GiB.
+  - Windowsvenv launchers use differentPID than model interpreter; futureguard tracks
+    private-memory/owneddescendanttree and validatescreationtimes before safety termination.
+    Base phases/top snapshots captureactualPID; no baseruntimefloor violation occurred.
+  - Pilot qualification failedGPUheadroom after24.4s;actualcauseofloadingtransientnotestablished;no
+    automatic retry.
+  - No newevaluationcells/pairedscores;72frozen responsecells andQwen-v2verification
+    remainpending.
+  - Recommend11GiBprovisional onlyforboundedbaseobservedworkload;no exact10GiBstart
+    proof;pilot/judge/training policies notlowered.
+continuation_of: EXP-20261110-011-calibrated-pilot-evaluation
+resource_qualification:
+  cpu_tests: 8
+  scope: baseM1only; three generic prompts; budgets192/384/1536; no evaluation generations
+  startup_ram_gib: 10
+  runtime_ram_gib: 4
+  policy_sha256: 4058a415258c40e0bab19a3cb7dadf43a91ea812747a0cf3cba60ebcc2de88ce
+  stages:
+    base: PASS3resource-only requests;beforeload11.32GiB,minRAM5.49GiB;actualscope<=722generatedtokens
+    pilot: FAILduringloader;VRAM15045MiB/headroom1258MiB<1536;minRAM4.85GiB;ownedtree
+      released;0responses
+  pilot_policy: config/pilot_resource_policy.json; separately reviewed/tested,not
+    inferredfrombase
+  pilot_policy_sha256: c917cb77dc9690260e96ac4140243c5bfa67c5178b715cc14df3ebdb6b29dee9

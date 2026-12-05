@@ -1,0 +1,29 @@
+{
+  "beta": 0.1,
+  "steps": 24,
+  "learning_rate": 5e-06,
+  "max_length": 896,
+  "pairs": 12,
+  "dpo": {
+    "reference_identity": "cached log probabilities from frozen checkpoint 250; policy initializes from a saved copy of that adapter",
+    "step0_chosen_abs": 0.0,
+    "step0_rejected_abs": 0.0,
+    "prompt_mask": "completion tokens only; prompt tokens are excluded from the sum",
+    "grad_norm": 117.1510009765625,
+    "policy_chosen_logprob": -909.9801635742188,
+    "policy_rejected_logprob": -1327.085693359375,
+    "ref_chosen_logprob": -909.9801635742188,
+    "ref_rejected_logprob": -1327.085693359375,
+    "first_step_weight_delta": 0.26631081104278564,
+    "reload_max_abs": 0.0,
+    "losses_last": 5.701210739061935e-06,
+    "checkpoint250_unchanged": true,
+    "adapter_sha256": "e04518acc68d055547043fb01216bce3bab5f945f12257a380003e0ccc4712e9",
+    "peak_allocated_mib": 11721.2
+  },
+  "rejection_source": "checkpoint250",
+  "continued_sft": "EXP-20261124-001 sft adapter, same chosen articles and step count, not retrained",
+  "weight_decay": 0.01,
+  "optimizer": "AdamW defaults besides learning rate",
+  "lora": "checkpoint 250 adapter, r=16, alpha=32, dropout=0, all linear projections"
+}

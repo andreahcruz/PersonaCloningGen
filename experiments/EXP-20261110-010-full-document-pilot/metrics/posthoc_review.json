@@ -1,0 +1,35 @@
+{
+  "version": "posthoc-review.v1",
+  "source_relative_examples": [
+    {
+      "id": "linkedin:1469:e1ea9b87cf79",
+      "arm": "unchanged_base",
+      "exact_candidate_excerpt": "w founders,\n\nAs I look back on my journey at EchoSign (sold to Dropbox), Eventbrite, and now Foundry Group, I'm reminded that **customer retention is the lifeblood of any ",
+      "absent_reference_anchor": "Dropbox",
+      "finding": "specific claim is not grounded in the frozen reference; not an external truth verification"
+    },
+    {
+      "id": "blog:1766:1672cf63e187",
+      "arm": "pilot",
+      "exact_candidate_excerpt": "emember it like it was yesterday.\nIt was the summer of 2002 and I had just started my first startup — SaaStr.  We were building something that would become one",
+      "absent_reference_anchor": "2002",
+      "finding": "specific claim is not grounded in the frozen reference; not an external truth verification"
+    },
+    {
+      "id": "x:11090:46b57f019374",
+      "arm": "pilot",
+      "exact_candidate_excerpt": "told me their average deal size right now is $40k — per seat!\nNow, I think this is because of two things:\n1. They are really focused on Enterprise cu",
+      "absent_reference_anchor": "40k",
+      "finding": "specific claim is not grounded in the frozen reference; not an external truth verification"
+    }
+  ],
+  "cross_prompt_opening_diagnostic": {
+    "phrase": "So I had",
+    "pilot_count": 5,
+    "base_count": 0,
+    "training_target_start_count": 0,
+    "scope": "Post-hoc descriptive diagnostic;8 one-seed prompts, not a confirmatory metric."
+  },
+  "judge_reliability_counterexample": "Base LinkedIn receives factual_support5 although its Dropbox biography claim is absent from reference; score is not verified factual accuracy.",
+  "scores_changed": false
+}

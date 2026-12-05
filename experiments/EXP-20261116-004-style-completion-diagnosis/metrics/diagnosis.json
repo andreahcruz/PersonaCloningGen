@@ -1,0 +1,684 @@
+{
+  "pairs": 120,
+  "by_medium": {
+    "blog": {
+      "n": 30,
+      "style_delta": {
+        "n": 30,
+        "mean": 0.0312
+      },
+      "words_new": {
+        "n": 30,
+        "mean": 488.0333
+      },
+      "words_old": {
+        "n": 30,
+        "mean": 529.3
+      },
+      "completion_new": 0.23333333333333334,
+      "completion_old": 0.23333333333333334,
+      "stop_new": {
+        "length": 18,
+        "eos": 12
+      },
+      "stop_old": {
+        "eos": 10,
+        "length": 20
+      },
+      "final_by_stop_new": {
+        "eos": {
+          "n": 12,
+          "final": 6
+        },
+        "length": {
+          "n": 18,
+          "final": 1
+        }
+      },
+      "final_by_stop_old": {
+        "eos": {
+          "n": 10,
+          "final": 5
+        },
+        "length": {
+          "n": 20,
+          "final": 2
+        }
+      },
+      "gain_cells": 5,
+      "loss_cells": 5
+    },
+    "linkedin": {
+      "n": 30,
+      "style_delta": {
+        "n": 30,
+        "mean": 0.1
+      },
+      "words_new": {
+        "n": 30,
+        "mean": 190.7667
+      },
+      "words_old": {
+        "n": 30,
+        "mean": 236.3667
+      },
+      "completion_new": 0.4,
+      "completion_old": 0.1,
+      "stop_new": {
+        "eos": 19,
+        "length": 11
+      },
+      "stop_old": {
+        "length": 26,
+        "eos": 4
+      },
+      "final_by_stop_new": {
+        "eos": {
+          "n": 19,
+          "final": 11
+        },
+        "length": {
+          "n": 11,
+          "final": 1
+        }
+      },
+      "final_by_stop_old": {
+        "eos": {
+          "n": 4,
+          "final": 2
+        },
+        "length": {
+          "n": 26,
+          "final": 1
+        }
+      },
+      "gain_cells": 10,
+      "loss_cells": 1
+    },
+    "x": {
+      "n": 30,
+      "style_delta": {
+        "n": 30,
+        "mean": -0.0285
+      },
+      "words_new": {
+        "n": 30,
+        "mean": 108.4667
+      },
+      "words_old": {
+        "n": 30,
+        "mean": 102.3333
+      },
+      "completion_new": 0.2,
+      "completion_old": 0.13333333333333333,
+      "stop_new": {
+        "length": 21,
+        "eos": 9
+      },
+      "stop_old": {
+        "length": 22,
+        "eos": 8
+      },
+      "final_by_stop_new": {
+        "eos": {
+          "n": 9,
+          "final": 5
+        },
+        "length": {
+          "n": 21,
+          "final": 1
+        }
+      },
+      "final_by_stop_old": {
+        "eos": {
+          "n": 8,
+          "final": 4
+        },
+        "length": {
+          "n": 22,
+          "final": 0
+        }
+      },
+      "gain_cells": 5,
+      "loss_cells": 3
+    },
+    "talk": {
+      "n": 30,
+      "style_delta": {
+        "n": 0,
+        "mean": null
+      },
+      "words_new": {
+        "n": 30,
+        "mean": 534.1
+      },
+      "words_old": {
+        "n": 30,
+        "mean": 537.0667
+      },
+      "completion_new": 0.26666666666666666,
+      "completion_old": 0.06666666666666667,
+      "stop_new": {
+        "length": 20,
+        "eos": 10
+      },
+      "stop_old": {
+        "length": 23,
+        "eos": 7
+      },
+      "final_by_stop_new": {
+        "eos": {
+          "n": 10,
+          "final": 7
+        },
+        "length": {
+          "n": 20,
+          "final": 1
+        }
+      },
+      "final_by_stop_old": {
+        "eos": {
+          "n": 7,
+          "final": 2
+        },
+        "length": {
+          "n": 23,
+          "final": 0
+        }
+      },
+      "gain_cells": 6,
+      "loss_cells": 0
+    }
+  },
+  "length_bins": [
+    {
+      "medium": "blog",
+      "words_new": "0-79",
+      "n": 0,
+      "style_delta": null,
+      "completion_new": null
+    },
+    {
+      "medium": "blog",
+      "words_new": "80-179",
+      "n": 1,
+      "style_delta": 0.1355,
+      "completion_new": 1.0
+    },
+    {
+      "medium": "blog",
+      "words_new": "180-399",
+      "n": 7,
+      "style_delta": 0.1737,
+      "completion_new": 0.42857142857142855
+    },
+    {
+      "medium": "blog",
+      "words_new": "400+",
+      "n": 22,
+      "style_delta": -0.0189,
+      "completion_new": 0.13636363636363635
+    },
+    {
+      "medium": "linkedin",
+      "words_new": "0-79",
+      "n": 4,
+      "style_delta": 0.352,
+      "completion_new": 0.5
+    },
+    {
+      "medium": "linkedin",
+      "words_new": "80-179",
+      "n": 8,
+      "style_delta": 0.1258,
+      "completion_new": 0.5
+    },
+    {
+      "medium": "linkedin",
+      "words_new": "180-399",
+      "n": 18,
+      "style_delta": 0.0325,
+      "completion_new": 0.3333333333333333
+    },
+    {
+      "medium": "linkedin",
+      "words_new": "400+",
+      "n": 0,
+      "style_delta": null,
+      "completion_new": null
+    },
+    {
+      "medium": "x",
+      "words_new": "0-79",
+      "n": 5,
+      "style_delta": 0.0179,
+      "completion_new": 0.4
+    },
+    {
+      "medium": "x",
+      "words_new": "80-179",
+      "n": 25,
+      "style_delta": -0.0378,
+      "completion_new": 0.16
+    },
+    {
+      "medium": "x",
+      "words_new": "180-399",
+      "n": 0,
+      "style_delta": null,
+      "completion_new": null
+    },
+    {
+      "medium": "x",
+      "words_new": "400+",
+      "n": 0,
+      "style_delta": null,
+      "completion_new": null
+    }
+  ],
+  "slice_style_same_function": [
+    {
+      "medium": "blog",
+      "slice": "first_100",
+      "n": 28,
+      "mean_delta": -0.009074620544050937
+    },
+    {
+      "medium": "blog",
+      "slice": "middle_100",
+      "n": 28,
+      "mean_delta": -0.018881236817956237
+    },
+    {
+      "medium": "blog",
+      "slice": "last_100",
+      "n": 28,
+      "mean_delta": 0.030594416197290995
+    },
+    {
+      "medium": "linkedin",
+      "slice": "first_100",
+      "n": 15,
+      "mean_delta": 0.007698929293413881
+    },
+    {
+      "medium": "linkedin",
+      "slice": "middle_100",
+      "n": 15,
+      "mean_delta": 0.01893985594853125
+    },
+    {
+      "medium": "linkedin",
+      "slice": "last_100",
+      "n": 15,
+      "mean_delta": 0.02610536179839103
+    }
+  ],
+  "feature_mean_delta_topic_minus_250": {
+    "blog": {
+      "words_per_sentence": -0.1364,
+      "questions_per_100w": -0.0214,
+      "exclamations_per_100w": 0.0356,
+      "contractions_per_100w": 0.046,
+      "numbers_per_100w": -1.1333,
+      "first_person_per_100w": 0.2298,
+      "second_person_per_100w": -0.3638,
+      "advice_cues_per_100w": -0.0075,
+      "saas_terms_per_100w": -0.3393,
+      "tradeoff_cues_per_100w": -0.0111,
+      "type_token_ratio": 0.0295
+    },
+    "linkedin": {
+      "words_per_sentence": -0.1025,
+      "questions_per_100w": 0.1744,
+      "exclamations_per_100w": 0.0525,
+      "contractions_per_100w": 0.4875,
+      "numbers_per_100w": -1.308,
+      "first_person_per_100w": 0.0304,
+      "second_person_per_100w": -0.1082,
+      "advice_cues_per_100w": -0.0785,
+      "saas_terms_per_100w": 0.3954,
+      "tradeoff_cues_per_100w": -0.1227,
+      "type_token_ratio": 0.0523
+    },
+    "x": {
+      "words_per_sentence": 0.3717,
+      "questions_per_100w": 0.3208,
+      "exclamations_per_100w": -0.1217,
+      "contractions_per_100w": 1.7961,
+      "numbers_per_100w": -0.9439,
+      "first_person_per_100w": -0.1734,
+      "second_person_per_100w": 0.4184,
+      "advice_cues_per_100w": 0.2348,
+      "saas_terms_per_100w": 0.2172,
+      "tradeoff_cues_per_100w": 0.2117,
+      "type_token_ratio": 0.0072
+    }
+  },
+  "linkedin_excerpts": [
+    {
+      "id": "gold_009",
+      "medium": "linkedin",
+      "topic": "5 Interesting Learnings from Atlassian at Almost $3 Billion in ARR",
+      "style_new": 1.1688,
+      "style_old": 0.6547,
+      "style_delta": 0.5141000000000001,
+      "words_new": 35,
+      "words_old": 248,
+      "final_new": false,
+      "final_old": false,
+      "stop_new": "eos",
+      "stop_old": "length",
+      "early_new": true,
+      "early_old": false,
+      "task_new": 0.6389,
+      "task_old": 0.6945,
+      "new_opening": "A few interesting learnings on how to scale an almost $3B SaaS company: From $100m+ ARPU customers, to $2k ACV and more. And yes, even going multi-product with Trello and others \u2026 \ud83d\udcc8 #SaaStr #Atlassian",
+      "old_opening": "A few interesting learnings on how to do it right, with Atlassian as an example: #1. Get your customers paying more per employee than you get paid from the vendor they are replacing You\u2019ll see this is true for all",
+      "new_ending": "how to scale an almost $3B SaaS company: From $100m+ ARPU customers, to $2k ACV and more. And yes, even going multi-product with Trello and others \u2026 \ud83d\udcc8 #SaaStr #Atlassian",
+      "old_ending": "folks use your tool enough and love it, they can easily upgrade into larger packages and add-on modules. There are so many \u201cadd-ons\u201d to add to your core offering, and",
+      "new_text": "A few interesting learnings on how to scale an almost $3B SaaS company: From $100m+ ARPU customers, to $2k ACV and more. And yes, even going multi-product with Trello and others \u2026 \ud83d\udcc8 #SaaStr #Atlassian",
+      "old_text": "A few interesting learnings on how to do it right, with Atlassian as an example: #1.\u00a0 Get your customers paying more per employee than you get paid from the vendor they are replacing You\u2019ll see this is true for all public SaaS leaders, but it\u2019s especially striking when you look at Atlassian and HubSpot. Both are well past $2B+ ARR and each has over 100,000 customers. But here's where it gets really interesting: both have fewer than 10 employees per customer (on average)!! The math is simple if you think about it. If we say there are roughly 500,000 software buyers across all categories at any given time, then most likely, almost none of them will buy anything that expensive. So what does this mean? It means the key to growth isn\u2019t getting just one or two seats at Salesforce \u2026 it\u2019s finding ways to increase spend from your existing base. Atlassian is doing this by going upmarket with its n"
+    },
+    {
+      "id": "gold_014",
+      "medium": "linkedin",
+      "topic": "Dear SaaStr: We\u2019re At $8m ARR Growing 90% But Can\u2019t Get a VC To Give Us a Term Sheet",
+      "style_new": 1.0085,
+      "style_old": 0.695,
+      "style_delta": 0.3135,
+      "words_new": 66,
+      "words_old": 220,
+      "final_new": true,
+      "final_old": false,
+      "stop_new": "eos",
+      "stop_old": "length",
+      "early_new": true,
+      "early_old": false,
+      "task_new": 0.7174,
+      "task_old": 0.8044,
+      "new_opening": "Dear SaaS, We are growing 90% at $8M ARR and can\u2019t seem to get any term sheets from VCs. The top issues that I see here: 1\ufe0f\u20e3 No clear path to profitability or free cash flow (or at least, no",
+      "old_opening": "Dear SaaStr: We\u2019re at $8M in ARR growing at ~100%, but we can\u2019t get any VCs to write us a term sheet. Is that impossible? No, it\u2019s not impossible. First, is your growth rate high enough for most seed investors?",
+      "new_ending": "(or at least, no one believes you have it) 2\ufe0f\u20e3 Not enough revenue scale \ud83e\udd37\u200d\u2642\ufe0f It\u2019s just hard when growth is so fast. What do we need to tell investors?",
+      "old_ending": "mean you have to know everything, but you should know what matters and execute on it. Fifth, is your sales cycle too long? Too complicated? VCs are often very risk-averse",
+      "new_text": "Dear SaaS,\nWe are growing 90% at $8M ARR and can\u2019t seem to get any term sheets from VCs. The top issues that I see here:\n\n1\ufe0f\u20e3 No clear path to profitability or free cash flow (or at least, no one believes you have it)\n2\ufe0f\u20e3 Not enough revenue scale\n\ud83e\udd37\u200d\u2642\ufe0f\nIt\u2019s just hard when growth is so fast.\n\nWhat do we need to tell investors?",
+      "old_text": "Dear SaaStr: \u00a0We\u2019re at $8M in ARR growing at ~100%, but we can\u2019t get any VCs to write us a term sheet. \u00a0Is that impossible? No, it\u2019s not impossible.\nFirst, is your growth rate high enough for most seed investors?\nAt $1m-$2m+ ARR and +80%-120% growth, you are hot. \u00a0Virtually every seed investor will be interested. \u00a0But if you aren't there yet, they may pass.\nSecond, how big is your TAM?\nVirtually all investors want to invest in companies with huge TAMs. \u00a0If your TAM isn\u2019t clear or big, investors won\u2019t really care about your revenue. \u00a0This can still work, but only if you have other metrics like an amazing team, unique IP, etc.\nThird, does your business model make sense? \u00a0Does it scale?\nMost VCs don\u2019t understand many SaaS businesses until they see them past $10m ARR. \u00a0Even fewer do when they start off as services businesses. \u00a0You need to be able to explain why this model works today, and mo"
+    },
+    {
+      "id": "gold_005",
+      "medium": "linkedin",
+      "topic": "The Wild Ride of Informatica: 32 Years, 2 IPOs, to $8 Billion Acquisition by Salesforce",
+      "style_new": 0.7705,
+      "style_old": 0.4606,
+      "style_delta": 0.30989999999999995,
+      "words_new": 60,
+      "words_old": 236,
+      "final_new": false,
+      "final_old": false,
+      "stop_new": "eos",
+      "stop_old": "length",
+      "early_new": true,
+      "early_old": false,
+      "task_new": 0.625,
+      "task_old": 0.725,
+      "new_opening": "Informatica is one of the most storied SaaS companies ever. From its founding in 1991, it\u2019s grown from an early database migration tool to now being part of Salesforce at $8B+. It had two IPOs! And had some amazing leadership",
+      "old_opening": "The journey is just so wild. In 1992, when I was still at Adobe, this guy Amit Sinha and his team started something called Informix. It took off and went public in 1992, growing from nothing to a billion dollar",
+      "new_ending": "$8B+. It had two IPOs! And had some amazing leadership and growth phases \u2026 But as with all things SaaS, nothing lasts forever \u2026 not even for the best. #SaaStr.ai",
+      "old_ending": "business go bankrupt, and now is going private again as part of a stunning $8 BILLION acquisition by Salesforce! This isn\u2019t even a SaaS story anymore. It\u2019s a tech industry",
+      "new_text": "Informatica is one of the most storied SaaS companies ever. From its founding in 1991, it\u2019s grown from an early database migration tool to now being part of Salesforce at $8B+. It had two IPOs! And had some amazing leadership and growth phases \u2026 But as with all things SaaS, nothing lasts forever \u2026 not even for the best. #SaaStr.ai",
+      "old_text": "The journey is just so wild.\nIn 1992, when I was still at Adobe, this guy Amit Sinha and his team started something called Informix. It took off and went public in 1992, growing from nothing to a billion dollar company by 1997.\nBut then it all came crashing down with that infamous IPO pop-and-burst that wiped out most investors\u2019 profits.\n\nThen \u2026 Amit left.\nAnd founded another company, Informatica (2001).\u00a0 This one hit an IPO in 1999 \u2014 on the dot-com bubble\u2019s peak.\nAfter that epic fall from grace for both companies, who could have predicted what happened next?\nAmit built Informatica into a real powerhouse \u2014 but not really until he made some big changes:\nFirst, he became CEO again in 2015 after a period as CTO. That marked the start of a remarkable run:\nInformatica grew from ~$400m ARR to nearly $1B ARR in under 6 years\nGrew revenue 25%+ each year during that time\nExpanded EBITDA margins f"
+    },
+    {
+      "id": "gold_015",
+      "medium": "linkedin",
+      "topic": "The \u201cBuyers Won\u2019t Trust an AI\u201d Objection Is Already Collapsing",
+      "style_new": 0.803,
+      "style_old": 0.5324,
+      "style_delta": 0.27060000000000006,
+      "words_new": 71,
+      "words_old": 256,
+      "final_new": true,
+      "final_old": false,
+      "stop_new": "eos",
+      "stop_old": "length",
+      "early_new": true,
+      "early_old": false,
+      "task_new": 0.6,
+      "task_old": 0.7,
+      "new_opening": "The #1 objection I\u2019m hearing from buyers is that they don't trust any vendor to deliver on their promises. It's not about being \"AI-native\" or anything else, it's about execution and consistency across all vendors. So when you hear this",
+      "old_opening": "The #1 objection to buying AI is already going away. At SaaStr Annual this week, I spoke with CEOs and CROs at OpenAI, Higgsfield (Miro), Cursor.ai, Lovable and more who are all saying the same thing: Buyer trust is up",
+      "new_ending": "prospects, ask them how they really feel about your competitors' delivery over the past year. Does it sound like you're having a different conversation? Are there other factors at play?",
+      "old_ending": "exists or if it\u2019s technically possible. They\u2019re asking if you genuinely plan to execute on its value proposition. When you say \u201cyes,\u201d they need to believe you mean it. A",
+      "new_text": "The #1 objection I\u2019m hearing from buyers is that they don't trust any vendor to deliver on their promises. It's not about being \"AI-native\" or anything else, it's about execution and consistency across all vendors. So when you hear this from prospects, ask them how they really feel about your competitors' delivery over the past year. Does it sound like you're having a different conversation? Are there other factors at play?",
+      "old_text": "The #1 objection to buying AI is already going away. At SaaStr Annual this week, I spoke with CEOs and CROs at OpenAI, Higgsfield (Miro), Cursor.ai, Lovable and more who are all saying the same thing: Buyer trust is up dramatically \u2014 but only for buyers who have used the product before. For everyone else? That\u2019s still a big problem. But here\u2019s what no one wants you to know about the data that\u2019s crushing your sales team every day: buyer trust isn\u2019t collapsing because buyers don\u2019t want AI. It\u2019s collapsing because they can\u2019t tell if it actually works. And why that matters even when you\u2019re using ChatGPT. If you\u2019ve ever sent someone over to try out Replit or Claude or any other generative AI tool as a way to prove it works without giving them context first, how many times did they come back saying \u2026 nothing really happened? Zero change, zero impact. Nothing delivered. What these conversations"
+    },
+    {
+      "id": "gold_028",
+      "medium": "linkedin",
+      "topic": "DigitalOcean? It\u2019s Up 12% in 2026. While The Rest of Software Is Down 24%. Here\u2019s Why.",
+      "style_new": 0.7643,
+      "style_old": 0.5038,
+      "style_delta": 0.26049999999999995,
+      "words_new": 129,
+      "words_old": 252,
+      "final_new": true,
+      "final_old": false,
+      "stop_new": "eos",
+      "stop_old": "length",
+      "early_new": false,
+      "early_old": false,
+      "task_new": 0.65,
+      "task_old": 0.7,
+      "new_opening": "Digital Ocean is up 12% this year, while everything else in SaaS is down -25% So what\u2019s happening here? \ud83e\udd14 In a nutshell: DigitalOcean went public at $5B ARR and was trading for less than that. Now they\u2019re worth $18B+",
+      "old_opening": "Digital Ocean is up 12% year-over-year. While everyone else is down -20%. Let that sink in for a second. What do you think their secret is? It's not magic, it doesn't have to be complicated or revolutionary. But it does",
+      "new_ending": "but huge deal sizes. \ud83d\udd39 No competition from Big Tech. \ud83d\udd39 More enterprise customers than you\u2019d think. What\u2019s your secret sauce to staying hot when everyone else is getting hit?",
+      "old_ending": "then give them everything they need once they get there. That\u2019s exactly what DigitalOcean did by combining deployment with full stack tools. Now every developer coming to DigitalOcean becomes a",
+      "new_text": "Digital Ocean is up 12% this year, while everything else in SaaS is down -25% So what\u2019s happening here? \ud83e\udd14 In a nutshell: DigitalOcean went public at $5B ARR and was trading for less than that. Now they\u2019re worth $18B+ \u2014 all on one quarter where they grew 35% (!) And it\u2019s not just growth \u2026 They also are profitable and have +$1B in cash! How did this happen? 10x their revenue since going public \ud83d\udd39 Growth is accelerating (not decelerating). \ud83d\udd39 Profitable and generating real free cash flow. \ud83d\udd39 Strong brand with high NRR. \ud83d\udd39 Low customer count but huge deal sizes. \ud83d\udd39 No competition from Big Tech. \ud83d\udd39 More enterprise customers than you\u2019d think. What\u2019s your secret sauce to staying hot when everyone else is getting hit?",
+      "old_text": "Digital Ocean is up 12% year-over-year.\nWhile everyone else is down -20%.\nLet that sink in for a second.\n\nWhat do you think their secret is?\nIt's not magic, it doesn't have to be complicated or revolutionary. But it does require one thing:\n\nThey actually listen to customers.\n\nThis isn\u2019t just an exercise in brand marketing (though they\u2019ve done plenty of that too). This is real customer-centric product development and market positioning that has paid off in spades.\n\nHere are three specific reasons why DigitalOcean won while others lost:\n1\ufe0f\u20e3\nAI Isn\u2019t Just Another Feature \u2014 It\u2019s Their Core DNA\nUnlike so many legacy SaaS companies who view AI as \u201csomething we need to add\u201d, DigitalOcean made this strategic bet early and deep. They didn\u2019t bolt on ChatGPT into existing workflows like a patch job. Instead, they built native integration across all products with minimal friction.\nThe result? When c"
+    },
+    {
+      "id": "gold_001",
+      "medium": "linkedin",
+      "topic": "Can an 8-Person StartUp Sell to a CIO? Yes \u2014 If You Understand The Social Contract.",
+      "style_new": 0.651,
+      "style_old": 0.4237,
+      "style_delta": 0.2273,
+      "words_new": 193,
+      "words_old": 264,
+      "final_new": true,
+      "final_old": false,
+      "stop_new": "eos",
+      "stop_old": "length",
+      "early_new": false,
+      "early_old": false,
+      "task_new": 0.5715,
+      "task_old": 0.5953,
+      "new_opening": "Dear SaaStr: How do you get an $8M ARR company acquired by a large enterprise customer without having an established relationship with them? Well, I\u2019ve seen it happen many times. It\u2019s called being part of their ecosystem. The key is",
+      "old_opening": "Dear SaaStr: How do you get an enterprise deal done at a start-up when everyone is still learning and making mistakes? You can\u2019t just \u201csell\u201d into most big enterprises. They are too large, complex and have so many stakeholders. But",
+      "new_ending": "yet too big to care, and when you\u2019re still hungry. Don\u2019t try to shortcut the process and force it. Just do all these things \u2026 and the deals will come.",
+      "old_ending": "VP of Sales came out to meet me after hearing a great story from a friend, who had used us once before. Now she wanted me to come meet her",
+      "new_text": "Dear SaaStr: How do you get an $8M ARR company acquired by a large enterprise customer without having an established relationship with them?\n\nWell, I\u2019ve seen it happen many times. It\u2019s called being part of their ecosystem.\n\nThe key is to be part of something larger than yourself:\n\n- Be part of the partner network that your largest customers are buying from.\n- Have integrations into software they already use and love\n- Partner deeply enough so they trust you will always do right for them\n- Never just \u201csell\u201d there, help solve real problems\n- Make sure they know how much you respect them as buyers and partners\n- Build up to it slowly (if possible)\n- Focus on building relationships at every level, not just one buyer\n\nIt doesn\u2019t have to take years but it can take time. And don\u2019t even think about getting to $10m or more before trying this. This works best when you\u2019re still small. When you aren",
+      "old_text": "Dear SaaStr: How do you get an enterprise deal done at a start-up when everyone is still learning and making mistakes?\nYou can\u2019t just \u201csell\u201d into most big enterprises. They are too large, complex and have so many stakeholders. But if you do get invited to talk to them \u2026 here\u2019s how:\nThe social contract with any vendor is that you will be there forever.\nThat sounds like it should work for startups.\u00a0 And often it does.\nBut only if you hit their goals.\n\nAnd what those goals might look like:\n\n#1. Fix Something Broken\nIf they\u2019re already paying $2m/year or more to someone else for something similar to your product, they need help fixing that relationship.\nThis takes time, but often works. A customer told me recently he was tired of his existing CRM (it wasn\u2019t even Salesforce) and needed to fix the sales team now. He had no budget this year, but next year had some headcount he could allocate to "
+    },
+    {
+      "id": "gold_004",
+      "medium": "linkedin",
+      "topic": "Doubling Down: Mark Roberge, Co-Founder and Managing Director at Stage 2 Capital",
+      "style_new": 0.6592,
+      "style_old": 0.4489,
+      "style_delta": 0.2103,
+      "words_new": 122,
+      "words_old": 230,
+      "final_new": true,
+      "final_old": true,
+      "stop_new": "eos",
+      "stop_old": "eos",
+      "early_new": true,
+      "early_old": false,
+      "task_new": 0.5953,
+      "task_old": 0.6429,
+      "new_opening": "So one thing that\u2019s tough for me is I don\u2019t think we do enough with our portfolio companies. And I know I\u2019m not perfect here either \u2026 but it really does seem like so many VCs double down on their",
+      "old_opening": "When I first met with Mark back in 2015 to discuss joining YC\u2019s board as an advisor, I immediately felt like he\u2019d been put on this earth to build something special. He was the #1 sales hire at HubSpot when",
+      "new_ending": "the ones that aren\u2019t quite as obvious winners yet. Especially if they have real traction and growth. We need more of this. More doubling down. Less giving up. More patience.",
+      "old_ending": "you want to learn the secrets behind getting to $10M+ ARR in less than a year or scaling up to hundreds of millions\u2026 well, those are lessons worth learning too!",
+      "new_text": "So one thing that\u2019s tough for me is I don\u2019t think we do enough with our portfolio companies. And I know I\u2019m not perfect here either \u2026 but it really does seem like so many VCs double down on their winners, and help them raise more money, and invest even more time and energy into those investments. That makes sense. The returns are higher when you have a winner vs. a non-winner, right? But it feels to me there should be more doubling down \u2014 from both investors AND founders \u2014 on the ones that aren\u2019t quite as obvious winners yet. Especially if they have real traction and growth. We need more of this. More doubling down. Less giving up. More patience.",
+      "old_text": "When I first met with Mark back in 2015 to discuss joining YC\u2019s board as an advisor, I immediately felt like he\u2019d been put on this earth to build something special. He was the #1 sales hire at HubSpot when they went public at $6B+ ARR, built Salesloft from $0->$100m+ ARR by age 30, and had just co-founded Stage 2 Capital.\nWhat made him even more impressive? The fact that his wife is an engineer who had left her job after having their third child to be there for them full-time, so Mark took over childcare duties himself. This wasn\u2019t some fancy thing you read online \u2013 it was real life. His family came first, but he still wanted to continue building. That\u2019s what I call true hustle.\nFast forward to today: he\u2019s now managing director @ stage 2 capital where he focuses on early-stage investments across software, fintech, healthcare tech, cybersecurity, AI infrastructure, and consumer technology"
+    },
+    {
+      "id": "gold_022",
+      "medium": "linkedin",
+      "topic": "The Cowan Paradox: Why AI Agents Won\u2019t Let You Do Less Work. They\u2019ll Make You Do More.",
+      "style_new": 0.5863,
+      "style_old": 0.4507,
+      "style_delta": 0.13560000000000005,
+      "words_new": 256,
+      "words_old": 256,
+      "final_new": false,
+      "final_old": false,
+      "stop_new": "length",
+      "stop_old": "length",
+      "early_new": false,
+      "early_old": false,
+      "task_new": 0.7812,
+      "task_old": 0.6875,
+      "new_opening": "The Cowan paradox is real. It\u2019s not just you thinking you\u2019re doing less, it\u2019s actually a result of how your brain works. But here\u2019s what I\u2019m seeing with our portfolio companies and my own team that makes me worry even",
+      "old_opening": "The Cowan paradox is real, and it\u2019s not going away. It turns out that AI agents don't just save you time - they actually make your work harder because they create so many new tasks to manage. Here's what I've",
+      "new_ending": "rep. Product leaders are shipping features 2x faster, but iterating twice as much. What happened? Our brains don\u2019t perceive \u201cless work\u201d the way we expect them to. Instead, we process",
+      "old_ending": "Zero. Now? It takes as much or more attention than the original support process did \u2014 plus new training and maintenance costs. #2. Sales Team Coaching Is My New Full",
+      "new_text": "The Cowan paradox is real. It\u2019s not just you thinking you\u2019re doing less, it\u2019s actually a result of how your brain works. But here\u2019s what I\u2019m seeing with our portfolio companies and my own team that makes me worry even more than ever before: As AI agents get smarter, they won\u2019t let us do less work \u2014 they will make us do more. And more. And sometimes exponentially more. Not because we need to do more. Because our brains think there\u2019s more work to be done when AI does some of it for us. This isn\u2019t just about productivity tools or time management tricks. It\u2019s an actual psychological response to cognitive load reduction. When your AI agent starts handling tasks automatically, your brain processes those freed cycles as available resources instead of unused capacity. The net effect? We\u2019re getting busier. Even if we shouldn\u2019t be. My latest SaaStr AI Agent Benchmark Report has this insight from f",
+      "old_text": "The Cowan paradox is real, and it\u2019s not going away.\nIt turns out that AI agents don't just save you time - they actually make your work harder because they create so many new tasks to manage.\nHere's what I've learned from building multiple SaaStr.ai platforms:\n\nFirst, AI agents do take over some tasks entirely. This isn\u2019t optional anymore \u2014 we\u2019ve all seen this play out across every industry:\nSales automation for outbound sequences\nContent generation at scale\nData analysis that used to require human hours now happens instantly\nCustomer support ticket triage\nBut here\u2019s the thing: these AI agents aren\u2019t just replacing old processes; they\u2019re creating entirely new ones.\nLet me share two specific examples where AI made my work harder than before.\n\n#1. Customer Support Management Has Become Full-Time Job #2\nOur support team went from three people handling 50-60 tickets per week to zero humans d"
+    },
+    {
+      "id": "gold_030",
+      "medium": "linkedin",
+      "topic": "Figma Just Hit $304M in a Single Quarter. Growing 40%. And Just Like That \u2014 SaaS is Back.",
+      "style_new": 0.4163,
+      "style_old": 0.4806,
+      "style_delta": -0.06430000000000002,
+      "words_new": 238,
+      "words_old": 236,
+      "final_new": false,
+      "final_old": false,
+      "stop_new": "length",
+      "stop_old": "length",
+      "early_new": false,
+      "early_old": false,
+      "task_new": 0.6304,
+      "task_old": 0.7174,
+      "new_opening": "Figma has become one of our top 10 most popular posts on SaaStr.com, and we\u2019ve been talking about it for years now! \ud83e\udd2f It\u2019s gone from just another design tool to \u2026 something entirely different. A new category. The \u201cDesign",
+      "old_opening": "Figma has become one of those companies that I wish we\u2019d seen at SaaStr Annual 2018. The company was founded back then, and it\u2019s grown from 0 to almost $1B ARR since. But even with that explosive growth \u2026 until",
+      "new_ending": "do things right. Step 3: Focus on enterprise + verticals Once you have a solid core product, expand into specific industries where your value prop resonates even louder. For Figma",
+      "old_ending": "something real. It wasn\u2019t so long ago that crossing $10M ARR felt like achieving something truly epic. Then $50M. Then $100M. It took decades. Now, by my rough estimates, there",
+      "new_text": "Figma has become one of our top 10 most popular posts on SaaStr.com, and we\u2019ve been talking about it for years now! \ud83e\udd2f It\u2019s gone from just another design tool to \u2026 something entirely different. A new category. The \u201cDesign Operating System\u201d that powers some of the world's largest companies. \ud83d\udd25 It\u2019s not just a design app anymore. It\u2019s how teams collaborate at scale. How they build products faster, better, more iteratively than ever before. In their latest earnings report, Figma revealed: \ud83d\udcc8 $304 million ARR \u2013 up 40% YoY \ud83d\udcb8 42% non-GAAP operating margins (yes, really) \u23f1\ufe0f 1 year ago was 5x this size But here\u2019s what gets me excited: the enterprise math. Figma is showing us exactly how you go from solo start-up to scaled SaaS leader. Step 1: Get product-market fit right They launched with an amazing solution that solved real problems in software development and marketing teams. Not everyone knew w",
+      "old_text": "Figma has become one of those companies that I wish we\u2019d seen at SaaStr Annual 2018.\nThe company was founded back then, and it\u2019s grown from 0 to almost $1B ARR since. But even with that explosive growth \u2026 until now \u2026 they\u2019ve been \u201cjust\u201d an interesting player in design tools. Not quite enterprise enough for most B2B leaders.\n\nBut now? Now everything changed.\n$304 million revenue last quarter!\u00a0 That\u2019s up 38% year-over-year!\nThat puts them on track to hit $1 billion in annual revenue this year.\u00a0 Boom! And that\u2019s not all:\nThey\u2019re growing faster than ever\nat scale.\nTheir customer count went up 36%, but their revenue grew 42%.\nNRR remains strong at 130%\n.\u00a0 Still growing nicely if slowly.\nCustomer acquisition costs are way down\nfrom where they were when they IPO\u2019d.\u00a0 A key metric to watch as you grow past $100m ARR!\nNet income is negative again (but only -6%)\nAnd here\u2019s what\u2019s really important: "
+    },
+    {
+      "id": "gold_029",
+      "medium": "linkedin",
+      "topic": "SaaS Isn\u2019t Dead. But the Way You Used to Win in B2B? That\u2019s Gone.",
+      "style_new": 0.6806,
+      "style_old": 0.8178,
+      "style_delta": -0.1372,
+      "words_new": 239,
+      "words_old": 228,
+      "final_new": false,
+      "final_old": false,
+      "stop_new": "length",
+      "stop_old": "length",
+      "early_new": false,
+      "early_old": false,
+      "task_new": 0.7778,
+      "task_old": 0.6666,
+      "new_opening": "A few thoughts from a recent Zoom with our top investors on the state of SaaS today. The market has fundamentally changed, and it's not just macro headwinds. It's the way you used to win that's gone. 1/ Some things",
+      "old_opening": "A few thoughts from a recent Zoom with our top investors, including Benioff and others: SaaS isn't dead. But it's not just enough anymore. The playbook that worked for decades\u2014acquiring 100+ customers at $10k-$50k ACV\u2014no longer works today. It hasn't",
+      "new_ending": "If you're building SaaS today, don't give up. Just recognize what works differently. Focus on solving real problems, listening to your customers, delivering measurable results, and being willing to pivot",
+      "old_ending": "Because they don't want to hire people to do tasks AI can handle. So what does this mean for founders? First, you need to stop selling like it's 2015-2020. If",
+      "new_text": "A few thoughts from a recent Zoom with our top investors on the state of SaaS today. The market has fundamentally changed, and it's not just macro headwinds. It's the way you used to win that's gone. 1/ Some things are back to normal: - Enterprise is still buying software. They're even spending more than they were before. - Customers are still looking for solutions to their problems. - AI won't replace humans (at least, not yet). \ud83e\udd16 2/ What doesn't work anymore: - Spraying and praying cold outbound. - Building one feature after another without understanding customer needs. - Focusing solely on growth metrics at all costs. - \"Just build something cool\" as your go-to-market strategy. \ud83d\udd25 3/ To win now, you need: - A genuine pain point solution customers actually want to buy. - Deep industry expertise to understand what works (and what doesn't). - Customer-led discovery instead of product-led ",
+      "old_text": "A few thoughts from a recent Zoom with our top investors, including Benioff and others:\n\nSaaS isn't dead.\nBut it's not just enough anymore.\n\nThe playbook that worked for decades\u2014acquiring 100+ customers at $10k-$50k ACV\u2014no longer works today. It hasn't for years. The math doesn't work.\n\nIn fact, if you're still building on this model, you're already behind.\n\nBecause here's what actually happened while everyone was busy arguing about whether \"AI\" is killing software or changing everything forever:\n\n1\ufe0f\u20e3 AI agents are now your competition.\nNot replacing them. Not augmenting them. Competing directly against every single one of your sales reps.\n\nChatGPT has better pitch decks than any VP of Sales. Claude can close deals faster than most human SDRs. And Replit is redefining product demos entirely.\n\nThat means two things:\na) Your TAM got smaller overnight\nb) Your CAC went up dramatically becaus"
+    },
+    {
+      "id": "gold_020",
+      "medium": "linkedin",
+      "topic": "Dear SaaStr: Is it Bad to Leave a Struggling Startup?",
+      "style_new": 0.6675,
+      "style_old": 0.822,
+      "style_delta": -0.15449999999999997,
+      "words_new": 244,
+      "words_old": 101,
+      "final_new": true,
+      "final_old": false,
+      "stop_new": "eos",
+      "stop_old": "eos",
+      "early_new": false,
+      "early_old": true,
+      "task_new": 0.7059,
+      "task_old": 0.6764,
+      "new_opening": "Dear SaaStr: It\u2019s common for founders and VPs at struggling startups to feel guilty when they decide not to renew their contract. Is this guilt justified? No, your gut is wrong here. There are so many reasons you may want",
+      "old_opening": "Dear SaaStr: Is It OK To Leave A Start-Up When You Are The First Employee? The best startups will make you better than your current job. If they can\u2019t, and you\u2019re the first hire \u2026 then leave. You have no",
+      "new_ending": "of us would expect it! But know also if you stay \u2026 it might seem like you are committed. But you won\u2019t actually commit any longer. At least in spirit.",
+      "old_ending": "that is struggling \u2026 Then don\u2019t stay longer than 6 months or so. But also \u2026 do what\u2019s right for YOU. If you need help with leaving your startup: http://buff.ly/2mG1YUQ",
+      "new_text": "Dear SaaStr: It\u2019s common for founders and VPs at struggling startups to feel guilty when they decide not to renew their contract. Is this guilt justified?\n\nNo, your gut is wrong here.\n\nThere are so many reasons you may want to move on from that role:\n\n- You aren\u2019t learning as much anymore.\nYou\u2019ve already learned everything there is to learn, but things have slowed down since you hit $1m ARR.\nYour boss isn\u2019t giving you enough autonomy or challenge.\nThe company is moving away from your core strengths.\nThings just aren\u2019t fun anymore \u2014 and you\u2019re tired of pretending otherwise.\nThe company has become toxic\nIt\u2019s time for new challenges \u2014 maybe even an entirely different industry.\nA great founder/CEO has left, or worse, a poor one was promoted up (and now \u201cyour\u201d job)\nThey\u2019re paying you too little relative to what else you could earn\nAll these can be real reasons to leave a startup, if you need ",
+      "old_text": "Dear SaaStr:\u00a0Is It OK To Leave A Start-Up When You Are The First Employee?\nThe best startups will make you better than your current job.  If they can\u2019t, and you\u2019re the first hire \u2026 then leave.\nYou have no equity (or very little) at this point anyway.  And most importantly, it won\u2019t be as important a role later on when things get harder.\n\nBut if you are an early employee that is struggling \u2026\nThen don\u2019t stay longer than 6 months or so.  But also \u2026 do what\u2019s right for YOU.\nIf you need help with leaving your startup:\nhttp://buff.ly/2mG1YUQ"
+    }
+  ],
+  "authentic_topic_sft_words": {
+    "blog": {
+      "n": 1637,
+      "median_words": 725,
+      "p90_words": 1768
+    },
+    "x": {
+      "n": 551,
+      "median_words": 52,
+      "p90_words": 187
+    },
+    "linkedin": {
+      "n": 277,
+      "median_words": 149,
+      "p90_words": 440
+    }
+  },
+  "topic_instruction_prefixes": {
+    "Write a blog post in the style of Jason Lemkin about": 1637,
+    "Write a X post in the style of Jason Lemkin about": 551,
+    "Write a LinkedIn post in the style of Jason Lemkin about": 277
+  },
+  "multitask_exposure": {
+    "multitask_rows": 4016,
+    "multitask_sources": {
+      "blog": 3009,
+      "x": 707,
+      "linkedin": 300
+    },
+    "multitask_tasks": {
+      "complete_article": 1600,
+      "continuation": 600,
+      "opening": 800,
+      "complete_short": 1000,
+      "validation": 16
+    },
+    "instructions": {
+      "has_instruction": 4016
+    },
+    "multitask_keys": [
+      "admission",
+      "document_id",
+      "group_id",
+      "id",
+      "input",
+      "instruction",
+      "output",
+      "source",
+      "source_document_id",
+      "source_file",
+      "source_line",
+      "source_sha256",
+      "span",
+      "split",
+      "supervised_tokens",
+      "task",
+      "tokens"
+    ]
+  },
+  "completion_definition": "sentence-final non-empty answer; early EOS does not fail a finished answer"
+}

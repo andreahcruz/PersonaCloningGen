@@ -1,0 +1,38 @@
+{
+  "frozen_before_pass3_evaluation": "2026-11-29",
+  "lower_is_closer": ["full_style", "perspective"],
+  "meaningful_improvement": {
+    "at_least_one_primary_metric": true,
+    "minimum_mean_improvement": 0.025,
+    "definition": "new endpoint minus the immediately preceding pass; an improvement is a mean difference of -0.025 or lower"
+  },
+  "supporting_evidence": {
+    "at_least_one_improving_primary_metric_has_interval_entirely_below_zero": true
+  },
+  "preservation_versus_previous_pass": {
+    "both_primary_metrics": true,
+    "stop_if_mean_difference_above": 0.05,
+    "this_is_not_a_noninferiority_test": true
+  },
+  "accumulated_preservation": {
+    "compare_with": ["multitask_pass2", "every earlier continuation endpoint that itself met the continuation rule"],
+    "stop_if_either_primary_mean_difference_above": 0.05,
+    "descriptive_safeguard": true
+  },
+  "secondary_safeguards": {
+    "topic_coverage": "stop if the mean paired difference is -0.10 or lower and the interval lies entirely below zero; higher topic coverage is better",
+    "repetition": "stop if the mean paired difference is 0.005 or higher and the interval lies entirely above zero; higher repetition is worse"
+  },
+  "training_integrity": [
+    "non-finite gradient",
+    "shared GPU memory above zero",
+    "device memory at or above 16000 MiB",
+    "reference-cache mismatch above 1e-4",
+    "dataset hash change",
+    "learning rate other than 5e-7",
+    "optimizer state that does not load"
+  ],
+  "do_not_continue_because_loss_decreased": true,
+  "maximum_step": 20000,
+  "passes": {"3": "unconditional", "4": "conditional", "5": "conditional", "6": "not authorized"}
+}

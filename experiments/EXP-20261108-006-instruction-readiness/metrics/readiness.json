@@ -1,0 +1,60 @@
+{
+  "readiness": "NOT_READY",
+  "sample_n": 102,
+  "sample_tasks": {
+    "unchanged": 34,
+    "opening": 34,
+    "continuation": 34
+  },
+  "sample_flagged": 34,
+  "changed_prompts": {
+    "train": 5958,
+    "validation": 492,
+    "test": 448
+  },
+  "token_lengths": {
+    "control:train": {
+      "n": 9261,
+      "max": 512,
+      "median": 375
+    },
+    "independent:train": {
+      "n": 9261,
+      "max": 512,
+      "median": 369
+    },
+    "control:validation": {
+      "n": 965,
+      "max": 512,
+      "median": 422
+    },
+    "independent:validation": {
+      "n": 965,
+      "max": 512,
+      "median": 422
+    },
+    "control:test": {
+      "n": 961,
+      "max": 512,
+      "median": 425
+    },
+    "independent:test": {
+      "n": 961,
+      "max": 512,
+      "median": 425
+    }
+  },
+  "pair_checks": "targets, scope, groups, parents, token budget and identical supervision passed",
+  "test_content_reviewed": false,
+  "memory": "historical 512/r16/batch1 train feasible on 16GiB; no new GPU smoke performed; no-grad and eval batch1 mitigate known OOM but do not prove resolution",
+  "disk_free_bytes": 30613487616,
+  "estimated_additional_disk_GiB": "4-8 per arm; 8-16 total excluding existing 5.31GiB base; custom best checkpoints are not rotated; measure before launch",
+  "workload": "1158 optimizer steps/arm; 18522 example visits/arm; 1.5-3 GPU-hours/arm planning range, unmeasured",
+  "blockers": [
+    "Under-specified continuation contexts and guest/promotional source records require reviewed validity policy; preserve v1",
+    "102-example review is a text screen, not full semantic/authorship acceptance",
+    "Judge digest/calibration and frozen final test prompt artifact not yet pinned",
+    "Actual GPU OOM resolution untested; CPU-only boundary retained"
+  ],
+  "protected_inputs_unchanged": true
+}

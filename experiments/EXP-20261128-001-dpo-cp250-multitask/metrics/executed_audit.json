@@ -1,0 +1,117 @@
+{
+  "file_sha256": "ff0a5894b2ec8aa7990509082338550bc5640cf36f29f54b060419b5b7816922",
+  "executed_rows": 4016,
+  "eligible_train_admitted_rows": 4000,
+  "excluded_rows": 16,
+  "unique_document_ids_all": 4016,
+  "unique_document_ids_eligible": 4000,
+  "unique_prompt_response_identities_eligible": 4000,
+  "eligible_repeated_document_ids": 0,
+  "max_visits_eligible": 1,
+  "keys": [
+    "admission",
+    "document_id",
+    "group_id",
+    "id",
+    "input",
+    "instruction",
+    "output",
+    "source",
+    "source_document_id",
+    "source_file",
+    "source_line",
+    "source_sha256",
+    "span",
+    "split",
+    "supervised_tokens",
+    "task",
+    "tokens"
+  ],
+  "response_fields_present": {
+    "output": 4016
+  },
+  "eligible_by_task": {
+    "complete_article": 1600,
+    "continuation": 600,
+    "opening": 800,
+    "complete_short": 1000
+  },
+  "eligible_by_source_task": {
+    "blog|complete_article": 1600,
+    "blog|continuation": 600,
+    "blog|opening": 800,
+    "x|complete_short": 700,
+    "linkedin|complete_short": 300
+  },
+  "eligible_families_by_task": {
+    "complete_article": 1537,
+    "continuation": 593,
+    "opening": 783,
+    "complete_short": 949
+  },
+  "supervised_tokens_by_task": {
+    "complete_article": 2047689,
+    "continuation": 603320,
+    "opening": 226859,
+    "complete_short": 108589
+  },
+  "ineligible": {
+    "x|validation|None|validation": 7,
+    "blog|validation|None|validation": 9
+  },
+  "instruction_heads": {
+    "blog|complete_article": {
+      "Write a blog post in the style of Jason Lemkin about": 1600
+    },
+    "blog|continuation": {
+      "Continue this blog post in the style of Jason Lemkin about": 600
+    },
+    "blog|opening": {
+      "Write only the opening section, in the style of Jason Lemkin, of a blog post abo": 800
+    },
+    "x|complete_short": {
+      "Write an X post in the style of Jason Lemkin about": 700
+    },
+    "linkedin|complete_short": {
+      "Write a LinkedIn post in the style of Jason Lemkin about": 300
+    }
+  },
+  "chosen_words": {
+    "blog|complete_article": {
+      "n": 1600,
+      "min": 51,
+      "median": 726,
+      "p90": 1773,
+      "max": 10557
+    },
+    "blog|continuation": {
+      "n": 600,
+      "min": 41,
+      "median": 511,
+      "p90": 1668,
+      "max": 3827
+    },
+    "blog|opening": {
+      "n": 800,
+      "min": 40,
+      "median": 208,
+      "p90": 240,
+      "max": 309
+    },
+    "x|complete_short": {
+      "n": 700,
+      "min": 12,
+      "median": 21,
+      "p90": 48,
+      "max": 760
+    },
+    "linkedin|complete_short": {
+      "n": 300,
+      "min": 50,
+      "median": 134,
+      "p90": 443,
+      "max": 579
+    }
+  },
+  "four_thousand_is_after_exclusion": true
+}

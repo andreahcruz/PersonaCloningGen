@@ -1,0 +1,244 @@
+{
+  "fit": "Lemkin train pairs only. Twain was not a training author.",
+  "reload_max_abs": 0.0,
+  "effective_update_abs_sum": 867.846435546875,
+  "logit_delta": 0.28125,
+  "repeat_fit": "Four extra steps on the same four Lemkin texts. Original hypernetwork weights were not saved. Twain was not a training author.",
+  "repeat_grad": 0.455429345369339,
+  "repeat_factor_change": 102.2177734375,
+  "author_factor_gap": 0.9809097647666931,
+  "calibration": [
+    {
+      "lambda": 0.0,
+      "words": [
+        53,
+        47
+      ],
+      "repetition": [
+        0.0,
+        0.0
+      ],
+      "collapsed": false
+    },
+    {
+      "lambda": 0.05,
+      "words": [
+        57,
+        49
+      ],
+      "repetition": [
+        0.08,
+        0.0
+      ],
+      "collapsed": false
+    },
+    {
+      "lambda": 0.1,
+      "words": [
+        57,
+        40
+      ],
+      "repetition": [
+        0.08,
+        0.0
+      ],
+      "collapsed": false
+    },
+    {
+      "lambda": 0.2,
+      "words": [
+        50,
+        48
+      ],
+      "repetition": [
+        0.535,
+        0.0
+      ],
+      "collapsed": true
+    },
+    {
+      "lambda": 0.4,
+      "words": [
+        52,
+        41
+      ],
+      "repetition": [
+        0.0,
+        0.0
+      ],
+      "collapsed": false
+    }
+  ],
+  "frozen_lambda": 0.4,
+  "development_ids": [
+    "blog:1051",
+    "blog:1055",
+    "blog:1062",
+    "blog:107"
+  ],
+  "budget": "192 greedy tokens after calibration. Not a full-article score.",
+  "author_embedding_l1": 398.86358642578125,
+  "arms": {
+    "zero": {
+      "style": 2.813,
+      "perspective": 1.153,
+      "topic": 0.95,
+      "words": [
+        142,
+        148,
+        148,
+        150
+      ],
+      "repetition": [
+        0.015,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "collapsed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "random": {
+      "style": 3.193,
+      "perspective": 1.202,
+      "topic": 0.85,
+      "words": [
+        150,
+        143,
+        133,
+        141
+      ],
+      "repetition": [
+        0.014,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "collapsed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "unmatched": {
+      "style": 2.293,
+      "perspective": 0.808,
+      "topic": 0.681,
+      "words": [
+        154,
+        153,
+        145,
+        160
+      ],
+      "repetition": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "collapsed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "matched": {
+      "style": 3.061,
+      "perspective": 1.02,
+      "topic": 1.0,
+      "words": [
+        148,
+        142,
+        127,
+        141
+      ],
+      "repetition": [
+        0.021,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "collapsed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "predicted": {
+      "style": 2.415,
+      "perspective": 1.161,
+      "topic": 0.194,
+      "words": [
+        171,
+        155,
+        175,
+        168
+      ],
+      "repetition": [
+        0.823,
+        0.709,
+        0.786,
+        0.683
+      ],
+      "collapsed": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "checkpoint250": {
+      "style": 1.099,
+      "perspective": 1.565,
+      "topic": 0.761,
+      "words": [
+        135,
+        151,
+        147,
+        132
+      ],
+      "repetition": [
+        0.0,
+        0.042,
+        0.15,
+        0.0
+      ],
+      "collapsed": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "checkpoint250_predicted": {
+      "style": 1.84,
+      "perspective": 2.304,
+      "topic": 0.399,
+      "words": [
+        165,
+        104,
+        168,
+        167
+      ],
+      "repetition": [
+        0.557,
+        0.722,
+        0.733,
+        0.694
+      ],
+      "collapsed": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  }
+}

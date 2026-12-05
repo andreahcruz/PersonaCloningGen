@@ -1,0 +1,85 @@
+experiment_id: EXP-20261109-001-long-context-feasibility
+timestamp: '2026-11-10T05:20:34.582772+00:00'
+status: MEASURED_RESOURCE_ABORT
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+- C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Scripts\python.exe -B C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261109-001-long-context-feasibility\config\run.py
+  prepare
+- C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Scripts\python.exe -B C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261109-001-long-context-feasibility\config\run.py
+  run
+data:
+  source_manifest: config/document_inventory.json
+  source_hashes:
+    clean_blog: 07dc0623f567ec5e05cee71b3577e62be143ddf651bec4257b9955593f2a7bab
+    raw_blog: 8492ef11acacd767ce6bcdbdf6215467b6ba74d3e57dc50ffcd0af7deebc34a8
+    runner: 681a55f9dd84d9eaeb6447eb0c640f07a080da66aca9245a0c87f16da7926940
+  processed_dataset_hash:
+    '512': 913239b943a4e7f5883e762af8f248e8a52bb3b057042d4910f2b6ecde5d4478
+    '2048': de7b06bd047b00a5724315f5133d131873d0e16250470d7d243fd647a962f1d6
+    '4096': 00629bd4bd2074ed5d2711954cfcfd99387b677363e07aa913c4106c3ca4b861
+    '8192': f1991241013d248000e318fdd3a08552cc298599684ff166c0b36621679bebe5
+    '16384': a8d749dd138014aacb234127daf8fdcff9114ff099a0a1043372254459453efd
+  split_manifest_hash:
+    '512': 7e082ca004c3d4085c5abce4842beea717b6d1fae176f3f75002c11da3305074
+    '2048': 881fe62750809b7b6d5e307dd2283f1d417ad8799eb0f6e3958d608cdf524542
+    '4096': eabb6ce538461b82ecfbe579810d5919c3fca9ac179993118bb410da6fee9c0f
+    '8192': fee592ed4c067800085503e2a95d1d66fab2b52cfeb91226a2066a7d9c1a1bf1
+    '16384': f3712ec4719f7e89330f3b6fe6ca20b98b80375e918a45416e525406513f5752
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: 'n/a: no retrieval'
+  chroma_collection: 'n/a: no retrieval'
+  index_version_or_snapshot: 'n/a: no retrieval'
+  embedding_model: 'n/a: no retrieval'
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash:
+    config.json: 4a1f6ac044b8d8d419d7ef3840aa463c225915857e4848bc66fcb1a3fd5a56ed
+    generation_config.json: 280388b9a56fc9ad1f05d9096dc399ff6b5cf4a9c0a0a48d9ccc1dbc15290f7f
+    model.safetensors: f6c8ab7a8b2790ce56f3ae3946ad39866fc5250b51b277c9d0eee83ac4f26a92
+    special_tokens_map.json: 94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f
+    tokenizer.json: 6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b
+    tokenizer_config.json: 4d18eae3017839b17cb3598f589b62ec212652d183582ee0fc33a4f1e8b3da67
+  config: config/*/environment.json; fresh rank16 adapters, NF4 double quant BF16
+    adamw_8bit, batch1 accum16, unsloth checkpointing, assistant loss; 3 steps per
+    stage
+  random_seed: 42
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: 'n/a: loss only'
+  judge_config: n/a
+environment:
+  python_version: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938
+    64 bit (AMD64)]
+  package_snapshot: config/packages.txt
+  hardware:
+    time: 1794288008.2493443
+    gpu_used_mib: 2072.0
+    gpu_total_mib: 16303.0
+    gpu_util_pct: 3.0
+    ram_available_bytes: 9772310528
+    ram_total_bytes: 33454698496
+    commit_used_bytes: 46769733632
+    commit_limit_bytes: 80699338752
+    pagefile_used_bytes: 3031777280
+    page_in: 0
+    page_out: 0
+    disk_free_bytes: 15346753536
+outputs:
+  raw:
+  - raw/
+  - stages/
+  metrics:
+  - metrics/
+  warnings_and_failures:
+  - Blog bylines unverified; inherited eligible train family is not authorship certification.
+  - No synthetic stress case planned; 16K refers to capacity, actual document length
+    recorded.
+  - If absolute longest is not assigned train it will not be trained; record limitation.
+  - Each selected train document repeated 16 times to preserve accumulation16 across
+    three real optimizer steps; not 16 distinct documents. Long-context validation
+    uses longest existing eligible validation document (1552 tokens).
+  - '512 worker stopped during model loading: available RAM 2.911 GiB < 4 GiB. No
+    optimizer updates; higher stages unattempted.'

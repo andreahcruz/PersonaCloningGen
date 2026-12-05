@@ -1,0 +1,40 @@
+{
+  "plain_pytorch_default": {
+    "flags": {
+      "flash": true,
+      "efficient": true,
+      "math": true,
+      "cudnn": true,
+      "priority": [
+        1,
+        2,
+        0,
+        3,
+        4
+      ]
+    },
+    "attention_ops": [
+      "aten::_scaled_dot_product_attention_math",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "after_unsloth_import_default": {
+    "flags": {
+      "flash": true,
+      "efficient": true,
+      "math": true,
+      "cudnn": true,
+      "priority": [
+        1,
+        2,
+        0,
+        3,
+        4
+      ]
+    },
+    "attention_ops": [
+      "aten::_scaled_dot_product_attention_math",
+      "aten::scaled_dot_product_attention"
+    ]
+  }
+}

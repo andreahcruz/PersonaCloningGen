@@ -1,0 +1,42 @@
+experiment_id: EXP-20261115-002-style-eligibility-audit
+timestamp: 2026-11-15T11:50:00-08:00
+status: incomplete
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-002-style-eligibility-audit/config/extract_audit.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/raw/document_ledger.jsonl
+  source_hashes:
+    data/cleaned/jasonlemkin_blog.jsonl: 07dc0623f567ec5e05cee71b3577e62be143ddf651bec4257b9955593f2a7bab
+    data/cleaned/jasonlemkinlinkedin.jsonl: da4361c56f93820291fb583d3386e7a211aadaf9e66d8d0a971873a9920ccbf2
+    data/cleaned/jasonlk_originals.jsonl: e779f42fbb951d6ea4da9e8e35862563bd267d0fb635c2619aefb1ba593770c5
+    checkpoint_250_execution: ff0a5894b2ec8aa7990509082338550bc5640cf36f29f54b060419b5b7816922
+    design_a_execution: db2f6610fa0f4f4548c73cd13e93dc93589d75fc2c711caf0ce7385adeeed47a
+  processed_dataset_hash: n/a
+  split_manifest_hash: 1e3ae21d2dd857c097b8d6816bb0941376d3f6719d142bd0f78a8c1848a8b3f6
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+  note: No training file was written. Design A was read after it finished and was not modified.
+rag:
+  persona_profile_hash: a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: n/a
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: Read-only audit. Checkpoint 250 hash is the retained adapter. Design A final adapter ec35083a4b7acdcebaeb23772641049ad8ae66a3e892c7175f9bf78c01d75699 was reported from its training log and was not selected.
+  random_seed: n/a
+evaluation:
+  evaluator_commit: n/a
+  judge_model: n/a
+  judge_config: october-2026.v1 was not changed and was not run.
+environment:
+  python_version: 3.11.9
+  package_snapshot: host_finetune/.venv transformers 5.5.0
+  hardware: CPU tokenization only. No GPU job was started by this audit.
+outputs:
+  raw: raw/auxiliary_only_blogs.json
+  metrics: metrics/counts.json
+  warnings_and_failures: Audit only. status incomplete so this directory is not a model result. Design A progress.json was left stale at RUNNING by the training supervisor; completion.json is the terminal record. No scoring was started.

@@ -1,0 +1,26 @@
+{
+  "pairs": 4000,
+  "unique_ids": 4000,
+  "unique_families": 2481,
+  "sha256": "57b3427ee926605fcfa65cd309657cc4c70ce6058abeb30502df059551101c6e",
+  "rows_by_task": {
+    "blog|complete_article": 1600,
+    "blog|continuation": 600,
+    "blog|opening": 800,
+    "x|complete_short": 700,
+    "linkedin|complete_short": 300
+  },
+  "reused_blog_rejections": 1536,
+  "newly_generated_rejections": 2464,
+  "exact_duplicate_rejected_texts_retained": 1,
+  "stop_reasons": {
+    "unavailable_for_reused_row": 1536,
+    "end_of_turn": 1884,
+    "token_cap": 580
+  },
+  "optimizer_steps_two_passes": 8000,
+  "learning_rate": 5e-07,
+  "x_unique_prompts": 1,
+  "linkedin_unique_prompts": 1,
+  "note": "Repeated X and LinkedIn prompts were retained. Unique rejected strings under those prompts are seeded samples, not independent prompt contexts."
+}

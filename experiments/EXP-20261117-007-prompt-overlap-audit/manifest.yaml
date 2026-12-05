@@ -1,0 +1,39 @@
+experiment_id: EXP-20261117-007-prompt-overlap-audit
+timestamp: 2026-11-17T17:40:00-08:00
+status: measured
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+  - host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261117-007-prompt-overlap-audit/config/audit_overlap.py
+  - python -B experiments/EXP-20261117-007-prompt-overlap-audit/config/audit_copying.py
+data:
+  source_manifest: data/cleaned/jasonlemkin_blog.jsonl
+  source_hashes:
+    eligibility_ledger: experiments/EXP-20261111-007-multitask-preparation-repair/raw/document_ledger.jsonl
+    prior_training_manifest: experiments/EXP-20261117-006-all-blog-sft/FROZEN_TRAINING_MANIFEST.jsonl
+  processed_dataset_hash: 4ca5b3f3d21d70b8b5c2d415b295ad1f3adae5b25f70f9692e1765d7f018ef7c
+  split_manifest_hash: 1e3ae21d2dd857c097b8d6816bb0941376d3f6719d142bd0f78a8c1848a8b3f6
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: eff78847eb2caa91bce42ce5fdb10681323ce17f3545410c5a945d521d34ef8c
+  config: audit only; no new adapter; checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed was not loaded or modified
+  random_seed: 42
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: none
+  judge_config: eight-word overlap against the frozen EXP-006 training file; no new generations
+environment:
+  python_version: 3.11.9
+  package_snapshot: host_finetune/.venv
+  hardware: n/a
+outputs:
+  raw: raw/overlap_classified.jsonl
+  metrics: metrics/overlap_summary.json
+  warnings_and_failures: 434 blogs were recoverable. No training was started. Fourteen flagged blogs stay excluded.

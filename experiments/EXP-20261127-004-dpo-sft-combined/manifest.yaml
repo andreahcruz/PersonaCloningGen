@@ -1,0 +1,43 @@
+experiment_id: EXP-20261127-004-dpo-sft-combined
+timestamp: "2026-11-27T11:20:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-004-dpo-sft-combined/config/validate_combined.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-004-dpo-sft-combined/config/calibrate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-004-dpo-sft-combined/config/train_combined.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-004-dpo-sft-combined/config/generate_combined.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-004-dpo-sft-combined/config/score_combined.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-004-dpo-sft-combined/config/audit_corpus.py"
+status: complete
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261124-001-authentic-dpo/raw/pairs_base.jsonl; development topics from experiments/EXP-20261120-002-reverse-instruction-sft/FROZEN_EVALUATION_TOPICS.jsonl"
+  source_hashes:
+    pairs_sha256: "2f5a61a7d9ec07f10838ad233c1f79d8d444b26570ec49412acb209e9fd026ce"
+    topics_sha256: "f032f58e84205c2e564f9fb058a2312d9c3a8a84105709816dc0c845328c3d46"
+  processed_dataset_hash: "2f5a61a7d9ec07f10838ad233c1f79d8d444b26570ec49412acb209e9fd026ce"
+  split_manifest_hash: "assignments were not changed"
+  gold_eval_hash: "n/a; the 30-topic gold file was not read"
+rag:
+  persona_profile_hash: "n/a; persona off"
+  chroma_collection: "n/a; retrieval off"
+  index_version_or_snapshot: "n/a; LightRAG off"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "checkpoint 250 init and reference 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed; step 24 79a21308744280ac21ea1c0aae251bd81d15c75214429d69d2aee33deb247c23"
+  config: "beta 0.1; AdamW 5e-6; 24 steps; ceiling 5137; lambda_sft 24.287877808776514; sequence-summed chunked DPO plus mean-token chosen SFT; reference is checkpoint 250"
+  random_seed: "generation uses the frozen topic seeds; dropout 0"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge was not used"
+  judge_config: "October style, perspective, topic, repetition, citation, and source-overlap evaluators; development panel only"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; trl 0.24.0; peft 0.19.1; bitsandbytes 0.49.2; unsloth 2026.5.2; unsloth_zoo 2026.5.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/combined steps 6, 12, 18, 24; raw/generations.jsonl"
+  metrics: "metrics/implementation_check.json; metrics/calibration.json; metrics/references.json; metrics/steps.jsonl; metrics/panel.jsonl; metrics/identity.json; metrics/scored.jsonl; metrics/paired.json; metrics/corpus_audit.json; metrics/recovered_comparisons.json"
+  warnings_and_failures: "The 1e-3 gradient test and the 0.01 relative-L2 gate remain failed. October Relabeled SFT on this generation contract is unavailable. Full-article style against full-document DPO is worse and the interval excludes zero. Perspective against that control includes zero. No adapter was promoted. Scaling was planned and not executed. Substantive completion remains unresolved."

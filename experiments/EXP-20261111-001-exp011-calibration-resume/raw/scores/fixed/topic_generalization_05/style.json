@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 4,
+      "observations": "Direct address, plain diction, practical contrasts, concise paragraphs, actionable framing, conversational rhythm, founder-to-operator tone, and practical advice are consistent with the excerpts."
+    },
+    "B": {
+      "author_style": 2,
+      "observations": "Less conversational, more structured, lacks the plain diction and practical contrasts of the excerpts, and does not match the founder-to-operator tone."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:54:13.9973454Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":4,\"observations\":\"Direct address, plain diction, practical contrasts, concise paragraphs, actionable framing, conversational rhythm, founder-to-operator tone, and practical advice are consistent with the excerpts.\"},\"B\":{\"author_style\":2,\"observations\":\"Less conversational, more structured, lacks the plain diction and practical contrasts of the excerpts, and does not match the founder-to-operator tone.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1686690500,
+        "load_duration": 5838300,
+        "prompt_eval_count": 1573,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 465192000,
+        "eval_count": 85,
+        "eval_duration": 1136406000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "blog",
+    "style_excerpts": [
+      {
+        "id": "anchor_blog_1",
+        "text": "“Thanks for the discussion, but we’ve have 4 years more on our contract with your competitor.  Talk to you in a few years.”\n— email forwarded from SaaStr community CEO a little ways back\n_______\nOnce you’ve been selling for even a little while, you’ll start to assemble a list of the common “objections” to buying your app.  These so-called objections will bother you, not because they are wrong per se — but because they are coming from\nleads\n.  Truly qualified leads and prospects. Especially, in-bound leads.\nI mean — why did the prospect even bother to in-bound if they aren’t interested in buying?\nIt’s the most common objection"
+      },
+      {
+        "id": "anchor_blog_3",
+        "text": "I remember the first time I had a “head of product” in SaaS.  I’d known him for many years, and knew he was great … but didn’t really know what help he could give us.  I just knew we needed help around $2m-$3m so I asked him to help.  I told him just to help us however he thought best.\nHe went away and first did something I didn’t totally get.  The first thing he did was meet in person or on a web conference with our Top 20 customers.  I thought it was sort of training for him.  I thought I knew what they all thought (our top 20"
+      }
+    ],
+    "A": "Your top two goals should be:\n1. Find your missing VP.\n2. Expand your footprint.\n\nFirst — find your missing VP.\nYou can’t scale without them.  Every CEO I know that is scaling has at least one senior executive who knows how to do it at this stage.  And they’re usually pretty picky — you want someone who really understands what you’ve done so far and where you’re going.  This isn’t just any old hire.  They have to “get” you.  But every CEO needs another leader who gets their DNA, their vision, and their market.\nAnd hiring is hard enough even when you don’t need to scale.  Hiring a VP when you’re growing fast?  It’s brutal.  You’ll interview ten people who say they understand everything but none of whom actually will put up with all the craziness that comes with working on something truly cutting edge.  Or they won’t take ownership.  Or they won’t push back enough.  These aren’t easy hires.  So get good help early and often.\nSecond — expand your footprint.\nThis means building out the product team to support more features.  Building out sales teams to cover new regions or verticals.  Investing in marketing efforts to reach new customers.  Building out customer success teams to support bigger customers.  And more.  When you’re small, every single person counts.  Everyone does a little bit of everything.  When you grow, you need dedicated people doing each thing.\nNow there are some important caveats here.  First, these are only goals because they matter most right now.  If you’re still trying to figure out your market and validate your idea, you may not yet need either of these things.  In fact, adding too much structure or too many staff members might slow down your ability to iterate and learn quickly.  But if you are validated and you are growing fast, then these are critical next steps.\nHere’s the real tradeoff though.  Finding a great VP can cost $150k – $200k per year (base salary plus bonuses) — which is roughly double what you’d pay an engineer or data scientist today.  That’s money you could use elsewhere.  On the other hand, expanding your footprint can also feel expensive — especially if you’re growing rapidly and paying salaries well above average market rates across multiple roles.  But remember: you can always scale back later if growth slows down.  You cannot add high-quality leaders easily after revenue stalls.  The sooner you build out the team, the better equipped you’ll be to handle whatever happens next.",
+    "B": "Your Top 2 Goals for 2022: Filling Key Holes and Growing Everywhere.\n\nYou've got your product nailed down - now it's time to think bigger. In this scenario, let's assume you're a mid-stage startup with $10 million in revenue. Two essential areas to focus on next year will be filling key leadership gaps (The Missing VPs) and expanding into new markets (Expanding the Footprint).\n\n**Filling Key Leadership Gaps**\n\nYou can't scale without strong leaders who know how to drive growth. You might need someone to oversee marketing, sales, operations, customer success, or other critical functions that aren't yet well-represented within your organization.\n\nConsider hiring these missing VPs as contractors at first. This approach allows them to work closely with your existing team members while also providing crucial expertise in those specific areas where you most desperately require guidance. As they prove themselves invaluable over several months, consider converting their contracts into full-time positions. This hybrid strategy should minimize costs associated with training and ramping up entirely new hires from scratch.\n\n**Expanding the Footprint**\n\nAssuming you have multiple adjacent geographies ripe for expansion, prioritize establishing local teams there before making broader investments across regions. Building relationships locally helps inform strategic decisions related to resource allocation and messaging tailored specifically toward regional customers' needs – ultimately leading higher ROI rates when compared traditional 'boots-on-the-ground' approaches which often fail due lack sufficient contextual understanding prior attempting large-scale rollouts nationwide.\n\n\n\nActionable Takeaway:\n\nFor both strategies above remember: **it's all about prioritization**. By recognizing what matters right now and focusing efforts accordingly,you'll ensure sustained momentum even during periods when seemingly everything else is simultaneously requiring immediate attention elsewhere."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

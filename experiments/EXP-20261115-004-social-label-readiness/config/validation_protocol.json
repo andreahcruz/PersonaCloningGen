@@ -1,0 +1,28 @@
+{
+  "written_before_fresh_labels": true,
+  "seed": 401,
+  "per_cell": 4,
+  "classifier_version": "content-class-v1",
+  "classifier_sha256": "ef9f4b5b2345ad0c6aa6af07d1d539eda963200122eccbe25135f898f747246a",
+  "prompt_version": "social-label-v4",
+  "prompt_sha256": "00266a498952bf7541649f1f6d3292efe00eec77225ff3afeb6b7e00be73797f",
+  "model": "qwen2.5:32b",
+  "temperature": 0,
+  "excluded_sources": [
+    "experiments/EXP-20261114-005-authentic-writing-phase1/SOCIAL_LABEL_PILOT.jsonl",
+    "experiments/EXP-20261114-005-authentic-writing-phase1/SOCIAL_LABEL_PILOT_RERUN.jsonl",
+    "experiments/EXP-20261114-005-authentic-writing-phase1/SOCIAL_LABEL_VALIDATION.jsonl",
+    "experiments/EXP-20261115-003-expanded-coverage-proposal/REGRESSION_LABELS.jsonl",
+    "experiments/EXP-20261115-003-expanded-coverage-proposal/FRESH_V3_LABELS.jsonl",
+    "experiments/EXP-20261115-004-social-label-readiness/raw/dev_spotcheck.jsonl"
+  ],
+  "sample": "Up to 4 admitted-train posts per platform per content class, after those exclusions.",
+  "model_called_only_when": "topic_eligible is true",
+  "pass_for_bulk_labeling": [
+    "The auditor finds no accepted topic on a post that is an advertisement, job ad, event schedule, or link pointer.",
+    "The auditor finds no stance reversal in an accepted topic.",
+    "The auditor finds no accepted topic that is only a generic slogan or that states the post's conclusion.",
+    "Incorrect abstentions are reported. They block bulk labeling only when accepted labels are also unsafe."
+  ],
+  "frozen_after": "The prompt and classifier are not edited after FRESH_V4_LABELS.jsonl is written."
+}

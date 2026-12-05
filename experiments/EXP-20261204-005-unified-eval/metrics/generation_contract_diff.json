@@ -1,0 +1,17 @@
+{
+  "historical_x_max_new_tokens": "4096 minus the prompt, no 256 ceiling",
+  "latest_x_max_new_tokens": 256,
+  "historical_eos": [128001, 128009],
+  "latest_eos": [128001, 128008, 128009],
+  "historical_bos": "apply_chat_template tokenize=True, one BOS, and the run aborts if 128000 appears twice",
+  "latest_bos": "template rendered to text, then tokenizer() default, which adds a second BOS",
+  "historical_system": "Arm C has no system message",
+  "latest_system": "Medium: x. Do not exceed 280 characters.",
+  "historical_user": "Write an X post in the style of Jason Lemkin about: {taxonomy label}",
+  "latest_user": "Write an X post in the style of Jason Lemkin about: {opening sentence, 24 words}",
+  "historical_seed": "per prompt, 2987701 through 2987730",
+  "latest_seed": 298735,
+  "shared": ["temperature 0.7", "top_p 0.9", "repetition_penalty 1.15", "do_sample true", "NF4 double quant", "bfloat16 compute", "same adapter hash", "no top_k"],
+  "isolated_by_regeneration": false,
+  "reason_not_regenerated": "Rescoring the saved drafts already shows the lexical gate scores the historical 23/30 panel as 0/30. The remaining length and topic differences are visible in the saved text."
+}

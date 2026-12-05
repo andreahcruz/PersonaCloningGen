@@ -1,0 +1,38 @@
+experiment_id: EXP-20261125-005-raft-pilot
+timestamp: "2026-11-25T07:47:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-005-raft-pilot/config/build_examples.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-005-raft-pilot/config/train.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-005-raft-pilot/config/score_evidence.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "raw/examples.jsonl"
+  source_hashes: {}
+  processed_dataset_hash: "32 train and 8 eval oracle sentences with two distractors"
+  split_manifest_hash: "train blog sentences; development, confirmation, 32-topic ids, and blog:1 excluded"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "0d66046113275770636ac81d5636238d8dd314dcb1d4e0520def1d45e9cc721a"
+  config: "30 SFT steps, lr 5e-6, oracle sentence as the answer, two distractors"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "oracle and distractor word overlap on eight held-out train questions; not an October style comparison"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti; peak allocated 8459.2 MiB"
+outputs:
+  raw: "raw/examples.jsonl; raw/generations.jsonl; D:/hf-models/raft/EXP-20261125-005/raft_adapter"
+  metrics: "metrics/training.json; metrics/evidence.json"
+  warnings_and_failures: "The number is already in the question, so number rate is a weak check. Not a published RAFT dataset. Checkpoint 250 was not modified. No style promotion."
+status: complete

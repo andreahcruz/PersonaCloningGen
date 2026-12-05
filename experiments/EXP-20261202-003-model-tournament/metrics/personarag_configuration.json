@@ -1,0 +1,19 @@
+{
+  "shipped_path": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\persona_pipeline\\data\\persona_profile_lemkin.json",
+  "shipped_path_exists": false,
+  "mapped_path": "experiments/EXP-20261202-003-model-tournament/config/persona_profile_mapped.json",
+  "source_keys": [
+    "favorite_framing",
+    "favorite_themes",
+    "meta",
+    "structure_patterns",
+    "vocabulary_tendencies"
+  ],
+  "expected_keys": [
+    "core_topics",
+    "style.characteristic_words"
+  ],
+  "rewrite_with_mapped_profile": "where AI actually helps a sales team \u2014 in the context of sales, companies, revenue, growth. Key vocabulary: sales companies revenue growth saastr one customers saas company customer product market arr team every",
+  "rewrite_with_empty_expected_schema": "where AI actually helps a sales team \u2014 in the context of . Key vocabulary: ",
+  "mechanism": "rewrite_query appends up to four core_topics and fifteen characteristic words. persona_alignment_score is the fraction of those words that appear in a retrieved chunk. The implementation does not run the paper's full agent loop, and this experiment does not query collection lemkin_persona."
+}

@@ -1,6 +1,6 @@
 # 120-prompt architecture comparison
 
-**Status of this protocol: IMPLEMENTED and TESTED on CPU fixtures. Model F on this panel is not MEASURED.** No draft was generated, no judge was run, and the live LightRAG store was not opened.
+**Status as of 2026-11-07.** This protocol was written before the 120-cell Model F panel. Official Model F is now MEASURED as profile **F-REL** in `experiments/EXP-20261102-001-model-f-unified-panel`. Shareable scores are in `results/model-f-handoff-v1/architecture_comparison.json`. The generation manifest still says `generated_not_judged`; the judge record is the experiment's `unified_eval/evaluation_run.json`. Provenance records `uses_120_prompt_panel_for_selection: false` and profile `F-REL`. Uncommitted `EXP-20261103-001` (F-SOURCE) and `EXP-20261103-002` (F-DESC) have no `manifest.yaml` and are not rows in the table below.
 
 The common comparison is the existing 30-topic gold file crossed with blog, LinkedIn, X, and talk: 120 cells, schema `unified_eval.v1`. The 36-question LightRAG run stays a development ablation. It chooses the Model F profile. It is not the architecture comparison, and it is not an untouched final test.
 
@@ -63,6 +63,8 @@ A CPU token count of the empty graph prompt plus the fitted evidence allowance p
 | `unified-score` | Runs `evaluate_row` over saved cells with the same reference pack and copy index. Writing quality and persona utility stay null. | No. There are no Model F panel cells yet. |
 
 `unified-score` writes `metrics/rows.jsonl` in the schema `eval_tools.compare` already reads. The judge overlay is a later step in that new directory. It is not `score_saved_experiment`, because that script is pinned to the October 5 trace file.
+
+The "not run" and "no cells yet" cells above describe this protocol page on the day it was written. F-REL was later generated and judged. Do not rerun those commands into `EXP-20261102-001`. F-SOURCE and F-DESC 120-cell directories on the working tree are unregistered and are not a substitute for the F-REL row.
 
 ## 4. Leakage and overlap
 
@@ -148,9 +150,9 @@ Overall, 120 drafts:
 | PersonaRAG | 57 | 0.592 | 1.000 | 0 | 3.599 | 0.725 | 0.990 (103) | 0.906 (90) | 0.631 (19) | 1.000 (100) | 296.5 |
 | Relabel, RAG off | 77 | 0.658 | 0.958 | 1 | 3.000 | 0.701 | 0.958 (102) | 0.750 (90) | 0.705 (23) | null | 192.9 |
 | Relabel + RAG | 72 | 0.700 | 0.975 | 2 | 2.896 | 0.709 | 0.973 (94) | 0.805 (90) | 0.688 (19) | 0.994 (108) | 183.1 |
-| Model F | — | — | — | — | — | — | — | — | — | — | — |
+| Model F (F-REL) | 67 | 0.700 | 0.967 | 0 | 3.165 | 0.695 | 1.000 (101) | 0.739 (90) | null (0) | 1.000 (98) | 203.1 |
 
-The style `n` of 90 is blog, LinkedIn, and X. Talk contributes the 30 missing style values. Grounding pass rate is null for Base and Relabel off (120 missing) and 0.833 / 0.883 for PersonaRAG and Relabel + RAG. Latency is null for every saved architecture. Persona utility is a blog-only quantity in these files.
+The style `n` of 90 is blog, LinkedIn, and X. Talk contributes the 30 missing style values. Grounding pass rate is null for Base and Relabel off (120 missing), 0.833 for PersonaRAG, 0.883 for Relabel + RAG, and 0.817 for official Model F (22 grounding failures). Latency is null for the four earlier architectures. Official Model F generation latency in the same JSON is 20.069 seconds (n=120). Persona utility is a blog-only quantity for those earlier files and is null for every official Model F draft. The Model F row was read from `results/model-f-handoff-v1/architecture_comparison.json` on 2026-11-07 and rounded to three decimals. It is F-REL only.
 
 Per medium, writing quality / style distance / words. Style is null for talk.
 
@@ -160,7 +162,7 @@ Per medium, writing quality / style distance / words. Style is null for talk.
 | PersonaRAG | 3.722 / 1.552 / 390.9 | 3.761 / 0.682 / 242.0 | 3.122 / 0.484 / 124.6 | 3.789 / null / 428.5 |
 | Relabel, RAG off | 3.578 / 0.709 / 284.8 | 3.161 / 0.755 / 174.4 | 1.917 / 0.786 / 33.9 | 3.344 / null / 278.5 |
 | Relabel + RAG | 3.356 / 0.814 / 259.7 | 2.922 / 0.828 / 151.9 | 2.006 / 0.775 / 39.5 | 3.300 / null / 281.2 |
-| Model F | — | — | — | — |
+| Model F (F-REL) | 3.578 / 0.820 / 246.4 | 3.072 / 0.795 / 186.0 | 2.661 / 0.602 / 90.0 | 3.350 / null / 290.0 |
 
 `saved_architecture_matrix()` reprints this from the row files, including task, stance, claim support, and gate counts for every medium. Use `eval_tools.compare` when the question is a paired difference and an interval.
 
@@ -192,12 +194,14 @@ After both row files exist, the comparison command is the existing one:
 host_finetune\.venv\Scripts\python.exe -X utf8 -m eval_tools.compare --a docs\evaluation\examples\data\relabel_rag_on_rows.jsonl --label-a "Relabel + RAG" --b experiments\EXP-20261102-001-model-f-unified-panel\metrics\rows.jsonl --label-b "Model F" --out-md experiments\EXP-20261102-001-model-f-unified-panel\metrics\comparison.md
 ```
 
-That command is also not for today. It needs the Model F rows, including the judge overlay, before a writing-quality comparison means anything.
+That command was not for the day this page was drafted. Official F-REL rows now exist. Do not regenerate them into `EXP-20261102-001`. Compare against `results/model-f-handoff-v1/architecture_comparison.json` rather than against the unregistered F-SOURCE or F-DESC directories.
 
 ## 10. What still prevents a fair comparison
 
-- The blog indexer is still running. There is no verified snapshot, so Model F has no 120 drafts.
-- The profile has not been selected. Selecting it from the 120 topics would leak the comparison set into the choice.
+The first two items below were true when this page was drafted. They are not the current measurement state. The official panel used frozen snapshot `artifacts/lightrag/model_f/storage_expand_v1_snapshot` and profile F-REL. That choice was not taken from the 120 topics. The 8-question pilot had fallen back to F-SOURCE. The uncommitted F-SOURCE and F-DESC panels are not part of this comparison.
+
+- Historical: the blog indexer was still running, and this page then had no Model F drafts.
+- Historical: the profile had not yet been fixed as F-REL. Selecting a profile from the 120 topics would leak the comparison set into the choice.
 - Writing quality, claim support, and persona utility are null until the same Qwen overlay is applied. The deterministic scorer does not fill them with zero.
 - Persona utility is already sparse on the historical blog rows and null on the other media. It cannot be the comparison by itself.
 - Historical row files have no latency. A latency comparison waits until Model F cells exist, and it still will not have a historical latency column unless those older traces are read in a new scoring directory.

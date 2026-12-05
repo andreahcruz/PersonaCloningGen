@@ -1,0 +1,63 @@
+{
+  "version": "full-document-pilot.v1",
+  "authors": "blog user-attested; LinkedIn explicit html Jason M. Lemkin; X explicit original jasonlk",
+  "target": "entire existing cleaned source record, byte-exact target; no new body cleaning/chunking",
+  "topic_construction": "blogs use independently recorded titles; social broad categories derived by frozen keyword rules, no target excerpts; not independent publication metadata",
+  "topic_rules": [
+    [
+      "sales hiring and management",
+      "\\b(sales|quota|sdr|account executive|vp sales)\\b"
+    ],
+    [
+      "customer retention and success",
+      "\\b(churn|retention|customer success|renewal|nrr)\\b"
+    ],
+    [
+      "fundraising and venture investing",
+      "\\b(fundrais|venture|investor|valuation|vc|capital)\\w*"
+    ],
+    [
+      "founder leadership and hiring",
+      "\\b(founder|hiring|ceo|leader|recruit|team|employee)\\w*"
+    ],
+    [
+      "SaaS pricing and growth",
+      "\\b(pricing|price|growth|arr|revenue|saas)\\b"
+    ],
+    [
+      "AI and product execution",
+      "\\b(ai|agent|product|software|engineer)\\w*"
+    ]
+  ],
+  "quotas": {
+    "train": {
+      "blog": 256,
+      "linkedin": 96,
+      "x": 32
+    },
+    "validation": {
+      "blog": 16,
+      "linkedin": 6,
+      "x": 2
+    },
+    "test": {
+      "blog": 8,
+      "linkedin": 2,
+      "x": 2
+    }
+  },
+  "steps": 24,
+  "epochs": 1,
+  "distinct_train": 384,
+  "batch": 1,
+  "accumulation": 16,
+  "max_seq_length": 16384,
+  "padding": "dynamic, batch1; packing off",
+  "near_duplicate_definition": "conservative normalized binary hashed word-trigram cosine>=0.80 against all cleaned written records; exclude candidate if any other record matches, including same split",
+  "validation_interval": 8,
+  "checkpoint_interval": 8,
+  "train_logging_interval": 1,
+  "safety": "startupRAM>=16GiB;runtime>=4;GPUheadroom>=1.5;commit<90%;30min per worker; stop on failure",
+  "acceptance": "safe completion, exact supervision, checkpoint/reload, final validation<=initial+0.1, no major repetition/format regression, plausible held-out quality benefit required before scaling",
+  "step_budget_rationale": "384 distinct train docs /16=24 optimizer steps in one pass; no repeated cycling to reach100"
+}

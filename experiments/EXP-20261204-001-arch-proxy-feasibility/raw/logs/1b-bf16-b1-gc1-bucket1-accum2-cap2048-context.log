@@ -1,0 +1,19 @@
+W1204 01:18:23.258000 54508 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\unsloth_zoo\temporary_patches\moe_utils.py:167: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:39.)
+  x = torch.ones((1, 8), device=device, dtype=dtype)
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+Unsloth: Your Flash Attention 2 installation seems to be broken. Using Xformers instead. No performance changes will be seen.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2026.5.2: Fast Llama patching. Transformers: 5.5.0.
+   \\   /|    NVIDIA GeForce RTX 5070 Ti. Num GPUs = 1. Max memory: 15.92 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.10.0+cu128. CUDA: 12.0. CUDA Toolkit: 12.8. Triton: 3.6.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.35. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights:   1%|          | 1/146 [00:00<00:48,  3.00it/s]Loading weights:   8%|▊         | 12/146 [00:00<00:03, 33.77it/s]Loading weights:  15%|█▌        | 22/146 [00:00<00:02, 52.69it/s]Loading weights:  22%|██▏       | 32/146 [00:00<00:01, 64.56it/s]Loading weights:  32%|███▏      | 47/146 [00:00<00:01, 88.32it/s]Loading weights:  40%|███▉      | 58/146 [00:00<00:01, 85.47it/s]Loading weights:  47%|████▋     | 68/146 [00:01<00:00, 85.73it/s]Loading weights:  58%|█████▊    | 84/146 [00:01<00:00, 101.09it/s]Loading weights:  65%|██████▌   | 95/146 [00:01<00:00, 95.19it/s] Loading weights:  75%|███████▍  | 109/146 [00:01<00:00, 106.66it/s]Loading weights:  83%|████████▎ | 121/146 [00:01<00:00, 102.62it/s]Loading weights:  91%|█████████ | 133/146 [00:01<00:00, 106.97it/s]Loading weights: 100%|██████████| 146/146 [00:01<00:00, 112.90it/s]Loading weights: 100%|██████████| 146/146 [00:01<00:00, 86.07it/s] 
+Unsloth: Will load unsloth/Llama-3.2-1B-Instruct as a legacy tokenizer.
+Unsloth 2026.5.2 patched 16 layers with 16 QKV layers, 16 O layers and 16 MLP layers.
+`use_return_dict` is deprecated! Use `return_dict` instead!
+Unsloth: Double buffering enabled (parallel H2D + compute) for backward pass.
+Unsloth: Will smartly offload gradients to save VRAM!
+RESULT {"config_id": "1b-bf16-b1-gc1-bucket1-accum2-cap2048-context", "model": "1b", "repo": "unsloth/Llama-3.2-1B-Instruct", "precision": "bf16", "batch": 1, "grad_checkpoint": true, "bucket": true, "accum": 2, "seq_cap": 2048, "workload": "context", "lora": {"r": 8, "alpha": 16, "dropout": 0, "targets": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]}, "optimizer": "AdamW", "learning_rate": 2e-05, "warmup_steps": 1, "measured_steps": 24, "oom": false, "stable": true, "error": "", "load_seconds": 5.533, "adapter_init_seconds": 1.483, "checkpoint_save_seconds": null, "step_seconds": 0.55, "forward_seconds": 0.1893, "backward_seconds": 0.3562, "optimizer_seconds": 0.0023, "supervised_tokens_per_step": 865.5833333333334, "real_tokens_per_step": 1618.0416666666667, "padded_tokens_per_step": 1618.0416666666667, "supervised_tokens_per_s": 1573.8, "real_tokens_per_s": 2941.92, "padded_tokens_per_s": 2941.92, "examples_per_s": 3.636, "peak_allocated_mib": 4578.2, "peak_reserved_mib": 8014.0, "gpu_util_mean": 66.1, "gpu_util_max": 99.0, "nvidia_used_max_mib": 9656.0, "losses": [4.6603, 5.3195, 4.9875, 4.8813, 5.1052, 4.7124, 5.027, 4.4974, 3.4098, 3.2977, 3.5079, 3.9375, 3.5006, 3.5539, 3.4783, 3.1968, 2.744, 2.8507, 3.0145, 2.7059, 3.1796, 2.9151, 2.8419, 3.0633], "attn_implementation": "sdpa", "step_seconds_stdev": 0.3902}

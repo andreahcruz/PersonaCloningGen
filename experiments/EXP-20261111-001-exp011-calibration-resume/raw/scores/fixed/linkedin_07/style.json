@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "Uses direct address, plain diction, and concise paragraphs. However, lacks the practical contrasts and actionable framing seen in the style excerpts."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Shows practical contrasts, concise paragraphs, and actionable framing similar to the style excerpts."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:47:38.7839204Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"Uses direct address, plain diction, and concise paragraphs. However, lacks the practical contrasts and actionable framing seen in the style excerpts.\"},\"B\":{\"author_style\":4,\"observations\":\"Shows practical contrasts, concise paragraphs, and actionable framing similar to the style excerpts.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1181806300,
+        "load_duration": 4659500,
+        "prompt_eval_count": 1228,
+        "prompt_eval_cached_count": 602,
+        "prompt_eval_duration": 186601000,
+        "eval_count": 65,
+        "eval_duration": 860266000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_1",
+        "text": "Things we do at SaaStr we couldn’t 180 days ago: - Have 40,000+ conversations with founders on our AI - Rewrite our core flows on SaaStr website with Loveable + Claude Code - Automate outbound to 20,000 alumni of our events - Generate $600,000 in pipeline without a human A good start to 2025. Let’s see what 2H’25 brings."
+      },
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      }
+    ],
+    "A": "When people say \"hire the best person for the job,\" what they often mean is \"someone who checks all the boxes on our requirements list.\" But that approach doesn't work.\n\nLet's say you're looking to hire an engineer to lead your team. You interview five candidates, each with 5+ years of experience at top-tier companies. They've got great technical skills, impressive resumes... but when it comes down to it, none of them want to take ownership of tough decisions. None of them will commit to being accountable for their teams' performance.\n\nYou end up hiring one anyway, because they check all the right boxes. But six months later, you realize that's exactly the kind of candidate who'll blame others when things go wrong - rather than owning up and fixing problems themselves. That's not a leader, that's a cog.\n\nConventional wisdom says hire someone smart and experienced, and then give 'em some training or mentorship. But sometimes the most important thing we need to teach new leaders isn't how to code or negotiate deals, but how to own responsibility.",
+    "B": "When you’re hiring someone to lead your startup’s engineering team — at least once every 2 years, most startups need to do this. You might be tempted to just hire the best engineer from another company, who has done it before. And that works for a bit.\n\nBut here’s what happens:\nThey get promoted really quickly, but they often don’t have time to actually build things. They’re too busy building org charts.\nTheir real expertise is running a big organization, but that doesn’t mean they know how to run yours. Your startup isn’t bigger than theirs was when you were trying to grow as fast as possible. But your execution environment is totally different. This matters.\nYour culture and values aren’t their culture and values. Their best engineers may not even fit well here.\nIt takes them months to learn our stack, processes, and everything else. They want to bring in people they know, so they import more talent from their old network.\nIn fact, many great technical leaders struggle to adapt to a smaller, faster-moving company after working at larger companies. It’s tough for them to scale down their expectations on resources and process, especially early on.\nYou lose some critical perspective because all their ideas start sounding like, “We used to do X back at Y,” instead of “What does the market demand today?”\nAnd finally, the first thing they usually try to change is … the product roadmap.\nThe reality is, good tech leaders are hard to find, and even harder to integrate into your unique startup ecosystem. So, consider hiring an experienced leader internally. Someone who knows your stack, your customers, and your pain points already. That way, they’ll hit the ground running, not slogging through the basics while simultaneously learning everything new about your business. If you’ve got enough momentum, internal promotion could be one of the fastest paths to getting better results right now. Just make sure"
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

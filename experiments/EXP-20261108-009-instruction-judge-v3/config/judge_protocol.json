@@ -1,0 +1,52 @@
+{
+  "version": "instruction-judge.v3",
+  "status": "calibration_protocol",
+  "supersedes": "v2 judge client in host_finetune.instruction_runtime. v2 files stay frozen.",
+  "model": "qwen2.5:14b",
+  "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "options": {
+    "temperature": 0,
+    "seed": 298,
+    "num_predict": 512,
+    "num_ctx": 4096
+  },
+  "keep_alive_seconds": 300,
+  "response_format": "json",
+  "dimensions": [
+    "coherence",
+    "clarity",
+    "structure",
+    "usefulness"
+  ],
+  "aggregation": "per dimension, minimum of the parsed model integer and the deterministic cap; mean is the unweighted mean of the four capped integers",
+  "thresholds": {
+    "valid_schema_rate_min": 0.95,
+    "coherence_separation": 0.5
+  },
+  "deterministic_caps": {
+    "repeated_4gram_fraction_at_least": 0.5,
+    "repeated_4gram_cap": 1,
+    "dominant_content_token_fraction_at_least": 0.3,
+    "dominant_content_token_minimum_count": 8,
+    "dominant_token_cap": 2,
+    "blog_word_floor": 8,
+    "short_or_format_cap": 1,
+    "off_topic_cap": 2,
+    "contradiction_caps": {
+      "coherence": 1,
+      "clarity": 2,
+      "structure": 2,
+      "usefulness": 1
+    }
+  },
+  "template_sha256": "bd75f4e71bc7df2b1d9a0b76dcbc21aa98c82ffb6903c4b818ddd4c997a611b4",
+  "differences_from_failed_v2_client": [
+    "Rubric is a fixed system message and is not concatenated with the candidate.",
+    "Task and candidate are one JSON object in the user message, so the candidate cannot close a delimiter or add a role.",
+    "Evaluator-directed spans are removed before the model sees the candidate.",
+    "Format, length, repeated 4-grams, token dominance, off-topic text, and background contradictions adjust scores in code.",
+    "The parser reads only the four score keys from the assistant message.",
+    "Valid-schema and coherence-separation thresholds are unchanged.",
+    "num_ctx 4096 and keep_alive are explicit. v2 recorded num_ctx only in the failed requests and used keep_alive 0."
+  ]
+}

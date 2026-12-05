@@ -1,0 +1,56 @@
+experiment_id: EXP-20261108-009-instruction-judge-v3
+timestamp: '2026-11-09T00:45:21.406361+00:00'
+status: MEASURED_PASS
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+- C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Scripts\python.exe -B -m host_finetune.instruction_judge
+data:
+  source_manifest: frozen v2 protocol and fixtures; failed v2 calibration cited, not
+    edited
+  source_hashes:
+    v2_protocol: 10a64a1c9aee19bb1ebefa07d5bfbc4daf2f8fa9f6fca78a777a8e2bf1639de9
+    v2_calibration_fixtures: dcaa151e9d7b83f7778927af178dab21f1d220cc9cb2d54f1716fa4d06489fd6
+    v3_protocol: bc43faf093605076a1eb8c99a2a540a6943c33d3e5e9db946a6643caf02ded98
+    system_template: bd75f4e71bc7df2b1d9a0b76dcbc21aa98c82ffb6903c4b818ddd4c997a611b4
+    scoring_source: 219412dd40caba868b34e0c0e007dbb5e14f3fbf85bee7781a2779adc80e29ec
+    failed_judge_metrics: f8fc375412abb5f77e6e1c1a5c0461a61004a0d616a5c0042be62c5900b399c2
+  processed_dataset_hash:
+    control: a227e673d6abd2be9cfc1b6c6a65b9ab87c75c5b02fdb55ec9d9edfbc4d7fac6
+    independent: a2b4bc10fe5965ea7ffe6b1e4def7f51e6803f69d14819743596739e827beb9d
+  split_manifest_hash:
+    control: bd5df6e2cb2b29aa73848fe12dc6be29a9b9edfb5030d694a218a147efffbbc4
+    independent: 90e1213e9f39e2c4a91e5451c5c5d2fcf6fdf005c8555045591d61b0d32502d9
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: 'n/a: no retrieval'
+  chroma_collection: 'n/a: no retrieval'
+  index_version_or_snapshot: 'n/a: no retrieval'
+  embedding_model: 'n/a: no retrieval'
+model:
+  model_name: 'n/a: no candidate generation or training'
+  model_or_adapter_hash: 'n/a: no adapter loaded'
+  config: frozen v2 training configs were not launched
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: qwen2.5:14b digest 7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6
+  judge_config: config/judge_protocol.json
+environment:
+  python_version: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938
+    64 bit (AMD64)]
+  package_snapshot: config/packages.txt
+  hardware: Windows-10-10.0.26200-SP0 NVIDIA GeForce RTX 5070 Ti
+outputs:
+  raw:
+  - raw/judge_rows.json
+  - raw/judge_identity.json
+  metrics:
+  - metrics/judge.json
+  - metrics/disk.json
+  - metrics/readiness.json
+  warnings_and_failures:
+  - No full training and no held-out generation.
+  - v2 judge calibration remains a failed historical result.
+  - 'Readiness decision: PASS'

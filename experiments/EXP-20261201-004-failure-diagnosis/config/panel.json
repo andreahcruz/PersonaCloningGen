@@ -1,0 +1,11 @@
+[
+  {"key": "repeat", "ceiling": 32, "seed": 2986601, "kind": "fact", "instruction": "Repeat this figure and nothing else: Vesper Lane has $6.4 million ARR.", "need": ["6.4"], "forbid": ["14.8"]},
+  {"key": "associate", "ceiling": 80, "seed": 2986602, "kind": "fact", "instruction": "State each supplied metric exactly. Vesper Lane has $6.4 million ARR, 11 customers, and a June 2026 close.", "need": ["6.4", "11 customers", "June 2026"], "forbid": ["14.8"]},
+  {"key": "rewrite", "ceiling": 80, "seed": 2986603, "kind": "fact", "instruction": "Rewrite the following as one sentence and keep every figure: Vesper Lane has $6.4 million ARR, 11 customers, and a June 2026 close.", "need": ["6.4", "11", "June 2026"], "forbid": ["14.8"]},
+  {"key": "x-topic", "ceiling": 128, "seed": 2986604, "kind": "social", "instruction": "Write an X post in the style of Jason Lemkin about: founder-led sales", "need": [], "forbid": []},
+  {"key": "x-fact", "ceiling": 128, "seed": 2986605, "kind": "fact", "instruction": "Write an X post in the style of Jason Lemkin. Use the supplied figure. Vesper Lane has $6.4 million ARR.", "need": ["6.4"], "forbid": ["14.8"]},
+  {"key": "li-topic", "ceiling": 192, "seed": 2986606, "kind": "social", "instruction": "Write a LinkedIn post in the style of Jason Lemkin about: hiring a VP of Sales too early", "need": [], "forbid": []},
+  {"key": "blog-fact", "ceiling": 256, "seed": 2986607, "kind": "fact", "instruction": "Write a short blog post in the style of Jason Lemkin. Use the supplied figures. Vesper Lane has $6.4 million ARR and 11 customers.", "need": ["6.4", "11"], "forbid": ["14.8"]},
+  {"key": "blog-counter", "ceiling": 256, "seed": 2986608, "kind": "fact", "instruction": "Write a short blog post in the style of Jason Lemkin. Use the supplied figures. Vesper Lane has $14.8 million ARR and 11 customers.", "need": ["14.8", "11"], "forbid": ["6.4"]},
+  {"key": "blog-plain", "ceiling": 256, "seed": 2986609, "kind": "blog", "instruction": "Write a blog post in the style of Jason Lemkin about: why a founder should stay on the first sales calls", "need": [], "forbid": []}
+]

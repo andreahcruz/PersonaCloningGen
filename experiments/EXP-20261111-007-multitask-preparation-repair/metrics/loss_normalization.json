@@ -1,0 +1,15 @@
+{
+  "installed_function": "transformers.loss.loss_utils.ForCausalLMLoss",
+  "trainer_reference": "transformers.trainer.Trainer._get_num_items_in_batch sums non-ignored labels across the accumulation window; training_step does not divide by gradient_accumulation_steps when num_items_in_batch is supplied",
+  "synthetic_supervised_tokens": {
+    "short": 1,
+    "long": 4
+  },
+  "window_items": 5,
+  "accumulated_loss": 3.3999998569488525,
+  "token_weighted_mean": 3.4000000953674316,
+  "example_weighted_mean": 2.5,
+  "matches_token_weighted_mean": true,
+  "matches_example_weighted_mean": false,
+  "implication": "A 16-example window is normalized by supervised-token count. The 40/25/20/15 mixture controls visit frequency, not gradient share. Long articles dominate token mass. Weights were not changed."
+}

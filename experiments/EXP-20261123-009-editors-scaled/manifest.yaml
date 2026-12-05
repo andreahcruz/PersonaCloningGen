@@ -1,0 +1,40 @@
+experiment_id: EXP-20261123-009-editors-scaled
+timestamp: "2026-11-24T01:11:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-009-editors-scaled/config/probe_memory.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-009-editors-scaled/config/build_corpus.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-009-editors-scaled/config/train.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-009-editors-scaled/config/generate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-009-editors-scaled/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "raw/neutral_statements.jsonl"
+  source_hashes: {}
+  processed_dataset_hash: "569 statements from 96 train documents"
+  split_manifest_hash: "train only; development, confirmation, and 32-topic ids excluded"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "diagnostic 309aad0706639c3c3ad5f7f5f3a99d467b5299deca27d4451f231ee765513dc5; plain 0af29b3fa1c3c3076a13c537b200e83a97e063e19e68a9d59eca319d00ce8a02; deflated 1d23b527407b449ab714e7b0ba7a3a48f36767bc3c08b57552b1a4cdec2d3e29; random 629a556ceddf85f42f074d959229751b6dea3a0954f176c45305b5eb8e40bed0"
+  config: "r=8 alpha=16 dropout=0.1 q/k/v k=8 max_length=1000; diagnostic 2 epochs; style 8 epochs; lr 2e-4; warmup 0.05; weight decay 0.01"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October style, fixed 200, fixed 400, perspective, topic coverage; paired intervals seed 298; promotion rule not applied"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti; training peak allocated 10887.6 MiB"
+outputs:
+  raw: "raw/neutral_statements.jsonl; raw/generations.jsonl; raw/diagnostic_adapter; raw/style_plain_adapter; raw/style_deflated_adapter; raw/style_random_adapter"
+  metrics: "metrics/budget.json; metrics/profile.json; metrics/corpus.json; metrics/training.json; metrics/learned_bases.pt; metrics/random_bases.pt; metrics/scored.jsonl; metrics/paired.json"
+  warnings_and_failures: "Generation rows were duplicated and scoring keeps one copy. The full-draft style gap versus ordinary style also appears with a random subspace. No adapter was promoted. DPO was not trained."
+status: complete

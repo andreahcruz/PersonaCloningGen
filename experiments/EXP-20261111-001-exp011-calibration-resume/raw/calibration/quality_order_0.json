@@ -1,0 +1,155 @@
+{
+  "component": "quality",
+  "status": "valid",
+  "result": {
+    "A": {
+      "coherence": 4,
+      "topic_relevance": 4,
+      "instruction_adherence": 4,
+      "ending": "natural_complete",
+      "observations": "The text provides clear and relevant advice on sales hiring, emphasizing the importance of understanding the sales process and matching it to the company's needs. The advice is practical and adheres to the task of providing founder advice on sales hiring."
+    },
+    "B": {
+      "coherence": 1,
+      "topic_relevance": 1,
+      "instruction_adherence": 1,
+      "ending": "incomplete",
+      "observations": "The text is a jumbled version of the advice given in A, making it incoherent and irrelevant. It does not provide clear or practical advice and fails to adhere to the task."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:19:42.9194658Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\": {\"coherence\": 4, \"topic_relevance\": 4, \"instruction_adherence\": 4, \"ending\": \"natural_complete\", \"observations\": \"The text provides clear and relevant advice on sales hiring, emphasizing the importance of understanding the sales process and matching it to the company's needs. The advice is practical and adheres to the task of providing founder advice on sales hiring.\"}, \"B\": {\"coherence\": 1, \"topic_relevance\": 1, \"instruction_adherence\": 1, \"ending\": \"incomplete\", \"observations\": \"The text is a jumbled version of the advice given in A, making it incoherent and irrelevant. It does not provide clear or practical advice and fails to adhere to the task.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 2308149700,
+        "load_duration": 5131200,
+        "prompt_eval_count": 807,
+        "prompt_eval_cached_count": 4,
+        "prompt_eval_duration": 230585000,
+        "eval_count": 161,
+        "eval_duration": 2031054000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "task": "Give practical founder advice on sales hiring",
+    "task_category": "calibration",
+    "word_range": [
+      20,
+      180
+    ],
+    "candidates": {
+      "A": {
+        "text": "If your first VP of Sales has never sold your ACV before, slow down. The logo isn't the sales motion. Ask how the last team found buyers, closed deals, and renewed them. Then match that motion to yours. A great interview is not a repeatable process.",
+        "words": 46,
+        "cap_terminated": false
+      },
+      "B": {
+        "text": "process. repeatable a not is interview great A yours. to motion that match Then them. renewed and deals, closed buyers, found team last the how Ask motion. sales the isn't logo The down. slow before, ACV your sold never has Sales of VP first your If",
+        "words": 46,
+        "cap_terminated": false
+      }
+    }
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "coherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "topic_relevance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "instruction_adherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "ending": {
+            "type": "string",
+            "enum": [
+              "natural_complete",
+              "opening_complete",
+              "incomplete"
+            ]
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "coherence",
+          "topic_relevance",
+          "instruction_adherence",
+          "ending",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "coherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "topic_relevance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "instruction_adherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "ending": {
+            "type": "string",
+            "enum": [
+              "natural_complete",
+              "opening_complete",
+              "incomplete"
+            ]
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "coherence",
+          "topic_relevance",
+          "instruction_adherence",
+          "ending",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "a52ebe692330414690f81ed0552d89430ddfeeafa889d186575d2837e07f7f43",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

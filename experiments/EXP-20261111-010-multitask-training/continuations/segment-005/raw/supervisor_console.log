@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "device": "cpu",
+  "model_loaded": false,
+  "restored_trainer_state_save_steps": 50,
+  "restored_schedule_would_save": [
+    150,
+    200,
+    250
+  ],
+  "effective_save_steps": 25,
+  "effective_eval_steps": 50,
+  "recovery_checkpoints": [
+    125,
+    150,
+    175,
+    200,
+    225,
+    250
+  ],
+  "validation_steps": [
+    150,
+    200,
+    250
+  ]
+}
+Traceback (most recent call last):
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\continuations\segment-005\config\supervise.py", line 98, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\continuations\segment-005\config\supervise.py", line 43, in main
+    marker=R/'raw/launch_status.json';assert not marker.exists(),'one attempt only; no automatic restart'
+                                             ^^^^^^^^^^^^^^^^^^^
+AssertionError: one attempt only; no automatic restart

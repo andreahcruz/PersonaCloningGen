@@ -1,0 +1,226 @@
+{
+  "pass2_hash_verified": "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a",
+  "pinned_base": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "pinned_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "inference": {
+    "total_tokens": 4096,
+    "template_common": "apply_chat_template tokenize=True add_generation_prompt=True",
+    "template_pass2_historical_closeout": "apply_chat_template tokenize=False, then tokenizer() with default special tokens",
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "eos_ids": [
+      128009,
+      128001,
+      "tokenizer.eos_token_id"
+    ]
+  },
+  "screened_because_prior_trajectory_was_weaker": {
+    "coverage_0908_and_1816": "Prior blog style means 0.634 and 0.773 were farther than coverage steps 363 and 2724.",
+    "interleaved_0363_0908_1816_2724": "Prior blog style means were farther than interleaved step 3632.",
+    "epoch2_0363_0908_2724_3632": "Prior blog style means were farther than epoch2 step 1816, which is screened.",
+    "dpo_0184_and_0551": "Step 184 was farther on the old blog screen. Step 551 is between the mixed midpoint and the final, so the midpoint and the final are the two DPO points screened."
+  },
+  "adapters": [
+    {
+      "name": "pass2",
+      "role": "operational historical DPO",
+      "path": "experiments/EXP-20261128-001-dpo-cp250-multitask/raw/multitask/step_8000/adapter",
+      "hash": "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a",
+      "base_model_name_or_path": "C:\\Users\\okevi\\.cache\\huggingface\\hub\\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\\snapshots\\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+      "revision_in_adapter_config": null,
+      "r": 16,
+      "lora_alpha": 32,
+      "target_modules": [
+        "down_proj",
+        "up_proj",
+        "k_proj",
+        "q_proj",
+        "o_proj",
+        "v_proj",
+        "gate_proj"
+      ],
+      "peft_type": "LORA"
+    },
+    {
+      "name": "joint120",
+      "role": "original joint SFT",
+      "path": "experiments/EXP-20261201-006-targeted-joint/raw/joint/step_0120",
+      "hash": "8a5b02ccbba5a537e8d8c7259361ae4db380835c82989fe0fffeced8f1141b64",
+      "base_model_name_or_path": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "revision_in_adapter_config": null,
+      "r": 16,
+      "lora_alpha": 32,
+      "target_modules": [
+        "down_proj",
+        "up_proj",
+        "o_proj",
+        "gate_proj",
+        "k_proj",
+        "q_proj",
+        "v_proj"
+      ],
+      "peft_type": "LORA"
+    },
+    {
+      "name": "cov363",
+      "role": "coverage early checkpoint",
+      "path": "experiments/EXP-20261202-001-writing-convergence/raw/coverage/step_0363",
+      "hash": "b568f8d02f6518e74d6591e64a85a1fcd04d04c3cf9a7c75b17140cd7135da14",
+      "base_model_name_or_path": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "revision_in_adapter_config": null,
+      "r": 16,
+      "lora_alpha": 32,
+      "target_modules": [
+        "k_proj",
+        "gate_proj",
+        "up_proj",
+        "o_proj",
+        "down_proj",
+        "v_proj",
+        "q_proj"
+      ],
+      "peft_type": "LORA"
+    },
+    {
+      "name": "cov2724",
+      "role": "coverage late mixed-to-short boundary",
+      "path": "experiments/EXP-20261202-001-writing-convergence/raw/coverage/step_2724",
+      "hash": "5747aa42f17b115c4595ab8eda9d277b981126664a5ca88b1f89a50d0f8d3eac",
+      "base_model_name_or_path": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "revision_in_adapter_config": null,
+      "r": 16,
+      "lora_alpha": 32,
+      "target_modules": [
+        "k_proj",
+        "gate_proj",
+        "up_proj",
+        "o_proj",
+        "down_proj",
+        "v_proj",
+        "q_proj"
+      ],
+      "peft_type": "LORA"
+    },
+    {
+      "name": "cov3632",
+      "role": "coverage final",
+      "path": "experiments/EXP-20261202-001-writing-convergence/raw/coverage/step_3632",
+      "hash": "af937e874dbe8ec5cc86afc93dd7426c6eb3b29b0140db4827d32eeea7744e7e",
+      "base_model_name_or_path": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "revision_in_adapter_config": null,
+      "r": 16,
+      "lora_alpha": 32,
+      "target_modules": [
+        "k_proj",
+        "gate_proj",
+        "up_proj",
+        "o_proj",
+        "down_proj",
+        "v_proj",
+        "q_proj"
+      ],
+      "peft_type": "LORA"
+    },
+    {
+      "name": "dpo579",
+      "role": "prior coverage DPO",
+      "path": "experiments/EXP-20261202-001-writing-convergence/raw/dpo/step_0579",
+      "hash": "c07b78ab4d67058192937f7b916757ea6f0aaee98a5e328e33a11de4028df854",
+      "base_model_name_or_path": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "revision_in_adapter_config": null,
+      "r": 16,
+      "lora_alpha": 32,
+      "target_modules": [
+        "down_proj",
+        "q_proj",
+        "up_proj",
+        "gate_proj",
+        "o_proj",
+        "k_proj",
+        "v_proj"
+      ],
+      "peft_type": "LORA"
+    },
+    {
+      "name": "ileave3632",
+      "role": "interleaved SFT final",
+      "path": "experiments/EXP-20261202-002-interleaved-sft/raw/interleaved/step_3632",
+      "hash": "a07aad0b14a8d7dbbffddc18010a0dad498bb6046bff67c767eccc36a5ce5f5e",
+      "base_model_name_or_path": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "revision_in_adapter_config": null,
+      "r": 16,
+      "lora_alpha": 32,
+      "target_modules": [
+        "k_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj",
+        "q_proj",
+        "v_proj",
+        "o_proj"
+      ],
+      "peft_type": "LORA"
+    },
+    {
+      "name": "dpo368",
+      "role": "improved DPO midpoint, screened because the old four-prompt result was mixed",
+      "path": "experiments/EXP-20261202-002-interleaved-sft/raw/dpo/step_0368",
+      "hash": "0adf9e0808b853ebf2841751c6a2b1758bf79d926383c5901495b535776c940b",
+      "base_model_name_or_path": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "revision_in_adapter_config": null,
+      "r": 16,
+      "lora_alpha": 32,
+      "target_modules": [
+        "down_proj",
+        "up_proj",
+        "k_proj",
+        "o_proj",
+        "q_proj",
+        "gate_proj",
+        "v_proj"
+      ],
+      "peft_type": "LORA"
+    },
+    {
+      "name": "dpo735",
+      "role": "improved DPO final",
+      "path": "experiments/EXP-20261202-002-interleaved-sft/raw/dpo/step_0735",
+      "hash": "f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43",
+      "base_model_name_or_path": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "revision_in_adapter_config": null,
+      "r": 16,
+      "lora_alpha": 32,
+      "target_modules": [
+        "down_proj",
+        "up_proj",
+        "k_proj",
+        "o_proj",
+        "q_proj",
+        "gate_proj",
+        "v_proj"
+      ],
+      "peft_type": "LORA"
+    },
+    {
+      "name": "epoch1816",
+      "role": "second-epoch intermediate with the closest prior blog style mean",
+      "path": "experiments/EXP-20261202-002-interleaved-sft/raw/epoch2/step_1816",
+      "hash": "8abbea69078a151ccc8989a8fe964be93058192d5b1119f6ffa5b5fc05ee47fc",
+      "base_model_name_or_path": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "revision_in_adapter_config": null,
+      "r": 16,
+      "lora_alpha": 32,
+      "target_modules": [
+        "v_proj",
+        "gate_proj",
+        "k_proj",
+        "down_proj",
+        "up_proj",
+        "q_proj",
+        "o_proj"
+      ],
+      "peft_type": "LORA"
+    }
+  ]
+}

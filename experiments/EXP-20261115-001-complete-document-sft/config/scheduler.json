@@ -1,0 +1,14 @@
+{
+  "base_learning_rate": 0.0001,
+  "scheduler": "cosine",
+  "warmup_ratio": 0.03,
+  "warmup_steps": 5,
+  "warmup_rule": "ceil(0.03 * 164) = 5. The checkpoint-250 run used the same ratio and ceil(0.03 * 250) = 8. This run does not copy that 250-step curve.",
+  "horizon_steps": 164,
+  "per_device_batch": 1,
+  "gradient_accumulation": 16,
+  "optimizer_steps": 164,
+  "remainder_examples": 0,
+  "early_stop": false,
+  "selection": "checkpoint-164, not the lowest validation loss"
+}

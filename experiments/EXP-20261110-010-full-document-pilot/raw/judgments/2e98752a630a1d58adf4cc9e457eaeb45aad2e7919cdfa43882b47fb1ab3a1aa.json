@@ -1,0 +1,61 @@
+{
+  "id": "blog:1789:32d388f5b22c",
+  "group_id": "b53f35f3320a37112618f0f459fef67cf72c5f0038ed22acea56d0af65dcaddf",
+  "status": "scored",
+  "anonymous_key": {
+    "A": "pilot",
+    "B": "unchanged_base"
+  },
+  "scores": {
+    "A": {
+      "author_style": 3,
+      "organization_coherence": 4,
+      "instruction_adherence": 3,
+      "topic_relevance": 4,
+      "factual_support": 3,
+      "unsupported_spans": [
+        "Acquisitions are the new IPOs.",
+        "There’s never been a time when there were fewer venture-backed companies than now.",
+        "The days of raising millions in VC funding for a tiny startup are largely behind us."
+      ],
+      "explanation": "Candidate A diverges from the reference in tone and content, focusing more on the mechanics of acquisitions and less on the strategic thinking and exploration encouraged by the reference. The unsupported claims are broad and not substantiated by the reference."
+    },
+    "B": {
+      "author_style": 4,
+      "organization_coherence": 5,
+      "instruction_adherence": 4,
+      "topic_relevance": 5,
+      "factual_support": 4,
+      "unsupported_spans": [
+        "At Storm Ventures, our investment thesis is all about backing exceptional founders who are tackling some of humanity's biggest challenges.",
+        "Stripe's acquisition of Payfair.",
+        "Google's purchase of Waze."
+      ],
+      "explanation": "Candidate B closely follows the reference in tone and content, providing a clear and coherent argument for considering acquisitions and mergers in 2024. However, it includes specific claims about Storm Ventures and acquisitions by Stripe and Google that are not supported by the reference."
+    }
+  },
+  "attempts": [
+    {
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T02:50:54.9275728Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"A\": {\n    \"author_style\": 3,\n    \"organization_coherence\": 4,\n    \"instruction_adherence\": 3,\n    \"topic_relevance\": 4,\n    \"factual_support\": 3,\n    \"unsupported_spans\": [\n      \"Acquisitions are the new IPOs.\",\n      \"There’s never been a time when there were fewer venture-backed companies than now.\",\n      \"The days of raising millions in VC funding for a tiny startup are largely behind us.\"\n    ],\n    \"explanation\": \"Candidate A diverges from the reference in tone and content, focusing more on the mechanics of acquisitions and less on the strategic thinking and exploration encouraged by the reference. The unsupported claims are broad and not substantiated by the reference.\"\n  },\n  \"B\": {\n    \"author_style\": 4,\n    \"organization_coherence\": 5,\n    \"instruction_adherence\": 4,\n    \"topic_relevance\": 5,\n    \"factual_support\": 4,\n    \"unsupported_spans\": [\n      \"At Storm Ventures, our investment thesis is all about backing exceptional founders who are tackling some of humanity's biggest challenges.\",\n      \"Stripe's acquisition of Payfair.\",\n      \"Google's purchase of Waze.\"\n    ],\n    \"explanation\": \"Candidate B closely follows the reference in tone and content, providing a clear and coherent argument for considering acquisitions and mergers in 2024. However, it includes specific claims about Storm Ventures and acquisitions by Stripe and Google that are not supported by the reference.\"\n  }\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 10117521100,
+        "load_duration": 5199835500,
+        "prompt_eval_count": 2350,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 713666000,
+        "eval_count": 323,
+        "eval_duration": 4189104999
+      },
+      "valid": true
+    }
+  ],
+  "protocol_sha256": "0f7c97484ad351f98689bec525b9f810a627ae729c8ab247887d7d16c01c96a8",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

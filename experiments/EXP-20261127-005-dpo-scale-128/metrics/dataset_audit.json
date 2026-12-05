@@ -1,0 +1,76 @@
+{
+  "unique_articles": 128,
+  "unique_families": 128,
+  "in_checkpoint250_blog_sft": 128,
+  "absent_from_checkpoint250_blog_sft": 0,
+  "overlap_historical_dpo_ids": 14,
+  "historical_experiments": [
+    "EXP-20261124-001-authentic-dpo",
+    "EXP-20261125-002-dpo-scale-32",
+    "EXP-20261126-003-dpo-dataset-sensitivity",
+    "EXP-20261126-004-dpo-content-matched"
+  ],
+  "format": {
+    "dear_saastr": 8,
+    "conventional": 120
+  },
+  "length_bin": {
+    "low": 44,
+    "high": 40,
+    "mid": 44
+  },
+  "period_bin": {
+    "high": 44,
+    "mid": 42,
+    "low": 42
+  },
+  "keyword_topic_descriptive_only": {
+    "customer_success": 4,
+    "other": 74,
+    "sales": 21,
+    "ai": 19,
+    "fundraising": 6,
+    "hiring": 4
+  },
+  "chosen_completion_tokens": {
+    "n": 128,
+    "min": 153,
+    "p50": 1012.5,
+    "p90": 2269,
+    "max": 5069
+  },
+  "rejected_completion_tokens": {
+    "n": 128,
+    "min": 372,
+    "p50": 677.0,
+    "p90": 769,
+    "max": 769
+  },
+  "chosen_to_rejected_token_ratio": {
+    "n": 128,
+    "min": 0.3559322033898305,
+    "p50": 1.4326046721413461,
+    "p90": 3.788036410923277,
+    "max": 9.600378787878787
+  },
+  "rejection_stop_reasons": {
+    "unavailable_for_reused_row": 13,
+    "token_cap": 27,
+    "end_of_turn": 88
+  },
+  "rejection_origin": {
+    "reused_base": 13,
+    "generated": 115
+  },
+  "chosen_truncated_at_5137": 2,
+  "rejected_truncated_at_5137": 0,
+  "chosen_ends_with_eot": 126,
+  "rejected_ends_with_eot": 128,
+  "mean_style_chosen": 0.711,
+  "mean_style_rejected": 1.7896,
+  "mean_perspective_chosen": 0.6394,
+  "mean_perspective_rejected": 0.6892,
+  "validation_or_test_families_outside_dev_and_confirmation_keys": 1035,
+  "gold_file_opened": false,
+  "note": "Most selected articles can already have been seen in checkpoint 250 SFT. Keyword topics are descriptive. Validation and test family counts do not prove an unseen source family, and the 30-topic gold file was not opened."
+}

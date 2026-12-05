@@ -1,0 +1,155 @@
+{
+  "component": "quality",
+  "status": "valid",
+  "result": {
+    "A": {
+      "coherence": 4,
+      "topic_relevance": 4,
+      "instruction_adherence": 4,
+      "ending": "incomplete",
+      "observations": "The text provides practical advice on hiring a sales leader by emphasizing the importance of understanding the candidate's previous sales motion and not relying solely on their past experience with high-profile clients. The advice is concise and to the point, but it ends abruptly without further elaboration or examples."
+    },
+    "B": {
+      "coherence": 5,
+      "topic_relevance": 5,
+      "instruction_adherence": 5,
+      "ending": "natural_complete",
+      "observations": "The text builds on the initial advice by providing a concrete example of how to test the sales motion of candidates. It explains the importance of comparing candidates against the same buyer and sales cycle to assess their actual sales process rather than just their past achievements. The example enhances the practicality and clarity of the advice."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:19:55.7298655Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\": {\"coherence\": 4, \"topic_relevance\": 4, \"instruction_adherence\": 4, \"ending\": \"incomplete\", \"observations\": \"The text provides practical advice on hiring a sales leader by emphasizing the importance of understanding the candidate's previous sales motion and not relying solely on their past experience with high-profile clients. The advice is concise and to the point, but it ends abruptly without further elaboration or examples.\"}, \"B\": {\"coherence\": 5, \"topic_relevance\": 5, \"instruction_adherence\": 5, \"ending\": \"natural_complete\", \"observations\": \"The text builds on the initial advice by providing a concrete example of how to test the sales motion of candidates. It explains the importance of comparing candidates against the same buyer and sales cycle to assess their actual sales process rather than just their past achievements. The example enhances the practicality and clarity of the advice.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 2517315500,
+        "load_duration": 4766200,
+        "prompt_eval_count": 853,
+        "prompt_eval_cached_count": 614,
+        "prompt_eval_duration": 81029000,
+        "eval_count": 193,
+        "eval_duration": 2431072000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "task": "Give practical advice on hiring a sales leader",
+    "task_category": "calibration",
+    "word_range": [
+      20,
+      180
+    ],
+    "candidates": {
+      "A": {
+        "text": "If your first VP of Sales has never sold your ACV before, slow down. The logo isn't the sales motion. Ask how the last team found buyers, closed deals, and renewed them. Then match that motion to yours. A great interview is not a repeatable process.",
+        "words": 46,
+        "cap_terminated": false
+      },
+      "B": {
+        "text": "If your first VP of Sales has never sold your ACV before, slow down. The logo isn't the sales motion. Ask how the last team found buyers, closed deals, and renewed them. Then match that motion to yours. A great interview is not a repeatable process.\n\nFor example, compare two candidates against the same buyer and sales cycle. Ask each to explain how they would find the first customer. The point is to test the actual motion, not collect a longer list of impressive logos.",
+        "words": 85,
+        "cap_terminated": false
+      }
+    }
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "coherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "topic_relevance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "instruction_adherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "ending": {
+            "type": "string",
+            "enum": [
+              "natural_complete",
+              "opening_complete",
+              "incomplete"
+            ]
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "coherence",
+          "topic_relevance",
+          "instruction_adherence",
+          "ending",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "coherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "topic_relevance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "instruction_adherence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "ending": {
+            "type": "string",
+            "enum": [
+              "natural_complete",
+              "opening_complete",
+              "incomplete"
+            ]
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "coherence",
+          "topic_relevance",
+          "instruction_adherence",
+          "ending",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "a52ebe692330414690f81ed0552d89430ddfeeafa889d186575d2837e07f7f43",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

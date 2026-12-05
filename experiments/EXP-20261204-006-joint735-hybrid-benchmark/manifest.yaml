@@ -1,0 +1,42 @@
+experiment_id: EXP-20261204-006-joint735-hybrid-benchmark
+timestamp: "2026-12-04T18:25:00-08:00"
+status: measured
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-006-joint735-hybrid-benchmark/config/prepare_context.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-006-joint735-hybrid-benchmark/config/verify_tokens.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-006-joint735-hybrid-benchmark/config/generate.py benchmark"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-006-joint735-hybrid-benchmark/config/generate.py northwind"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-006-joint735-hybrid-benchmark/config/score.py join"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-006-joint735-hybrid-benchmark/config/score_northwind.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-006-joint735-hybrid-benchmark/config/build_dashboard.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261111-007-multitask-preparation-repair/config/admitted_documents.jsonl"
+  source_hashes: "a953f84ece3cda67cf2d4ea5b9d7f938be202f8491f46aa6bbee4d96f5b1f441"
+  processed_dataset_hash: "n/a; no new processed set"
+  split_manifest_hash: "unchanged independent-20261203 manifest"
+  gold_eval_hash: "d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e; exclusion key only, not a scoring input"
+rag:
+  persona_profile_hash: "n/a; persona profile is off"
+  chroma_collection: "lemkin_train_only"
+  index_version_or_snapshot: "experiments/EXP-20261004-009-dense-rag-v1/metrics/corpus.json"
+  embedding_model: "nomic-embed-text"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit"
+  model_or_adapter_hash: "f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43"
+  config: "production-contract.v1; NF4 double quant; bfloat16; single BOS; ceilings 2560/768/256"
+  random_seed: "manifest seeds 2987601-2987630, 2987701-2987730, 2987801-2987830"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; semantic codes are an agent reading in this session, not a model judge"
+  judge_config: "completion-assessment.v2, semantic_joint.v1, voice_distance on the 2026-12-01 profiles and the first-300 profiles"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "metrics/environment.json"
+  hardware: "RTX 5070 Ti"
+outputs:
+  raw: "raw/"
+  metrics: "metrics/"
+  warnings_and_failures: "notes.md"

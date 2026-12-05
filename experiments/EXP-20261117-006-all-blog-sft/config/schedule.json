@@ -1,0 +1,39 @@
+{
+  "frozen_before_training": true,
+  "epochs": 1,
+  "per_device_train_batch_size": 1,
+  "gradient_accumulation_steps": 16,
+  "optimizer_steps": 319,
+  "warmup_steps": 10,
+  "learning_rate": 0.0001,
+  "lr_scheduler_type": "cosine",
+  "optim": "adamw_8bit",
+  "seed": 42,
+  "max_length": 16384,
+  "packing": false,
+  "visit_count": 5102,
+  "manifest_sha256": "91376bc3dd215f1996732a10db807dc8ffd361519bc743ca565dd4ed3e234d6e",
+  "eligible_blogs": 2721,
+  "dropped_contract": {
+    "complete_article": 0,
+    "opening": 0,
+    "continuation": 0
+  },
+  "supervised_tokens": 3843024,
+  "supervised_tokens_by_task": {
+    "complete_article": 2730967,
+    "opening": 378742,
+    "continuation": 733315
+  },
+  "visits_by_task": {
+    "complete_article": 2721,
+    "opening": 1361,
+    "continuation": 1020
+  },
+  "blogs_unseen_as_complete_by_checkpoint_250": 1124,
+  "historical_split_counts": {
+    "train": 1637,
+    "validation": 545,
+    "test": 539
+  }
+}

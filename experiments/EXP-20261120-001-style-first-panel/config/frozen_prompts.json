@@ -1,0 +1,21 @@
+{
+  "habits": [
+    "use contractions at about 3.3 per 100 words",
+    "address the reader directly, about 2.1 second-person words per 100",
+    "ask about 0.4 questions per 100 words",
+    "state a tradeoff, about 0.7 contrast cues per 100 words",
+    "keep sentences near 12 words"
+  ],
+  "persona_block": "Persona, from the measured profile, added to the request and nothing else:\nWrite as Jason Lemkin, a B2B SaaS operator.\nVocabulary that is common in the profile: sales, companies, revenue, growth, customers, saas, company, customer.\nFraming that is common in the profile: if you, when you, the bottom line, for example, in fact, the key is.",
+  "format_block": "Format, and nothing else about voice:\nWrite a blog essay of roughly 400 to 800 words in paragraphs.\nA list or a question is allowed if the argument uses it.\nDo not require a TLDR, a set number of headings, hashtags, or a related-posts footer.",
+  "revision_uses_habits": true,
+  "selector_passes": false,
+  "one_line": "Write a blog post in the style of Jason Lemkin about: {title}",
+  "decoding": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "max_new_tokens": 768,
+    "window": 4096
+  }
+}

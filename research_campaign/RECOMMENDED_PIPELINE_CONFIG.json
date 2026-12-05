@@ -1,0 +1,78 @@
+{
+  "status": "pass 2 remains operational after EXP-20261201-003; the supervised candidates were not promoted",
+  "experiment": "EXP-20261201-002-application-resolution",
+  "prior_experiment": "EXP-20261201-001-medium-aware-architecture",
+  "decision": "DEC-038",
+  "prior_decision": "DEC-037",
+  "experimentally_supported": {
+    "adapter": {
+      "name": "multitask DPO pass 2",
+      "step": 8000,
+      "directory_hash": "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a",
+      "weights_changed": false
+    },
+    "decoding": {
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "repetition_penalty": 1.15
+    },
+    "tokenization": "closeout path: render the chat template as text, then tokenize that string",
+    "reliable_total_tokens": 4096,
+    "demonstrated_fast_prefill_tokens": [3072, 4096],
+    "rejected_prefill_tokens": [6144, 8192],
+    "forced_short_prompt_output_demonstrated_tokens": 1536,
+    "output_ceilings_tokens": {
+      "blog": 4096,
+      "dear_saastr": 2008,
+      "x": 256,
+      "linkedin": 768
+    },
+    "default_components": "Fine-tuning only. One user turn.",
+    "ceiling_hit_is_truncation": true
+  },
+  "provisional_routing": {
+    "user_supplied_information": "Required system slot. Never drop it. If the required strings are absent from the draft, record a context miss. Do not describe the draft as grounded.",
+    "grounding_when_requested": "Compact dense excerpts, LightRAG lines, one style example, and one empirical length line. Persona only on title overlap.",
+    "x_length_sentence": "Implemented and not the default. It stopped the old panel and missed the fresh titles.",
+    "ordinary_request": "Fine-tuning only."
+  },
+  "not_solved": {
+    "topic_conditioned_x": "Stopping, length, and topic following remain unreliable.",
+    "supplied_figures": "Relevant figures in the system message and in the user message were not used."
+  },
+  "next_phase": "DEC-043 keeps pass 2. Step 120 is closer on five finished blogs and is not promoted. Do not continue it and do not start DPO.",
+  "joint_curriculum": {
+    "experiment": "EXP-20261201-005-joint-curriculum",
+    "decision": "DEC-041",
+    "promoted": false,
+    "reason": "Joint step 40 states the supplied ARR by repeating the training sentence. Plain-blog style mean is 1.282 versus pass 2 at 0.927. The 0.15 style gate was missed."
+  },
+  "targeted_joint": {
+    "experiment": "EXP-20261201-006-targeted-joint",
+    "decision": "DEC-042",
+    "promoted": false,
+    "selected_checkpoint": null,
+    "plain_blog_style": {"pass2": 0.889, "step_60": 0.746, "step_120": 0.619, "step_180": 0.755},
+    "fact_passes": {"pass2": 0, "step_180": 1, "required": 3},
+    "reason": "Step 120 is closer on three development blogs. Step 180 states both supplied Pewter Foundry figures and invents others. X posts stay over 280 characters. Pass 2 stays."
+  },
+  "writing_selection": {
+    "experiment": "EXP-20261201-007-writing-selection",
+    "decision": "DEC-043",
+    "promoted": false,
+    "finished_blog_style": {"pass2": 0.657, "step_120": 0.58, "n": 5, "all_eos": true},
+    "reason": "Step 120 is 0.077 closer on five EOS blogs. The continuation gate required three punctuation-complete drafts and was not met. Retrieval and the full stack did not improve step 120."
+  },
+  "supervised_adaptation": {
+    "experiment": "EXP-20261201-003-mixed-sft",
+    "decision": "DEC-039",
+    "promoted": false,
+    "reason": "The 200-step authentic adapter worsened mean blog style by 0.318 and did not use the counterfactual ARR. Pass 2 stays."
+  },
+  "preserved": {
+    "consumed_64_title_panel": "not read",
+    "reserved_blog_families": 376,
+    "october_social_validation_and_test": "not loaded",
+    "pass2_weights": "unchanged"
+  }
+}

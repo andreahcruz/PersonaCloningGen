@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Uses direct address, plain diction, and conversational rhythm. Offers practical contrasts and concise paragraphs. However, lacks the concise actionable framing of the style excerpts."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Matches the concise actionable framing and conversational rhythm of the style excerpts. Uses practical contrasts and concise paragraphs."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:55:29.4429884Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Uses direct address, plain diction, and conversational rhythm. Offers practical contrasts and concise paragraphs. However, lacks the concise actionable framing of the style excerpts.\"},\"B\":{\"author_style\":4,\"observations\":\"Matches the concise actionable framing and conversational rhythm of the style excerpts. Uses practical contrasts and concise paragraphs.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 5589399200,
+        "load_duration": 4136121900,
+        "prompt_eval_count": 1462,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 474595000,
+        "eval_count": 75,
+        "eval_duration": 971824000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      },
+      {
+        "id": "anchor_linkedin_3",
+        "text": "There are two things I see SaaS entrepreneurs who are post-Traction and post-Scale say again and again: 1) We’re So Sticky. Once we’re in, it’s so hard to rip us out. 2) Our Churn is Basically Zero in the Enterprise. We’re doing great because No One Leaves. If you’re coming from a Freemium background, or B2C, that will sound amazing! Compare Freemium churn rates of 2-3% a month, to Enterprise SaaS net churn (including upsell / upgrades) that is often less than zero … man it sounds like those Enterprise customers don’t go anywhere. And in truth, Enterprise customers usually don’t go anywhere for 1 or 2 or even 3"
+      }
+    ],
+    "A": "In SaaStr Annual we talk a lot about building your own sales team.\nBut let’s get real:\nIf you’re an early stage company trying to hire sales people, it’s hard.\nEven worse than that — the best sales talent will often go for bigger companies with more money on the table (or at least better prospects of getting paid).\nAnd even when they don’t, many times these top performers won’t stick around long term as the market changes.\n\nThat leaves you with either A) struggling to find anyone decent who wants to work for less than $100k+ per year + equity, B) lower quality candidates who know how to sell but may not actually be able to close deals for your specific product, or C) hiring someone who is just really good at selling things they love, rather than things they can actually convince customers to buy.\nThis last approach might seem appealing because it seems like all you need is someone who loves your product and can make others excited too. But I think this is where most startups fail to build successful teams. They spend so much time finding someone who “loves” their stuff, that they forget to also look for evidence that said person has actually ever sold anything at scale.\nSo here are three important points to keep in mind:\n\n1. If a candidate doesn’t have any sales experience outside of working for a startup, they probably aren’t ready for yours yet. It takes a while to learn what works at scale, especially in areas like enterprise software where relationships matter as much as demos do.\n2. Don’t settle for a VP of Sales who only knows how to sell products she personally loves. This isn’t always bad, but if she can’t explain why other people would want to pay her hundreds of thousands of dollars to come work for them, then there’s something wrong with her job pitch.\n3. The best VPs of Sales almost never leave jobs without having another offer lined up already. So if they say they’re leaving their current gig for you, ask them point blank: “What else did you turn down?” And listen carefully to the answer. You should hear some version of “nothing,” which means you didn’t lose out to anything bigger and better. That’s okay — sometimes the right VP of Sales does join an earlier-stage startup. Just know what you’re getting into, and plan accordingly.",
+    "B": "Sales Hiring: A Critical Blind Spot\n\nWhen it comes to scaling your SaaS business, most founders focus on building an amazing product, then worry about growth strategies like paid acquisition. But I'm here to tell you that the real bottleneck is often on the sales side.\n\n**You can't scale what you don't have.**\n\nLet's face it, good sales reps are hard to find, but bad ones are even harder to get rid of. When you're growing rapidly, your sales team needs to be firing on all cylinders – not just some of them. So how do you build a top-notch sales team?\n\nHere are two crucial takeaways:\n\n1. **Define success before you hire**: Clearly articulate what makes a great sales rep at your company. This includes specific metrics (e.g., conversion rates), behaviors (e.g., proactive outreach) and values (e.g., customer obsession).\n2. **Don't prioritize 'culture fit' over'results fit'**: It's tempting to want everyone on your team to be similar and \"get\" your quirky startup vibe. However, this approach often leads to mediocrity. Instead, prioritize results-driven individuals who share your passion for delivering value to customers.\n\nOne final cautionary tale: beware the'sales leader' who claims they can fix everything with more process and tools. In reality, they might be hiding a lack of leadership skills or an inability to execute themselves. Don't fall for this trap!"
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

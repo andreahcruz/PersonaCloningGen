@@ -1,0 +1,224 @@
+{
+  "train_visits": 4000,
+  "task_counts": {
+    "complete_article": 1600,
+    "continuation": 600,
+    "opening": 800,
+    "x": 700,
+    "linkedin": 300
+  },
+  "phrase_visits": {
+    "opening:echosign": 17,
+    "complete_article:echosign": 70,
+    "complete_article:adobe_sign": 59,
+    "complete_article:adobe": 123,
+    "opening:adobe_sign": 16,
+    "opening:adobe": 23,
+    "continuation:echosign": 18,
+    "continuation:adobe": 32,
+    "complete_article:so_i": 20,
+    "linkedin:echosign": 3,
+    "linkedin:adobe_sign": 3,
+    "linkedin:adobe": 5,
+    "continuation:adobe_sign": 13,
+    "x:echosign": 4,
+    "x:adobe": 2,
+    "linkedin:so_i": 4,
+    "complete_article:so_i_had": 3,
+    "opening:so_i": 9,
+    "opening:so_i_had": 1,
+    "continuation:so_i_had": 2,
+    "x:so_i_had": 1
+  },
+  "phrase_unique_source_docs": {
+    "echosign": 77,
+    "adobe_sign": 63,
+    "adobe": 131,
+    "so_i": 24,
+    "so_i_had": 4
+  },
+  "phrase_supervised_tokens": {
+    "echosign": 145556,
+    "adobe_sign": 112806,
+    "adobe": 283344,
+    "so_i": 18118,
+    "so_i_had": 4157
+  },
+  "supervised_tokens_total": 2986457,
+  "anecdote_visits": 156,
+  "anecdote_supervised_tokens": 167956,
+  "train_blogs_admitted": 1642,
+  "visited_complete_article_docs": 1600,
+  "unseen_train_blogs": 42,
+  "unseen_longest_words": [
+    [
+      "blog:277",
+      2449
+    ],
+    [
+      "blog:944",
+      2398
+    ],
+    [
+      "blog:2740",
+      2009
+    ],
+    [
+      "blog:269",
+      1786
+    ],
+    [
+      "blog:126",
+      1623
+    ],
+    [
+      "blog:2794",
+      1534
+    ],
+    [
+      "blog:756",
+      1320
+    ],
+    [
+      "blog:2867",
+      1281
+    ]
+  ],
+  "exact_duplicate_groups": 2,
+  "exact_duplicate_extra_docs": 2,
+  "shared_opening_groups": 5,
+  "near_duplicate_pairs_at_0_55": 4,
+  "near_duplicate_examples": [
+    {
+      "left": "blog:513",
+      "right": "blog:950",
+      "overlap": 1.0
+    },
+    {
+      "left": "blog:2987",
+      "right": "blog:2988",
+      "overlap": 1.0
+    },
+    {
+      "left": "blog:2854",
+      "right": "blog:2972",
+      "overlap": 1.0
+    },
+    {
+      "left": "blog:2692",
+      "right": "blog:2942",
+      "overlap": 0.8
+    }
+  ],
+  "ending_flags_in_train_blogs": {
+    "related": 144,
+    "interview": 9,
+    "http": 29,
+    "subscribe": 3,
+    "transcript": 3
+  },
+  "transcript_like_train_blogs": 2,
+  "transcript_like_examples": [
+    "blog:2585",
+    "blog:2628"
+  ],
+  "unique_training_rows": 4000,
+  "rows_visited_more_than_once": 0,
+  "max_visits_of_one_row": 1,
+  "source_families_with_3_visits": 274,
+  "generation_phrase_counts": {
+    "base_relabel_multitask": {
+      "base:x:n": 6,
+      "relabel:x:n": 6,
+      "multitask:x:so_i_had": 6,
+      "multitask:x:so_i": 6,
+      "multitask:x:n": 6,
+      "base:linkedin:n": 6,
+      "relabel:linkedin:n": 6,
+      "multitask:linkedin:so_i_had": 6,
+      "multitask:linkedin:echosign": 6,
+      "multitask:linkedin:adobe": 6,
+      "multitask:linkedin:so_i": 6,
+      "multitask:linkedin:n": 6,
+      "base:blog_article:n": 6,
+      "relabel:blog_article:n": 6,
+      "multitask:blog_article:so_i": 3,
+      "multitask:blog_article:n": 6,
+      "base:blog_article:echosign": 2,
+      "relabel:blog_article:echosign": 1,
+      "relabel:blog_article:adobe_sign": 1,
+      "relabel:blog_article:adobe": 1,
+      "multitask:blog_article:so_i_had": 1,
+      "multitask:blog_article:echosign": 1,
+      "multitask:blog_article:adobe_sign": 1,
+      "multitask:blog_article:adobe": 1,
+      "base:blog_opening:n": 6,
+      "relabel:blog_opening:n": 6,
+      "multitask:blog_opening:n": 6,
+      "multitask:blog_opening:so_i_had": 1,
+      "multitask:blog_opening:echosign": 1,
+      "multitask:blog_opening:adobe_sign": 1,
+      "multitask:blog_opening:adobe": 1,
+      "multitask:blog_opening:so_i": 2
+    },
+    "sqrt": {
+      "sqrt:x:n": 6,
+      "sqrt:linkedin:so_i_had": 6,
+      "sqrt:linkedin:adobe": 6,
+      "sqrt:linkedin:so_i": 6,
+      "sqrt:linkedin:n": 6,
+      "sqrt:blog_article:so_i_had": 2,
+      "sqrt:blog_article:so_i": 2,
+      "sqrt:blog_article:n": 6,
+      "sqrt:blog_article:adobe": 2,
+      "sqrt:blog_article:echosign": 1,
+      "sqrt:blog_article:adobe_sign": 1,
+      "sqrt:blog_opening:n": 6,
+      "sqrt:blog_opening:so_i_had": 1,
+      "sqrt:blog_opening:echosign": 1,
+      "sqrt:blog_opening:adobe_sign": 1,
+      "sqrt:blog_opening:adobe": 1,
+      "sqrt:blog_opening:so_i": 2
+    },
+    "topicfree": {
+      "topicfree:x:n": 6,
+      "topicfree:linkedin:so_i_had": 6,
+      "topicfree:linkedin:echosign": 6,
+      "topicfree:linkedin:adobe_sign": 6,
+      "topicfree:linkedin:adobe": 6,
+      "topicfree:linkedin:so_i": 6,
+      "topicfree:linkedin:n": 6,
+      "topicfree:blog_article:so_i_had": 2,
+      "topicfree:blog_article:echosign": 2,
+      "topicfree:blog_article:adobe_sign": 2,
+      "topicfree:blog_article:adobe": 2,
+      "topicfree:blog_article:so_i": 3,
+      "topicfree:blog_article:n": 6,
+      "topicfree:blog_opening:n": 6,
+      "topicfree:blog_opening:so_i_had": 1,
+      "topicfree:blog_opening:so_i": 2
+    },
+    "topicfree_diagnostic": {
+      "topicfree:x:n": 6,
+      "topicfree:x:so_i": 1,
+      "topicfree:linkedin:so_i_had": 4,
+      "topicfree:linkedin:echosign": 2,
+      "topicfree:linkedin:adobe_sign": 2,
+      "topicfree:linkedin:adobe": 2,
+      "topicfree:linkedin:so_i": 5,
+      "topicfree:linkedin:n": 6,
+      "multitask:x:n": 6,
+      "multitask:x:so_i": 3,
+      "multitask:x:so_i_had": 1,
+      "multitask:x:echosign": 1,
+      "multitask:x:adobe_sign": 1,
+      "multitask:x:adobe": 1,
+      "multitask:linkedin:so_i_had": 4,
+      "multitask:linkedin:echosign": 2,
+      "multitask:linkedin:adobe_sign": 2,
+      "multitask:linkedin:adobe": 2,
+      "multitask:linkedin:so_i": 5,
+      "multitask:linkedin:n": 6
+    }
+  }
+}

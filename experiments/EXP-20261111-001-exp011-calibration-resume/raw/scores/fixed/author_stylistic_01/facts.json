@@ -1,0 +1,242 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "BIO2"
+        ],
+        "reason": "The claim is supported by the fact that SaaStr began in 2012 as a WordPress blog and Quora answers, which implies that discussions about building sales teams would occur within the context of SaaStr Annual."
+      },
+      {
+        "id": "A_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is an opinion about the challenges of hiring salespeople and does not provide specific evidence to verify or contradict it."
+      },
+      {
+        "id": "A_c3",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is an opinion about where most startups fail to build successful teams and does not provide specific evidence to verify or contradict it."
+      },
+      {
+        "id": "A_c4",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a list item identifier and does not assert a real-world event or state."
+      },
+      {
+        "id": "A_c5",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a list item identifier and does not assert a real-world event or state."
+      },
+      {
+        "id": "A_c6",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a list item identifier and does not assert a real-world event or state."
+      },
+      {
+        "id": "B_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "BIO2"
+        ],
+        "reason": "The claim is supported by the context that SaaStr began in 2012 as a WordPress blog and Quora answers, which implies that discussions about sales hiring would be a critical topic within the SaaStr community."
+      },
+      {
+        "id": "B_c2",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The claim is supported by the evidence that the real bottleneck in scaling a business can often be on the sales side, as indicated by the discussion of challenges in expanding Calendly deals."
+      },
+      {
+        "id": "B_c3",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a list item identifier and does not assert a real-world event or state."
+      },
+      {
+        "id": "B_c4",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a list item identifier and does not assert a real-world event or state."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:55:36.1926801Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"supported\",\"evidence_ids\":[\"BIO2\"],\"reason\":\"The claim is supported by the fact that SaaStr began in 2012 as a WordPress blog and Quora answers, which implies that discussions about building sales teams would occur within the context of SaaStr Annual.\"},{\"id\":\"A_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is an opinion about the challenges of hiring salespeople and does not provide specific evidence to verify or contradict it.\"},{\"id\":\"A_c3\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is an opinion about where most startups fail to build successful teams and does not provide specific evidence to verify or contradict it.\"},{\"id\":\"A_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a list item identifier and does not assert a real-world event or state.\"},{\"id\":\"A_c5\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a list item identifier and does not assert a real-world event or state.\"},{\"id\":\"A_c6\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a list item identifier and does not assert a real-world event or state.\"},{\"id\":\"B_c1\",\"label\":\"supported\",\"evidence_ids\":[\"BIO2\"],\"reason\":\"The claim is supported by the context that SaaStr began in 2012 as a WordPress blog and Quora answers, which implies that discussions about sales hiring would be a critical topic within the SaaStr community.\"},{\"id\":\"B_c2\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The claim is supported by the evidence that the real bottleneck in scaling a business can often be on the sales side, as indicated by the discussion of challenges in expanding Calendly deals.\"},{\"id\":\"B_c3\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a list item identifier and does not assert a real-world event or state.\"},{\"id\":\"B_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a list item identifier and does not assert a real-world event or state.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 6615368100,
+        "load_duration": 4798800,
+        "prompt_eval_count": 1244,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 346065000,
+        "eval_count": 475,
+        "eval_duration": 6199767000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "In SaaStr Annual we talk a lot about building your own sales team.",
+        "sentence_index": 0
+      },
+      {
+        "id": "A_c2",
+        "text": "That leaves you with either A) struggling to find anyone decent who wants to work for less than $100k+ per year + equity, B) lower quality candidates who know how to sell but may not actually be able to close deals for your specific product, or C) hiring someone who is just really good at selling things they love, rather than things they can actually convince customers to buy.",
+        "sentence_index": 5
+      },
+      {
+        "id": "A_c3",
+        "text": "But I think this is where most startups fail to build successful teams.",
+        "sentence_index": 7
+      },
+      {
+        "id": "A_c4",
+        "text": "1.",
+        "sentence_index": 10
+      },
+      {
+        "id": "A_c5",
+        "text": "2.",
+        "sentence_index": 13
+      },
+      {
+        "id": "A_c6",
+        "text": "3.",
+        "sentence_index": 16
+      },
+      {
+        "id": "B_c1",
+        "text": "Sales Hiring: A Critical Blind Spot",
+        "sentence_index": 0
+      },
+      {
+        "id": "B_c2",
+        "text": "But I'm here to tell you that the real bottleneck is often on the sales side.",
+        "sentence_index": 2
+      },
+      {
+        "id": "B_c3",
+        "text": "1.",
+        "sentence_index": 8
+      },
+      {
+        "id": "B_c4",
+        "text": "2.",
+        "sentence_index": 11
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "How long does a Calendly deal take to expand from self-serve all the way to a $1M+ ACV deal? About 6-8 months, per CEO Tope Awotona Awotona Hybrid PLG+SLG can work well ... done right But per Tope, you have to get PLG+SLG right. It's not as simple as just layering on a sales team. At first, their sales team just cannibalized PLG deals, and CAC at first skyrocketed."
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "A_c5",
+                "A_c6",
+                "B_c1",
+                "B_c2",
+                "B_c3",
+                "B_c4"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 10,
+        "maxItems": 10
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

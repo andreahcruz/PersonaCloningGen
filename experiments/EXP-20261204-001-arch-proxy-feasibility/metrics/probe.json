@@ -1,0 +1,278 @@
+{
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "executable": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "packages": {
+    "torch": "2.10.0+cu128",
+    "transformers": "5.5.0",
+    "peft": "0.19.1",
+    "trl": "0.24.0",
+    "unsloth": "2026.5.2",
+    "bitsandbytes": "0.49.2",
+    "accelerate": "1.13.0",
+    "datasets": "4.3.0",
+    "chromadb": "1.5.5",
+    "xformers": "0.0.35",
+    "huggingface_hub": "1.14.0"
+  },
+  "torch_cuda": "12.8",
+  "bf16_supported": true,
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "gpu_capability": [
+    12,
+    0
+  ],
+  "vram_bytes": 17094475776,
+  "sdpa": {
+    "flash": true,
+    "mem_efficient": true,
+    "math": true,
+    "cudnn": true
+  },
+  "nvidia_smi": "name, driver_version, memory.total [MiB], memory.used [MiB], memory.free [MiB], compute_cap\nNVIDIA GeForce RTX 5070 Ti, 610.88, 16303 MiB, 2434 MiB, 13562 MiB, 12.0\n",
+  "corpus": {
+    "rows_by_split_medium": {
+      "test|blog": 537,
+      "test|linkedin": 85,
+      "test|unknown": 1166,
+      "test|x": 1,
+      "train|blog": 1637,
+      "train|linkedin": 462,
+      "train|unknown": 8741,
+      "train|x": 1,
+      "validation|blog": 541,
+      "validation|linkedin": 90,
+      "validation|unknown": 1173
+    },
+    "source_files": [
+      [
+        "jasonlk_originals.jsonl",
+        11080
+      ],
+      [
+        "jasonlemkin_blog.jsonl",
+        2728
+      ],
+      [
+        "jasonlemkinlinkedin.jsonl",
+        626
+      ]
+    ],
+    "train_token_field": {
+      "blog": {
+        "n": 1637,
+        "min": 135,
+        "p50": 1064,
+        "p90": 2514,
+        "p99": 4609,
+        "max": 13494
+      },
+      "linkedin": {
+        "n": 462,
+        "min": 108,
+        "p50": 221,
+        "p90": 649,
+        "p99": 803,
+        "max": 1088
+      },
+      "x": {
+        "n": 1,
+        "min": 692,
+        "p50": 692,
+        "p90": 692,
+        "p99": 692,
+        "max": 692
+      }
+    },
+    "train_body_chars": {
+      "blog": {
+        "n": 1637,
+        "min": 286,
+        "p50": 4078,
+        "p90": 11135,
+        "p99": 20381,
+        "max": 55313
+      },
+      "linkedin": {
+        "n": 462,
+        "min": 230,
+        "p50": 674,
+        "p90": 2412,
+        "p99": 2971,
+        "max": 4097
+      },
+      "x": {
+        "n": 1,
+        "min": 2454,
+        "p50": 2454,
+        "p90": 2454,
+        "p99": 2454,
+        "max": 2454
+      }
+    },
+    "samples": [
+      {
+        "split": "train",
+        "medium": "blog",
+        "source_file": "jasonlemkin_blog.jsonl",
+        "source": "blog",
+        "tokens": 1480,
+        "supervised_tokens": 1413,
+        "title": "5 Ways to Turn Your Support Data Into a Customer Acquisition Channel with HappyFox\u2019s Founder CEO",
+        "instruction": "Write a blog post in the style of Jason Lemkin about: 5 Ways to Turn Your Support Data Into a Customer Acquisition Channel with HappyFox\u2019s Founder CEO",
+        "group_id": "5ccdec711d54379d45bd2c710ca411cb9d04801110424e4d841064a8eac530a6",
+        "reasons": []
+      },
+      {
+        "split": "train",
+        "medium": "blog",
+        "source_file": "jasonlemkin_blog.jsonl",
+        "source": "blog",
+        "tokens": 513,
+        "supervised_tokens": 447,
+        "title": "Dear SaaStr: Can I Convert My Customer Success Managers into Forward Deployed Engineers?",
+        "instruction": "Write a blog post in the style of Jason Lemkin about: Dear SaaStr: Can I Convert My Customer Success Managers into Forward Deployed Engineers?",
+        "group_id": "02bf146ce7313c42ec5c7998b6bebd26adddc6ec97dd682418902dc4a66b18af",
+        "reasons": []
+      },
+      {
+        "split": "train",
+        "medium": "blog",
+        "source_file": "jasonlemkin_blog.jsonl",
+        "source": "blog",
+        "tokens": 1621,
+        "supervised_tokens": 1548,
+        "title": "Five AI Agent Vendors Asked Us to Try Their Product This Week. Just One Got Deployed. Here\u2019s the Difference.",
+        "instruction": "Write a blog post in the style of Jason Lemkin about: Five AI Agent Vendors Asked Us to Try Their Product This Week. Just One Got Deployed. Here\u2019s the Difference.",
+        "group_id": "e9890b0d9479e04664b74be22e32d81ef84ae9dcf23cade45c386fca58dfd82d",
+        "reasons": []
+      },
+      {
+        "split": "train",
+        "medium": "blog",
+        "source_file": "jasonlemkin_blog.jsonl",
+        "source": "blog",
+        "tokens": 2003,
+        "supervised_tokens": 1924,
+        "title": "SaaStr AI App of the Week: Launchpad.io \u2014 The Enterprise Platform That Lets B2B Software Companies Ship Production Apps in Weeks, Not Years",
+        "instruction": "Write a blog post in the style of Jason Lemkin about: SaaStr AI App of the Week: Launchpad.io \u2014 The Enterprise Platform That Lets B2B Software Companies Ship Production Apps in Weeks, Not Years",
+        "group_id": "6114755a61fa387accaa2fb48784c4dc6a83235d6ef89ef3de0e0d9462b203d9",
+        "reasons": []
+      },
+      {
+        "split": "train",
+        "medium": "blog",
+        "source_file": "jasonlemkin_blog.jsonl",
+        "source": "blog",
+        "tokens": 1348,
+        "supervised_tokens": 1266,
+        "title": "The SaaS Rout of 2026 Is Even Worse Than You Think. For the First Time Ever, Software Now Trades at a Discount to the S&P 500.",
+        "instruction": "Write a blog post in the style of Jason Lemkin about: The SaaS Rout of 2026 Is Even Worse Than You Think. For the First Time Ever, Software Now Trades at a Discount to the S&P 500.",
+        "group_id": "85ddde874284284516f04470acb8f198c631746dce69ae06afc9037009be3e07",
+        "reasons": []
+      },
+      {
+        "split": "train",
+        "medium": "blog",
+        "source_file": "jasonlemkin_blog.jsonl",
+        "source": "blog",
+        "tokens": 1803,
+        "supervised_tokens": 1732,
+        "title": "To Thrive Today, You Have to Become An Agentic Deployment Expert. But So, So Few Actually Are.",
+        "instruction": "Write a blog post in the style of Jason Lemkin about: To Thrive Today, You Have to Become An Agentic Deployment Expert. But So, So Few Actually Are.",
+        "group_id": "f98525c1f81e76596d5de7dff31b0e591b644e8ca269e4080b3767e3c4423807",
+        "reasons": []
+      }
+    ]
+  },
+  "paths": {
+    "chroma": {
+      "path": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\output\\chroma_lemkin_train_only",
+      "exists": true,
+      "top_entries": [
+        "3b52d5dc-e498-4307-8af5-2f6533ac0571/",
+        "7ec5930f-00ab-4778-8144-e68219f9c11e/",
+        "chroma.sqlite3",
+        "d110096d-cce2-47e9-bd8f-65d891e23a11/",
+        "e37b3b06-d3ce-4ec5-8ad4-4aa997a40fbc/",
+        "fb36a35e-3be4-4234-bf0a-336078522107/"
+      ],
+      "top_files": 1,
+      "top_bytes": 185720832
+    },
+    "lightrag": {
+      "path": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\artifacts\\lightrag\\model_f\\storage_expand_v1",
+      "exists": true,
+      "top_entries": [
+        "catalog.jsonl",
+        "graph_chunk_entity_relation.graphml",
+        "indexing_ledger.sqlite",
+        "indexing_ledger.sqlite-shm",
+        "indexing_ledger.sqlite-wal",
+        "kv_store_doc_status.json",
+        "kv_store_entity_chunks.json",
+        "kv_store_full_docs.json",
+        "kv_store_full_entities.json",
+        "kv_store_full_relations.json",
+        "kv_store_llm_response_cache.json",
+        "kv_store_relation_chunks.json",
+        "kv_store_text_chunks.json",
+        "reports/",
+        "selection_blog_only_v1.jsonl",
+        "selection_blog_only_v1.sha256",
+        "selection_manifest.jsonl",
+        "validation_batch_ids.json",
+        "vdb_chunks.json",
+        "vdb_entities.json",
+        "vdb_relationships.json"
+      ],
+      "top_files": 20,
+      "top_bytes": 981519353
+    },
+    "lightrag_snapshot": {
+      "path": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\artifacts\\lightrag\\model_f\\storage_expand_v1_snapshot",
+      "exists": true,
+      "top_entries": [
+        "catalog.jsonl",
+        "graph_chunk_entity_relation.graphml",
+        "indexing_ledger.sqlite",
+        "indexing_ledger.sqlite-shm",
+        "indexing_ledger.sqlite-wal",
+        "kv_store_doc_status.json",
+        "kv_store_entity_chunks.json",
+        "kv_store_full_docs.json",
+        "kv_store_full_entities.json",
+        "kv_store_full_relations.json",
+        "kv_store_llm_response_cache.json",
+        "kv_store_relation_chunks.json",
+        "kv_store_text_chunks.json",
+        "reports/",
+        "selection_blog_only_v1.jsonl",
+        "selection_blog_only_v1.sha256",
+        "selection_manifest.jsonl",
+        "snapshot_hashes.json",
+        "validation_batch_ids.json",
+        "vdb_chunks.json",
+        "vdb_entities.json",
+        "vdb_relationships.json"
+      ],
+      "top_files": 21,
+      "top_bytes": 981521804
+    },
+    "persona": {
+      "path": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\data\\persona_profile.json",
+      "exists": true,
+      "bytes": 2928
+    }
+  },
+  "hf_cache_llama32": [
+    "models--meta-llama--Llama-3.2-3B",
+    "models--meta-llama--Llama-3.2-3B-Instruct"
+  ],
+  "env_notes": [
+    "bitsandbytes may skip C++ extensions when torch is older than 2.11; confirm during the 4-bit load.",
+    "Unsloth reports FlashAttention 2 as broken on this install and selects Xformers.",
+    "Prior runs on this GPU recorded math SDPA ahead of cuDNN and no Flash kernel for sm_120."
+  ]
+}

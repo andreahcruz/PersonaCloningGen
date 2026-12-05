@@ -1,0 +1,131 @@
+{
+  "tokenizer": "unsloth/Llama-3.2-1B-Instruct",
+  "seed": 29804,
+  "cap": 2048,
+  "bands": {
+    "x": [
+      80,
+      120
+    ],
+    "linkedin": [
+      180,
+      320
+    ],
+    "blog": [
+      900,
+      1400
+    ]
+  },
+  "context_words": {
+    "x": 180,
+    "linkedin": 320,
+    "blog": 520
+  },
+  "pool_sizes": {
+    "x": 5803,
+    "linkedin": 144,
+    "blog": 412
+  },
+  "bare": {
+    "n": 48,
+    "by_medium": {
+      "x": {
+        "n": 16,
+        "length_min": 80,
+        "length_p50": 91,
+        "length_max": 118,
+        "supervised_p50": 38
+      },
+      "linkedin": {
+        "n": 16,
+        "length_min": 184,
+        "length_p50": 227,
+        "length_max": 320,
+        "supervised_p50": 174
+      },
+      "blog": {
+        "n": 16,
+        "length_min": 900,
+        "length_p50": 1163,
+        "length_max": 1396,
+        "supervised_p50": 1099
+      }
+    }
+  },
+  "context": {
+    "n": 48,
+    "by_medium": {
+      "x": {
+        "n": 16,
+        "length_min": 133,
+        "length_p50": 163,
+        "length_max": 202,
+        "supervised_p50": 38
+      },
+      "linkedin": {
+        "n": 16,
+        "length_min": 340,
+        "length_p50": 473,
+        "length_max": 571,
+        "supervised_p50": 174
+      },
+      "blog": {
+        "n": 16,
+        "length_min": 1612,
+        "length_p50": 1867,
+        "length_max": 2010,
+        "supervised_p50": 1099
+      }
+    }
+  },
+  "selected_ids": [
+    "x:21927",
+    "x:2573",
+    "x:10342",
+    "x:19515",
+    "x:13500",
+    "x:21868",
+    "x:12058",
+    "x:1588",
+    "x:10330",
+    "x:1344",
+    "x:13548",
+    "x:19339",
+    "x:10334",
+    "x:10049",
+    "x:15536",
+    "x:12154",
+    "linkedin:255",
+    "linkedin:1056",
+    "linkedin:1106",
+    "linkedin:44",
+    "linkedin:769",
+    "linkedin:332",
+    "linkedin:426",
+    "linkedin:1618",
+    "linkedin:815",
+    "linkedin:1681",
+    "linkedin:1751",
+    "linkedin:1461",
+    "linkedin:643",
+    "linkedin:1496",
+    "linkedin:883",
+    "linkedin:291",
+    "blog:1029",
+    "blog:1812",
+    "blog:885",
+    "blog:2282",
+    "blog:1774",
+    "blog:1073",
+    "blog:1069",
+    "blog:1505",
+    "blog:939",
+    "blog:2502",
+    "blog:2250",
+    "blog:31",
+    "blog:1835",
+    "blog:990",
+    "blog:2171",
+    "blog:2872"
+  ]
+}

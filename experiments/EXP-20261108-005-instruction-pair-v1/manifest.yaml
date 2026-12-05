@@ -1,0 +1,92 @@
+experiment_id: EXP-20261108-005-instruction-pair-v1
+timestamp: '2026-11-08T23:50:08.249576+00:00'
+status: prepared_no_training
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+- C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Scripts\python.exe -B -m host_finetune.instruction_pair
+  --out experiments\EXP-20261108-005-instruction-pair-v1 --tokenizer host_finetune\output\lemkin_lora_relabel
+data:
+  source_manifest: raw/provenance.json
+  source_hashes:
+    experiments\EXP-20261003-004-relabel-continuations\raw\dataset.jsonl: 1231835ecc5dcb608fefa0357d325affb2afbdc3aeade2a63b1dc42b2920897b
+    experiments\EXP-20261003-004-relabel-continuations\raw\split_assignments.jsonl: 6e31aedf33bbc81488641e3a2d0d284199bd7c3e724d97d27e801a37010ea7fb
+    data\openai_ft\lemkin_gold_eval.jsonl: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+    data\cleaned\jasonlemkinlinkedin.jsonl: da4361c56f93820291fb583d3386e7a211aadaf9e66d8d0a971873a9920ccbf2
+    data\cleaned\jasonlemkin_blog.jsonl: 07dc0623f567ec5e05cee71b3577e62be143ddf651bec4257b9955593f2a7bab
+    data\cleaned\jasonlk_originals.jsonl: e779f42fbb951d6ea4da9e8e35862563bd267d0fb635c2619aefb1ba593770c5
+    data\cleaned\jasonmlemkinyoutubetranscripts.jsonl: e13d7f0a45b4279281dd2ae4946a702b9036b4349ea90a220364d017a18e8484
+    data\cleaned\saastryoutubetranscripts.jsonl: b673ee254840edd2e26bfcd3f8ab88d5033ba8b9f896de73eaccafbf21024cb7
+    data\jasonlemkinlinkedin.jsonl: a2899576ac75ebb5fe05af15bdd0425eef9636de42bb058e82b9c456ae71ef09
+    data\jasonlemkin_blog.jsonl: 8492ef11acacd767ce6bcdbdf6215467b6ba74d3e57dc50ffcd0af7deebc34a8
+    data\jasonlk_originals.jsonl: a2021528bf4a34cd34c074d252d6bf246fddbe422033e7b88ebc0e11c74044c1
+    data\jasonmlemkinyoutubetranscripts.jsonl: a943eb049b79b75e6aa17073cfcd4a7431e7a163b3a4276f4f8116cc31a1e337
+    data\saastryoutubetranscripts.jsonl: 89e4de78a7e3e947625523b27fbc29a0b75ef217f5c6e7a76d1aaca41916560d
+  processed_dataset_hash:
+    control: 8b0eb34fb9802b73513385c3246ccee676b299219bc206f5d6365fd36eb393a5
+    independent: c56804f1fdb9f1403ef8701482f5ab0a6f79a02ac155df166c6e26c63ef80e40
+  split_manifest_hash:
+    control: df4879e2c8eed12bea48c0e125fcb01d7e29ab09901f0c2ad08df5a2c34d3778
+    independent: 25757369dfeaaef238ef629fdf7874d43a4868e2306e96ca4197b5bb57188ca6
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: 'n/a: no retrieval'
+  chroma_collection: 'n/a: no retrieval'
+  index_version_or_snapshot: 'n/a: no retrieval'
+  embedding_model: 'n/a: no retrieval'
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 'n/a: no weights loaded; tokenizer hashes in provenance'
+  config:
+    base_model: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+    base_revision: null
+    lora_r: 16
+    lora_alpha: 32
+    lora_dropout: 0
+    bias: none
+    target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+    learning_rate: 0.0001
+    optimizer: adamw_8bit
+    num_epochs: 2
+    per_device_batch: 1
+    gradient_accumulation: 16
+    max_seq_length: 512
+    packing: false
+    seed: 42
+    warmup_ratio: 0.03
+    lr_scheduler_type: cosine
+    max_grad_norm: 0.3
+    save_steps: 400
+    eval_steps: 400
+    load_best_model_at_end: true
+    trainable: false
+    blocker: Base revision must be resolved and pinned before training authorization
+  random_seed: 42
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: 'n/a: no model evaluation'
+  judge_config: n/a
+environment:
+  python_version: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938
+    64 bit (AMD64)]
+  package_snapshot: config/packages.txt
+  hardware: Windows-10-10.0.26200-SP0 CPU only
+outputs:
+  raw:
+  - raw/provenance.json
+  - raw/lineage.jsonl
+  - raw/quarantine.jsonl
+  metrics:
+  - metrics/preparation.json
+  warnings_and_failures:
+  - Publication title is independent metadata, not independent authorship verification.
+  - Blog-only paired subset; no full-corpus or social-media causal claim.
+  - Base revision unresolved; training not authorized.

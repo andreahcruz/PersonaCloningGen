@@ -1,0 +1,141 @@
+{
+  "observed_at_utc": "2026-11-12T06:21:41.783203+00:00",
+  "worker_status": "STOPPED",
+  "stop_reason": "30_minute_runtime_limit",
+  "returncode": 15,
+  "latest_completed_optimizer_step": 99,
+  "latest_saved_optimizer_step": 50,
+  "recorded_examples": 1584,
+  "recorded_supervised_tokens": 1212571,
+  "checkpoint_examples": 800,
+  "checkpoint_supervised_tokens": 611860,
+  "unsaved_completed_steps": 49,
+  "unsaved_completed_examples": 784,
+  "partial_next_step": "unknown; in-memory partial microbatches may have occurred before termination",
+  "adapter": {
+    "sha256": "43e659a8ea6dadc25c27613adb2f97fd9becddc69f576136b3669b085827ba22",
+    "tensors": 448,
+    "parameters": 41943040,
+    "dtypes": {
+      "torch.bfloat16": 448
+    },
+    "all_finite": true,
+    "original_runtime_reload_validation_loss": 2.880375862121582
+  },
+  "optimizer": {
+    "state_entries": 448,
+    "param_group_count": 2,
+    "state_step_counts": {
+      "50": 448
+    },
+    "nonfinite_state": [],
+    "deserialized_cpu_only": true,
+    "loaded_into_optimizer_during_original_reload": false
+  },
+  "scheduler": {
+    "state": {
+      "base_lrs": [
+        0.0001,
+        0.0001
+      ],
+      "last_epoch": 50,
+      "_step_count": 51,
+      "_is_initial": false,
+      "_get_lr_called_within_step": false,
+      "_last_lr": [
+        9.275026964740101e-05,
+        9.275026964740101e-05
+      ],
+      "lr_lambdas": [
+        {},
+        {}
+      ]
+    },
+    "deserialized_cpu_only": true,
+    "loaded_into_scheduler_during_original_reload": false
+  },
+  "gradient_scaler": {
+    "bf16": true,
+    "fp16": false,
+    "scaler_file_present": false,
+    "interpretation": "BF16 does not require FP16 GradScaler; absent scaler file is expected."
+  },
+  "rng": {
+    "keys": [
+      "python",
+      "numpy",
+      "cpu",
+      "cuda"
+    ],
+    "python_numpy_cpu_formats_valid": true,
+    "cuda_state_lengths": [
+      16
+    ],
+    "cuda_format_only_not_restored": true,
+    "pickle_globals": [
+      "numpy.ndarray",
+      "numpy.dtype",
+      "numpy._core.multiarray._reconstruct"
+    ],
+    "original_runtime_reload_restored_rng": false
+  },
+  "sampler": {
+    "kind": "SequentialSampler over frozen4000visit plan",
+    "ignore_data_skip": false,
+    "trainer_global_step": 50,
+    "epoch": 0.2,
+    "next_zero_based_plan_index": 800,
+    "next_row": {
+      "row_id": "blog:1309:opening",
+      "source_document_id": "blog:1309",
+      "group_id": "5ac693118543ebcd7be5a7df2097e8f5f5dfd984a43a2f67bc1f3093becc918d",
+      "task": "opening",
+      "source": "blog",
+      "tokens": 375,
+      "supervised_tokens": 304,
+      "pool": "opening",
+      "pool_cycle": 0
+    },
+    "separate_sampler_state_file": false,
+    "recoverability": "derive800 consumed microbatches from50steps*16; restore custom cursor to800 while Trainer skips800 via ignore_data_skip=False; do not slice AND skip"
+  },
+  "accumulated_progress": {
+    "boundary": "checkpoint is at optimizer boundary; no partial gradients needed there",
+    "custom_state_persisted_in_trainer_state": [
+      "TrainerControl"
+    ],
+    "custom_state_missing": [
+      "cursor",
+      "best_loss",
+      "postwarm_losses",
+      "increases",
+      "exposure report counters"
+    ],
+    "external_reconstruction": "step50 checkpoint/progress validation record and frozen plan supply values; current worker resets these and is not resume-ready"
+  },
+  "checkpoint_copy_hash_equality": {
+    "adapter_config.json": true,
+    "adapter_model.safetensors": true,
+    "chat_template.jinja": true,
+    "optimizer.pt": true,
+    "README.md": true,
+    "rng_state.pth": true,
+    "scheduler.pt": true,
+    "tokenizer.json": true,
+    "tokenizer_config.json": true,
+    "trainer_state.json": true,
+    "training_args.bin": true,
+    "training_args.json": true
+  },
+  "first_checkpoint_bytes_elapsed_seconds": 994.890000000014,
+  "checkpoint_and_best_copy_complete_elapsed_seconds": 998.1870000000345,
+  "timeout_seconds": 1800,
+  "timeout_before_first_checkpoint_in_this_run": false,
+  "timeout_before_first_checkpoint_possible_by_design": true,
+  "original_reload_scope": "Adapter tensors reapplied to already-loaded model and validation loss matched; optimizer/scheduler parsed, not restored; RNG/sampler/custom callbacks not resume-tested.",
+  "recovery_verdict": "checkpoint50 contains structurally valid recovery state; end-to-end restart not validated and existing worker cannot be safely relaunched unchanged",
+  "model_loaded": false,
+  "training_started": false,
+  "cuda_initialized": false,
+  "protected_files_unchanged": 54
+}

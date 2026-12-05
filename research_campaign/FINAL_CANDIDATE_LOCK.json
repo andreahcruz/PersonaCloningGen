@@ -1,0 +1,55 @@
+{
+  "locked": "2026-11-26",
+  "promotion": "Checkpoint 250 stays selected. The 12-pair DPO result on the reused development panel is not a promotion.",
+  "do_not_retune": true,
+  "shared_inference": {
+    "pinned_base": {
+      "name": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "snapshot": "C:\\Users\\okevi\\.cache\\huggingface\\hub\\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\\snapshots\\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+      "revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+    },
+    "prompt": "Write a blog post in the style of Jason Lemkin about: {title}",
+    "chat_template": "tokenizer.apply_chat_template with one user message and add_generation_prompt true",
+    "decoding": {
+      "do_sample": true,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "repetition_penalty": 1.15,
+      "max_new_tokens": 2008
+    },
+    "seed_policy": "Use the seed stored on the evaluation row. Do not search seeds.",
+    "retrieval": "off",
+    "persona": "off",
+    "format_spec": "off",
+    "loading_pathway": "transformers AutoModelForCausalLM, 4-bit NF4, bfloat16 compute, double quant, local_files_only, then PeftModel.from_pretrained. Do not import unsloth in that process.",
+    "not_the_locked_contract": "host_finetune.checkpoint250_pipeline defaults to an October budget of 768 blog tokens and a 4096 window, and it can load through Unsloth. That selector is not this full-article contract.",
+    "environment": {
+      "python": "3.11.9",
+      "torch": "2.10.0+cu128",
+      "transformers": "5.5.0",
+      "peft": "0.19.1",
+      "hardware": "NVIDIA GeForce RTX 5070 Ti 16GB"
+    }
+  },
+  "candidates": [
+    {
+      "role": "selected_generator",
+      "name": "checkpoint_250",
+      "path": "experiments/EXP-20261111-010-multitask-training/continuations/segment-006/adapter/checkpoint-250",
+      "identity": "SHA-256 of adapter_model.safetensors",
+      "sha256": "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed",
+      "verified_on": "2026-11-26",
+      "lora": {"r": 16, "lora_alpha": 32, "lora_dropout": 0.0, "bias": "none", "targets": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]}
+    },
+    {
+      "role": "unconfirmed_full_article_alternative",
+      "name": "dpo_12_pair_base_rejection",
+      "path": "experiments/EXP-20261124-001-authentic-dpo/raw/dpo_adapter",
+      "identity": "SHA-256 of the sorted directory, each filename then its bytes, as in that experiment's file_hash",
+      "sha256": "bb8f1530076d82638ee982002c0dc941b5c8e35ba4273adddecd9b108daec025",
+      "safetensors_sha256": "bda6e12e24fbe8ab4cf2414661d2248d7d1b484a206ea58db0c3d234b6809d8b",
+      "verified_on": "2026-11-26",
+      "note": "The directory hash matches the recorded candidate. The safetensors file hash is a different identifier and must not be substituted for it."
+    }
+  ]
+}

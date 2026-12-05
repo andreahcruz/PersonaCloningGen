@@ -1,0 +1,22 @@
+{
+  "schema": "generator-context.v1",
+  "renderer": "experiments/EXP-20261203-002-medium-alignment/config/render_context.py",
+  "fields": {
+    "request": "The user writing request. Required.",
+    "medium_contract": "Medium id and output limits. Required.",
+    "persona_guidance": "Optional voice guidance. Not a factual source.",
+    "style_examples": "Optional demonstrations. Not facts and not text to copy.",
+    "factual_evidence": "Retrieved or supplied evidence with source ids.",
+    "author_perspectives": "Documented author statements with source ids. Not invented beliefs.",
+    "graph_propositions": "Structured propositions with source ids.",
+    "required_facts": "Values the draft must use.",
+    "optional_facts": "Values the draft may use.",
+    "missing_information": "Facts that were requested and were not supplied."
+  },
+  "rules": [
+    "Style examples and factual evidence stay in different fields.",
+    "The same renderer is available for training and inference.",
+    "A vector retriever and a graph retriever both emit factual_evidence records.",
+    "Empty optional fields are omitted rather than filled with placeholders."
+  ]
+}

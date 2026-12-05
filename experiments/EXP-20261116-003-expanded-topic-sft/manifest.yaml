@@ -1,0 +1,40 @@
+experiment_id: EXP-20261116-003-expanded-topic-sft
+timestamp: 2026-11-16T23:13:00-08:00
+status: measured
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261116-003-expanded-topic-sft/config/train.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261116-003-expanded-topic-sft/config/memory_probe.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261116-003-expanded-topic-sft/config/generate_panel.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261116-003-expanded-topic-sft/config/score_panel.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261116-003-expanded-topic-sft/metrics/dataset.json
+  source_hashes:
+    train_rows: a05a472f07fe360c0b087ef991b891ed603d1ecb609106cfb94f2dd4e0c4f12a
+  processed_dataset_hash: a05a472f07fe360c0b087ef991b891ed603d1ecb609106cfb94f2dd4e0c4f12a
+  split_manifest_hash: n/a
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: ebea03073c08af1ff691ff8f10f72da3187fa331e6b514f5727d181592ce7585
+  config: config/schedule.json
+  random_seed: 42
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: qwen2.5:14b
+  judge_config: october-2026.v1, writing_order_holds, retrieval off. Checkpoint 250 rows reused from EXP-20261114-004 arm B.
+environment:
+  python_version: 3.11.9
+  package_snapshot: transformers 5.5.0, torch 2.10.0+cu128, peft 0.19.1, bitsandbytes 0.49.2, unsloth 2026.5.2, trl 0.24.0, xformers 0.0.35
+  hardware: Windows RTX 5070 Ti, 16303 MiB dedicated, WDDM driver 610.88. Resumed from checkpoint 25 and checkpoint 131. Host RAM floor stopped the first resume at step 131.
+outputs:
+  raw: raw/generations.jsonl
+  metrics: metrics/comparison.json
+  warnings_and_failures: The resumed train_loss values are segment means, not the 155-step mean. The logged mean loss is 2.214. Dedicated free hit zero before cleanup at steps 51 and 143, and cleanup restored it. Checkpoint 250 was not modified or selected for replacement. See notes.md.

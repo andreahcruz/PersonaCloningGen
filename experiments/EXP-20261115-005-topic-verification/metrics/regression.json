@@ -1,0 +1,192 @@
+{
+  "classifier_checks": [
+    {
+      "id": "linkedin:962",
+      "expected": "original_argument",
+      "got": "original_argument",
+      "match": true
+    },
+    {
+      "id": "x:2087",
+      "expected": "original_argument",
+      "got": "original_argument",
+      "match": true
+    },
+    {
+      "id": "linkedin:151",
+      "expected": "job_ad",
+      "got": "job_ad",
+      "match": true
+    },
+    {
+      "id": "x:2664",
+      "expected": "job_ad",
+      "got": "job_ad",
+      "match": true
+    }
+  ],
+  "verifier": [
+    {
+      "pilot_id": "holdout-linkedin-original_argument-01",
+      "source_document_id": "linkedin:20",
+      "topic": "monitoring AI agents",
+      "expected": "ACCEPT",
+      "match": true,
+      "verifier_model": "qwen2.5:32b",
+      "verifier_prompt_sha256": "3be45175d4f9a19576f0bb376a000f3cd5f63a0954a0e4f43b964b64b007dc14",
+      "verifier_version": "topic-verify-v1",
+      "verifier_decision": "ACCEPT",
+      "verifier_reasons": [
+        "supported"
+      ],
+      "verifier_note": "The topic 'monitoring AI agents' is supported by the post, which discusses the importance of continuous monitoring of AI agents.",
+      "training_candidate": true
+    },
+    {
+      "pilot_id": "holdout-linkedin-original_argument-04",
+      "source_document_id": "linkedin:1756",
+      "topic": "maintaining ARR at Initial Scale",
+      "expected": "REJECT",
+      "match": true,
+      "verifier_model": "qwen2.5:32b",
+      "verifier_prompt_sha256": "3be45175d4f9a19576f0bb376a000f3cd5f63a0954a0e4f43b964b64b007dc14",
+      "verifier_version": "topic-verify-v1",
+      "verifier_decision": "REJECT",
+      "verifier_reasons": [
+        "unsupported_fact"
+      ],
+      "verifier_note": "The topic mentions maintaining ARR at Initial Scale, but the post specifies maintaining 50% of ARR on the balance sheet, not just maintaining ARR.",
+      "training_candidate": false
+    },
+    {
+      "pilot_id": "holdout-x-original_argument-01",
+      "source_document_id": "x:675",
+      "topic": "hiring a strategist in startups",
+      "expected": "REJECT",
+      "match": true,
+      "verifier_model": "qwen2.5:32b",
+      "verifier_prompt_sha256": "3be45175d4f9a19576f0bb376a000f3cd5f63a0954a0e4f43b964b64b007dc14",
+      "verifier_version": "topic-verify-v1",
+      "verifier_decision": "REJECT",
+      "verifier_reasons": [
+        "negation_reversal"
+      ],
+      "verifier_note": "The topic suggests hiring a strategist, which contradicts the post's statement that it is not needed.",
+      "training_candidate": false
+    },
+    {
+      "pilot_id": "holdout-x-original_argument-02",
+      "source_document_id": "x:1084",
+      "topic": "deciding whether to accept a strong M&A offer",
+      "expected": "ACCEPT",
+      "match": false,
+      "verifier_model": "qwen2.5:32b",
+      "verifier_prompt_sha256": "3be45175d4f9a19576f0bb376a000f3cd5f63a0954a0e4f43b964b64b007dc14",
+      "verifier_version": "topic-verify-v1",
+      "verifier_decision": "NEEDS_HUMAN_REVIEW",
+      "verifier_reasons": [
+        "too_vague"
+      ],
+      "verifier_note": "The topic is somewhat aligned with the post but is too vague to determine if it captures the nuanced stance of the post.",
+      "training_candidate": false
+    },
+    {
+      "pilot_id": "holdout-x-original_argument-03",
+      "source_document_id": "x:1154",
+      "topic": "types of VC-backed startup board meetings",
+      "expected": "ACCEPT",
+      "match": true,
+      "verifier_model": "qwen2.5:32b",
+      "verifier_prompt_sha256": "3be45175d4f9a19576f0bb376a000f3cd5f63a0954a0e4f43b964b64b007dc14",
+      "verifier_version": "topic-verify-v1",
+      "verifier_decision": "ACCEPT",
+      "verifier_reasons": [
+        "supported"
+      ],
+      "verifier_note": "The topic accurately reflects the subject matter discussed in the post.",
+      "training_candidate": true
+    },
+    {
+      "pilot_id": "holdout-x-short_observation-01",
+      "source_document_id": "x:10201",
+      "topic": "growing faster than a larger competitor",
+      "expected": "REJECT",
+      "match": true,
+      "verifier_model": "qwen2.5:32b",
+      "verifier_prompt_sha256": "3be45175d4f9a19576f0bb376a000f3cd5f63a0954a0e4f43b964b64b007dc14",
+      "verifier_version": "topic-verify-v1",
+      "verifier_decision": "REJECT",
+      "verifier_reasons": [
+        "comparison_reversal"
+      ],
+      "verifier_note": "The topic suggests growing faster, which contradicts the post's statement about growing more slowly.",
+      "training_candidate": false
+    },
+    {
+      "pilot_id": "holdout-x-authentic_question-01",
+      "source_document_id": "x:17486",
+      "topic": "requiring VCs to be nominated by woman founders at SaaStrAnnual",
+      "expected": "REJECT",
+      "match": false,
+      "verifier_model": "qwen2.5:32b",
+      "verifier_prompt_sha256": "3be45175d4f9a19576f0bb376a000f3cd5f63a0954a0e4f43b964b64b007dc14",
+      "verifier_version": "topic-verify-v1",
+      "verifier_decision": "ACCEPT",
+      "verifier_reasons": [
+        "supported"
+      ],
+      "verifier_note": "The topic accurately reflects the post's suggestion without taking an additional stance.",
+      "training_candidate": true
+    },
+    {
+      "pilot_id": "holdout-x-authentic_question-04",
+      "source_document_id": "x:18953",
+      "topic": "revenue growth rates at different revenue levels",
+      "expected": "ACCEPT",
+      "match": false,
+      "verifier_model": "qwen2.5:32b",
+      "verifier_prompt_sha256": "3be45175d4f9a19576f0bb376a000f3cd5f63a0954a0e4f43b964b64b007dc14",
+      "verifier_version": "topic-verify-v1",
+      "verifier_decision": "REJECT",
+      "verifier_reasons": [
+        "unsupported_fact"
+      ],
+      "verifier_note": "The topic introduces a different measure (revenue growth rates at different revenue levels) that is not supported by the post.",
+      "training_candidate": false
+    },
+    {
+      "pilot_id": "regression-x-010",
+      "source_document_id": "x:12422",
+      "topic": "toxic employee impact",
+      "expected": "ACCEPT",
+      "match": true,
+      "verifier_model": "qwen2.5:32b",
+      "verifier_prompt_sha256": "3be45175d4f9a19576f0bb376a000f3cd5f63a0954a0e4f43b964b64b007dc14",
+      "verifier_version": "topic-verify-v1",
+      "verifier_decision": "ACCEPT",
+      "verifier_reasons": [
+        "supported"
+      ],
+      "verifier_note": "The topic 'toxic employee impact' is supported by the post's content about the proliferation of toxic behavior.",
+      "training_candidate": true
+    },
+    {
+      "pilot_id": "regression-x-050",
+      "source_document_id": "x:15487",
+      "topic": "email response time",
+      "expected": "ACCEPT",
+      "match": false,
+      "verifier_model": "qwen2.5:32b",
+      "verifier_prompt_sha256": "3be45175d4f9a19576f0bb376a000f3cd5f63a0954a0e4f43b964b64b007dc14",
+      "verifier_version": "topic-verify-v1",
+      "verifier_decision": "NEEDS_HUMAN_REVIEW",
+      "verifier_reasons": [
+        "too_vague"
+      ],
+      "verifier_note": "The topic is related to the post but is too vague to confirm if it captures the essence of the advice given.",
+      "training_candidate": false
+    }
+  ],
+  "reject_matches": 3,
+  "accept_matches": 3
+}

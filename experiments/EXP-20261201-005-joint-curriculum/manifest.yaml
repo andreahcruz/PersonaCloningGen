@@ -1,0 +1,44 @@
+experiment_id: EXP-20261201-005-joint-curriculum
+timestamp: "2026-12-01T21:20:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-005-joint-curriculum/config/scale.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-005-joint-curriculum/config/build_dataset.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-005-joint-curriculum/config/train.py capacity"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-005-joint-curriculum/config/train.py census"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-005-joint-curriculum/config/train.py probe 3072"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-005-joint-curriculum/config/train.py train 3072 0.0001 40 persona"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-005-joint-curriculum/config/train.py train 3072 0.0001 40 joint"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-005-joint-curriculum/config/evaluate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-005-joint-curriculum/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "train split of experiments/EXP-20261111-010-multitask-training/config/execution_dataset.jsonl; frozen development and confirmation groups excluded"
+  source_hashes:
+    joint_jsonl: "f70f8dc2bbe81a08d891961576b2c46afa93898c9dbf92c44edfc1740a372b81"
+  processed_dataset_hash: "f70f8dc2bbe81a08d891961576b2c46afa93898c9dbf92c44edfc1740a372b81"
+  split_manifest_hash: "train split only; assignments were not changed"
+  gold_eval_hash: "n/a; gold, the 64-title panel, and the 376 reserved families were not read"
+rag:
+  persona_profile_hash: "n/a; indexes were not queried"
+  chroma_collection: "n/a; lemkin_train_only was not queried"
+  index_version_or_snapshot: "n/a; the LightRAG snapshot was not queried"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit revision f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a"
+  config: "fresh LoRA r=16 alpha=32 dropout=0 seven modules; NF4; bf16; torch AdamW; constant 1e-4; clip 0.3; sequence 3072; direct chat template; pass 2 was not loaded"
+  random_seed: "29867 for fresh LoRA init; eval seeds 2986801-2986812; scale seeds 2986701-2986704"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge is not used"
+  judge_config: "required ARR string checks, teacher-forced log probabilities, and train-blog style distance; one draft per cell"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; bitsandbytes 0.49.2"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/joint.jsonl, raw/scale.jsonl, raw/generations.jsonl, raw/persona/step_0020, raw/persona/step_0040, raw/joint/step_0020, raw/joint/step_0040"
+  metrics: "metrics/census.json, metrics/capacity.json, metrics/probe_1e-4.jsonl, metrics/probe_2e-5.jsonl, metrics/train_persona_0.0001.jsonl, metrics/train_joint_0.0001.jsonl, metrics/scored.json"
+  warnings_and_failures: "No adapter was promoted. Joint step 40 repeats the training sentence. Plain-blog style mean 1.282 versus pass 2 at 0.927. Torch reserved memory exceeded dedicated VRAM on long joint steps while nvidia-smi shared samples stayed at 0. Retrieval rows were not built. Step 80 was not run. New adapter hashes: persona step 20 f42cc3e1e6a9a3adead3d16887021b406ea39454bbcadd70e9ae0cc78e5226c3; persona step 40 9b9c388bfca99b7aaa9daae24810cc23fbbcc9c564d289468819c2483a00aecf; joint step 20 e79c492bb092fbc6655cdd0fdfb0d2bdfc70774de574592f0b0e31883e4d6ec2; joint step 40 d830862cf1775b6496b456cb53910f57ea5845fcd94b27775c3828d91c386943."

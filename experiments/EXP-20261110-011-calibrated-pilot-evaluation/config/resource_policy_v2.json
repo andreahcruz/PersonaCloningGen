@@ -1,0 +1,20 @@
+{
+  "version": "inference-resource.v2",
+  "startup_ram_gib": {
+    "generation": 12,
+    "judge": 12
+  },
+  "runtime_ram_gib": 4,
+  "gpu_headroom_mib": 1536,
+  "commit_fraction_max_exclusive": 0.9,
+  "disk_floor_bytes": 4294967296,
+  "output_reserve_bytes": 134217728,
+  "temporary_cache_reserve_bytes": 268435456,
+  "telemetry_reserve_bytes": 134217728,
+  "max_job_seconds": 1800,
+  "paging_pages_per_second": 1000,
+  "paging_sustained_seconds": 30,
+  "paging_startup_seconds": 120,
+  "scope": "provisional validated single-model inference; judge and generation sequential; no training approval",
+  "output_estimate": "120 responses <=113664 new tokens; conservatively128MiB for outputs, judge requests/retries and analysis;128MiB telemetry/logs;256MiB transient cache. Existing local weights only; no checkpoints/downloads."
+}

@@ -1,0 +1,232 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text mentions 'The Death of the QBR' and discusses the decline of Quarterly Business Reviews as effective customer engagement tools."
+      },
+      {
+        "id": "A_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is an example scenario and does not have specific evidence to support or contradict it."
+      },
+      {
+        "id": "A_c3",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is an example scenario and does not have specific evidence to support or contradict it."
+      },
+      {
+        "id": "A_c4",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a list item identifier and does not assert a real-world event or state."
+      },
+      {
+        "id": "A_c5",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a list item identifier and does not assert a real-world event or state."
+      },
+      {
+        "id": "A_c6",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a list item identifier and does not assert a real-world event or state."
+      },
+      {
+        "id": "B_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text discusses the concept of Quality-Based Revenue (QBR) and its historical context in the SaaS industry."
+      },
+      {
+        "id": "B_c2",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text indicates that the QBR model is becoming less effective and sustainable at scale."
+      },
+      {
+        "id": "B_c3",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text provides an anecdote about a founder's experience with a SaaS provider charging unexpectedly high fees."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:53:56.2715012Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text mentions 'The Death of the QBR' and discusses the decline of Quarterly Business Reviews as effective customer engagement tools.\"},{\"id\":\"A_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is an example scenario and does not have specific evidence to support or contradict it.\"},{\"id\":\"A_c3\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is an example scenario and does not have specific evidence to support or contradict it.\"},{\"id\":\"A_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a list item identifier and does not assert a real-world event or state.\"},{\"id\":\"A_c5\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a list item identifier and does not assert a real-world event or state.\"},{\"id\":\"A_c6\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a list item identifier and does not assert a real-world event or state.\"},{\"id\":\"B_c1\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text discusses the concept of Quality-Based Revenue (QBR) and its historical context in the SaaS industry.\"},{\"id\":\"B_c2\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text indicates that the QBR model is becoming less effective and sustainable at scale.\"},{\"id\":\"B_c3\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text provides an anecdote about a founder's experience with a SaaS provider charging unexpectedly high fees.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 9472050500,
+        "load_duration": 4089606100,
+        "prompt_eval_count": 1499,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 490698000,
+        "eval_count": 361,
+        "eval_duration": 4884467000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "The Death of the QBR (Quality-Based Revenue).",
+        "sentence_index": 0
+      },
+      {
+        "id": "A_c2",
+        "text": "For example, let's say you acquire a new client for $10,000 and they spend $20,000 with you over the next year.",
+        "sentence_index": 4
+      },
+      {
+        "id": "A_c3",
+        "text": "Your QBR would be +$10,000 because the client spent more than you paid to get them.",
+        "sentence_index": 5
+      },
+      {
+        "id": "A_c4",
+        "text": "1\\.",
+        "sentence_index": 15
+      },
+      {
+        "id": "A_c5",
+        "text": "2\\.",
+        "sentence_index": 17
+      },
+      {
+        "id": "A_c6",
+        "text": "3\\.",
+        "sentence_index": 19
+      },
+      {
+        "id": "B_c1",
+        "text": "The concept of Quality-Based Revenue (QBR) has been around for years and was popularized by Salesforce.com and other cloud-based companies as a way to measure customer satisfaction and revenue growth.",
+        "sentence_index": 0
+      },
+      {
+        "id": "B_c2",
+        "text": "However, we’re starting to see evidence that this model isn’t sustainable at scale.",
+        "sentence_index": 3
+      },
+      {
+        "id": "B_c3",
+        "text": "One of our founders had to deal with trying to negotiate down the price after discovering his SaaS provider was charging him $40k+ for something he thought would only cost him $20k/year.",
+        "sentence_index": 16
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "Just had a check-in call with a $50k a year vendor we use for SaaStr\nThey sent a new sales rep to call who didn't know the account\nThey just walked through a deck with data they didn't collect or know\nThat we'd already read\nWhat a waste of everyone's time\nThe Death of the…\n\nSo we’ve talked a lot on SaaStr about how Customer Success has changed over the past 24 months.  In many cases, it’s now part of the revenue team, and bringing in more revenue is Goal #1.  So be it.\nBut as part of that, I haven’t seen any point in showing up to QBRs (Quarterly Business Reviews) anymore.  They are simply upsell exercises, which would be fine if at least an incredible subject matter that could also help us with our issues show up.\nBut if it’s just a junior sales exec doing the “QBR” — you’re just wasting everyone’s time.\nThe QBR was always, at best, a forcing function to make sure customers were at least heard and checked in with formally every quarter.  If you don’t do something here, accounts may never be followed up with.  So you do have to enforce some sort of check-in process, at least with mid-sized and larger accounts.\nBut if it’s all just an upsell opportunity, you are missing a huge opportunity.  To add value.\nThe goal of the QBR should be to add value.  Do that every quarter, for a year, or two, or three.  And then … the upsell do get a lot easier.  And they just come, naturally.\n(image from\nhere\n)"
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "A_c5",
+                "A_c6",
+                "B_c1",
+                "B_c2",
+                "B_c3"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 9,
+        "maxItems": 9
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

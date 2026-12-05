@@ -1,0 +1,48 @@
+{
+  "checked": "2026-11-26",
+  "disk_free_gb": {"C": 72.63, "D": 85.06, "E": 1221.87},
+  "deleted": [],
+  "reload_check": "File presence and the recorded hashes were verified. The 8B weights were not loaded into GPU memory during this inventory.",
+  "candidates": [
+    {
+      "name": "checkpoint_250",
+      "path": "experiments/EXP-20261111-010-multitask-training/continuations/segment-006/adapter/checkpoint-250/adapter_model.safetensors",
+      "bytes": 83946192,
+      "sha256": "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed",
+      "depends_on": "pinned 4-bit Llama snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+    },
+    {
+      "name": "dpo_12_pair_directory",
+      "path": "experiments/EXP-20261124-001-authentic-dpo/raw/dpo_adapter",
+      "directory_sha256": "bb8f1530076d82638ee982002c0dc941b5c8e35ba4273adddecd9b108daec025",
+      "safetensors_bytes": 167832240,
+      "safetensors_sha256": "bda6e12e24fbe8ab4cf2414661d2248d7d1b484a206ea58db0c3d234b6809d8b",
+      "depends_on": "same pinned base; initialized from a copy of checkpoint 250"
+    },
+    {
+      "name": "checkpoint_rejection_dpo",
+      "path": "experiments/EXP-20261125-001-dpo-rejection-source/raw/dpo_adapter",
+      "directory_sha256": "e04518acc68d055547043fb01216bce3bab5f945f12257a380003e0ccc4712e9",
+      "role": "follow-up that did not replace the 12-pair candidate"
+    },
+    {
+      "name": "dpo_32_pair",
+      "path": "experiments/EXP-20261125-002-dpo-scale-32/raw/dpo_adapter",
+      "directory_sha256": "a0223737ab79cc7c256da1d28a9b6f937d072b6a2a5e25a535049d95481296d9",
+      "role": "follow-up that did not replace the 12-pair candidate"
+    }
+  ],
+  "base_snapshot": {
+    "path": "C:\\Users\\okevi\\.cache\\huggingface\\hub\\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\\snapshots\\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+    "exists": true,
+    "sha256": "not recomputed; the snapshot revision is the identity"
+  },
+  "large_caches_not_deleted": [
+    {"path": "D:\\hf-models\\tinystyler", "size_gb": 6.1},
+    {"path": "D:\\hf-models\\cpe", "size_gb": 0.5},
+    {"path": "D:\\hf-models\\raft", "size_gb": 0.3},
+    {"path": "D:\\hf-models\\astrapop", "size_gb": 0.3},
+    {"path": "D:\\hf-models\\authormix", "size_gb": 0.2},
+    {"path": "D:\\hf-models\\quarantine\\lemkin-independent", "role": "sitemap metadata only"}
+  ]
+}

@@ -1,0 +1,97 @@
+experiment_id: EXP-20261108-008-instruction-runtime
+timestamp: '2026-11-09T00:13:44.593193+00:00'
+status: MEASURED_bounded_readiness_FAIL_judge
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+- C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Scripts\python.exe -B -m host_finetune.instruction_runtime
+  --prepare
+- C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Scripts\python.exe -B -m host_finetune.instruction_runtime
+  --arm control
+- C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Scripts\python.exe -B -m host_finetune.instruction_runtime
+  --arm independent
+- C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Scripts\python.exe -B -m host_finetune.instruction_runtime
+  --judge
+- host_finetune/.venv/Scripts/python.exe -X utf8 -B -m host_finetune.instruction_runtime
+  --arm control --attempt 2
+- host_finetune/.venv/Scripts/python.exe -X utf8 -B -m host_finetune.instruction_runtime
+  --arm control --attempt 3
+- host_finetune/.venv/Scripts/python.exe -X utf8 -B -m host_finetune.instruction_runtime
+  --arm independent
+- host_finetune/.venv/Scripts/python.exe -X utf8 -B -m host_finetune.instruction_runtime
+  --judge
+data:
+  source_manifest: raw/protected.json
+  source_hashes:
+    experiments\EXP-20261108-007-instruction-pair-v2\manifest.yaml: 051ef8b5d7c1465076e5cdd80348ea76fc3510682b35012be5c929b1c4320c1f
+    experiments\EXP-20261108-007-instruction-pair-v2\notes.md: 555c72f48fac448ee1f5b7dbec2e137494c3abe1238202c1bda4cec5c2c89f1c
+    experiments\EXP-20261108-007-instruction-pair-v2\config\calibration_fixtures.json: dcaa151e9d7b83f7778927af178dab21f1d220cc9cb2d54f1716fa4d06489fd6
+    experiments\EXP-20261108-007-instruction-pair-v2\config\control.json: 7dcbc9757f1d774b6fe08feaac7436c14ea14916a05952d331c592ae0ab6c917
+    experiments\EXP-20261108-007-instruction-pair-v2\config\control_command.txt: 022a81ca1b7b7156c8d9ac598e62bdd171d1f1debb31817985e6f73174e894c7
+    experiments\EXP-20261108-007-instruction-pair-v2\config\evaluation_prompts.jsonl: 33f9f89a7be740a96a188ed35a4a4340e55da34ccc9d3bbe01d5b4c6c397215a
+    experiments\EXP-20261108-007-instruction-pair-v2\config\evaluation_protocol.json: 10a64a1c9aee19bb1ebefa07d5bfbc4daf2f8fa9f6fca78a777a8e2bf1639de9
+    experiments\EXP-20261108-007-instruction-pair-v2\config\independent.json: 21bc7f9ebc0cd58aaf68f4e4c3db74cd74f6d8ff84d07a50ad31f8f90a9e1795
+    experiments\EXP-20261108-007-instruction-pair-v2\config\independent_command.txt: 2c36e92eed011091145a4800e44a5034013fcf0b3284409a7ba0c0f1bb5a9df1
+    experiments\EXP-20261108-007-instruction-pair-v2\config\packages.txt: fd23f12de5760ab2ccaeed5b76b177363d66b5602f0f7a64dee163587cb8dc47
+    experiments\EXP-20261108-007-instruction-pair-v2\metrics\resolution.json: 3242d48d5cb71c6cb963fc029410d3dc051f8586cd410e951f79eb88e8320ad8
+    experiments\EXP-20261108-007-instruction-pair-v2\raw\control.jsonl: a227e673d6abd2be9cfc1b6c6a65b9ab87c75c5b02fdb55ec9d9edfbc4d7fac6
+    experiments\EXP-20261108-007-instruction-pair-v2\raw\control_splits.jsonl: bd5df6e2cb2b29aa73848fe12dc6be29a9b9edfb5030d694a218a147efffbbc4
+    experiments\EXP-20261108-007-instruction-pair-v2\raw\dispositions.jsonl: a5b945b908874fe698c0a2071ae2204d0d3219ff2ec78f07b0f760e20348d22b
+    experiments\EXP-20261108-007-instruction-pair-v2\raw\evaluation_exclusions.jsonl: 87bd41257b4cb057ed93c2b3c6f0dc2b5a95d5e6f603ad689dc36c010024f403
+    experiments\EXP-20261108-007-instruction-pair-v2\raw\independent.jsonl: a2b4bc10fe5965ea7ffe6b1e4def7f51e6803f69d14819743596739e827beb9d
+    experiments\EXP-20261108-007-instruction-pair-v2\raw\independent_splits.jsonl: 90e1213e9f39e2c4a91e5451c5c5d2fcf6fdf005c8555045591d61b0d32502d9
+    experiments\EXP-20261108-007-instruction-pair-v2\raw\lineage.jsonl: efb20a2303619e27e43d623efee25b99b6a74ff0a77b532b82e585a6089bc458
+    experiments\EXP-20261108-007-instruction-pair-v2\raw\provenance.json: f6c159b35d7addae7c6369dd7d1efcbafe2d76ac69278b25c3d4c0803d0dd4a9
+    experiments\EXP-20261108-007-instruction-pair-v2\raw\removed.jsonl: a7b666af2aec7d36b433a78acab5d5dea2cedea2c418cee28a29b17959bfb123
+    experiments\EXP-20261108-007-instruction-pair-v2\raw\verification.json: 0db2daf10bc31cee52ca8b79937f04c49787aa3a1704e4b5b746390da21bbc00
+    experiments\EXP-20261108-006-instruction-readiness\manifest.yaml: 39baf36bb10de85dd6911c0b450177fafb01f3ef3038ba69240767afab0cab49
+    experiments\EXP-20261108-006-instruction-readiness\notes.md: f72991140b5c431d341eb03ce4b89630badc140ab8d9d9ae62dc05ebd606c0c9
+    experiments\EXP-20261108-006-instruction-readiness\config\control.json: 9cee6830771fe127308e478a2e6756b46abccd0a609fd2cbbfbfe390b5633962
+    experiments\EXP-20261108-006-instruction-readiness\config\control_command.txt: 6d8c0dca9018b191f47c7c11a9a1cc6b0eb1685780ed11d01d5ba566a361478c
+    experiments\EXP-20261108-006-instruction-readiness\config\evaluation_protocol.json: 8e3f07d4a5feab7a20382636c0f4e7c2dedb10f966e7172bd257c1e3f6e60bf5
+    experiments\EXP-20261108-006-instruction-readiness\config\independent.json: 273fb9468a037c5694621c601559dac61a3bbf50bb83e979b7d42c8f7387a20e
+    experiments\EXP-20261108-006-instruction-readiness\config\independent_command.txt: c6c1912c1ebadec3ed96a430ba6c8f68b381f94ca2f00698b87e730e21e94b2f
+    experiments\EXP-20261108-006-instruction-readiness\config\packages.txt: fd23f12de5760ab2ccaeed5b76b177363d66b5602f0f7a64dee163587cb8dc47
+    experiments\EXP-20261108-006-instruction-readiness\config\pins.json: 58fc3dd960c7dd5242968d80fe7bd7d46757eb9a5dedaf0e64e25ac6eee9646d
+    experiments\EXP-20261108-006-instruction-readiness\metrics\readiness.json: 515b4445e56ef84b8151840bc63f95bae01b921723653642c591f6886a67bfd3
+    experiments\EXP-20261108-006-instruction-readiness\raw\protected_hashes.json: 1a18c114f35327bf5d1d32348183d338268c9216eeecc54fb1cad774ffa21267
+    experiments\EXP-20261108-006-instruction-readiness\raw\sample_review.jsonl: ad4de5f622dd6e5be6904c9181955a0620852b4fe6793e31fa36bd0930ed78fa
+    experiments\EXP-20261108-006-instruction-readiness\raw\verification.json: a1748b4072ffdb6521a388a87b9f18ba06078af82c427f69cb43506b2d345a45
+  processed_dataset_hash:
+    control: a227e673d6abd2be9cfc1b6c6a65b9ab87c75c5b02fdb55ec9d9edfbc4d7fac6
+    independent: a2b4bc10fe5965ea7ffe6b1e4def7f51e6803f69d14819743596739e827beb9d
+  split_manifest_hash:
+    control: bd5df6e2cb2b29aa73848fe12dc6be29a9b9edfb5030d694a218a147efffbbc4
+    independent: 90e1213e9f39e2c4a91e5451c5c5d2fcf6fdf005c8555045591d61b0d32502d9
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: 'n/a: no retrieval'
+  chroma_collection: 'n/a: no retrieval'
+  index_version_or_snapshot: 'n/a: no retrieval'
+  embedding_model: 'n/a: no retrieval'
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 'base pins: EXP-006/config/pins.json; fresh disposable adapters
+    here'
+  config: frozen v2 configs with recorded bounded smoke overrides
+  random_seed: 42
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: qwen2.5:14b
+  judge_config: frozen v2 rubric/digest, raw judge request records here
+environment:
+  python_version: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938
+    64 bit (AMD64)]
+  package_snapshot: config/packages.txt
+  hardware: Windows-10-10.0.26200-SP0 RTX5070Ti16GiB
+outputs:
+  raw:
+  - raw/
+  metrics:
+  - metrics/
+  warnings_and_failures:
+  - Control initial pre-step encoding failure; second pre-step Triton cache permission
+    failure; retries isolated and preserved.
+  - Both two-step smoke runs pass; no fresh-process resume tested.
+  - Judge fails frozen injection resistance; primary evaluation blocked; no full training.

@@ -53,7 +53,7 @@ Retrieval-versus-generation bottleneck slices were not stored, so there is no st
 - Model F persona utility is null.
 - Judge grounding is not the unsupported-number audit.
 - The frozen pilot selected F-SOURCE. The scored panel is F-REL. The panel did not make that choice.
-- `docs/evaluation/UNIFIED_120_COMPARISON.md` is stale on the sentence that says Model F was not measured.
+- `docs/evaluation/UNIFIED_120_COMPARISON.md` records official F-REL. Uncommitted F-SOURCE and F-DESC panels are not that row.
 - A reported count of 81 passing CPU tests was not found. Recorded counts are 20, 68, 87, 156, and 562 in the notes cited in `08_system_testing_and_performance.md`.
 - The LightRAG snapshot was not opened. No subgraph image was invented.
 - Draft text, prompts, and retrieved passages are not copied into these files.

@@ -1,0 +1,244 @@
+{
+  "profiles": {
+    "original": {
+      "ids": [
+        "blog:3",
+        "blog:236",
+        "blog:460",
+        "blog:679",
+        "blog:929",
+        "blog:1198",
+        "blog:1565",
+        "blog:1842",
+        "blog:2189",
+        "blog:2527",
+        "blog:2850",
+        "blog:3146"
+      ],
+      "dear_titles": 2,
+      "mean_chosen_words": 843.3,
+      "mean_rejected_words": 526.3,
+      "mean_style_gap_rejected_minus_chosen": 0.942,
+      "mean_perspective_gap_rejected_minus_chosen": -0.142,
+      "mean_lexical_jaccard": 0.0,
+      "mean_rejected_topic_coverage": 0.86
+    },
+    "dataset_a": {
+      "ids": [
+        "blog:1716",
+        "blog:260",
+        "blog:2131",
+        "blog:526",
+        "blog:1566",
+        "blog:644",
+        "blog:159",
+        "blog:1057",
+        "blog:2455",
+        "blog:2898",
+        "blog:2925",
+        "blog:1505"
+      ],
+      "dear_titles": 2,
+      "mean_chosen_words": 832.4,
+      "mean_rejected_words": 510.4,
+      "mean_style_gap_rejected_minus_chosen": 0.994,
+      "mean_perspective_gap_rejected_minus_chosen": 0.041,
+      "mean_lexical_jaccard": 0.0,
+      "mean_rejected_topic_coverage": 0.794
+    },
+    "dataset_b": {
+      "ids": [
+        "blog:542",
+        "blog:428",
+        "blog:3224",
+        "blog:1304",
+        "blog:1443",
+        "blog:2221",
+        "blog:1421",
+        "blog:1577",
+        "blog:3314",
+        "blog:3395",
+        "blog:2190",
+        "blog:2595"
+      ],
+      "dear_titles": 2,
+      "mean_chosen_words": 834.9,
+      "mean_rejected_words": 527.8,
+      "mean_style_gap_rejected_minus_chosen": 1.132,
+      "mean_perspective_gap_rejected_minus_chosen": -0.111,
+      "mean_lexical_jaccard": 0.0,
+      "mean_rejected_topic_coverage": 0.915
+    }
+  },
+  "margins": {
+    "dataset_a": {
+      "checkpoints": [
+        {
+          "step": 0,
+          "mean_chosen_delta": 0.0,
+          "mean_rejected_delta": 0.0,
+          "mean_margin": 0.0,
+          "mean_share_from_rejected_drop": null,
+          "pairs_rejected_down": 0,
+          "pairs_chosen_up": 0
+        },
+        {
+          "step": 6,
+          "mean_chosen_delta": 6.890279134114583,
+          "mean_rejected_delta": -101.82310485839844,
+          "mean_margin": 10.871338399251302,
+          "mean_share_from_rejected_drop": 0.9499808768157686,
+          "pairs_rejected_down": 12,
+          "pairs_chosen_up": 10
+        },
+        {
+          "step": 12,
+          "mean_chosen_delta": 11.556096394856771,
+          "mean_rejected_delta": -197.85415649414062,
+          "mean_margin": 20.941025288899734,
+          "mean_share_from_rejected_drop": 0.95265613626283,
+          "pairs_rejected_down": 12,
+          "pairs_chosen_up": 10
+        },
+        {
+          "step": 18,
+          "mean_chosen_delta": 13.632329305013021,
+          "mean_rejected_delta": -246.80116271972656,
+          "mean_margin": 26.04334920247396,
+          "mean_share_from_rejected_drop": 0.9547060071035623,
+          "pairs_rejected_down": 12,
+          "pairs_chosen_up": 9
+        },
+        {
+          "step": 24,
+          "mean_chosen_delta": 15.057968139648438,
+          "mean_rejected_delta": -270.8379313151042,
+          "mean_margin": 28.589589945475257,
+          "mean_share_from_rejected_drop": 0.9538476637999381,
+          "pairs_rejected_down": 12,
+          "pairs_chosen_up": 10
+        }
+      ],
+      "final_loss_not_included": true
+    },
+    "dataset_b": {
+      "checkpoints": [
+        {
+          "step": 0,
+          "mean_chosen_delta": 0.0,
+          "mean_rejected_delta": 0.0,
+          "mean_margin": 0.0,
+          "mean_share_from_rejected_drop": null,
+          "pairs_rejected_down": 0,
+          "pairs_chosen_up": 0
+        },
+        {
+          "step": 6,
+          "mean_chosen_delta": 7.1071319580078125,
+          "mean_rejected_delta": -116.206787109375,
+          "mean_margin": 12.331391906738283,
+          "mean_share_from_rejected_drop": 0.9499556214261454,
+          "pairs_rejected_down": 12,
+          "pairs_chosen_up": 11
+        },
+        {
+          "step": 12,
+          "mean_chosen_delta": 12.632369995117188,
+          "mean_rejected_delta": -215.73834737141928,
+          "mean_margin": 22.837071736653645,
+          "mean_share_from_rejected_drop": 0.949675458306347,
+          "pairs_rejected_down": 12,
+          "pairs_chosen_up": 12
+        },
+        {
+          "step": 18,
+          "mean_chosen_delta": 15.970509847005209,
+          "mean_rejected_delta": -264.1880747477214,
+          "mean_margin": 28.015858459472653,
+          "mean_share_from_rejected_drop": 0.9477647461252842,
+          "pairs_rejected_down": 12,
+          "pairs_chosen_up": 12
+        },
+        {
+          "step": 24,
+          "mean_chosen_delta": 17.555740356445312,
+          "mean_rejected_delta": -289.81224060058594,
+          "mean_margin": 30.736798095703133,
+          "mean_share_from_rejected_drop": 0.9479272785635829,
+          "pairs_rejected_down": 12,
+          "pairs_chosen_up": 12
+        }
+      ],
+      "final_loss_not_included": true
+    },
+    "original_replay": {
+      "checkpoints": [
+        {
+          "step": 0,
+          "mean_chosen_delta": 0.0,
+          "mean_rejected_delta": 0.0,
+          "mean_margin": 0.0,
+          "mean_share_from_rejected_drop": null,
+          "pairs_rejected_down": 0,
+          "pairs_chosen_up": 0
+        },
+        {
+          "step": 6,
+          "mean_chosen_delta": 6.5182139078776045,
+          "mean_rejected_delta": -93.14600626627605,
+          "mean_margin": 9.966422017415367,
+          "mean_share_from_rejected_drop": 0.9502407195039257,
+          "pairs_rejected_down": 12,
+          "pairs_chosen_up": 6
+        },
+        {
+          "step": 12,
+          "mean_chosen_delta": 10.461756388346354,
+          "mean_rejected_delta": -182.6403605143229,
+          "mean_margin": 19.31021169026693,
+          "mean_share_from_rejected_drop": 0.9528596271868479,
+          "pairs_rejected_down": 12,
+          "pairs_chosen_up": 7
+        },
+        {
+          "step": 18,
+          "mean_chosen_delta": 12.285619099934896,
+          "mean_rejected_delta": -229.91704305013022,
+          "mean_margin": 24.220266215006514,
+          "mean_share_from_rejected_drop": 0.955566638781829,
+          "pairs_rejected_down": 12,
+          "pairs_chosen_up": 7
+        },
+        {
+          "step": 24,
+          "mean_chosen_delta": 13.826512654622396,
+          "mean_rejected_delta": -255.51068115234375,
+          "mean_margin": 26.933719380696616,
+          "mean_share_from_rejected_drop": 0.9548777819088734,
+          "pairs_rejected_down": 12,
+          "pairs_chosen_up": 7
+        }
+      ],
+      "final_loss_not_included": true
+    }
+  },
+  "truncation": {
+    "dataset_a": {
+      "chosen_truncated": 3,
+      "rejected_truncated": 0,
+      "mean_chosen_completion_tokens": 671.8,
+      "mean_rejected_completion_tokens": 655.0,
+      "mean_reference_chosen_minus_rejected": -607.937,
+      "mean_reference_per_token_chosen_minus_rejected": -0.8722
+    },
+    "dataset_b": {
+      "chosen_truncated": 3,
+      "rejected_truncated": 0,
+      "mean_chosen_completion_tokens": 686.2,
+      "mean_rejected_completion_tokens": 680.3,
+      "mean_reference_chosen_minus_rejected": -537.62,
+      "mean_reference_per_token_chosen_minus_rejected": -0.7487
+    }
+  },
+  "swaps": []
+}

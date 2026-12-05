@@ -1,0 +1,14 @@
+{
+  "method_id": "M-LIGHTRAG",
+  "legacy_handoff_number": 20,
+  "name": "LightRAG",
+  "kind": "graph_retrieval",
+  "compute": "external_index_export_then_gpu_generation",
+  "initialization": "separate_from_checkpoint_250_until_a_declared_cross",
+  "full_experiment_runnable": false,
+  "frozen_test": "experiments/EXP-20261118-001-controlled-blog-sft/FROZEN_TEST_SAMPLE.jsonl",
+  "frozen_test_use": "closed",
+  "development_comparison": "validation titles only; do not retune on EXP-20261121-008",
+  "baseline": "checkpoint 250, one-line blog prompt, retrieval off, unless the paper requires a different no-intervention control",
+  "evaluator": "host_finetune.persona_evaluator october-2026.v1"
+}

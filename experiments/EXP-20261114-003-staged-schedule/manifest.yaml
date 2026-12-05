@@ -1,0 +1,41 @@
+experiment_id: EXP-20261114-003-staged-schedule
+timestamp: 2026-11-14T12:40:00-08:00
+status: measured
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261114-003-staged-schedule/config/prepare_dataset.py
+  - host_finetune\.venv\Scripts\python.exe -m pytest tests/test_staged_schedule.py tests/test_sqrt_length_loss.py -q
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261114-003-staged-schedule/config/supervise.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261114-003-staged-schedule/config/compare.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261111-010-multitask-training/config/execution_dataset.jsonl
+  source_hashes:
+    control_execution_dataset: ff0a5894b2ec8aa7990509082338550bc5640cf36f29f54b060419b5b7816922
+    exposure_plan: 0d15f7ff20d5adb1f41fe51a731e12100d0d9d13091da42856a90dab475f2d17
+  processed_dataset_hash: 09f38c44edb04202e8b269eb1da67a1fd85b91b57578eb04d3ac4aa9a27af50a
+  split_manifest_hash: 61bd53f2c3905e0cda1b5443dbced936ab28eb99f1c8bf2ec924dbac4aacc806
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 338567a39e43765b18285ba5d2b06cbe3b663587acf81564fc39b31d260df81b
+  config: config/environment.json
+  random_seed: 42
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: n/a
+  judge_config: October metrics unchanged. Writing quality stays off unless the existing calibration and injection check both pass.
+environment:
+  python_version: host_finetune/.venv
+  package_snapshot: transformers 5.5.0, torch 2.10.0+cu128; not reinstalled
+  hardware: Windows RTX 5070 Ti, 16303 MiB
+outputs:
+  raw: raw/training.log
+  metrics: metrics/comparison.json
+  warnings_and_failures: Minimum available RAM was 161 MiB. Article sentence-final completion was 0/6 and 5/6 articles hit the token cap. Task adherence did not improve. Checkpoint 250 remains the comparison adapter.

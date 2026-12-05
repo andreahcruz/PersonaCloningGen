@@ -309,6 +309,7 @@ def main() -> None:
     try:
         model, tokenizer = FastLanguageModel.from_pretrained(
             model_name=HF_MODEL_NAME,
+            revision=os.environ.get("HF_MODEL_REVISION") or None,
             max_seq_length=MAX_SEQ_LENGTH,
             dtype=None,
             **load_kw,
@@ -321,12 +322,19 @@ def main() -> None:
             )
             model, tokenizer = FastLanguageModel.from_pretrained(
                 model_name=HF_MODEL_NAME,
+            revision=os.environ.get("HF_MODEL_REVISION") or None,
                 max_seq_length=MAX_SEQ_LENGTH,
                 dtype=None,
                 load_in_4bit=True,
             )
         else:
             raise
+
+    if os.environ.get("FINETUNE_TOKENIZER_PATH"):
+        from transformers import AutoTokenizer
+        tokenizer = AutoTokenizer.from_pretrained(
+            os.environ["FINETUNE_TOKENIZER_PATH"], local_files_only=True
+        )
 
     col_names = list(raw_ds.column_names)
 
@@ -416,6 +424,7 @@ def main() -> None:
         "num_train_epochs": NUM_EPOCHS,
         "per_device_train_batch_size": PER_DEVICE_BATCH,
         "gradient_accumulation_steps": GRAD_ACCUM,
+        "per_device_eval_batch_size": int(os.environ.get("EVAL_BATCH_SIZE", "8")),
         "learning_rate": LEARNING_RATE,
         "bf16": bf16_ok,
         "fp16": not bf16_ok,

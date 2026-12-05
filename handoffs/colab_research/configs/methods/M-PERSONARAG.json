@@ -1,0 +1,14 @@
+{
+  "method_id": "M-PERSONARAG",
+  "legacy_handoff_number": 18,
+  "name": "PersonaRAG",
+  "kind": "agentic_retrieval",
+  "compute": "free_gpu_for_agent_calls",
+  "initialization": "base_plus_agent_loop",
+  "full_experiment_runnable": false,
+  "frozen_test": "experiments/EXP-20261118-001-controlled-blog-sft/FROZEN_TEST_SAMPLE.jsonl",
+  "frozen_test_use": "closed",
+  "development_comparison": "validation titles only; do not retune on EXP-20261121-008",
+  "baseline": "checkpoint 250, one-line blog prompt, retrieval off, unless the paper requires a different no-intervention control",
+  "evaluator": "host_finetune.persona_evaluator october-2026.v1"
+}

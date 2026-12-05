@@ -1,0 +1,1331 @@
+{
+  "pass2_hash_verified": "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a",
+  "eligible_admitted": {
+    "blog": 1603,
+    "linkedin": 446,
+    "x": 8520
+  },
+  "execution_train_rows": 4000,
+  "execution_unique_sources": 2630,
+  "execution_unique_groups": 2481,
+  "curriculum_rows": 14547,
+  "packed_rows": 14525,
+  "dropped_over_2048": 22,
+  "order_rows": 14525,
+  "logged_steps": 3632,
+  "unique_visited": 14525,
+  "supervised_tokens": 3490389,
+  "prompt_tokens_not_logged": "prompt lengths were used for masking and were not written to the step log",
+  "intervals": [
+    {
+      "steps": "1-363",
+      "examples": 1452,
+      "media_rows": {
+        "blog": 518,
+        "x": 659,
+        "linkedin": 72,
+        "dear_saastr": 18,
+        "opening": 117,
+        "continuation": 64,
+        "qa": 4
+      },
+      "media_tokens": {
+        "blog": 519780,
+        "x": 37252,
+        "linkedin": 16064,
+        "dear_saastr": 10111,
+        "opening": 32781,
+        "continuation": 48359,
+        "qa": 2112
+      },
+      "kind_rows": {
+        "persona": 726,
+        "topic": 363,
+        "dense": 363
+      },
+      "topic_rows": 363,
+      "long_token_share": 0.92,
+      "learning_rate_min": 1.851851851851852e-07,
+      "learning_rate_max": 2e-05,
+      "learning_rate_mean": 1.7e-05,
+      "loss_mean": 2.2549,
+      "longest_consecutive_medium": 2
+    },
+    {
+      "steps": "364-908",
+      "examples": 2180,
+      "media_rows": {
+        "continuation": 170,
+        "x": 1067,
+        "blog": 479,
+        "opening": 253,
+        "dear_saastr": 59,
+        "linkedin": 146,
+        "qa": 6
+      },
+      "media_tokens": {
+        "continuation": 117725,
+        "x": 54337,
+        "blog": 478955,
+        "opening": 72319,
+        "dear_saastr": 36800,
+        "linkedin": 37219,
+        "qa": 2415
+      },
+      "kind_rows": {
+        "persona": 1090,
+        "topic": 545,
+        "dense": 16,
+        "realization": 118,
+        "guided": 411
+      },
+      "topic_rows": 545,
+      "long_token_share": 0.8855,
+      "learning_rate_min": 1.780652046754099e-05,
+      "learning_rate_max": 1.976663561686753e-05,
+      "learning_rate_mean": 1.894e-05,
+      "loss_mean": 2.215,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "909-1816",
+      "examples": 3632,
+      "media_rows": {
+        "opening": 570,
+        "x": 1526,
+        "blog": 842,
+        "continuation": 373,
+        "linkedin": 192,
+        "dear_saastr": 111,
+        "qa": 18
+      },
+      "media_tokens": {
+        "opening": 162838,
+        "x": 80098,
+        "blog": 801750,
+        "continuation": 266350,
+        "linkedin": 42835,
+        "dear_saastr": 77482,
+        "qa": 12613
+      },
+      "kind_rows": {
+        "persona": 2295,
+        "topic": 610,
+        "guided": 291,
+        "style": 436
+      },
+      "topic_rows": 610,
+      "long_token_share": 0.9149,
+      "learning_rate_min": 1.1433094316646953e-05,
+      "learning_rate_max": 1.7801268493589694e-05,
+      "learning_rate_mean": 1.483e-05,
+      "loss_mean": 2.1328,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "1817-2724",
+      "examples": 3632,
+      "media_rows": {
+        "opening": 84,
+        "x": 3200,
+        "continuation": 51,
+        "blog": 122,
+        "dear_saastr": 17,
+        "linkedin": 157,
+        "qa": 1
+      },
+      "media_tokens": {
+        "opening": 22630,
+        "x": 148334,
+        "continuation": 37754,
+        "blog": 116941,
+        "dear_saastr": 11053,
+        "linkedin": 41338,
+        "qa": 539
+      },
+      "kind_rows": {
+        "persona": 3632
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.499,
+      "learning_rate_min": 4.791048754009362e-06,
+      "learning_rate_max": 1.1425080077036778e-05,
+      "learning_rate_mean": 7.94e-06,
+      "loss_mean": 2.6738,
+      "longest_consecutive_medium": 128
+    },
+    {
+      "steps": "2725-3632",
+      "examples": 3629,
+      "media_rows": {
+        "x": 3457,
+        "linkedin": 172
+      },
+      "media_tokens": {
+        "x": 159421,
+        "linkedin": 42184
+      },
+      "kind_rows": {
+        "persona": 3629
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 2.0000000000000003e-06,
+      "learning_rate_max": 4.785242945068819e-06,
+      "learning_rate_mean": 2.95e-06,
+      "loss_mean": 2.6822,
+      "longest_consecutive_medium": 121
+    }
+  ],
+  "rolling_100_step_count": 37,
+  "rolling_100": [
+    {
+      "steps": "1-100",
+      "examples": 400,
+      "media_rows": {
+        "blog": 145,
+        "x": 178,
+        "linkedin": 23,
+        "dear_saastr": 7,
+        "opening": 31,
+        "continuation": 15,
+        "qa": 1
+      },
+      "media_tokens": {
+        "blog": 145619,
+        "x": 11023,
+        "linkedin": 4698,
+        "dear_saastr": 2935,
+        "opening": 8624,
+        "continuation": 9046,
+        "qa": 445
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "dense": 100
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.9138,
+      "learning_rate_min": 1.851851851851852e-07,
+      "learning_rate_max": 1.8518518518518518e-05,
+      "learning_rate_mean": 9.35e-06,
+      "loss_mean": 2.2586,
+      "longest_consecutive_medium": 2
+    },
+    {
+      "steps": "101-200",
+      "examples": 400,
+      "media_rows": {
+        "blog": 135,
+        "x": 183,
+        "opening": 37,
+        "linkedin": 19,
+        "continuation": 21,
+        "dear_saastr": 4,
+        "qa": 1
+      },
+      "media_tokens": {
+        "blog": 134520,
+        "x": 11070,
+        "opening": 10846,
+        "linkedin": 4561,
+        "continuation": 16753,
+        "dear_saastr": 2871,
+        "qa": 673
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "dense": 100
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.9138,
+      "learning_rate_min": 1.8703703703703704e-05,
+      "learning_rate_max": 2e-05,
+      "learning_rate_mean": 1.994e-05,
+      "loss_mean": 2.283,
+      "longest_consecutive_medium": 2
+    },
+    {
+      "steps": "201-300",
+      "examples": 400,
+      "media_rows": {
+        "blog": 150,
+        "x": 185,
+        "continuation": 11,
+        "opening": 30,
+        "linkedin": 16,
+        "qa": 2,
+        "dear_saastr": 6
+      },
+      "media_tokens": {
+        "blog": 146330,
+        "x": 8632,
+        "continuation": 7912,
+        "opening": 8097,
+        "linkedin": 2861,
+        "qa": 994,
+        "dear_saastr": 3648
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "dense": 100
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.9356,
+      "learning_rate_min": 1.98684828628557e-05,
+      "learning_rate_max": 1.996908583125668e-05,
+      "learning_rate_mean": 1.992e-05,
+      "loss_mean": 2.2411,
+      "longest_consecutive_medium": 2
+    },
+    {
+      "steps": "301-400",
+      "examples": 400,
+      "media_rows": {
+        "continuation": 23,
+        "x": 177,
+        "linkedin": 24,
+        "blog": 143,
+        "opening": 29,
+        "dear_saastr": 4
+      },
+      "media_tokens": {
+        "continuation": 22001,
+        "x": 9585,
+        "linkedin": 5707,
+        "blog": 147528,
+        "opening": 7806,
+        "dear_saastr": 2594
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "dense": 79,
+        "realization": 21
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.9217,
+      "learning_rate_min": 1.9696783838428296e-05,
+      "learning_rate_max": 1.9867112715124233e-05,
+      "learning_rate_mean": 1.979e-05,
+      "loss_mean": 2.2203,
+      "longest_consecutive_medium": 2
+    },
+    {
+      "steps": "401-500",
+      "examples": 400,
+      "media_rows": {
+        "blog": 138,
+        "x": 186,
+        "continuation": 24,
+        "opening": 29,
+        "linkedin": 15,
+        "dear_saastr": 8
+      },
+      "media_tokens": {
+        "blog": 148277,
+        "x": 10151,
+        "continuation": 14492,
+        "opening": 8378,
+        "linkedin": 3607,
+        "dear_saastr": 4869
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "realization": 97,
+        "guided": 3
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.9275,
+      "learning_rate_min": 1.945601330014737e-05,
+      "learning_rate_max": 1.9694715300754414e-05,
+      "learning_rate_mean": 1.958e-05,
+      "loss_mean": 2.154,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "501-600",
+      "examples": 400,
+      "media_rows": {
+        "blog": 53,
+        "linkedin": 33,
+        "x": 202,
+        "dear_saastr": 13,
+        "opening": 61,
+        "continuation": 36,
+        "qa": 2
+      },
+      "media_tokens": {
+        "blog": 51339,
+        "linkedin": 10237,
+        "x": 9827,
+        "dear_saastr": 8048,
+        "opening": 17833,
+        "continuation": 18523,
+        "qa": 721
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "guided": 100
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.8278,
+      "learning_rate_min": 1.914808349349117e-05,
+      "learning_rate_max": 1.9453262801251306e-05,
+      "learning_rate_mean": 1.931e-05,
+      "loss_mean": 2.2557,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "601-700",
+      "examples": 400,
+      "media_rows": {
+        "opening": 54,
+        "x": 199,
+        "dear_saastr": 10,
+        "linkedin": 30,
+        "continuation": 30,
+        "blog": 77
+      },
+      "media_tokens": {
+        "opening": 15461,
+        "x": 10294,
+        "dear_saastr": 6555,
+        "linkedin": 6918,
+        "continuation": 26935,
+        "blog": 76286
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "guided": 100
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.8792,
+      "learning_rate_min": 1.8775440055640245e-05,
+      "learning_rate_max": 1.914467287835909e-05,
+      "learning_rate_mean": 1.897e-05,
+      "loss_mean": 2.2377,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "701-800",
+      "examples": 400,
+      "media_rows": {
+        "opening": 45,
+        "x": 199,
+        "linkedin": 38,
+        "continuation": 32,
+        "dear_saastr": 18,
+        "blog": 65,
+        "qa": 3
+      },
+      "media_tokens": {
+        "opening": 13136,
+        "x": 10725,
+        "linkedin": 9821,
+        "continuation": 18224,
+        "dear_saastr": 10864,
+        "blog": 59981,
+        "qa": 1135
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "guided": 100
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.8342,
+      "learning_rate_min": 1.834104259176107e-05,
+      "learning_rate_max": 1.8771396412027197e-05,
+      "learning_rate_mean": 1.856e-05,
+      "loss_mean": 2.232,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "801-900",
+      "examples": 400,
+      "media_rows": {
+        "opening": 50,
+        "x": 200,
+        "continuation": 37,
+        "blog": 87,
+        "linkedin": 19,
+        "dear_saastr": 6,
+        "qa": 1
+      },
+      "media_tokens": {
+        "opening": 13775,
+        "x": 9431,
+        "continuation": 27970,
+        "blog": 85788,
+        "linkedin": 4732,
+        "dear_saastr": 3897,
+        "qa": 559
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "guided": 100
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.9031,
+      "learning_rate_min": 1.7848341169258066e-05,
+      "learning_rate_max": 1.833639803505488e-05,
+      "learning_rate_mean": 1.81e-05,
+      "loss_mean": 2.1935,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "901-1000",
+      "examples": 400,
+      "media_rows": {
+        "continuation": 40,
+        "x": 207,
+        "blog": 66,
+        "opening": 56,
+        "linkedin": 20,
+        "dear_saastr": 8,
+        "qa": 3
+      },
+      "media_tokens": {
+        "continuation": 31332,
+        "x": 10268,
+        "blog": 62244,
+        "opening": 16254,
+        "linkedin": 3945,
+        "dear_saastr": 5075,
+        "qa": 2879
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "guided": 100
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.8923,
+      "learning_rate_min": 1.7301248916681083e-05,
+      "learning_rate_max": 1.7843132587412812e-05,
+      "learning_rate_mean": 1.758e-05,
+      "loss_mean": 2.1789,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "1001-1100",
+      "examples": 400,
+      "media_rows": {
+        "opening": 51,
+        "x": 200,
+        "dear_saastr": 10,
+        "continuation": 30,
+        "linkedin": 26,
+        "blog": 83
+      },
+      "media_tokens": {
+        "opening": 14654,
+        "x": 13140,
+        "dear_saastr": 7618,
+        "continuation": 20794,
+        "linkedin": 6218,
+        "blog": 79818
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "guided": 100
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.8639,
+      "learning_rate_min": 1.670411094491308e-05,
+      "learning_rate_max": 1.7295517677245942e-05,
+      "learning_rate_mean": 1.7e-05,
+      "loss_mean": 2.193,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "1101-1200",
+      "examples": 400,
+      "media_rows": {
+        "opening": 59,
+        "x": 201,
+        "linkedin": 24,
+        "dear_saastr": 16,
+        "blog": 74,
+        "continuation": 26
+      },
+      "media_tokens": {
+        "opening": 17229,
+        "x": 10131,
+        "linkedin": 5509,
+        "dear_saastr": 9807,
+        "blog": 73384,
+        "continuation": 18229
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "guided": 99,
+        "style": 1
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.8835,
+      "learning_rate_min": 1.6061669837471776e-05,
+      "learning_rate_max": 1.669790256648336e-05,
+      "learning_rate_mean": 1.638e-05,
+      "loss_mean": 2.1548,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "1201-1300",
+      "examples": 400,
+      "media_rows": {
+        "continuation": 36,
+        "x": 197,
+        "linkedin": 33,
+        "opening": 53,
+        "blog": 74,
+        "dear_saastr": 6,
+        "qa": 1
+      },
+      "media_tokens": {
+        "continuation": 17184,
+        "x": 12266,
+        "linkedin": 7310,
+        "opening": 14441,
+        "blog": 68784,
+        "dear_saastr": 4885,
+        "qa": 1619
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "style": 100
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.8452,
+      "learning_rate_min": 1.5379027984008024e-05,
+      "learning_rate_max": 1.605503362817158e-05,
+      "learning_rate_mean": 1.572e-05,
+      "loss_mean": 2.1751,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "1301-1400",
+      "examples": 400,
+      "media_rows": {
+        "opening": 44,
+        "x": 196,
+        "continuation": 34,
+        "blog": 82,
+        "linkedin": 34,
+        "dear_saastr": 8,
+        "qa": 2
+      },
+      "media_tokens": {
+        "opening": 12556,
+        "x": 10081,
+        "continuation": 24380,
+        "blog": 78631,
+        "linkedin": 7114,
+        "dear_saastr": 5247,
+        "qa": 2138
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "style": 100
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.8773,
+      "learning_rate_min": 1.4661607056155194e-05,
+      "learning_rate_max": 1.53720166498757e-05,
+      "learning_rate_mean": 1.502e-05,
+      "loss_mean": 2.1492,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "1401-1500",
+      "examples": 400,
+      "media_rows": {
+        "blog": 74,
+        "x": 200,
+        "opening": 57,
+        "linkedin": 25,
+        "dear_saastr": 8,
+        "continuation": 31,
+        "qa": 5
+      },
+      "media_tokens": {
+        "blog": 71000,
+        "x": 9292,
+        "opening": 15818,
+        "linkedin": 7311,
+        "dear_saastr": 4075,
+        "continuation": 24570,
+        "qa": 3465
+      },
+      "kind_rows": {
+        "persona": 200,
+        "topic": 100,
+        "style": 100
+      },
+      "topic_rows": 100,
+      "long_token_share": 0.8775,
+      "learning_rate_min": 1.3915104947580382e-05,
+      "learning_rate_max": 1.4654276282541984e-05,
+      "learning_rate_mean": 1.429e-05,
+      "loss_mean": 2.133,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "1501-1600",
+      "examples": 400,
+      "media_rows": {
+        "opening": 75,
+        "x": 131,
+        "linkedin": 11,
+        "blog": 114,
+        "continuation": 53,
+        "dear_saastr": 16
+      },
+      "media_tokens": {
+        "opening": 21834,
+        "x": 5335,
+        "linkedin": 1567,
+        "blog": 108705,
+        "continuation": 37897,
+        "dear_saastr": 10844
+      },
+      "kind_rows": {
+        "persona": 282,
+        "topic": 18,
+        "style": 100
+      },
+      "topic_rows": 18,
+      "long_token_share": 0.9629,
+      "learning_rate_min": 1.3145450520227497e-05,
+      "learning_rate_max": 1.3907512956886729e-05,
+      "learning_rate_mean": 1.353e-05,
+      "loss_mean": 2.0888,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "1601-1700",
+      "examples": 400,
+      "media_rows": {
+        "blog": 129,
+        "x": 104,
+        "opening": 83,
+        "dear_saastr": 19,
+        "linkedin": 11,
+        "continuation": 51,
+        "qa": 3
+      },
+      "media_tokens": {
+        "blog": 124146,
+        "x": 5705,
+        "opening": 23730,
+        "dear_saastr": 12464,
+        "linkedin": 1693,
+        "continuation": 41934,
+        "qa": 784
+      },
+      "kind_rows": {
+        "persona": 365,
+        "style": 35
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.9648,
+      "learning_rate_min": 1.2358756516166368e-05,
+      "learning_rate_max": 1.3137657609489645e-05,
+      "learning_rate_mean": 1.275e-05,
+      "loss_mean": 2.0914,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "1701-1800",
+      "examples": 400,
+      "media_rows": {
+        "continuation": 67,
+        "x": 91,
+        "opening": 86,
+        "dear_saastr": 16,
+        "blog": 129,
+        "linkedin": 9,
+        "qa": 2
+      },
+      "media_tokens": {
+        "continuation": 47962,
+        "x": 3958,
+        "opening": 24787,
+        "dear_saastr": 13395,
+        "blog": 121266,
+        "linkedin": 2309,
+        "qa": 830
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.9708,
+      "learning_rate_min": 1.156127100903082e-05,
+      "learning_rate_max": 1.2350824578165833e-05,
+      "learning_rate_mean": 1.196e-05,
+      "loss_mean": 2.0486,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "1801-1900",
+      "examples": 400,
+      "media_rows": {
+        "blog": 131,
+        "x": 98,
+        "qa": 2,
+        "continuation": 58,
+        "dear_saastr": 22,
+        "opening": 87,
+        "linkedin": 2
+      },
+      "media_tokens": {
+        "blog": 124063,
+        "x": 3873,
+        "qa": 898,
+        "continuation": 43170,
+        "dear_saastr": 15755,
+        "opening": 23423,
+        "linkedin": 240
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.9805,
+      "learning_rate_min": 1.075932778062772e-05,
+      "learning_rate_max": 1.155326304073012e-05,
+      "learning_rate_mean": 1.116e-05,
+      "loss_mean": 2.0354,
+      "longest_consecutive_medium": 3
+    },
+    {
+      "steps": "1901-2000",
+      "examples": 400,
+      "media_rows": {
+        "blog": 12,
+        "x": 364,
+        "opening": 7,
+        "linkedin": 13,
+        "continuation": 3,
+        "qa": 1
+      },
+      "media_tokens": {
+        "blog": 9717,
+        "x": 17291,
+        "opening": 1886,
+        "linkedin": 4053,
+        "continuation": 880,
+        "qa": 539
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.3789,
+      "learning_rate_min": 9.959296016835373e-06,
+      "learning_rate_max": 1.07513073828365e-05,
+      "learning_rate_mean": 1.035e-05,
+      "loss_mean": 2.7109,
+      "longest_consecutive_medium": 81
+    },
+    {
+      "steps": "2001-2100",
+      "examples": 400,
+      "media_rows": {
+        "x": 372,
+        "linkedin": 28
+      },
+      "media_tokens": {
+        "x": 15169,
+        "linkedin": 7005
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 9.167529722316039e-06,
+      "learning_rate_max": 9.951326889080657e-06,
+      "learning_rate_mean": 9.56e-06,
+      "loss_mean": 2.7736,
+      "longest_consecutive_medium": 128
+    },
+    {
+      "steps": "2101-2200",
+      "examples": 400,
+      "media_rows": {
+        "x": 382,
+        "linkedin": 18
+      },
+      "media_tokens": {
+        "x": 18342,
+        "linkedin": 3114
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 8.390317255800568e-06,
+      "learning_rate_max": 9.159675156928459e-06,
+      "learning_rate_mean": 8.77e-06,
+      "loss_mean": 2.8276,
+      "longest_consecutive_medium": 73
+    },
+    {
+      "steps": "2201-2300",
+      "examples": 400,
+      "media_rows": {
+        "x": 375,
+        "linkedin": 25
+      },
+      "media_tokens": {
+        "x": 17677,
+        "linkedin": 7339
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 7.6338313867455e-06,
+      "learning_rate_max": 8.382639635234607e-06,
+      "learning_rate_mean": 8.01e-06,
+      "loss_mean": 2.7139,
+      "longest_consecutive_medium": 47
+    },
+    {
+      "steps": "2301-2400",
+      "examples": 400,
+      "media_rows": {
+        "x": 384,
+        "linkedin": 16
+      },
+      "media_tokens": {
+        "x": 19915,
+        "linkedin": 4138
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 6.904080270022244e-06,
+      "learning_rate_max": 7.626391688126162e-06,
+      "learning_rate_mean": 7.26e-06,
+      "loss_mean": 2.7301,
+      "longest_consecutive_medium": 50
+    },
+    {
+      "steps": "2401-2500",
+      "examples": 400,
+      "media_rows": {
+        "x": 378,
+        "linkedin": 22
+      },
+      "media_tokens": {
+        "x": 18082,
+        "linkedin": 7042
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 6.206859728006616e-06,
+      "learning_rate_max": 6.896937580853124e-06,
+      "learning_rate_mean": 6.55e-06,
+      "loss_mean": 2.6738,
+      "longest_consecutive_medium": 81
+    },
+    {
+      "steps": "2501-2600",
+      "examples": 400,
+      "media_rows": {
+        "x": 386,
+        "linkedin": 14
+      },
+      "media_tokens": {
+        "x": 17749,
+        "linkedin": 4548
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 5.547707219053508e-06,
+      "learning_rate_max": 6.200070776885667e-06,
+      "learning_rate_mean": 5.87e-06,
+      "loss_mean": 2.6638,
+      "longest_consecutive_medium": 71
+    },
+    {
+      "steps": "2601-2700",
+      "examples": 400,
+      "media_rows": {
+        "x": 385,
+        "linkedin": 15
+      },
+      "media_tokens": {
+        "x": 17265,
+        "linkedin": 3499
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 4.931857857947829e-06,
+      "learning_rate_max": 5.541325925123731e-06,
+      "learning_rate_mean": 5.23e-06,
+      "loss_mean": 2.8061,
+      "longest_consecutive_medium": 90
+    },
+    {
+      "steps": "2701-2800",
+      "examples": 400,
+      "media_rows": {
+        "x": 385,
+        "linkedin": 15
+      },
+      "media_tokens": {
+        "x": 16580,
+        "linkedin": 4213
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 4.3642028376256775e-06,
+      "learning_rate_max": 4.925934902661151e-06,
+      "learning_rate_mean": 4.64e-06,
+      "loss_mean": 2.7169,
+      "longest_consecutive_medium": 57
+    },
+    {
+      "steps": "2801-2900",
+      "examples": 400,
+      "media_rows": {
+        "x": 386,
+        "linkedin": 14
+      },
+      "media_tokens": {
+        "x": 19510,
+        "linkedin": 3183
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 3.8492505823883394e-06,
+      "learning_rate_max": 4.358785262221228e-06,
+      "learning_rate_mean": 4.1e-06,
+      "loss_mean": 2.7099,
+      "longest_consecutive_medium": 109
+    },
+    {
+      "steps": "2901-3000",
+      "examples": 400,
+      "media_rows": {
+        "x": 381,
+        "linkedin": 19
+      },
+      "media_tokens": {
+        "x": 16725,
+        "linkedin": 4111
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 3.3910909411377048e-06,
+      "learning_rate_max": 3.844381414281945e-06,
+      "learning_rate_mean": 3.61e-06,
+      "loss_mean": 2.7173,
+      "longest_consecutive_medium": 47
+    },
+    {
+      "steps": "3001-3100",
+      "examples": 400,
+      "media_rows": {
+        "x": 375,
+        "linkedin": 25
+      },
+      "media_tokens": {
+        "x": 17686,
+        "linkedin": 5445
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 2.9933627050172152e-06,
+      "learning_rate_max": 3.386808852189969e-06,
+      "learning_rate_mean": 3.19e-06,
+      "loss_mean": 2.6534,
+      "longest_consecutive_medium": 56
+    },
+    {
+      "steps": "3101-3200",
+      "examples": 400,
+      "media_rows": {
+        "x": 384,
+        "linkedin": 16
+      },
+      "media_tokens": {
+        "x": 18695,
+        "linkedin": 3853
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 2.659224707439494e-06,
+      "learning_rate_max": 2.989701704394239e-06,
+      "learning_rate_mean": 2.82e-06,
+      "loss_mean": 2.6438,
+      "longest_consecutive_medium": 80
+    },
+    {
+      "steps": "3201-3300",
+      "examples": 400,
+      "media_rows": {
+        "x": 375,
+        "linkedin": 25
+      },
+      "media_tokens": {
+        "x": 18119,
+        "linkedin": 6226
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 2.391330736029649e-06,
+      "learning_rate_max": 2.656213871505589e-06,
+      "learning_rate_mean": 2.52e-06,
+      "loss_mean": 2.6566,
+      "longest_consecutive_medium": 51
+    },
+    {
+      "steps": "3301-3400",
+      "examples": 400,
+      "media_rows": {
+        "x": 378,
+        "linkedin": 22
+      },
+      "media_tokens": {
+        "x": 16657,
+        "linkedin": 4946
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 2.191808455738457e-06,
+      "learning_rate_max": 2.3889939774173234e-06,
+      "learning_rate_mean": 2.28e-06,
+      "loss_mean": 2.6849,
+      "longest_consecutive_medium": 78
+    },
+    {
+      "steps": "3401-3500",
+      "examples": 400,
+      "media_rows": {
+        "x": 386,
+        "linkedin": 14
+      },
+      "media_tokens": {
+        "x": 17557,
+        "linkedin": 3641
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 2.0622425105220346e-06,
+      "learning_rate_max": 2.1901643334297273e-06,
+      "learning_rate_mean": 2.12e-06,
+      "loss_mean": 2.6936,
+      "longest_consecutive_medium": 93
+    },
+    {
+      "steps": "3501-3600",
+      "examples": 400,
+      "media_rows": {
+        "x": 378,
+        "linkedin": 22
+      },
+      "media_tokens": {
+        "x": 16573,
+        "linkedin": 6107
+      },
+      "kind_rows": {
+        "persona": 400
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 2.0036619377976876e-06,
+      "learning_rate_max": 2.0613040824494575e-06,
+      "learning_rate_mean": 2.03e-06,
+      "loss_mean": 2.6599,
+      "longest_consecutive_medium": 82
+    },
+    {
+      "steps": "3601-3632",
+      "examples": 125,
+      "media_rows": {
+        "x": 121,
+        "linkedin": 4
+      },
+      "media_tokens": {
+        "x": 5063,
+        "linkedin": 819
+      },
+      "kind_rows": {
+        "persona": 125
+      },
+      "topic_rows": 0,
+      "long_token_share": 0.0,
+      "learning_rate_min": 2.0000000000000003e-06,
+      "learning_rate_max": 2.0034366571357727e-06,
+      "learning_rate_mean": 2e-06,
+      "loss_mean": 2.7966,
+      "longest_consecutive_medium": 47
+    }
+  ],
+  "proposed_interval_media_rows": [
+    {
+      "x": 1981,
+      "blog": 384,
+      "opening": 205,
+      "dear_saastr": 41,
+      "continuation": 137,
+      "linkedin": 152,
+      "qa": 5
+    },
+    {
+      "blog": 393,
+      "x": 1980,
+      "linkedin": 151,
+      "opening": 202,
+      "continuation": 130,
+      "dear_saastr": 39,
+      "qa": 10
+    },
+    {
+      "x": 1998,
+      "linkedin": 136,
+      "blog": 395,
+      "opening": 208,
+      "dear_saastr": 39,
+      "continuation": 124,
+      "qa": 5
+    },
+    {
+      "x": 1972,
+      "continuation": 131,
+      "blog": 394,
+      "opening": 209,
+      "linkedin": 152,
+      "dear_saastr": 42,
+      "qa": 5
+    },
+    {
+      "x": 1978,
+      "dear_saastr": 44,
+      "blog": 395,
+      "continuation": 136,
+      "opening": 200,
+      "linkedin": 148,
+      "qa": 4
+    }
+  ],
+  "proposed_rows": 14525,
+  "preference_pairs": 580,
+  "preference_by_corruption": {
+    "x_overlong": 160,
+    "linkedin_unfinished": 80,
+    "blog_unfinished": 200,
+    "figures_changed": 40,
+    "blog_repetitive": 100
+  },
+  "preference_by_medium": {
+    "x": 160,
+    "linkedin": 80,
+    "blog": 340
+  },
+  "preference_by_kind": {
+    "persona": 499,
+    "topic": 41,
+    "realization": 40
+  },
+  "figures_prompts_with_supplied_note": 40,
+  "checkpoint_250_trainer_state": {
+    "global_step": 250,
+    "epoch": 1.0,
+    "train_runtime_seconds": null,
+    "best_metric": null,
+    "best_global_step": null,
+    "keys": [
+      "best_global_step",
+      "best_metric",
+      "best_model_checkpoint",
+      "epoch",
+      "eval_steps",
+      "global_step",
+      "is_hyper_param_search",
+      "is_local_process_zero",
+      "is_world_process_zero",
+      "log_history",
+      "logging_steps",
+      "max_steps",
+      "num_input_tokens_seen",
+      "num_train_epochs",
+      "save_steps",
+      "stateful_callbacks",
+      "total_flos",
+      "train_batch_size",
+      "trial_name",
+      "trial_params"
+    ],
+    "last_log": {
+      "epoch": 1.0
+    },
+    "eval_losses": [
+      2.880375862121582,
+      2.777651786804199,
+      2.7224552631378174,
+      2.7224552631378174,
+      2.7068326473236084,
+      2.7068326473236084,
+      2.7042057514190674
+    ]
+  },
+  "execution_sources_in_coverage": 2432,
+  "execution_sources_absent": 198,
+  "coverage_sources_new": 7830,
+  "eligible_sources_absent_from_coverage": 307
+}

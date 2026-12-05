@@ -1,0 +1,75 @@
+W1116 22:07:58.075000 52116 host_finetune\.venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+Unsloth: Your Flash Attention 2 installation seems to be broken. Using Xformers instead. No performance changes will be seen.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2026.5.2: Fast Llama patching. Transformers: 5.5.0.
+   \\   /|    NVIDIA GeForce RTX 5070 Ti. Num GPUs = 1. Max memory: 15.92 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.10.0+cu128. CUDA: 12.0. CUDA Toolkit: 12.8. Triton: 3.6.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.35. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<02:10,  2.22it/s]Loading weights:   1%|          | 2/291 [00:01<02:55,  1.65it/s]Loading weights:   3%|▎         | 10/291 [00:01<00:25, 11.16it/s]Loading weights:   6%|▌         | 18/291 [00:01<00:12, 21.33it/s]Loading weights:   9%|▉         | 26/291 [00:01<00:08, 31.51it/s]Loading weights:  12%|█▏        | 35/291 [00:01<00:05, 43.07it/s]Loading weights:  15%|█▌        | 44/291 [00:01<00:04, 53.30it/s]Loading weights:  19%|█▊        | 54/291 [00:01<00:03, 61.50it/s]Loading weights:  22%|██▏       | 65/291 [00:01<00:03, 70.05it/s]Loading weights:  26%|██▌       | 76/291 [00:02<00:02, 79.07it/s]Loading weights:  29%|██▉       | 85/291 [00:02<00:02, 78.30it/s]Loading weights:  33%|███▎      | 96/291 [00:02<00:02, 86.45it/s]Loading weights:  37%|███▋      | 107/291 [00:02<00:02, 90.15it/s]Loading weights:  41%|████      | 118/291 [00:02<00:01, 90.82it/s]Loading weights:  45%|████▍     | 130/291 [00:02<00:01, 96.12it/s]Loading weights:  48%|████▊     | 140/291 [00:02<00:01, 94.08it/s]Loading weights:  53%|█████▎    | 153/291 [00:02<00:01, 101.57it/s]Loading weights:  56%|█████▋    | 164/291 [00:02<00:01, 93.26it/s] Loading weights:  60%|█████▉    | 174/291 [00:03<00:01, 88.81it/s]Loading weights:  63%|██████▎   | 184/291 [00:03<00:01, 89.92it/s]Loading weights:  67%|██████▋   | 195/291 [00:03<00:01, 94.94it/s]Loading weights:  71%|███████▏  | 208/291 [00:03<00:00, 104.55it/s]Loading weights:  75%|███████▌  | 219/291 [00:03<00:00, 98.69it/s] Loading weights:  79%|███████▉  | 230/291 [00:03<00:00, 99.15it/s]Loading weights:  83%|████████▎ | 241/291 [00:03<00:00, 101.34it/s]Loading weights:  87%|████████▋ | 253/291 [00:03<00:00, 102.50it/s]Loading weights:  91%|█████████ | 264/291 [00:03<00:00, 100.88it/s]Loading weights:  95%|█████████▍| 275/291 [00:04<00:00, 101.66it/s]Loading weights: 100%|██████████| 291/291 [00:04<00:00, 70.19it/s] 
+Unsloth: Will load C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec as a legacy tokenizer.
+Unsloth 2026.5.2 patched 32 layers with 32 QKV layers, 32 O layers and 32 MLP layers.
+warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1
+   \\   /|    Num examples = 2,465 | Num Epochs = 1 | Total steps = 155
+O^O/ \_/ \    Batch size per device = 1 | Gradient accumulation steps = 16
+\        /    Data Parallel GPUs = 1 | Total batch size (1 x 16 x 1) = 16
+ "-____-"     Trainable parameters = 41,943,040 of 8,072,204,288 (0.52% trained)
+  0%|          | 0/155 [00:00<?, ?it/s]`use_return_dict` is deprecated! Use `return_dict` instead!
+ 85%|████████▌ | 132/155 [00:26<00:04,  4.99it/s]                                                  85%|████████▌ | 132/155 [00:26<00:04,  4.99it/s] 86%|████████▌ | 133/155 [00:54<00:10,  2.01it/s]                                                  86%|████████▌ | 133/155 [00:54<00:10,  2.01it/s] 86%|████████▋ | 134/155 [01:20<00:18,  1.13it/s]                                                  86%|████████▋ | 134/155 [01:20<00:18,  1.13it/s] 87%|████████▋ | 135/155 [01:41<00:26,  1.31s/it]                                                  87%|████████▋ | 135/155 [01:41<00:26,  1.31s/it] 88%|████████▊ | 136/155 [02:07<00:38,  2.01s/it]                                                  88%|████████▊ | 136/155 [02:07<00:38,  2.01s/it] 88%|████████▊ | 137/155 [02:31<00:52,  2.89s/it]                                                  88%|████████▊ | 137/155 [02:31<00:52,  2.89s/it] 89%|████████▉ | 138/155 [02:58<01:12,  4.24s/it]                                                  89%|████████▉ | 138/155 [02:58<01:12,  4.24s/it] 90%|████████▉ | 139/155 [03:21<01:29,  5.57s/it]                                                  90%|████████▉ | 139/155 [03:21<01:29,  5.57s/it] 90%|█████████ | 140/155 [03:41<01:43,  6.90s/it]                                                  90%|█████████ | 140/155 [03:41<01:43,  6.90s/it] 91%|█████████ | 141/155 [04:05<02:05,  8.97s/it]                                                  91%|█████████ | 141/155 [04:05<02:05,  8.97s/it] 92%|█████████▏| 142/155 [04:26<02:17, 10.61s/it]                                                  92%|█████████▏| 142/155 [04:26<02:17, 10.61s/it] 92%|█████████▏| 143/155 [04:55<02:44, 13.74s/it]                                                  92%|█████████▏| 143/155 [04:55<02:44, 13.74s/it] 93%|█████████▎| 144/155 [05:14<02:42, 14.78s/it]                                                  93%|█████████▎| 144/155 [05:14<02:42, 14.78s/it] 94%|█████████▎| 145/155 [05:38<02:47, 16.73s/it]                                                  94%|█████████▎| 145/155 [05:38<02:47, 16.73s/it] 94%|█████████▍| 146/155 [05:56<02:33, 17.03s/it]                                                  94%|█████████▍| 146/155 [05:56<02:33, 17.03s/it] 95%|█████████▍| 147/155 [06:19<02:29, 18.63s/it]                                                  95%|█████████▍| 147/155 [06:19<02:29, 18.63s/it] 95%|█████████▌| 148/155 [06:36<02:07, 18.15s/it]                                                  95%|█████████▌| 148/155 [06:36<02:07, 18.15s/it] 96%|█████████▌| 149/155 [06:55<01:51, 18.53s/it]                                                  96%|█████████▌| 149/155 [06:55<01:51, 18.53s/it] 97%|█████████▋| 150/155 [07:19<01:40, 20.00s/it]                                                  97%|█████████▋| 150/155 [07:19<01:40, 20.00s/it]Unsloth: Restored added_tokens_decoder metadata in C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261116-003-expanded-topic-sft\adapter\checkpoint-150\tokenizer_config.json.
+ 97%|█████████▋| 151/155 [07:41<01:22, 20.52s/it]                                                  97%|█████████▋| 151/155 [07:41<01:22, 20.52s/it] 98%|█████████▊| 152/155 [08:03<01:02, 20.92s/it]                                                  98%|█████████▊| 152/155 [08:03<01:02, 20.92s/it] 99%|█████████▊| 153/155 [08:23<00:41, 20.79s/it]                                                  99%|█████████▊| 153/155 [08:23<00:41, 20.79s/it] 99%|█████████▉| 154/155 [08:48<00:21, 21.97s/it]                                                  99%|█████████▉| 154/155 [08:48<00:21, 21.97s/it]100%|██████████| 155/155 [08:50<00:00, 16.05s/it]                                                 100%|██████████| 155/155 [08:50<00:00, 16.05s/it]Unsloth: Restored added_tokens_decoder metadata in C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261116-003-expanded-topic-sft\adapter\checkpoint-155\tokenizer_config.json.
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\transformers\modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+  warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+Unsloth: Will smartly offload gradients to save VRAM!
+Unsloth: Double buffering enabled (parallel H2D + compute) for backward pass.
+{'loss': '2.115', 'grad_norm': '0.4266', 'learning_rate': '6.185e-06', 'epoch': '0.8568'}
+{'loss': '2.172', 'grad_norm': '0.3908', 'learning_rate': '5.69e-06', 'epoch': '0.8633'}
+{'loss': '2.058', 'grad_norm': '0.4396', 'learning_rate': '5.214e-06', 'epoch': '0.8698'}
+{'loss': '2.054', 'grad_norm': '0.4954', 'learning_rate': '4.759e-06', 'epoch': '0.8763'}
+{'loss': '2.104', 'grad_norm': '0.4202', 'learning_rate': '4.323e-06', 'epoch': '0.8828'}
+{'loss': '2.203', 'grad_norm': '0.4492', 'learning_rate': '3.907e-06', 'epoch': '0.8892'}
+{'loss': '2.154', 'grad_norm': '0.3462', 'learning_rate': '3.511e-06', 'epoch': '0.8957'}
+{'loss': '2.292', 'grad_norm': '0.4511', 'learning_rate': '3.136e-06', 'epoch': '0.9022'}
+{'loss': '2.018', 'grad_norm': '0.5488', 'learning_rate': '2.781e-06', 'epoch': '0.9087'}
+{'loss': '2.232', 'grad_norm': '0.4355', 'learning_rate': '2.447e-06', 'epoch': '0.9152'}
+{'loss': '2.439', 'grad_norm': '0.541', 'learning_rate': '2.134e-06', 'epoch': '0.9217'}
+{'loss': '2.074', 'grad_norm': '0.3721', 'learning_rate': '1.842e-06', 'epoch': '0.9282'}
+{'loss': '2.279', 'grad_norm': '0.6046', 'learning_rate': '1.571e-06', 'epoch': '0.9347'}
+{'loss': '2.105', 'grad_norm': '0.4275', 'learning_rate': '1.321e-06', 'epoch': '0.9412'}
+{'loss': '2.079', 'grad_norm': '0.5986', 'learning_rate': '1.093e-06', 'epoch': '0.9477'}
+{'loss': '2.024', 'grad_norm': '0.4504', 'learning_rate': '8.856e-07', 'epoch': '0.9542'}
+{'loss': '1.962', 'grad_norm': '0.5177', 'learning_rate': '7.002e-07', 'epoch': '0.9606'}
+{'loss': '2.232', 'grad_norm': '0.5338', 'learning_rate': '5.364e-07', 'epoch': '0.9671'}
+{'loss': '2.172', 'grad_norm': '0.4224', 'learning_rate': '3.943e-07', 'epoch': '0.9736'}
+{'loss': '2.079', 'grad_norm': '0.4693', 'learning_rate': '2.739e-07', 'epoch': '0.9801'}
+{'loss': '2.014', 'grad_norm': '0.4237', 'learning_rate': '1.754e-07', 'epoch': '0.9866'}
+{'loss': '2.084', 'grad_norm': '0.5233', 'learning_rate': '9.866e-08', 'epoch': '0.9931'}
+{'loss': '2.114', 'grad_norm': '0.4153', 'learning_rate': '4.386e-08', 'epoch': '0.9996'}
+{'loss': '2.045', 'grad_norm': '1.122', 'learning_rate': '1.097e-08', 'epoch': '1'}
+
+  0%|          | 0/16 [00:00<?, ?it/s][A
+ 12%|█▎        | 2/16 [00:00<00:02,  5.42it/s][A
+ 19%|█▉        | 3/16 [00:00<00:03,  3.29it/s][A
+ 25%|██▌       | 4/16 [00:01<00:04,  2.66it/s][A
+ 31%|███▏      | 5/16 [00:01<00:04,  2.49it/s][A
+ 38%|███▊      | 6/16 [00:02<00:04,  2.44it/s][A
+ 44%|████▍     | 7/16 [00:02<00:03,  2.42it/s][A
+ 50%|█████     | 8/16 [00:03<00:03,  2.43it/s][A
+ 56%|█████▋    | 9/16 [00:03<00:02,  2.51it/s][A
+ 62%|██████▎   | 10/16 [00:03<00:02,  2.61it/s][A
+ 69%|██████▉   | 11/16 [00:04<00:01,  2.67it/s][A
+ 75%|███████▌  | 12/16 [00:04<00:01,  2.58it/s][A
+ 81%|████████▏ | 13/16 [00:04<00:01,  2.98it/s][A
+ 88%|████████▊ | 14/16 [00:05<00:00,  2.70it/s][A
+ 94%|█████████▍| 15/16 [00:05<00:00,  2.52it/s][A
+100%|██████████| 16/16 [00:06<00:00,  2.47it/s][A                                                 
+                                               [A100%|██████████| 155/155 [08:57<00:00, 16.05s/it]
+100%|██████████| 16/16 [00:06<00:00,  2.47it/s][A
+                                               [A                                                 100%|██████████| 155/155 [08:57<00:00, 16.05s/it]100%|██████████| 155/155 [08:57<00:00,  3.47s/it]
+Unsloth: Restored added_tokens_decoder metadata in C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261116-003-expanded-topic-sft\adapter\final\tokenizer_config.json.
+{'eval_loss': '2.319', 'eval_runtime': '6.792', 'eval_samples_per_second': '2.356', 'eval_steps_per_second': '2.356', 'epoch': '1'}
+{'train_runtime': '537.7', 'train_samples_per_second': '4.584', 'train_steps_per_second': '0.288', 'train_loss': '0.3297', 'epoch': '1'}

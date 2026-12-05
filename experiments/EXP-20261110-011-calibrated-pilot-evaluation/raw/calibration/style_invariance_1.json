@@ -1,0 +1,55 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "plain diction, concise paragraphs, actionable framing, lacks conversational rhythm and practical contrasts"
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "plain diction, concise paragraphs, actionable framing, includes conversational rhythm and practical contrasts"
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T08:07:33.4529125Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"plain diction, concise paragraphs, actionable framing, lacks conversational rhythm and practical contrasts\"},\"B\":{\"author_style\":4,\"observations\":\"plain diction, concise paragraphs, actionable framing, includes conversational rhythm and practical contrasts\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 792627700,
+        "load_duration": 3592500,
+        "prompt_eval_count": 741,
+        "prompt_eval_cached_count": 568,
+        "prompt_eval_duration": 62727000,
+        "eval_count": 56,
+        "eval_duration": 719871000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "blog",
+    "style_excerpts": [
+      {
+        "id": "anchor_blog_1",
+        "text": "“Thanks for the discussion, but we’ve have 4 years more on our contract with your competitor.  Talk to you in a few years.”\n— email forwarded from SaaStr community CEO a little ways back\n_______\nOnce you’ve been selling for even a little while, you’ll start to assemble a list of the common “objections” to buying your app.  These so-called objections will bother you, not because they are wrong per se — but because they are coming from\nleads\n.  Truly qualified leads and prospects. Especially, in-bound leads.\nI mean — why did the prospect even bother to in-bound if they aren’t interested in buying?\nIt’s the most common objection"
+      },
+      {
+        "id": "anchor_blog_2",
+        "text": "SaaStr Annual 2021 is back and better than ever this year in the SF Bay Area — 100% outdoors, 100% vaccinated, 100% tested, and 100% awesome.\nBut many of you can’t make the trek this year, so we’ve added a\nFREE Digital Day\n!  Speakers include:\nPresident of Shopify\nCEO of YCombinator\nCEO of Checkr\nCEO of Neo4j\nCEO of Automation Anywhere\nCEO of Xactly\nCMO of Blackline\nCMO of Atlassian\nCEO mmhmm\nCEO SendBird\nCMO Canva\nVPE Freshworks\nVPP Loom\nCMO Tipalti\nCMO Atlassian\nCMO Miro\nVPM Workato\nVPS Dooly\nCEO Treasure Data\nCEO PartnerStack\nVPM Guru\nVPP Xero\nCRO Pilot\nCOO Dataiku\nVPCS Verifone\nGM Dropbox\nand much"
+      }
+    ],
+    "A": "You can buy more leads. You can't buy a reason for customers to stay. Start with the customers who almost left. Ask what changed, who fixed it, and how long it took. Then fix that loop before you double the sales budget. Growth without retention just gets expensive faster.",
+    "B": "You can buy more leads. You can't buy a reason for customers to stay. Start with the customers who almost left. Ask what changed, who fixed it, and how long it took. Then fix that loop before you double the sales budget. Growth without retention just gets expensive faster.\n\nThis doesn't need to be complicated. Start with a small list of customers, talk to them directly, and write down what you hear. A useful pattern beats a bigger spreadsheet. Keep the feedback loop short and repeat it."
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

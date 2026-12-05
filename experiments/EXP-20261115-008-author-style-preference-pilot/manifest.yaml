@@ -1,0 +1,41 @@
+experiment_id: EXP-20261115-008-author-style-preference-pilot
+timestamp: 2026-11-15T19:05:00-08:00
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-008-author-style-preference-pilot/config/select_articles.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-008-author-style-preference-pilot/config/generate_missing.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261115-008-author-style-preference-pilot/config/diagnose_pairs.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/config/admitted_documents.jsonl
+  source_hashes:
+    admitted_documents: a953f84ece3cda67cf2d4ea5b9d7f938be202f8491f46aa6bbee4d96f5b1f441
+    cleaned_blogs: 07dc0623f567ec5e05cee71b3577e62be143ddf651bec4257b9955593f2a7bab
+    gold_dispositions: e91d17a948d3dd77cf95922560a4943830f68795094bdcee160336c9487097ec
+    execution_dataset: ff0a5894b2ec8aa7990509082338550bc5640cf36f29f54b060419b5b7816922
+  processed_dataset_hash: n/a
+  split_manifest_hash: n/a
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: contract prompt; temperature 0.7; top_p 0.9; repetition_penalty 1.15; max_new_tokens 2008; max_seq_length 4096; retrieval off; no training
+  random_seed: 42
+evaluation:
+  evaluator_commit: n/a
+  judge_model: n/a
+  judge_config: deterministic overlap, length, completion, and numeric-token checks; october-2026.v1 was not run; results are not human preferences
+environment:
+  python_version: 3.11.9
+  package_snapshot: torch 2.10.0+cu128; transformers 5.5.0; unsloth 2026.5.2; no packages installed
+  hardware: NVIDIA GeForce RTX 5070 Ti, 16303 MiB; sampling 832.4 seconds; process about 858 seconds including the 4-bit load
+outputs:
+  raw: raw/generations.jsonl
+  metrics: metrics/pair_diagnostics.json
+  warnings_and_failures: 1 suitable, 14 questionable, 9 unsuitable under automated checks. No base-model match. No draft was reused. Preference optimization was not started.

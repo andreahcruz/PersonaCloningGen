@@ -1,0 +1,22 @@
+{
+  "declared_before_any_completion_judgment": true,
+  "declared_before_targeted_generation": true,
+  "init_seed": 298,
+  "init_seed_meaning": "torch.manual_seed and torch.cuda.manual_seed_all immediately before get_peft_model. Dropout is 0. LoRA B is expected to be all zeros, so the seed changes A only and must not change the initial forward.",
+  "numerical_equivalence": "The 1e-3 absolute gradient test and the 0.01 relative-L2 gate from EXP-20261126-007 remain recorded failures. Reproducing eager step-24 drafts does not establish exact gradient equivalence.",
+  "completion_training_gate": {
+    "comparison": "original DPO adapter versus checkpoint 250 on the same 24 development titles",
+    "rule": "Train the targeted adapter only if the blinded automatic judge marks at least three more drafts as genuinely interrupted or unfinished for the original DPO adapter than for checkpoint 250.",
+    "counts_as_unfinished": ["clearly_interrupted_sentence", "unresolved_substantive_argument"],
+    "does_not_count": ["intentional_sentence_fragment", "legitimate_unconventional_ending", "token_cap_interruption_without_an_unfinished_thought"],
+    "consistency": "A draft counts only when the repeated judgment on the predetermined subset agrees, or when the draft is outside that subset and the single judgment names one of the unfinished categories.",
+    "skip_if": "The difference is mostly unconventional punctuation, intentional fragments, or a problem the stop-token preferences would not address. Skip if the validity audit cannot separate damaged text from legitimate unconventional writing.",
+    "not_a_significance_claim": true
+  },
+  "targeted_preservation_criteria": {
+    "fewer_unfinished_than_original_dpo": 3,
+    "no_material_increase": "excessive continuation and substantive incoherence do not rise by 3 or more drafts out of 24",
+    "style_and_perspective_mean_deterioration_max": 0.05,
+    "meeting_thresholds_does_not_authorize_promotion": true
+  }
+}

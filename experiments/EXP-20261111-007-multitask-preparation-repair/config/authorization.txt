@@ -1,0 +1,215 @@
+# DATA 298B — Repair Multi-Task Corpus Preparation After EXP-006
+
+Continue the DATA 298B multi-task complete-document fine-tuning project.
+
+EXP-20261111-006 correctly stopped before training because of failed authorship, derived-task and host-RAM gates.
+
+I approve a new isolated, CPU-only dataset-preparation repair and audit.
+
+Do not start GPU training, inference, judging or model loading.
+
+## Objective
+
+Produce a scientifically defensible, execution-ready training dataset for a bounded multi-task full-document QLoRA experiment.
+
+Preserve the established model configuration and provisional task mixture.
+
+## 1. Preserve previous results
+
+Do not modify:
+
+- EXP-006's rejected dataset or failure evidence.
+- Historical relabeled training datasets.
+- EXP-009/010/011 artifacts.
+- Original source files.
+- Historical split assignments.
+- Existing adapters.
+- Restored October evaluation methodology.
+
+Register a new experiment for repaired preparation.
+
+## 2. Repair authorship filtering
+
+Investigate why explicit collaborative material survived the original screen.
+
+Inspect collaboration, guest-author, third-person recap, interview and attribution indicators.
+
+Use contextual rules rather than excluding every document containing another person's name.
+
+Distinguish:
+
+- Confirmed target-author content.
+- Target-author content mentioning another person.
+- Collaborative or mixed-authorship content.
+- Confirmed third-party writing.
+- Uncertain authorship.
+
+Exclude known third-party or genuinely mixed-authorship targets from persona training.
+
+Preserve uncertain cases for review rather than silently admitting them.
+
+Audit representative records around each exclusion rule.
+
+Do not claim complete authorship certification from regex checks.
+
+## 3. Repair sentence-boundary extraction
+
+The previous builder expected double-newline paragraph boundaries, but cleaned blogs often use single newlines.
+
+Support appropriate:
+
+- Single-newline paragraph boundaries.
+- Double-newline boundaries.
+- Sentence-final punctuation.
+- Headings and list structures.
+- Abbreviations and punctuation edge cases.
+
+Generate legitimate opening and continuation tasks from training-owned complete articles.
+
+For derived examples:
+
+- Preserve exact source-text character spans.
+- End supervised targets at natural sentence boundaries.
+- Prevent mid-word and mid-sentence cuts.
+- Preserve appropriate EOS/EOT supervision.
+- Preserve previous-context quotation without target leakage.
+- Retain original source-document and family identifiers.
+
+Do not fabricate artificial sentence endings.
+
+Do not generate arbitrary overlapping continuations merely to increase the available row count.
+
+Run source-span equality and canonical tokenization tests.
+
+## 4. Audit the unusually large exclusions
+
+EXP-006 excluded 12,172 of 24,235 length-eligible written documents.
+
+Investigate especially:
+
+- 5,982 missing/conflicting historical ownership.
+- 2,239 possibly incomplete sources.
+- 1,486 mixed-speaker or timestamp markers.
+- 1,344 guest/third-party or transcript markers.
+- 719 cross-split/unknown duplicates.
+
+For each category, distinguish:
+
+A. Confirmed invalid.
+
+B. Legitimately excluded to protect split ownership.
+
+C. Likely false-positive exclusion.
+
+D. Needs manual review.
+
+Investigate whether absent historical ownership can be recovered using deterministic document identity and existing family provenance.
+
+Do not assign new train/validation/test ownership arbitrarily.
+
+Do not move validation or test families into training.
+
+Any newly resolved identity must be supported by an auditable deterministic mapping.
+
+If membership remains unresolved, retain exclusion.
+
+Report the number of documents safely recoverable without compromising dataset validity.
+
+## 5. Improve long-form validation coverage
+
+The rejected candidate's validation examples reached only 1,552 tokens.
+
+Inspect train, validation and test ownership to determine whether genuinely long complete articles exist in the held-out families.
+
+Construct a frozen stratified validation proposal with short, medium and long sequences.
+
+Do not borrow training documents for validation.
+
+If long validation coverage is unavailable, document that limitation and propose a separate prospective evaluation approach without silently changing historical splits.
+
+## 6. Rebuild multi-task examples
+
+Use the established task types:
+
+1. Complete articles.
+2. Complete short posts.
+3. Explicitly labeled openings.
+4. Sentence-final continuations.
+
+Preserve complete articles as intact training targets.
+
+Use historical relabeled instruction templates.
+
+Keep the provisional example mixture:
+
+- 40% complete articles.
+- 25% complete short posts.
+- 20% openings.
+- 15% continuations.
+
+Short-post sampling remains provisionally 30% LinkedIn and 70% X.
+
+Do not modify these weights merely to compensate for defective extraction.
+
+## 7. Recalculate exposure
+
+After rebuilding, report:
+
+- Available examples by task.
+- Unique families by task.
+- Planned example visits per task.
+- Expected supervised tokens per task.
+- Expected compute share.
+- Maximum repeated exposure per source document.
+- Derived-task overlap.
+- Full-document coverage.
+- Validation and test separation.
+
+Verify actual gradient-accumulation loss normalization against the planned example weighting using CPU-only tests where possible.
+
+If the proposed mixture still causes severe exposure imbalance, recommend a justified alternative, but do not silently implement it.
+
+## 8. Pretraining readiness checks
+
+Verify:
+
+- Source and family provenance.
+- Split isolation.
+- Cross-split duplicate protection.
+- Authorship rules.
+- Complete target preservation.
+- Derived-target boundaries.
+- EOS/EOT correctness.
+- Canonical-chat.v1 tokenization.
+- Assistant-only loss masking.
+- Actual maximum sequence lengths.
+- Deterministic sampling.
+- Sufficient distinct training examples.
+- Validation coverage.
+- Storage requirements for checkpoints.
+- Reproducible dataset and configuration hashes.
+
+Use CPU-only checks and synthetic fixtures.
+
+Do not claim GPU behavior has been reverified.
+
+## 9. Deliverables
+
+Produce:
+
+1. Confirmed root cause of EXP-006's dataset defects.
+2. Repaired dataset-preparation implementation.
+3. Before/after eligibility counts.
+4. Exclusion-recovery audit.
+5. Authorship uncertainty report.
+6. Opening/continuation example counts.
+7. Sampling and exposure analysis.
+8. Long-validation coverage assessment.
+9. CPU test results.
+10. PASS/FAIL readiness recommendation for the bounded 250-step training experiment.
+
+Preserve historical artifacts and run project checks.
+
+Do not launch training, generation, judge execution or model loading.
+
+Do not modify model weights, install dependencies, deploy or commit without separate approval.

@@ -1,0 +1,38 @@
+{
+  "declared_before_training": true,
+  "not_a_repair_of_an_established_deficiency": true,
+  "qwen_judge_is_not_a_gate": true,
+  "style_perspective_deterioration_max_versus_original_dpo": 0.05,
+  "style_perspective_note": "A mean increase above 0.05 on full-article style or perspective versus the original DPO adapter is a descriptive preservation failure. It is not a statistical noninferiority test and it does not authorize promotion.",
+  "principal_contrasts": [
+    {
+      "id": "premature_stop",
+      "comparison": "targeted step 24 minus original DPO",
+      "quantity": "end-of-turn log probability at a deliberately interrupted prefix",
+      "intended_sign": "negative",
+      "meaning": "Lower probability of stopping at the unfinished cut."
+    },
+    {
+      "id": "authentic_continuation",
+      "comparison": "targeted step 24 minus original DPO",
+      "quantity": "log probability of the authentic next token at that interrupted prefix",
+      "intended_sign": "positive",
+      "meaning": "The authentic continuation token becomes more likely than it was under the original adapter."
+    },
+    {
+      "id": "natural_ending_stop",
+      "comparison": "targeted step 24 minus original DPO",
+      "quantity": "end-of-turn log probability at the natural article ending",
+      "intended_sign": "positive",
+      "meaning": "Stopping at the stored ending becomes more likely."
+    },
+    {
+      "id": "interior_not_uniform_suppression",
+      "comparison": "targeted step 24 minus original DPO",
+      "quantity": "end-of-turn log probability at an interior completed sentence, minus the change at the natural ending",
+      "intended_sign": "negative_or_smaller_than_the_ending_change",
+      "meaning": "A uniform drop in end-of-turn probability at every position is not success."
+    }
+  ],
+  "uniform_suppression_is_not_success": true
+}

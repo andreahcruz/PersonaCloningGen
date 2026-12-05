@@ -1,0 +1,38 @@
+experiment_id: EXP-20261123-003-tinystyler
+timestamp: "2026-11-23T08:06:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-003-tinystyler/config/freeze_audit.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-003-tinystyler/config/paraphrase_audit.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-003-tinystyler/config/style_embedding.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261123-003-tinystyler/config/check_pairs.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261116-001 train sequence ids; metrics/audit_sample.json"
+  source_hashes: {}
+  processed_dataset_hash: "n/a: zero paraphrase pairs were accepted"
+  split_manifest_hash: "n/a: train-only spans; validation and the 32-topic test were not used"
+  gold_eval_hash: "n/a: the 30-topic gold file and the 32-topic test are not used"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "AnnaWegmann/Style-Embedding d7d0f5ca829316a8f5695e49dfce80b86db5e76c"
+model:
+  model_name: "tuner007/pegasus_paraphrase and google/t5-v1_1-large, weights only"
+  model_or_adapter_hash: "pegasus revision 0159e2949ca73657a2f1329898f51b7bb53b9ab2; t5 revision a98b0fcd0b8137ded40cdf0c0cf0ee884e7c9726; no fine-tuned adapter"
+  config: "PEGASUS top-p 0.80, temperature 1.5, beam 8, 60 tokens; T5 was not fine-tuned"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October evaluators were not run"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; sentence-transformers not installed"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 15.92 GB; paraphrase and embedding checks only"
+outputs:
+  raw: "raw/pegasus_audit.jsonl"
+  metrics: "PAIR_QUALITY_AUDIT.md; metrics/style_embedding.json; metrics/pair_ledger.json"
+  warnings_and_failures: "Zero pairs survived the reading. T5 was not trained. STYLE embeddings were not tested on a second author."

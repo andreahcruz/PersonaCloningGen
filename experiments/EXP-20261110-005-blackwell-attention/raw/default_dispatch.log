@@ -1,0 +1,46 @@
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\torch\profiler\profiler.py:217: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+W1110 00:58:26.650000 56100 host_finetune\.venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+Unsloth: Your Flash Attention 2 installation seems to be broken. Using Xformers instead. No performance changes will be seen.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+{
+  "plain_pytorch_default": {
+    "flags": {
+      "flash": true,
+      "efficient": true,
+      "math": true,
+      "cudnn": true,
+      "priority": [
+        1,
+        2,
+        0,
+        3,
+        4
+      ]
+    },
+    "attention_ops": [
+      "aten::_scaled_dot_product_attention_math",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "after_unsloth_import_default": {
+    "flags": {
+      "flash": true,
+      "efficient": true,
+      "math": true,
+      "cudnn": true,
+      "priority": [
+        1,
+        2,
+        0,
+        3,
+        4
+      ]
+    },
+    "attention_ops": [
+      "aten::_scaled_dot_product_attention_math",
+      "aten::scaled_dot_product_attention"
+    ]
+  }
+}

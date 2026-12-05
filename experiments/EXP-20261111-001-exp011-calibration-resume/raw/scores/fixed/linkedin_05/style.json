@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Direct address, practical advice, concise paragraphs, actionable framing, conversational tone, plain diction, iterative improvement emphasis, founder-specific insights, small-scale selling advice, large company examples, options creation through sales, imperfect product acceptance."
+    },
+    "B": {
+      "author_style": 2,
+      "observations": "Structured narrative, specific example, financial metrics focus, cautionary tone, hypothetical scenario, investor perspective, churn rate emphasis, growth vs. retention balance, formal diction, less conversational, more instructional."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:47:21.9122051Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Direct address, practical advice, concise paragraphs, actionable framing, conversational tone, plain diction, iterative improvement emphasis, founder-specific insights, small-scale selling advice, large company examples, options creation through sales, imperfect product acceptance.\"},\"B\":{\"author_style\":2,\"observations\":\"Structured narrative, specific example, financial metrics focus, cautionary tone, hypothetical scenario, investor perspective, churn rate emphasis, growth vs. retention balance, formal diction, less conversational, more instructional.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1818116200,
+        "load_duration": 5612200,
+        "prompt_eval_count": 1255,
+        "prompt_eval_cached_count": 326,
+        "prompt_eval_duration": 291601000,
+        "eval_count": 109,
+        "eval_duration": 1422730000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_1",
+        "text": "Things we do at SaaStr we couldn’t 180 days ago: - Have 40,000+ conversations with founders on our AI - Rewrite our core flows on SaaStr website with Loveable + Claude Code - Automate outbound to 20,000 alumni of our events - Generate $600,000 in pipeline without a human A good start to 2025. Let’s see what 2H’25 brings."
+      },
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      }
+    ],
+    "A": "When you build your first product, the one that will get traction and drive real revenue for you.\nWhat’s most often what kills it is that there isn’t really any “product-market fit” yet — but people who buy don’t know this either.\nThe only way to figure out whether anyone actually wants it? The old-school way:\nSell some stuff.\nThen listen.\nThen improve.\nRepeat until someone buys enough to pay salaries.\nThis can be done on a small scale. You just need to sell something to someone else before you spend too much money trying to do so.\n\nBut even more importantly: This has worked at least as well for the very largest B2B companies ever built. Salesforce, Dropbox, Slack. All started selling to someone early.\nIt doesn’t have to be perfect.\nYou just need to sell enough to learn enough to make progress. And that requires taking action today rather than waiting for things to come together perfectly tomorrow.\nSo the mistake I see many founders make here is building something they’re proud of … then realizing nobody cares after months of marketing, sales outreach, etc.\nAt this point, you’ve spent money on marketing and sales, which might not get recovered from initial customers, plus time, and energy. But maybe worse, you haven’t learned anything useful. Maybe you still believe everyone needs your thing.\nIf you had sold a few units instead, you’d know what works, and what doesn’t. You could iterate faster. You’d probably have at least some revenue coming in.\nAnd that would give you options. Options like pivoting to another product if needed. Or raising capital earlier.\nOptions like going fast without needing to prove anything up front. Which is exactly how many successful startups got off the ground.\nDon’t build a product you think should exist.\nBuild something people want to buy.\nAnd start doing it now.\nEven if it’s imperfect. Even if it’s",
+    "B": "As you build your SaaS business, it's easy to get caught up in the excitement of growth and expansion. But here's the thing - there's one crucial metric that can make or break your company.\n\nI'm talking about churn rate. Specifically, I mean customer lifetime value (CLV) vs. monthly recurring revenue (MRR). You see, when MRR is significantly higher than CLV, it might be tempting to keep pushing for more sales, but this strategy can backfire quickly.\n\nLet me give you a scenario: \"Sarah\" just raised $5 million from Series A investors who believe her SaaS product will hit $10 million in ARR within two years. However, as she digs into her data, Sarah realizes that her average customer pays around $1,000 per year, and most customers cancel after six months. That means her actual annualized revenue retention rate is only 80%. If she scales too aggressively without addressing this underlying issue, she'll either burn through cash fast or end up disappointing investors.\n\nIn other words, prioritize reducing churn over accelerating growth. Your long-term success depends on understanding where these boundaries lie."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

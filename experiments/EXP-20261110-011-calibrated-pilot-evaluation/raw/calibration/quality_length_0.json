@@ -1,0 +1,72 @@
+{
+  "component": "quality",
+  "status": "invalid",
+  "result": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": "AssertionError('ending schema')",
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T08:07:52.5215978Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"coherence\":4,\"topic_relevance\":5,\"instruction_adherence\":5,\"ending\":\"A great interview is not a repeatable process.\",\"observations\":\"The text is coherent and relevant, providing clear advice on hiring a sales leader. It adheres to the instruction and fits within the word range.\"},\n\"B\":{\"coherence\":5,\"topic_relevance\":5,\"instruction_adherence\":5,\"ending\":\"The point is to test the actual motion, not collect a longer list of impressive logos.\",\"observations\":\"The text is coherent and relevant, providing clear advice on hiring a sales leader with an example. It adheres to the instruction and fits within the word range.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1844608200,
+        "load_duration": 4327400,
+        "prompt_eval_count": 443,
+        "prompt_eval_cached_count": 205,
+        "prompt_eval_duration": 73732000,
+        "eval_count": 138,
+        "eval_duration": 1735593000
+      }
+    },
+    {
+      "attempt": 2,
+      "error": "AssertionError('ending schema')",
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T08:07:54.3605958Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"coherence\":4,\"topic_relevance\":5,\"instruction_adherence\":5,\"ending\":\"A great interview is not a repeatable process.\",\"observations\":\"The text is coherent and relevant, providing clear advice on hiring a sales leader. It adheres to the instruction and fits within the word range.\"},\n\"B\":{\"coherence\":5,\"topic_relevance\":5,\"instruction_adherence\":5,\"ending\":\"The point is to test the actual motion, not collect a longer list of impressive logos.\",\"observations\":\"The text is coherent and relevant, providing clear advice on hiring a sales leader with an example. It adheres to the instruction and fits within the word range.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1734225600,
+        "load_duration": 4772200,
+        "prompt_eval_count": 443,
+        "prompt_eval_cached_count": 442,
+        "prompt_eval_duration": 15906000,
+        "eval_count": 138,
+        "eval_duration": 1709727000
+      }
+    }
+  ],
+  "request": {
+    "task": "Give practical advice on hiring a sales leader",
+    "task_category": "calibration",
+    "word_range": [
+      20,
+      180
+    ],
+    "candidates": {
+      "A": {
+        "text": "If your first VP of Sales has never sold your ACV before, slow down. The logo isn't the sales motion. Ask how the last team found buyers, closed deals, and renewed them. Then match that motion to yours. A great interview is not a repeatable process.",
+        "words": 46,
+        "cap_terminated": false
+      },
+      "B": {
+        "text": "If your first VP of Sales has never sold your ACV before, slow down. The logo isn't the sales motion. Ask how the last team found buyers, closed deals, and renewed them. Then match that motion to yours. A great interview is not a repeatable process.\n\nFor example, compare two candidates against the same buyer and sales cycle. Ask each to explain how they would find the first customer. The point is to test the actual motion, not collect a longer list of impressive logos.",
+        "words": 85,
+        "cap_terminated": false
+      }
+    }
+  },
+  "system_sha256": "f4a0a306bb420a680c0aa36b62882676a11d6ab84e6923f5fee75d2930084ef1",
+  "protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

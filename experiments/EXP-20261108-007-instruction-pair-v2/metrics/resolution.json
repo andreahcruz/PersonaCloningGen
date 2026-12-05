@@ -1,0 +1,73 @@
+{
+  "before": {
+    "train:blog:opening": 1360,
+    "train:blog:continuation": 7731,
+    "validation:blog:continuation": 466,
+    "validation:blog:opening": 327,
+    "test:blog:opening": 325,
+    "test:blog:unchanged": 173,
+    "test:blog:continuation": 463,
+    "validation:blog:unchanged": 172,
+    "train:blog:unchanged": 170
+  },
+  "after": {
+    "train:blog:opening": 1328,
+    "train:blog:continuation": 7556,
+    "validation:blog:continuation": 466,
+    "validation:blog:opening": 327,
+    "test:blog:opening": 325,
+    "test:blog:unchanged": 173,
+    "test:blog:continuation": 463,
+    "validation:blog:unchanged": 172,
+    "train:blog:unchanged": 155
+  },
+  "rows": 10965,
+  "dispositions": {
+    "MANUAL_REVIEW": 18,
+    "EXCLUDE": 16
+  },
+  "removed_rows": 222,
+  "removed_groups": 34,
+  "unresolved_handling": "All MANUAL_REVIEW families quarantined from both arms; no automatic repair",
+  "supervised_delta": 0,
+  "new_leakage": false,
+  "historical_inputs_unchanged": true,
+  "evaluation_counts": {
+    "complete_blog": 167,
+    "continuation": 441,
+    "opening": 307
+  },
+  "lengths": {
+    "control:train": {
+      "min": 78,
+      "median": 377,
+      "max": 512
+    },
+    "independent:train": {
+      "min": 73,
+      "median": 371,
+      "max": 512
+    },
+    "control:validation": {
+      "min": 92,
+      "median": 422,
+      "max": 512
+    },
+    "independent:validation": {
+      "min": 92,
+      "median": 422,
+      "max": 512
+    },
+    "control:test": {
+      "min": 81,
+      "median": 425,
+      "max": 512
+    },
+    "independent:test": {
+      "min": 81,
+      "median": 425,
+      "max": 512
+    }
+  },
+  "readiness": "CONDITIONAL_CPU_READY_FOR_OWNER_REVIEW; attribution limitations and unrun GPU feasibility/calibration disclosed"
+}

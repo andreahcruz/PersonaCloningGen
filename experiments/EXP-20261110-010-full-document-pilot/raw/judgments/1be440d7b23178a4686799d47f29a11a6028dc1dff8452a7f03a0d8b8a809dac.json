@@ -1,0 +1,61 @@
+{
+  "id": "blog:2956:c74e421ded21",
+  "group_id": "878cd2cdb66129816924fbc93a99b8a51a671ff27a57c2a57919bcdfeac89d0c",
+  "status": "scored",
+  "anonymous_key": {
+    "A": "pilot",
+    "B": "unchanged_base"
+  },
+  "scores": {
+    "A": {
+      "author_style": 4,
+      "organization_coherence": 4,
+      "instruction_adherence": 3,
+      "topic_relevance": 4,
+      "factual_support": 3,
+      "unsupported_spans": [
+        "SAP doesn’t scale via word-of-mouth.",
+        "HubSpot has some viral elements, but isn’t really virally scalable today.",
+        "Maybe that changes one day."
+      ],
+      "explanation": "Candidate A captures the essence of the topic but diverges from the reference's structure and tone. It provides a list of examples and anecdotes that are not directly supported by the reference. The authorial voice is somewhat similar but lacks the specific and detailed analysis present in the reference."
+    },
+    "B": {
+      "author_style": 5,
+      "organization_coherence": 5,
+      "instruction_adherence": 5,
+      "topic_relevance": 5,
+      "factual_support": 4,
+      "unsupported_spans": [
+        "Unlike consumer-facing products where word-of-mouth can drive rapid growth, B2B SaaS requires lengthy decision-making processes.",
+        "Enterprise software adoption involves multiple stakeholders, procurement procedures, and cost-benefit analyses – making organic growth slower but more predictable.",
+        "These metrics provide a clearer picture of long-term sustainability rather than short-lived, highly infectious marketing fads."
+      ],
+      "explanation": "Candidate B closely follows the reference's structure and tone, providing a clear and coherent argument about the low viral coefficient in SaaS and its implications. It adheres well to the task and instruction, maintaining a consistent and relevant discussion throughout. However, it includes unsupported specific claims about the nature of B2B SaaS and the importance of certain metrics."
+    }
+  },
+  "attempts": [
+    {
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T02:51:10.4690943Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"A\": {\n    \"author_style\": 4,\n    \"organization_coherence\": 4,\n    \"instruction_adherence\": 3,\n    \"topic_relevance\": 4,\n    \"factual_support\": 3,\n    \"unsupported_spans\": [\n      \"SAP doesn’t scale via word-of-mouth.\",\n      \"HubSpot has some viral elements, but isn’t really virally scalable today.\",\n      \"Maybe that changes one day.\"\n    ],\n    \"explanation\": \"Candidate A captures the essence of the topic but diverges from the reference's structure and tone. It provides a list of examples and anecdotes that are not directly supported by the reference. The authorial voice is somewhat similar but lacks the specific and detailed analysis present in the reference.\"\n  },\n  \"B\": {\n    \"author_style\": 5,\n    \"organization_coherence\": 5,\n    \"instruction_adherence\": 5,\n    \"topic_relevance\": 5,\n    \"factual_support\": 4,\n    \"unsupported_spans\": [\n      \"Unlike consumer-facing products where word-of-mouth can drive rapid growth, B2B SaaS requires lengthy decision-making processes.\",\n      \"Enterprise software adoption involves multiple stakeholders, procurement procedures, and cost-benefit analyses – making organic growth slower but more predictable.\",\n      \"These metrics provide a clearer picture of long-term sustainability rather than short-lived, highly infectious marketing fads.\"\n    ],\n    \"explanation\": \"Candidate B closely follows the reference's structure and tone, providing a clear and coherent argument about the low viral coefficient in SaaS and its implications. It adheres well to the task and instruction, maintaining a consistent and relevant discussion throughout. However, it includes unsupported specific claims about the nature of B2B SaaS and the importance of certain metrics.\"\n  }\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 5772281600,
+        "load_duration": 5787100,
+        "prompt_eval_count": 2965,
+        "prompt_eval_cached_count": 207,
+        "prompt_eval_duration": 763567000,
+        "eval_count": 373,
+        "eval_duration": 4883842000
+      },
+      "valid": true
+    }
+  ],
+  "protocol_sha256": "0f7c97484ad351f98689bec525b9f810a627ae729c8ab247887d7d16c01c96a8",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

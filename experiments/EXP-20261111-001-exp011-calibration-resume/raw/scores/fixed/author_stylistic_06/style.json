@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Uses direct address, plain diction, and actionable framing. However, lacks the conversational rhythm and concise paragraphs of the style excerpts."
+    },
+    "B": {
+      "author_style": 2,
+      "observations": "Lacks the plain diction and concise paragraphs of the style excerpts, instead opting for a more detailed and less conversational tone."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:56:03.0927384Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Uses direct address, plain diction, and actionable framing. However, lacks the conversational rhythm and concise paragraphs of the style excerpts.\"},\"B\":{\"author_style\":2,\"observations\":\"Lacks the plain diction and concise paragraphs of the style excerpts, instead opting for a more detailed and less conversational tone.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1274435900,
+        "load_duration": 5314400,
+        "prompt_eval_count": 1478,
+        "prompt_eval_cached_count": 652,
+        "prompt_eval_duration": 238775000,
+        "eval_count": 75,
+        "eval_duration": 966946000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      },
+      {
+        "id": "anchor_linkedin_3",
+        "text": "There are two things I see SaaS entrepreneurs who are post-Traction and post-Scale say again and again: 1) We’re So Sticky. Once we’re in, it’s so hard to rip us out. 2) Our Churn is Basically Zero in the Enterprise. We’re doing great because No One Leaves. If you’re coming from a Freemium background, or B2C, that will sound amazing! Compare Freemium churn rates of 2-3% a month, to Enterprise SaaS net churn (including upsell / upgrades) that is often less than zero … man it sounds like those Enterprise customers don’t go anywhere. And in truth, Enterprise customers usually don’t go anywhere for 1 or 2 or even 3"
+      }
+    ],
+    "A": "**Founder Note**\n\nWe just wrapped up an incredible spring semester at SaaStr University, with thousands of founders and sales teams tuning in to learn from the best in the business.\n\nLet me give you a quick example of what we're talking about. Imagine Sarah, founder of a $10M ARR B2B SaaS company. She wants to triple revenue this year but is struggling to get her growth strategy right. After watching our sessions on customer success, pricing, and go-to-market strategies, she comes away with actionable insights and a clear plan to tackle these challenges head-on.\n\nHere are two key takeaways:\n\n1. **Customer Success is Revenue**: We heard directly from top Customer Success leaders how CS can drive significant revenue lift - often rivaling that of Sales teams.\n2. **Pricing Strategy Matters**: Our experts showed us how getting your pricing model wrong can be a major barrier to growth - and shared specific tactics for optimizing prices without sacrificing revenue.\n\nThe biggest tradeoff here? You need to invest time upfront to develop a solid understanding of these critical areas. But trust us, it'll pay off tenfold when it comes to driving sustainable growth and revenue expansion.",
+    "B": "SaaStr University is an incredible resource for founders who want to learn directly from top SaaS operators.\nThey offer free online classes that you can watch at any time, with topics ranging from growth marketing to product development.\n\nFor instance, the “How To Build A $100 Million+ ARR Company” class features lessons on how to build and scale your business.\nOne of those lessons comes from Peter Kazanjian, former CEO of Clearbit:\nHe suggests using a combination of paid ads and organic search engine optimization (SEO) to drive traffic to your website.\nKazanjian recommends allocating 70% of your budget to paid advertising and 30% to SEO efforts.\nThis approach allows you to quickly capture new leads while also building long-term visibility through SEO.\nHere’s what this might look like in practice:\n\nLet’s say you’re running a B2B software company targeting small businesses.\nYour target audience uses Google Search extensively, so SEO is crucial for reaching them.\nYou decide to allocate 70% of your ad spend ($10,000 per month) towards targeted Google Ads and 30% ($5,000 per month) towards SEO work.\nOver three months, your paid ads generate 1,500 clicks, converting at 20%.\nIn contrast, your SEO efforts attract 800 visitors each month, but only convert 0.5% of them into customers due to higher competition and less precise targeting.\nAt first glance, it looks like your paid strategy has more immediate impact.\nHowever, over six months, your total revenue from both channels grows significantly.\nThe 1,500 monthly clicks from paid ads translate to $75,000 in revenue per month, assuming a conversion rate of 25% after some initial refinement.\nMeanwhile, your SEO efforts start generating around $400 per day in revenue – almost $15,000 per month.\nIt takes longer for SEO to gain traction, but as these numbers show, it pays off bigly when done well.\nAs time goes by, the gap between your paid and organic channels closes further.\nAfter nine months, your SEO efforts have brought in nearly $50,000 per month in revenue, putting it just below your paid channel.\nThat leaves room to reallocate some budget back toward SEO.\nWhile this specific allocation isn’t set in stone, it illustrates the value of balancing paid and organic strategies.\nWith a strong foundation built on both sides, you’ll be better equipped to adapt to changes in user behavior and stay ahead of competitors.\nIf you haven't already, check out the course materials and"
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

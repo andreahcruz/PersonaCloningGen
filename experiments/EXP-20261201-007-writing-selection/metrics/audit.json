@@ -1,0 +1,289 @@
+{
+  "exposure": {
+    "inventory_rows": 5778,
+    "visits": 720,
+    "unique_visited": 624,
+    "repeated_ids": 66,
+    "max_repeats": 5,
+    "kinds": {
+      "persona": 405,
+      "guided": 40,
+      "topic": 90,
+      "style": 34,
+      "realization": 106,
+      "counterfactual": 23,
+      "capability": 22
+    },
+    "kind_match": true,
+    "style_visits": 34,
+    "media": {
+      "blog": 316,
+      "x": 68,
+      "linkedin": 117,
+      "opening": 51,
+      "continuation": 98,
+      "dear_saastr": 43,
+      "record": 22,
+      "qa": 5
+    },
+    "supervised_tokens": {
+      "persona": 295590,
+      "guided": 12558,
+      "topic": 20316,
+      "style": 17676,
+      "realization": 101553,
+      "counterfactual": 20011,
+      "capability": 454
+    },
+    "sequence_tokens": {
+      "min": 74,
+      "p50": 619,
+      "p90": 1593,
+      "max": 2047
+    },
+    "topic_inventory_by_medium": {
+      "linkedin": 53,
+      "x": 1
+    },
+    "topic_rows_visited_by_medium": {
+      "linkedin": 40,
+      "x": 1
+    },
+    "topic_x_visits": 3,
+    "topic_x_ids": [
+      "topic-x:11521:complete_short"
+    ],
+    "windows": {
+      "through_60": {
+        "steps": [
+          0,
+          60
+        ],
+        "visits": 240,
+        "unique_ids": 230,
+        "kinds": {
+          "persona": 135,
+          "guided": 16,
+          "topic": 30,
+          "style": 15,
+          "realization": 29,
+          "counterfactual": 8,
+          "capability": 7
+        },
+        "media": {
+          "blog": 110,
+          "x": 22,
+          "linkedin": 38,
+          "opening": 18,
+          "continuation": 29,
+          "dear_saastr": 13,
+          "record": 7,
+          "qa": 3
+        },
+        "supervised_tokens": {
+          "persona": 94881,
+          "guided": 4102,
+          "topic": 7314,
+          "style": 8575,
+          "realization": 29997,
+          "counterfactual": 6405,
+          "capability": 143
+        }
+      },
+      "through_120": {
+        "steps": [
+          0,
+          120
+        ],
+        "visits": 480,
+        "unique_ids": 436,
+        "kinds": {
+          "persona": 270,
+          "guided": 27,
+          "topic": 60,
+          "style": 28,
+          "realization": 65,
+          "counterfactual": 15,
+          "capability": 15
+        },
+        "media": {
+          "blog": 214,
+          "x": 41,
+          "linkedin": 76,
+          "opening": 39,
+          "continuation": 64,
+          "dear_saastr": 27,
+          "record": 15,
+          "qa": 4
+        },
+        "supervised_tokens": {
+          "persona": 195160,
+          "guided": 8610,
+          "topic": 13743,
+          "style": 15017,
+          "realization": 65926,
+          "counterfactual": 11834,
+          "capability": 312
+        }
+      },
+      "through_180": {
+        "steps": [
+          0,
+          180
+        ],
+        "visits": 720,
+        "unique_ids": 624,
+        "kinds": {
+          "persona": 405,
+          "guided": 40,
+          "topic": 90,
+          "style": 34,
+          "realization": 106,
+          "counterfactual": 23,
+          "capability": 22
+        },
+        "media": {
+          "blog": 316,
+          "x": 68,
+          "linkedin": 117,
+          "opening": 51,
+          "continuation": 98,
+          "dear_saastr": 43,
+          "record": 22,
+          "qa": 5
+        },
+        "supervised_tokens": {
+          "persona": 295590,
+          "guided": 12558,
+          "topic": 20316,
+          "style": 17676,
+          "realization": 101553,
+          "counterfactual": 20011,
+          "capability": 454
+        }
+      },
+      "after_120": {
+        "steps": [
+          120,
+          180
+        ],
+        "visits": 240,
+        "unique_ids": 225,
+        "kinds": {
+          "persona": 135,
+          "guided": 13,
+          "topic": 30,
+          "style": 6,
+          "realization": 41,
+          "counterfactual": 8,
+          "capability": 7
+        },
+        "media": {
+          "blog": 102,
+          "opening": 12,
+          "linkedin": 41,
+          "dear_saastr": 16,
+          "x": 27,
+          "continuation": 34,
+          "qa": 1,
+          "record": 7
+        },
+        "supervised_tokens": {
+          "persona": 100430,
+          "guided": 3948,
+          "topic": 6573,
+          "style": 2659,
+          "realization": 35627,
+          "counterfactual": 8177,
+          "capability": 142
+        }
+      }
+    }
+  },
+  "persona_media": {
+    "blog": 1112,
+    "opening": 775,
+    "dear_saastr": 158,
+    "x": 682,
+    "linkedin": 290,
+    "continuation": 504,
+    "qa": 21
+  },
+  "topics": {
+    "funnel": {
+      "all:linkedin": 150,
+      "accept:linkedin": 114,
+      "old_label_gate:linkedin": 86,
+      "new_keep:linkedin": 74,
+      "not_in_joint_persona:linkedin": 39,
+      "old_reveals_reject:linkedin": 4,
+      "new_reject:linkedin": 1,
+      "all:x": 100,
+      "accept:x": 55,
+      "old_label_gate:x": 45,
+      "not_in_joint_persona:x": 54,
+      "new_keep:x": 1
+    },
+    "classes": {
+      "linkedin:topical": 71,
+      "linkedin:distinctive_span": 1,
+      "linkedin:ordinary_span_overlap": 2,
+      "linkedin:ordinary_phrase_overlap": 1,
+      "x:topical": 1
+    },
+    "decisions": {
+      "linkedin:ABSTAIN_UNCERTAIN": 27,
+      "linkedin:AUTO_ACCEPT": 114,
+      "linkedin:AUTO_REJECT": 9,
+      "x:AUTO_ACCEPT": 55,
+      "x:AUTO_REJECT": 14,
+      "x:ABSTAIN_UNCERTAIN": 31
+    },
+    "matched": {
+      "linkedin": 75,
+      "x": 1
+    },
+    "examples": [
+      {
+        "platform": "linkedin",
+        "source_document_id": "linkedin:1397",
+        "topic": "recruiting and managing a small sales team before becoming a VP of Sales",
+        "old_rejected": true,
+        "new_label": "distinctive_span",
+        "new_kept": false,
+        "repair_count": 0,
+        "snippet": "What's #1 on the path to becoming a great VP of Sales? Each story is different, but there is one clear penultimate step, one rite of passage to VP of Sales you just have to pass fi"
+      },
+      {
+        "platform": "linkedin",
+        "source_document_id": "linkedin:1108",
+        "topic": "AI products in sales & marketing becoming features of larger platforms",
+        "old_rejected": true,
+        "new_label": "ordinary_span_overlap",
+        "new_kept": true,
+        "repair_count": 0,
+        "snippet": "I don\u2019t mean to sound like a curmudgeon But I feel like a lot of AI products in sales & marketing that have a bit of traction are just going to be features in larger platforms Not "
+      },
+      {
+        "platform": "linkedin",
+        "source_document_id": "linkedin:336",
+        "topic": "startup and venture capital conversations",
+        "old_rejected": true,
+        "new_label": "ordinary_phrase_overlap",
+        "new_kept": true,
+        "repair_count": 0,
+        "snippet": "\"We\u2019re back!! Jason M. Lemkin Lemkin, Harry Stebbings, and Rory O'Driscoll diving into the startup and venture capital conversations that actually matter\u2014from Benchmark\u2019s mastercla"
+      },
+      {
+        "platform": "linkedin",
+        "source_document_id": "linkedin:1328",
+        "topic": "signs your VP of Sales is struggling",
+        "old_rejected": true,
+        "new_label": "ordinary_span_overlap",
+        "new_kept": true,
+        "repair_count": 0,
+        "snippet": "A sign your VP of Sales is really struggling: When their best answer to slow sales is to hire more AEs. Of course you need enough reps to hit the plan, and enough capacity to hit t"
+      }
+    ]
+  }
+}

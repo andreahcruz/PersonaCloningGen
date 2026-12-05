@@ -1,0 +1,39 @@
+experiment_id: EXP-20261121-004-final-readiness
+timestamp: "2026-11-21T20:55:00+00:00"
+execution_commands:
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-004-final-readiness/config/audit_frozen_test.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-004-final-readiness/config/streamlit_apptest.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000"
+  - "curl.exe POST /generate for the October blog, the production blog, youtube_script, ollama, and an unknown backend"
+  - ".venv-test\\Scripts\\python.exe -m pytest tests/test_checkpoint250_pipeline.py tests/test_demo_backend.py tests/test_ui.py -q"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "n/a: no training file was written"
+  source_hashes: {}
+  processed_dataset_hash: "n/a: no new training file was written"
+  split_manifest_hash: "1e3ae21d2dd857c097b8d6816bb0941376d3f6719d142bd0f78a8c1848a8b3f6"
+  gold_eval_hash: "n/a: data/openai_ft/lemkin_gold_eval.jsonl was not read or used as a prompt; the frozen test file was counted, not generated"
+rag:
+  persona_profile_hash: "n/a: persona stayed off"
+  chroma_collection: lemkin_train_only
+  index_version_or_snapshot: "lemkin_train_only count 21193; LightRAG storage_expand_v1 was not re-queried; the 3-document default store was not used"
+  embedding_model: "n/a: no new embedding call"
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: "checkpoint 250; October 768 default; production 2008 only on an explicit request; temperature 0.7; top_p 0.9; repetition_penalty 1.15; retrieval off"
+  random_seed: "250 on the production API call; the October API call used the route default 42"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a: no judge was called and the frozen test was not scored"
+  judge_config: "existing evaluators were not edited"
+environment:
+  python_version: "3.11.9 for generation; 3.10 for the 14 unit tests"
+  package_snapshot: "torch 2.10.0+cu128, unsloth 2026.5.2, transformers 5.5.0 in the training venv; streamlit 1.67.0 and fastapi 0.165.0 in an external target; host numpy stayed 2.3.5"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB; a new nvidia-smi peak was not sampled"
+outputs:
+  raw: "raw/streamlit_apptest.json, raw/api_blog.json, raw/api_production.json, raw/api_youtube.json, raw/api_ollama.json, raw/api_bad_backend.json"
+  metrics: metrics/frozen_test_audit.json
+  warnings_and_failures: "Graphical browser did not commit a topic. Ollama POST returned HTTP 502 because lemkin_content is missing. test_ui skipped in .venv-test because that env has no Streamlit. LightRAG was not queried again. The frozen test was not generated."

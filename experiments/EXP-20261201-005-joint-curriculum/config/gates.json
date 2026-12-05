@@ -1,0 +1,8 @@
+{
+  "fact_prompts": ["repeat", "associate", "blog-fact", "blog-counter"],
+  "fact_gate": "at least 3 of 4 contain the supplied ARR and not the swapped ARR",
+  "blog_prompts": ["blog-a", "blog-b", "blog-c"],
+  "style_gate": "mean blog style distance no more than 0.15 worse than pass 2 on the same three prompts",
+  "social_gate": "at least 2 of 3 topic posts end before the ceiling and stay under 280 characters for X",
+  "promotion": "both the fact gate and the style gate, otherwise pass 2 stays"
+}

@@ -1,0 +1,42 @@
+experiment_id: EXP-20261120-002-reverse-instruction-sft
+timestamp: "2026-11-20T16:50:00+00:00"
+execution_commands:
+  - "python -B experiments/EXP-20261120-002-reverse-instruction-sft/config/build_visits.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261120-002-reverse-instruction-sft/config/train.py a"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261120-002-reverse-instruction-sft/config/train.py b"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261120-002-reverse-instruction-sft/config/generate.py development"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261120-002-reverse-instruction-sft/config/score.py development"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261118-001-controlled-blog-sft/raw/included_train.jsonl
+  source_hashes:
+    control_visits: c3af631014e187df13938b94293e55843a29ef5618b363b63b9f36921caeca41
+    reverse_visits: 268004a3de6331a0c281640d1c89568fffe7240c57da4dab43cd6eb93bb89cc0
+    eval_topics: f032f58e84205c2e564f9fb058a2312d9c3a8a84105709816dc0c845328c3d46
+  processed_dataset_hash: c3af631014e187df13938b94293e55843a29ef5618b363b63b9f36921caeca41
+  split_manifest_hash: "train families from the EXP-20261118-001 included list"
+  gold_eval_hash: "n/a: the 30-topic gold file was not read"
+rag:
+  persona_profile_hash: "n/a: retrieval is off and the persona JSON is not a training input"
+  chroma_collection: "n/a: retrieval is off"
+  index_version_or_snapshot: "n/a: retrieval is off"
+  embedding_model: "n/a: retrieval is off"
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: "checkpoint 250 init; rank 16; alpha 32; NF4; bf16; microbatch 1; accumulation 16; lr 1e-5; cosine; 115 steps; seed 250; max length 16384"
+  random_seed: 250
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a: writing-quality judge not run"
+  judge_config: "October voice_distance and eval_tools.voice_fixed imported, not edited"
+environment:
+  python_version: "3.11.9 in host_finetune/.venv for training; build used the system interpreter"
+  package_snapshot: "torch 2.10.0+cu128; unsloth 2026.5.2; xformers fallback"
+  hardware: "NVIDIA GeForce RTX 5070 Ti 16GB; 31.16 GiB host RAM"
+outputs:
+  raw: PAIRED_GENERATIONS.jsonl
+  metrics: metrics/development_contrasts.json
+  warnings_and_failures: "Arm B resumed after host-RAM stops at steps 59 and 87. Neither final checkpoint cleared the development gate. Confirmation and guided generation were not run. The writing-quality judge was not run."

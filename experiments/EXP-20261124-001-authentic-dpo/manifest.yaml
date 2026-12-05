@@ -1,0 +1,41 @@
+experiment_id: EXP-20261124-001-authentic-dpo
+timestamp: "2026-11-24T17:50:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261124-001-authentic-dpo/config/select_titles.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261124-001-authentic-dpo/config/generate_rejected.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261124-001-authentic-dpo/config/assemble_pairs.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261124-001-authentic-dpo/config/train.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261124-001-authentic-dpo/config/generate_eval.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261124-001-authentic-dpo/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "raw/pairs_base.jsonl; raw/pairs_checkpoint250.jsonl"
+  source_hashes: {}
+  processed_dataset_hash: "12 train articles; base and checkpoint-250 rejections"
+  split_manifest_hash: "train only; development, confirmation, 32-topic ids, and blog:1 excluded"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "dpo bb8f1530076d82638ee982002c0dc941b5c8e35ba4273adddecd9b108daec025; sft e9b6905c01ec7f48103febf65367fcabd173015059c90c98d70b014969917fdc; checkpoint 250 unchanged 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed"
+  config: "DPO beta 0.1; lr 5e-6; 24 steps; max length 896; reference is frozen checkpoint 250; continued SFT uses the same chosen rows and step count"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October style, fixed 200, fixed 400, perspective, topic coverage; paired intervals seed 298; not a preregistered selection screen"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti; peak allocated 11721.6 MiB"
+outputs:
+  raw: "raw/pairs_base.jsonl; raw/pairs_checkpoint250.jsonl; raw/dpo_adapter; raw/sft_adapter; raw/generations.jsonl"
+  metrics: "metrics/pair_summary.json; metrics/reference_logprobs.json; metrics/training.json; metrics/scored.jsonl; metrics/paired.json"
+  warnings_and_failures: "Final DPO loss is near zero on 12 truncated pairs. Checkpoint-250 rejections were built and not used for this training objective. No adapter was promoted."
+status: complete

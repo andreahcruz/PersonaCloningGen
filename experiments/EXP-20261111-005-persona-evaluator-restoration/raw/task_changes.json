@@ -1,0 +1,23 @@
+{
+  "new": [
+    "host_finetune/persona_evaluator.py",
+    "host_finetune/persona_evaluator.json",
+    "tests/test_persona_evaluator.py",
+    "docs/evaluation/ACTIVE_PERSONA_EVALUATOR.md"
+  ],
+  "modified": [
+    "docs/evaluation/README.md",
+    "docs/DECISION_LOG.md",
+    "docs/project/state.json",
+    "docs/project/tasks.json",
+    "docs/project/HANDOFF.md"
+  ],
+  "isolated_evidence_directory": "experiments\\EXP-20261111-005-persona-evaluator-restoration",
+  "reversal_scope": "Remove the new active entry point/profile and its references, DEC-033 and FT-EVAL-RESTORE-01 if explicitly requested. Preserve experiment evidence and all pre-existing dirty changes; no repository-wide restore.",
+  "source_sha256": {
+    "host_finetune/persona_evaluator.py": "12dec26baa2f5cff005c46175b0e9e977e350117d1e7ec463e345cda9eb5e38f",
+    "host_finetune/persona_evaluator.json": "0f97c8be314bba99bd88a34394ed262f4f56efaadef70f049bcb842e60f1a358",
+    "tests/test_persona_evaluator.py": "2e204f0becd2f2f121be83be5bababab43c7640c9c198d09f0dfdadb9fbdcdd7",
+    "docs/evaluation/ACTIVE_PERSONA_EVALUATOR.md": "4b02ecc29c221e98cb96053987a3ff810b5f7da5297abbe6d774143fda93b108"
+  }
+}

@@ -1,0 +1,1349 @@
+{
+  "experiments": [
+    {
+      "experiment_id": "EXP-20260927-001-baseline-reproduction",
+      "status": null,
+      "timestamp": "2026-09-27T22:56:06-07:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20260927-001-baseline-reproduction/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20260928-002-grouped-split",
+      "status": null,
+      "timestamp": "2026-09-28T02:33:12-07:00",
+      "hypothesis": "can the frozen 19,321-row training file be assigned to train, validation, and test so that chunks of one post, normalized-exact copies, and Jaccard \u2265 0.8 near-duplicates stay inside one split?",
+      "manifest": "experiments/EXP-20260928-002-grouped-split/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261001-001-cleaned-sft-split",
+      "status": null,
+      "timestamp": "2026-10-01T02:30:26-07:00",
+      "hypothesis": "after the cleaned corpus keeps essay text past tweet embeds and rejoins newlines inside URL paths, can that corpus become a 512-token QLoRA file with a medium in each instruction, and a grouped 80/10/10 split that keeps every chunk of one source line in one split?",
+      "manifest": "experiments/EXP-20261001-001-cleaned-sft-split/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261001-002-medium-stratified-split",
+      "status": null,
+      "timestamp": "2026-10-01T03:02:52-07:00",
+      "hypothesis": "after long essays are split on section headings when they do not fit, can validation and test each keep about 10 percent of every medium instead of filling up with leftover X posts?",
+      "manifest": "experiments/EXP-20261001-002-medium-stratified-split/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261001-008-repaired-balanced-split",
+      "status": null,
+      "timestamp": "2026-10-01T19:51:00-07:00",
+      "hypothesis": "can the 512-token fit keep paragraph breaks and keep a colon lead-in with the list that follows it, then still produce a per-medium 80/10/10 split?",
+      "manifest": "experiments/EXP-20261001-008-repaired-balanced-split/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261003-001-complete-source-sft",
+      "status": null,
+      "timestamp": null,
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261003-001-complete-source-sft/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261003-002-complete-source-sft-v2",
+      "status": null,
+      "timestamp": null,
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261003-002-complete-source-sft-v2/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261003-003-complete-source-sft-v3",
+      "status": null,
+      "timestamp": null,
+      "hypothesis": "can complete source documents produce faithful SFT targets while preserving the repaired EXP-008 ownership and avoiding known truncation/echo/leakage mechanisms?",
+      "manifest": "experiments/EXP-20261003-003-complete-source-sft-v3/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261003-004-relabel-continuations",
+      "status": null,
+      "timestamp": null,
+      "hypothesis": "can the repaired 512-token training rows be filtered and relabeled so `<|eot_id|>` marks the end of the requested text, without refitting or rewriting raw posts?",
+      "manifest": "experiments/EXP-20261003-004-relabel-continuations/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261003-005-relabel-qlora",
+      "status": null,
+      "timestamp": null,
+      "hypothesis": "if the only change from the repaired rank-16 run is the EXP-20261003-004 training file, do early `<|eot_id|>` stops and mid-sentence stops fall?",
+      "manifest": "experiments/EXP-20261003-005-relabel-qlora/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261004-001-relabel-audit",
+      "status": null,
+      "timestamp": null,
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261004-001-relabel-audit/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261004-002-relabel-audit",
+      "status": null,
+      "timestamp": null,
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261004-002-relabel-audit/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261004-004-relabel-factual-rag-sanity",
+      "status": "development sanity; generation complete; scoring skipped",
+      "timestamp": "2026-10-05T00:03:56.453150+00:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261004-004-relabel-factual-rag-sanity/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261004-007-unified-rescore",
+      "status": null,
+      "timestamp": null,
+      "hypothesis": "on the saved drafts, which models pass completion, copying, format, and applicable grounding gates, and how do the separate persona, perspective, writing, task, and diagnostic scores look?",
+      "manifest": "experiments/EXP-20261004-007-unified-rescore/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261004-008-writing-evidence",
+      "status": null,
+      "timestamp": null,
+      "hypothesis": "which saved drafts are well written, which retrieval-on claims are supported by the saved passages, and which advice claims match held-out Lemkin evidence?",
+      "manifest": "experiments/EXP-20261004-008-writing-evidence/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261004-009-dense-rag-v1",
+      "status": null,
+      "timestamp": "2026-10-05T04:05:26.747964+00:00",
+      "hypothesis": "what does the frozen dense retriever return, and what is wrong with the chunks, before any relevance labels exist?",
+      "manifest": "experiments/EXP-20261004-009-dense-rag-v1/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261004-010-retrieval-qrels-v1",
+      "status": null,
+      "timestamp": "2026-10-05T04:24:53.341819+00:00",
+      "hypothesis": "which train-owned documents does frozen Dense RAG v1 place in the top 20, and which of those should a reviewer grade before any retrieval architecture changes?",
+      "manifest": "experiments/EXP-20261004-010-retrieval-qrels-v1/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261004-013-relabel-factual-capsule",
+      "status": null,
+      "timestamp": "2026-10-05T05:16:41Z",
+      "hypothesis": "can one adapter-off distillation turn the frozen top-4 passages into a neutral evidence capsule that Relabel then uses, without the capsule or the final draft copying 12 contiguous source words?",
+      "manifest": "experiments/EXP-20261004-013-relabel-factual-capsule/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261004-015-relabel-atomic-evidence",
+      "status": null,
+      "timestamp": "2026-10-05T05:35:38Z",
+      "hypothesis": "can adapter-off extraction plus a source-span check and a second adapter-off support check give Relabel only verified claims, without the final draft copying 12 words of the original passages?",
+      "manifest": "experiments/EXP-20261004-015-relabel-atomic-evidence/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261004-016-relabel-numeric-grounding",
+      "status": null,
+      "timestamp": "2026-10-05T06:01:09Z",
+      "hypothesis": "if deterministic checks replace the adapter-off verifier, and a separate numeric gate rejects drafts that add quantities outside the topic and the accepted claims, do all 8 Relabel drafts pass both deployment gates?",
+      "manifest": "experiments/EXP-20261004-016-relabel-numeric-grounding/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261004-017-relabel-grounding-repair",
+      "status": null,
+      "timestamp": "2026-10-05T06:33:20Z",
+      "hypothesis": "if a Relabel draft fails numeric grounding, can one adapter-off edit of that same draft remove the unsupported quantities without a new Relabel sample?",
+      "manifest": "experiments/EXP-20261004-017-relabel-grounding-repair/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261004-018-lora-scale",
+      "status": null,
+      "timestamp": "2026-10-05T06:55:01Z",
+      "hypothesis": "can a lower inference-time LoRA contribution keep Lemkin voice and stop the unsupported quantities that full-strength Relabel adds?",
+      "manifest": "experiments/EXP-20261004-018-lora-scale/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261005-001-base-style-rewrite",
+      "status": null,
+      "timestamp": "2026-10-05T07:07:40Z",
+      "hypothesis": "if Base Llama writes from the accepted atomic evidence and Relabel only restyles that draft, do the rewrites keep the grounding and move blog voice closer to Lemkin?",
+      "manifest": "experiments/EXP-20261005-001-base-style-rewrite/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261005-002-relabel-rag-final-sanity",
+      "status": null,
+      "timestamp": "2026-10-05T07:26:28Z",
+      "hypothesis": "does full-strength Relabel plus frozen factual RAG and atomic evidence generate eight drafts without an engineering failure?",
+      "manifest": "experiments/EXP-20261005-002-relabel-rag-final-sanity/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261005-003-relabel-rag-final",
+      "status": null,
+      "timestamp": "2026-10-05T08:47:02Z",
+      "hypothesis": "can the final Relabel plus frozen factual RAG path produce all 120 gold drafts?",
+      "manifest": "experiments/EXP-20261005-003-relabel-rag-final/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261027-001-graph-ready-audit",
+      "status": null,
+      "timestamp": "2026-10-27T08:52:29Z",
+      "hypothesis": "can the frozen 21,193 train-only rows be turned into source documents for LightRAG without crossing splits or rewriting the Relabel file?",
+      "manifest": "experiments/EXP-20261027-001-graph-ready-audit/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261027-002-lightrag-smoke",
+      "status": null,
+      "timestamp": "2026-10-27T08:53:19Z",
+      "hypothesis": "can local LightRAG 1.5.7 build a persistent graph from train-only graph-ready documents and answer in `naive`, `local`, `global`, `hybrid`, and `mix` without writing the final article?",
+      "manifest": "experiments/EXP-20261027-002-lightrag-smoke/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261029-003-graph-quality",
+      "status": null,
+      "timestamp": "2026-10-29T08:01:53Z",
+      "hypothesis": "do the known quote, weak-entity, and stacked-section problems need a new derivative before a 160-document index?",
+      "manifest": "experiments/EXP-20261029-003-graph-quality/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261029-004-lightrag-pilot160",
+      "status": null,
+      "timestamp": "2026-10-29T11:36:37Z",
+      "hypothesis": "did the resumed 160-document index finish, and which sample documents are actually in the graph?",
+      "manifest": "experiments/EXP-20261029-004-lightrag-pilot160/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261029-005-pilot-retrieval",
+      "status": null,
+      "timestamp": "2026-10-29T11:44:43Z",
+      "hypothesis": "on the same eight review questions, what does each retriever return, and do the graph modes differ from vector search?",
+      "manifest": "experiments/EXP-20261029-005-pilot-retrieval/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261029-006-pilot160-eval",
+      "status": null,
+      "timestamp": "2026-10-29T12:02:02Z",
+      "hypothesis": "after the 160-document index stopped, do the five LightRAG modes retrieve the review sources, and does a small Relabel generation keep quoted speech attributed to the speaker?",
+      "manifest": "experiments/EXP-20261029-006-pilot160-eval/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261029-007-paired-generation",
+      "status": null,
+      "timestamp": "2026-10-30T06:28:34Z",
+      "hypothesis": "on the same three topics and four media as EXP-20261029-006, what does full-corpus Chroma v2 produce with the frozen Relabel adapter, and how do the unified gates compare with the pilot arms?",
+      "manifest": "experiments/EXP-20261029-007-paired-generation/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261029-008-graph-integrity",
+      "status": null,
+      "timestamp": "2026-10-30T06:40:00Z",
+      "hypothesis": "which stored chunks and edges should stay out of evidence without rewriting the finished graph?",
+      "manifest": "experiments/EXP-20261029-008-graph-integrity/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261029-009-hardened-generation",
+      "status": null,
+      "timestamp": "2026-10-30T06:40:35Z",
+      "hypothesis": "after the evidence-path fixes, do full-corpus Chroma v2, matched pilot dense retrieval, LightRAG naive, and LightRAG mix differ on the same three topics and four media?",
+      "manifest": "experiments/EXP-20261029-009-hardened-generation/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261030-010-factual-reliability",
+      "status": null,
+      "timestamp": "2026-10-30T07:10:15Z",
+      "hypothesis": "do deterministic factual checks, and one versioned prompt change, change Model E versus Model F on the same 12 topic-medium cells?",
+      "manifest": "experiments/EXP-20261030-010-factual-reliability/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261030-011-span-repair",
+      "status": null,
+      "timestamp": "2026-10-30T07:40:00Z",
+      "hypothesis": "can a post-generation edit remove unsupported facts from the EXP-009 drafts without the writing collapse measured in EXP-010?",
+      "manifest": "experiments/EXP-20261030-011-span-repair/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261030-012-fixed-style-ablation",
+      "status": null,
+      "timestamp": "2026-10-30T10:24:50Z",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261030-012-fixed-style-ablation/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261031-001-graph-relationship-conditioning",
+      "status": null,
+      "timestamp": "2026-10-31T09:58:44Z",
+      "hypothesis": "on the existing 152-document LightRAG pilot, do source-supported graph relationships add useful evidence that matched dense retrieval misses, and does giving those relationships to the frozen Relabel generator improve drafts when the passages are held fixed?",
+      "manifest": "experiments/EXP-20261031-001-graph-relationship-conditioning/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261031-002-lightrag-resumable-index",
+      "status": null,
+      "timestamp": "2026-10-31T21:00:00Z",
+      "hypothesis": "can the graph-ready v2 corpus be indexed across sessions without repeating completed documents, and can an interrupted document be recovered without copying the pilot graph?",
+      "manifest": "experiments/EXP-20261031-002-lightrag-resumable-index/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261031-003-lightrag-index-hardening",
+      "status": null,
+      "timestamp": "2026-10-31T22:00:44Z",
+      "hypothesis": "can the existing `storage_expand_v1` graph keep being resumed without treating a technical commit as a clean graph, and without letting a failed or timed-out document back into the next ingest?",
+      "manifest": "experiments/EXP-20261031-003-lightrag-index-hardening/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261031-004-lightrag-adaptive-timeout",
+      "status": null,
+      "timestamp": "2026-10-31T22:54:00Z",
+      "hypothesis": "can the normal indexing queue stop a stalled extraction without leaving a LightRAG worker free to write the graph, and without changing the expansion graph's configuration?",
+      "manifest": "experiments/EXP-20261031-004-lightrag-adaptive-timeout/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261031-005-lightrag-blog-only-selection",
+      "status": "TESTED",
+      "timestamp": "2026-11-01T04:20:00Z",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261031-005-lightrag-blog-only-selection/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261101-006-lightrag-extraction-audit",
+      "status": "TESTED",
+      "timestamp": "2026-11-01T18:15:00Z",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261101-006-lightrag-extraction-audit/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261101-007-lightrag-relation-recovery",
+      "status": "TESTED",
+      "timestamp": "2026-11-01T18:55:00Z",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261101-007-lightrag-relation-recovery/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261101-008-eval-bench-historical-replay",
+      "status": null,
+      "timestamp": "2026-11-01T23:40:00Z",
+      "hypothesis": "can the offline harness score the saved pilot drafts and retrieval payloads, and which of those cells are comparable to the five Model F profiles?",
+      "manifest": "experiments/EXP-20261101-008-eval-bench-historical-replay/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261108-001-gold-partition-audit",
+      "status": "MEASURED",
+      "timestamp": "2026-11-08T08:09:50.830817+00:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261108-001-gold-partition-audit/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261108-002-gold-exposure-review",
+      "status": "incomplete",
+      "timestamp": "2026-11-08T08:19:36.363088+00:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261108-002-gold-exposure-review/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261108-003-gold-exposure-review",
+      "status": "MEASURED",
+      "timestamp": "2026-11-08T09:17:15.958352+00:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261108-003-gold-exposure-review/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261108-004-ont-01-schema-admission",
+      "status": "TESTED",
+      "timestamp": "2026-11-08T22:07:56.263480+00:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261108-004-ont-01-schema-admission/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261108-005-instruction-pair-v1",
+      "status": "prepared_no_training",
+      "timestamp": "'2026-11-08T23:50:08.249576+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261108-005-instruction-pair-v1/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261108-006-instruction-readiness",
+      "status": "readiness_failed_no_training",
+      "timestamp": "'2026-11-08T23:57:08.859246+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261108-006-instruction-readiness/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261108-007-instruction-pair-v2",
+      "status": "prepared_no_training",
+      "timestamp": "'2026-11-09T00:02:55.099247+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261108-007-instruction-pair-v2/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261108-008-instruction-runtime",
+      "status": "MEASURED_bounded_readiness_FAIL_judge",
+      "timestamp": "'2026-11-09T00:13:44.593193+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261108-008-instruction-runtime/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261108-009-instruction-judge-v3",
+      "status": "MEASURED_PASS",
+      "timestamp": "'2026-11-09T00:45:21.406361+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261108-009-instruction-judge-v3/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261108-010-instruction-v2-train",
+      "status": "MEASURED",
+      "timestamp": "'2026-11-09T04:37:58.624922+00:00'",
+      "hypothesis": "does independent instruction construction change held-out writing relative to the original instruction, under matched targets and optimization?",
+      "manifest": "experiments/EXP-20261108-010-instruction-v2-train/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261108-011-corpus-length-audit",
+      "status": "MEASURED_CPU_ONLY",
+      "timestamp": "'2026-11-09T04:00:42.604767+00:00'",
+      "hypothesis": "what is the shortest Llama 3.1 sequence length that keeps most eligible blog, LinkedIn, and X documents whole, and how much do YouTube transcripts change the token workload?",
+      "manifest": "experiments/EXP-20261108-011-corpus-length-audit/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261109-001-long-context-feasibility",
+      "status": "MEASURED_RESOURCE_ABORT",
+      "timestamp": "'2026-11-10T05:20:34.582772+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261109-001-long-context-feasibility/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261110-001-long-context-feasibility",
+      "status": "MEASURED_EXECUTION_FAILURE",
+      "timestamp": "'2026-11-10T08:03:09.573961+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261110-001-long-context-feasibility/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261110-002-long-context-feasibility",
+      "status": "MEASURED_TOKENIZATION_GUARD_STOP",
+      "timestamp": "'2026-11-10T08:11:44.623198+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261110-002-long-context-feasibility/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261110-003-tokenization-contract",
+      "status": "CPU_TESTED_READINESS_FAIL_LEGACY",
+      "timestamp": "'2026-11-10T08:23:57.154477+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261110-003-tokenization-contract/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261110-004-canonical-long-context-feasibility",
+      "status": "MEASURED_BASELINE_PASS_2048_OOM",
+      "timestamp": "'2026-11-10T08:43:22.525174+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261110-004-canonical-long-context-feasibility/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261110-005-blackwell-attention",
+      "status": "MEASURED_NATIVE_CUDNN_PASS_MODEL_RAM_GATE_BLOCKED",
+      "timestamp": "'2026-11-10T08:55:28.636868+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261110-005-blackwell-attention/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261110-006-cudnn-long-context-feasibility",
+      "status": "MEASURED_CUDNN_512_PASS_2048_HEADROOM_STOP",
+      "timestamp": "'2026-11-10T09:14:03.057175+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261110-006-cudnn-long-context-feasibility/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261110-007-checkpoint-lifecycle",
+      "status": "completed-resource-blocked-cpu-tested",
+      "timestamp": "'2026-11-10T09:29:57.412800+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261110-007-checkpoint-lifecycle/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261110-008-checkpoint-context-feasibility",
+      "status": "failed-harness-save-stopped",
+      "timestamp": "'2026-11-10T09:41:20.158915+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261110-008-checkpoint-context-feasibility/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261110-009-serialization-context-feasibility",
+      "status": "completed-bounded-feasibility-pass",
+      "timestamp": "'2026-11-10T09:52:02.509893+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261110-009-serialization-context-feasibility/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261110-010-full-document-pilot",
+      "status": "completed-pilot-quality-provisional-no-scale",
+      "timestamp": "'2026-11-11T02:09:55.391743+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261110-010-full-document-pilot/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261110-011-calibrated-pilot-evaluation",
+      "status": "partial-blocked-resource",
+      "timestamp": "'2026-11-11T07:27:11.790319+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261110-011-calibrated-pilot-evaluation/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261111-001-exp011-calibration-resume",
+      "status": "blocked-resource-prestart",
+      "timestamp": "'2026-11-11T08:55:44.445711+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261111-001-exp011-calibration-resume/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261111-002-generation-ram-qualification",
+      "status": "completed-qualification-pilot-safety-failure",
+      "timestamp": "'2026-11-11T09:14:30.561251+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261111-002-generation-ram-qualification/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261111-003-pilot-loader-investigation",
+      "status": "completed-bounded-pilot-retry-pass",
+      "timestamp": "'2026-11-11T09:53:14.058632+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261111-003-pilot-loader-investigation/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261111-004-exp011-evaluation-completion",
+      "status": "completed-calibration-limited",
+      "timestamp": "'2026-11-11T10:18:23.392421+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261111-004-exp011-evaluation-completion/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261111-005-persona-evaluator-restoration",
+      "status": "cpu-tested-no-model-execution",
+      "timestamp": "'2026-11-11T19:16:27.365013+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261111-005-persona-evaluator-restoration/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261111-006-multitask-full-document",
+      "status": "stopped_preflight_failed_no_training",
+      "timestamp": "'2026-11-11T19:51:35.844285+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261111-006-multitask-full-document/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261111-007-multitask-preparation-repair",
+      "status": "cpu_repair_complete_training_not_ready",
+      "timestamp": "'2026-11-11T20:51:48.906223+00:00'",
+      "hypothesis": "can the EXP-20261111-006 dataset defects be repaired on CPU without changing historical splits, the provisional task mixture, or EXP-006 evidence?",
+      "manifest": "experiments/EXP-20261111-007-multitask-preparation-repair/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261111-008-multitask-readiness",
+      "status": "readiness_fail_host_ram_only",
+      "timestamp": "'2026-11-11T23:10:26+00:00'",
+      "hypothesis": "can the approved 250-step multi-task run start once the EXP-007 candidate is held fixed?",
+      "manifest": "experiments/EXP-20261111-008-multitask-readiness/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261111-009-resource-readiness-recheck",
+      "status": "resource_recheck_pass",
+      "timestamp": "'2026-11-11T23:50:47.131404+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261111-009-resource-readiness-recheck/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261111-010-multitask-training",
+      "status": "preflight_pass",
+      "timestamp": "'2026-11-12T00:03:33.443430+00:00'",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261111-010-multitask-training/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261112-001-multitask-persona-comparison",
+      "status": null,
+      "timestamp": "2026-11-12T22:40:00-08:00",
+      "hypothesis": "does the 250-step multi-task adapter write more like Jason Lemkin than the base model and the historical relabel adapter, on a frozen 24-prompt test-family suite?",
+      "manifest": "experiments/EXP-20261112-001-multitask-persona-comparison/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261112-002-inference-control",
+      "status": null,
+      "timestamp": "2026-11-12T23:45:00-08:00",
+      "hypothesis": "does a leading length sentence, or a 2,800-token article budget, fix length and endings without retraining?",
+      "manifest": "experiments/EXP-20261112-002-inference-control/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261113-001-sqrt-length-loss",
+      "status": "measured",
+      "timestamp": "2026-11-13T01:20:00-08:00",
+      "hypothesis": "does weighting each full-document visit by the square root of its supervised length preserve long-form author style while changing format-specific behavior, relative to the token-mean adapter at checkpoint 250?",
+      "manifest": "experiments/EXP-20261113-001-sqrt-length-loss/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261113-002-topic-free-social",
+      "status": "measured",
+      "timestamp": "2026-11-13T19:40:00-08:00",
+      "hypothesis": "does replacing the generic X and LinkedIn topic placeholders with format-only instructions improve social writing without weakening topic following or full-document blogs?",
+      "manifest": "experiments/EXP-20261113-002-topic-free-social/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261114-001-corpus-repetition-audit",
+      "status": "incomplete",
+      "timestamp": "2026-11-14T00:40:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261114-001-corpus-repetition-audit/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261114-002-auxiliary-exposure-ablation",
+      "status": "measured",
+      "timestamp": "2026-11-14T01:20:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261114-002-auxiliary-exposure-ablation/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261114-003-staged-schedule",
+      "status": "measured",
+      "timestamp": "2026-11-14T12:40:00-08:00",
+      "hypothesis": "does article-first training, then a one-step rotation of the same 4,000 rows, improve task adherence without giving back checkpoint 250's article length?",
+      "manifest": "experiments/EXP-20261114-003-staged-schedule/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261114-004-architecture-panel",
+      "status": "measured",
+      "timestamp": "2026-11-15T01:25:32.430335+00:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261114-004-architecture-panel/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261114-005-authentic-writing-phase1",
+      "status": "incomplete",
+      "timestamp": "2026-11-15T02:10:00-08:00",
+      "hypothesis": "what do the author documents, the checkpoint-250 mixture, and the stored generations imply for a full-document training set, and which social posts can take a real topic without rewriting the author?",
+      "manifest": "experiments/EXP-20261114-005-authentic-writing-phase1/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261115-001-complete-document-sft",
+      "status": "measured",
+      "timestamp": "2026-11-15T13:40:00-08:00",
+      "hypothesis": "does one complete-document SFT run, with no openings or continuations, produce a closer author-style adapter than checkpoint 250 without an unacceptable loss in usable generation?",
+      "manifest": "experiments/EXP-20261115-001-complete-document-sft/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261115-002-style-eligibility-audit",
+      "status": "incomplete",
+      "timestamp": "2026-11-15T11:50:00-08:00",
+      "hypothesis": "which authentic author-written records are useful for stylistic adaptation even when a reliable topic cannot be assigned, and what is the state of the already-running Design A train?",
+      "manifest": "experiments/EXP-20261115-002-style-eligibility-audit/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261115-003-expanded-coverage-proposal",
+      "status": "incomplete",
+      "timestamp": "2026-11-15T14:10:00-08:00",
+      "hypothesis": "how much additional authentic Jason Lemkin text can be added to a complete-document training set without using validation or test families, and can social topics be labeled well enough to supervise that text?",
+      "manifest": "experiments/EXP-20261115-003-expanded-coverage-proposal/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261115-004-social-label-readiness",
+      "status": "incomplete",
+      "timestamp": "2026-11-15T14:35:00-08:00",
+      "hypothesis": "can a topic-only labeler produce reliable X and LinkedIn training pairs from admitted train posts without another fine-tune?",
+      "manifest": "experiments/EXP-20261115-004-social-label-readiness/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261115-005-topic-verification",
+      "status": "incomplete",
+      "timestamp": "2026-11-15T15:20:00-08:00",
+      "hypothesis": "can a second pass reject bad topics before they become training pairs?",
+      "manifest": "experiments/EXP-20261115-005-topic-verification/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261115-006-social-review-batch",
+      "status": "incomplete",
+      "timestamp": "2026-11-15T17:10:00-08:00",
+      "hypothesis": "can a person review about 250 verifier-accepted social topics in a local batch, with style and topic decisions stored separately, before any new adapter is trained?",
+      "manifest": "experiments/EXP-20261115-006-social-review-batch/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261115-007-automated-topic-repair",
+      "status": "incomplete",
+      "timestamp": "2026-11-15T18:30:00-08:00",
+      "hypothesis": "can a bounded repair loop remove the bad topic pairs found in the audit without a person accepting each row, and without letting unchecked rewrites into a training set?",
+      "manifest": "experiments/EXP-20261115-007-automated-topic-repair/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261115-008-author-style-preference-pilot",
+      "status": null,
+      "timestamp": "2026-11-15T19:05:00-08:00",
+      "hypothesis": "can title-matched authentic blogs and checkpoint-250 drafts serve as style preferences, and if not, which learning objective is the next experiment?",
+      "manifest": "experiments/EXP-20261115-008-author-style-preference-pilot/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261116-001-raw-text-style-transfer",
+      "status": "measured",
+      "timestamp": "2026-11-16T03:30:00-08:00",
+      "hypothesis": "can a LoRA trained by next-token loss on authentic Jason Lemkin blogs, on the non-instruct Llama 3.1 8B, improve author fidelity when that delta is added to the pinned instruct model, without losing instruction following, relative to checkpoint 250?",
+      "manifest": "experiments/EXP-20261116-001-raw-text-style-transfer/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261116-002-mixed-format-style",
+      "status": "measured",
+      "timestamp": "2026-11-16T08:35:00-08:00",
+      "hypothesis": "does one raw-text pass on authentic blogs plus suitable LinkedIn and X posts improve author-style fidelity over the blog-only raw-text adapter and over checkpoint 250?",
+      "manifest": "experiments/EXP-20261116-002-mixed-format-style/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261116-003-expanded-topic-sft",
+      "status": "measured",
+      "timestamp": "2026-11-16T23:13:00-08:00",
+      "hypothesis": "why dedicated VRAM and host RAM were exhausted at the unchanged 16,384-token QLoRA configuration, and whether that configuration can stay inside dedicated VRAM.",
+      "manifest": "experiments/EXP-20261116-003-expanded-topic-sft/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261116-004-style-completion-diagnosis",
+      "status": "measured",
+      "timestamp": "2026-11-16T23:40:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261116-004-style-completion-diagnosis/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261117-001-production-inference",
+      "status": "measured",
+      "timestamp": "2026-11-17T00:20:00-08:00",
+      "hypothesis": "can checkpoint 250 produce complete blog, LinkedIn, and single X drafts from the unchanged one-line prompt if the generation ceiling is raised and an unfinished tail is removed?",
+      "manifest": "experiments/EXP-20261117-001-production-inference/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261117-002-contrastive-style",
+      "status": "measured",
+      "timestamp": "2026-11-17T00:40:00-08:00",
+      "hypothesis": "can a neutral rewrite of an authentic passage hold the content still enough that a lightweight model would have to use authorial style to tell the sides apart?",
+      "manifest": "experiments/EXP-20261117-002-contrastive-style/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261117-003-rewrite-feasibility",
+      "status": "measured",
+      "timestamp": "2026-11-17T01:20:00-08:00",
+      "hypothesis": "can a neutral rewrite keep the passage\u2019s meaning and drop the Qwen fingerprint that showed up in EXP-20261117-002?",
+      "manifest": "experiments/EXP-20261117-003-rewrite-feasibility/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261117-004-generation-consolidation",
+      "status": "measured",
+      "timestamp": "2026-11-17T01:15:00-08:00",
+      "hypothesis": "what still blocks checkpoint 250 as a reliable author-persona generator, after the production-inference run and the failed contrastive pilots?",
+      "manifest": "experiments/EXP-20261117-004-generation-consolidation/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261117-005-full-coverage-multitask",
+      "status": "measured",
+      "timestamp": "2026-11-17T01:25:00-08:00",
+      "hypothesis": "does more distinct authentic social writing, inside checkpoint 250's task mixture, improve author style and perspective?",
+      "manifest": "experiments/EXP-20261117-005-full-coverage-multitask/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261117-006-all-blog-sft",
+      "status": "measured",
+      "timestamp": "2026-11-17T07:55:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261117-006-all-blog-sft/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261117-007-prompt-overlap-audit",
+      "status": "measured",
+      "timestamp": "2026-11-17T17:40:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261117-007-prompt-overlap-audit/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261117-008-heldout-blog-eval",
+      "status": "measured",
+      "timestamp": "2026-11-17T17:40:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261117-008-heldout-blog-eval/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261118-001-controlled-blog-sft",
+      "status": "measured",
+      "timestamp": "2026-11-18T01:20:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261118-001-controlled-blog-sft/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261118-002-three-epoch-blog-sft",
+      "status": "measured",
+      "timestamp": "2026-11-18T04:10:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261118-002-three-epoch-blog-sft/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261118-003-seed-reproduction",
+      "status": "measured",
+      "timestamp": "2026-11-18T18:30:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261118-003-seed-reproduction/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261119-001-adapter-retrieval-crossover",
+      "status": null,
+      "timestamp": "2026-11-19T01:17:00-08:00",
+      "hypothesis": "on held-out validation topics, does checkpoint 250 still lead base, seed 43, and blog-only step 215 when the same train-only dense evidence is added, and when it is not?",
+      "manifest": "experiments/EXP-20261119-001-adapter-retrieval-crossover/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261119-002-retrieval-conditioned-sft",
+      "status": null,
+      "timestamp": "2026-11-20T00:30:00-08:00",
+      "hypothesis": "can a 60-step continuation that shows checkpoint 250 the same train-only notes learn to use those notes at inference without the style and perspective damage seen when the notes are added only at inference?",
+      "manifest": "experiments/EXP-20261119-002-retrieval-conditioned-sft/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261120-001-style-first-panel",
+      "status": null,
+      "timestamp": "2026-11-20T09:57:19+00:00",
+      "hypothesis": "on checkpoint 250, with retrieval off, does one isolated prompt change move October style closer than the one-line title prompt by a pre-registered 0.05 margin whose interval excludes zero, without a first-200-word or topic failure?",
+      "manifest": "experiments/EXP-20261120-001-style-first-panel/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261120-002-reverse-instruction-sft",
+      "status": null,
+      "timestamp": "2026-11-20T16:50:00+00:00",
+      "hypothesis": "does a richer training instruction, on the same articles and the same supervised tokens, improve title-only authorial generation relative to a title-only continuation from checkpoint 250?",
+      "manifest": "experiments/EXP-20261120-002-reverse-instruction-sft/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261120-003-stylevector-steering",
+      "status": null,
+      "timestamp": "2026-11-21T07:45:00+00:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261120-003-stylevector-steering/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261121-001-perspective-sft",
+      "status": null,
+      "timestamp": "2026-11-21T10:20:00+00:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261121-001-perspective-sft/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261121-002-pipeline-consolidation",
+      "status": null,
+      "timestamp": "2026-11-21T19:05:00+00:00",
+      "hypothesis": "can checkpoint 250 be called through one configurable path, what did its 4,000 visits actually contain, and is a content-preserving style-transfer set feasible?",
+      "manifest": "experiments/EXP-20261121-002-pipeline-consolidation/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261121-003-end-to-end-readiness",
+      "status": null,
+      "timestamp": "2026-11-21T19:45:00+00:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261121-003-end-to-end-readiness/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261121-004-final-readiness",
+      "status": null,
+      "timestamp": "2026-11-21T20:55:00+00:00",
+      "hypothesis": "can the checkpoint-250 application be exercised locally, and can the measured research be frozen into a final-test and demonstration plan without another training run?",
+      "manifest": "experiments/EXP-20261121-004-final-readiness/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261121-005-generation-forensics",
+      "status": null,
+      "timestamp": "2026-11-21T21:20:00+00:00",
+      "hypothesis": "do the four saved checkpoint-250 production blogs copy train-only Lemkin passages, or fail in some other way?",
+      "manifest": "experiments/EXP-20261121-005-generation-forensics/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261121-006-base-vs-checkpoint250",
+      "status": null,
+      "timestamp": "2026-11-21T21:50:00+00:00",
+      "hypothesis": "on the four saved production topics, how does the pinned base model differ from checkpoint 250 when the prompt, seed, and decoding match?",
+      "manifest": "experiments/EXP-20261121-006-base-vs-checkpoint250/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261121-007-length-coherence",
+      "status": null,
+      "timestamp": "2026-11-21T22:50:00+00:00",
+      "hypothesis": "are checkpoint 250's argument problems a fine-tuning effect, a length effect, or both?",
+      "manifest": "experiments/EXP-20261121-007-length-coherence/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261121-008-final-heldout",
+      "status": null,
+      "timestamp": "2026-11-21T23:40:00+00:00",
+      "hypothesis": "on the frozen 32-topic blog test, how does checkpoint 250 compare with the pinned base model under the existing distance functions?",
+      "manifest": "experiments/EXP-20261121-008-final-heldout/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261122-001-rags-style-pilot",
+      "status": null,
+      "timestamp": "2026-11-22T17:37:16+00:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261122-001-rags-style-pilot/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261122-002-chen-prompts",
+      "status": "incomplete",
+      "timestamp": "2026-11-22T17:30:00+00:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261122-002-chen-prompts/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261122-003-konen-steering",
+      "status": null,
+      "timestamp": "2026-11-22T18:00:23+00:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261122-003-konen-steering/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261122-005-content-reverse-sft",
+      "status": "incomplete",
+      "timestamp": "2026-11-22T18:20:00+00:00",
+      "hypothesis": "do content-derived reverse instructions improve a continuation from checkpoint 250, relative to that checkpoint and to a matched title-only continuation?",
+      "manifest": "experiments/EXP-20261122-005-content-reverse-sft/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261122-006-apr-pilot",
+      "status": "incomplete",
+      "timestamp": "2026-11-22T18:25:00+00:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261122-006-apr-pilot/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261122-007-planned-inference",
+      "status": null,
+      "timestamp": "2026-11-23T00:45:00+00:00",
+      "hypothesis": "does a title-derived content plan change checkpoint 250 or either finished continuation when the same plan is used at inference?",
+      "manifest": "experiments/EXP-20261122-007-planned-inference/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261122-008-styleadapted-identifier",
+      "status": null,
+      "timestamp": "2026-11-22T18:40:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261122-008-styleadapted-identifier/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261123-001-styleadapted-inference-id",
+      "status": null,
+      "timestamp": "2026-11-23T03:10:00-08:00",
+      "hypothesis": "does naming `[[Jason Lemkin]]` at inference change the existing StyleAdaptedLM adapters relative to the title-only prompt used in `EXP-20261122-008`?",
+      "manifest": "experiments/EXP-20261123-001-styleadapted-inference-id/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261123-002-editors-style-imitation",
+      "status": null,
+      "timestamp": "2026-11-23T03:40:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261123-002-editors-style-imitation/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261123-003-tinystyler",
+      "status": null,
+      "timestamp": "2026-11-23T08:06:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261123-003-tinystyler/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261123-004-tinystyler-pretrained",
+      "status": null,
+      "timestamp": "2026-11-23T18:20:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261123-004-tinystyler-pretrained/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261123-005-qwen-neutral-audit",
+      "status": "complete",
+      "timestamp": "2026-11-23T22:15:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261123-005-qwen-neutral-audit/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261123-006-statement-filter",
+      "status": "complete",
+      "timestamp": "2026-11-23T22:45:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261123-006-statement-filter/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261123-007-editors-exploratory",
+      "status": "complete",
+      "timestamp": "2026-11-23T22:56:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261123-007-editors-exploratory/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261123-008-editors-full-screen",
+      "status": "complete",
+      "timestamp": "2026-11-23T23:00:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261123-008-editors-full-screen/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261123-009-editors-scaled",
+      "status": "complete",
+      "timestamp": "2026-11-24T01:11:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261123-009-editors-scaled/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261124-001-authentic-dpo",
+      "status": "complete",
+      "timestamp": "2026-11-24T17:50:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261124-001-authentic-dpo/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-001-dpo-rejection-source",
+      "status": "complete",
+      "timestamp": "2026-11-25T01:50:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-001-dpo-rejection-source/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-002-dpo-scale-32",
+      "status": "complete",
+      "timestamp": "2026-11-25T02:24:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-002-dpo-scale-32/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-003-tinystyler-finetune",
+      "status": "complete",
+      "timestamp": "2026-11-25T07:40:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-003-tinystyler-finetune/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-004-astrapop-reward",
+      "status": "complete",
+      "timestamp": "2026-11-25T07:43:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-004-astrapop-reward/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-005-raft-pilot",
+      "status": "complete",
+      "timestamp": "2026-11-25T07:47:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-005-raft-pilot/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-006-astrapop",
+      "status": "complete",
+      "timestamp": "2026-11-25T17:06:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-006-astrapop/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-007-authormix-pilot",
+      "status": "incomplete",
+      "timestamp": "2026-11-25T19:48:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-007-authormix-pilot/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-008-raft-application",
+      "status": "complete",
+      "timestamp": "2026-11-25T20:05:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-008-raft-application/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-009-authormix-two",
+      "status": "complete",
+      "timestamp": "2026-11-25T20:15:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-009-authormix-two/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-010-critique-post-edit",
+      "status": "complete",
+      "timestamp": "2026-11-25T20:21:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-010-critique-post-edit/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-011-cpe-screen",
+      "status": "complete",
+      "timestamp": "2026-11-25T20:56:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-011-cpe-screen/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-012-liu-peft",
+      "status": "complete",
+      "timestamp": "2026-11-25T20:59:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-012-liu-peft/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-013-patel",
+      "status": "complete",
+      "timestamp": "2026-11-25T20:59:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-013-patel/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-014-miralles",
+      "status": "complete",
+      "timestamp": "2026-11-25T21:02:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-014-miralles/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-015-popp",
+      "status": "complete",
+      "timestamp": "2026-11-25T21:02:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-015-popp/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-016-cpe-panel",
+      "status": "complete",
+      "timestamp": "2026-11-25T23:55:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-016-cpe-panel/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-017-popp-eval",
+      "status": "complete",
+      "timestamp": "2026-11-25T23:02:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-017-popp-eval/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-018-patel-eval",
+      "status": "complete",
+      "timestamp": "2026-11-25T23:03:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-018-patel-eval/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-019-miralles-metric",
+      "status": "complete",
+      "timestamp": "2026-11-25T23:04:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-019-miralles-metric/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261125-020-panza-blog",
+      "status": "complete",
+      "timestamp": "2026-11-25T23:31:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261125-020-panza-blog/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261126-001-dpo-confirmation",
+      "status": "complete",
+      "timestamp": "2026-11-26T02:43:00-08:00",
+      "hypothesis": "on the 24 reassigned confirmation titles, is the original 12-pair DPO adapter closer to the October train profile than checkpoint 250?",
+      "manifest": "experiments/EXP-20261126-001-dpo-confirmation/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261126-002-dpo-reproducibility",
+      "status": "complete",
+      "timestamp": "2026-11-26T10:43:00-08:00",
+      "hypothesis": "do two new training seeds, and the intermediate states of those 24-step runs, change the original 12-pair DPO result on the development panel?",
+      "manifest": "experiments/EXP-20261126-002-dpo-reproducibility/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261126-003-dpo-dataset-sensitivity",
+      "status": "complete",
+      "timestamp": "2026-11-26T13:48:00-08:00",
+      "hypothesis": "does the full-article style movement of authentic-article DPO depend on the particular 12 training articles?",
+      "manifest": "experiments/EXP-20261126-003-dpo-dataset-sensitivity/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261126-004-dpo-content-matched",
+      "status": "complete",
+      "timestamp": "2026-11-26T18:22:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261126-004-dpo-content-matched/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261126-005-dpo-completion-feasibility",
+      "status": "complete",
+      "timestamp": "2026-11-26T19:08:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261126-005-dpo-completion-feasibility/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261126-006-dpo-memory-optimization",
+      "status": "complete",
+      "timestamp": "2026-11-26T19:50:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261126-006-dpo-memory-optimization/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261126-007-dpo-full-document",
+      "status": "complete",
+      "timestamp": "2026-11-26T23:18:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261126-007-dpo-full-document/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261127-001-dpo-direct-and-completion",
+      "status": "complete",
+      "timestamp": "2026-11-27T01:15:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261127-001-dpo-direct-and-completion/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261127-002-dpo-controlled-termination",
+      "status": "complete",
+      "timestamp": "2026-11-27T02:35:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261127-002-dpo-controlled-termination/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261127-003-dpo-length-normalized",
+      "status": "complete",
+      "timestamp": "2026-11-27T04:10:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261127-003-dpo-length-normalized/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261127-004-dpo-sft-combined",
+      "status": "complete",
+      "timestamp": "2026-11-27T11:20:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261127-004-dpo-sft-combined/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261127-005-dpo-scale-128",
+      "status": "complete",
+      "timestamp": "2026-11-27T14:20:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261127-005-dpo-scale-128/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261127-006-dpo-lr-5e-7",
+      "status": "complete",
+      "timestamp": "2026-11-27T16:30:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261127-006-dpo-lr-5e-7/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261127-007-dpo-full-blog",
+      "status": "complete",
+      "timestamp": "2026-11-28T09:20:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261127-007-dpo-full-blog/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261128-001-dpo-cp250-multitask",
+      "status": "complete",
+      "timestamp": "2026-11-29T11:40:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261128-001-dpo-cp250-multitask/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261129-001-dpo-multitask-extend",
+      "status": "complete",
+      "timestamp": "2026-11-29T16:15:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261129-001-dpo-multitask-extend/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261129-002-independent-adapter-selection",
+      "status": "complete",
+      "timestamp": "2026-11-29T17:40:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261129-002-independent-adapter-selection/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261130-001-inference-closeout",
+      "status": "complete",
+      "timestamp": "2026-11-30T18:20:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261130-001-inference-closeout/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261130-002-pipeline-integration",
+      "status": "complete",
+      "timestamp": "2026-12-01T01:05:00-08:00",
+      "hypothesis": "can supplementary context improve personalized generation on multitask DPO pass 2 without replacing the learned style, and which existing component is technically usable?",
+      "manifest": "experiments/EXP-20261130-002-pipeline-integration/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261201-001-medium-aware-architecture",
+      "status": null,
+      "timestamp": "2026-12-01T02:10:00-08:00",
+      "hypothesis": "which medium-specific prompts, context budgets, and pipeline components improve blog, X, and LinkedIn generation from multitask DPO pass 2?",
+      "manifest": "experiments/EXP-20261201-001-medium-aware-architecture/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261201-002-application-resolution",
+      "status": null,
+      "timestamp": "2026-12-01T07:45:00-08:00",
+      "hypothesis": "can prompting and compact context fix topic-conditioned social posts and the use of supplied figures, or does each gap need its own supervised proposal?",
+      "manifest": "experiments/EXP-20261201-002-application-resolution/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261201-003-mixed-sft",
+      "status": null,
+      "timestamp": "2026-12-01T18:20:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261201-003-mixed-sft/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261201-004-failure-diagnosis",
+      "status": null,
+      "timestamp": "2026-12-01T20:05:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261201-004-failure-diagnosis/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261201-005-joint-curriculum",
+      "status": null,
+      "timestamp": "2026-12-01T21:20:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261201-005-joint-curriculum/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261201-006-targeted-joint",
+      "status": null,
+      "timestamp": "2026-12-01T23:40:00-08:00",
+      "hypothesis": "can one fresh LoRA, trained mostly on authentic medium-aware posts, use supplied figures inside a real post without collapsing to the short template that EXP-20261201-005 memorized?",
+      "manifest": "experiments/EXP-20261201-006-targeted-joint/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261201-007-writing-selection",
+      "status": null,
+      "timestamp": "2026-12-01T23:55:00-08:00",
+      "hypothesis": "under a 4,096-token total sequence, is joint step 120 a stronger finished blog writer than pass 2, and can topic-conditioned X supervision be built from the existing labels?",
+      "manifest": "experiments/EXP-20261201-007-writing-selection/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261202-001-writing-convergence",
+      "status": "measured",
+      "timestamp": "2026-12-02T05:40:00-08:00",
+      "hypothesis": null,
+      "manifest": "experiments/EXP-20261202-001-writing-convergence/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261202-002-interleaved-sft",
+      "status": "measured",
+      "timestamp": "2026-12-02T13:55:00-08:00",
+      "hypothesis": "does training the same 14,525 DEC-044 rows in a coverage-aware interleaved order preserve blog and social writing better than the pool-exhaustion schedule?",
+      "manifest": "experiments/EXP-20261202-002-interleaved-sft/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261202-003-model-tournament",
+      "status": "measured",
+      "timestamp": "2026-12-02T19:30:00-08:00",
+      "hypothesis": "which existing checkpoint and context setting is the strongest practical persona writer on a broader development panel?",
+      "manifest": "experiments/EXP-20261202-003-model-tournament/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261202-004-development-closeout",
+      "status": "measured",
+      "timestamp": "2026-12-02T21:40:00-08:00",
+      "hypothesis": "after DEC-046, do the saved social drafts actually address the requested subject, and does verified context help where automatic retrieval did not?",
+      "manifest": "experiments/EXP-20261202-004-development-closeout/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261202-005-social-topic-dpo",
+      "status": "measured",
+      "timestamp": "2026-12-02T22:10:00-08:00",
+      "hypothesis": "can one length-matched preference pass from DPO step 735 raise direct topic adherence on X without losing the 10/10 character compliance, and without hurting LinkedIn?",
+      "manifest": "experiments/EXP-20261202-005-social-topic-dpo/manifest.yaml"
+    },
+    {
+      "experiment_id": "EXP-20261203-001-independent-architecture-eval",
+      "status": "incomplete",
+      "timestamp": "2026-12-03T02:30:00-08:00",
+      "hypothesis": "on a frozen reserved sample, how the pinned base, pass 2, and DPO step 735 compare with no context, and whether the registered retrieval and persona arms change those generators.",
+      "manifest": "experiments/EXP-20261203-001-independent-architecture-eval/manifest.yaml"
+    }
+  ],
+  "count": 192
+}

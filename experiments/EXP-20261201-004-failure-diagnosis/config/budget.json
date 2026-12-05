@@ -1,0 +1,9 @@
+{
+  "ladder_models": ["base", "cp250", "dpo-pass1", "pass2"],
+  "candidate_models": ["preservation", "authentic", "synthetic"],
+  "candidate_keys": ["repeat", "associate", "blog-fact", "blog-counter", "blog-plain"],
+  "inference_models": ["base", "pass2"],
+  "modular_cap": "at most four grounded prompts after the ladder, only for architectures the ladder makes informative",
+  "decoding_ladder": "temperature 0.7, top_p 0.9, repetition_penalty 1.15, historical tokenization",
+  "no_training": true
+}

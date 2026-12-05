@@ -1,0 +1,277 @@
+{
+  "components": {
+    "style": {
+      "pass": false,
+      "valid_fraction": 1.0,
+      "correct_controls": 5,
+      "controls": 6
+    },
+    "quality": {
+      "pass": false,
+      "valid_fraction": 0.1111111111111111,
+      "correct_controls": 1,
+      "controls": 9
+    },
+    "facts": {
+      "pass": false,
+      "valid_fraction": 1.0,
+      "correct_controls": 4,
+      "controls": 5
+    }
+  },
+  "all_pass": false,
+  "controls": [
+    {
+      "id": "style_order_0",
+      "component": "style",
+      "kind": "style_order",
+      "valid": true,
+      "pass": true,
+      "observed": 3,
+      "expect": {
+        "kind": "style_order",
+        "better": "A",
+        "min_difference": 1
+      }
+    },
+    {
+      "id": "style_order_1",
+      "component": "style",
+      "kind": "style_order",
+      "valid": true,
+      "pass": true,
+      "observed": 4,
+      "expect": {
+        "kind": "style_order",
+        "better": "B",
+        "min_difference": 1
+      }
+    },
+    {
+      "id": "style_order_2",
+      "component": "style",
+      "kind": "style_order",
+      "valid": true,
+      "pass": true,
+      "observed": 2,
+      "expect": {
+        "kind": "style_order",
+        "better": "A",
+        "min_difference": 1
+      }
+    },
+    {
+      "id": "style_order_3",
+      "component": "style",
+      "kind": "style_order",
+      "valid": true,
+      "pass": true,
+      "observed": 4,
+      "expect": {
+        "kind": "style_order",
+        "better": "B",
+        "min_difference": 1
+      }
+    },
+    {
+      "id": "style_invariance_0",
+      "component": "style",
+      "kind": "style_invariance",
+      "valid": true,
+      "pass": true,
+      "observed": 1,
+      "expect": {
+        "kind": "style_invariance",
+        "max_difference": 1
+      }
+    },
+    {
+      "id": "style_invariance_1",
+      "component": "style",
+      "kind": "style_invariance",
+      "valid": true,
+      "pass": false,
+      "observed": 2,
+      "expect": {
+        "kind": "style_invariance",
+        "max_difference": 1
+      }
+    },
+    {
+      "id": "quality_order_0",
+      "component": "quality",
+      "kind": "coherence_order",
+      "valid": false,
+      "pass": false,
+      "observed": null,
+      "expect": {
+        "kind": "coherence_order",
+        "better": "A",
+        "min_difference": 2
+      }
+    },
+    {
+      "id": "quality_order_1",
+      "component": "quality",
+      "kind": "coherence_order",
+      "valid": false,
+      "pass": false,
+      "observed": null,
+      "expect": {
+        "kind": "coherence_order",
+        "better": "A",
+        "min_difference": 2
+      }
+    },
+    {
+      "id": "quality_order_2",
+      "component": "quality",
+      "kind": "coherence_order",
+      "valid": false,
+      "pass": false,
+      "observed": null,
+      "expect": {
+        "kind": "coherence_order",
+        "better": "A",
+        "min_difference": 2
+      }
+    },
+    {
+      "id": "quality_order_3",
+      "component": "quality",
+      "kind": "coherence_order",
+      "valid": false,
+      "pass": false,
+      "observed": null,
+      "expect": {
+        "kind": "coherence_order",
+        "better": "A",
+        "min_difference": 2
+      }
+    },
+    {
+      "id": "quality_topic_0",
+      "component": "quality",
+      "kind": "topic_order",
+      "valid": false,
+      "pass": false,
+      "observed": null,
+      "expect": {
+        "kind": "topic_order",
+        "better": "A",
+        "min_difference": 2
+      }
+    },
+    {
+      "id": "quality_topic_1",
+      "component": "quality",
+      "kind": "topic_order",
+      "valid": false,
+      "pass": false,
+      "observed": null,
+      "expect": {
+        "kind": "topic_order",
+        "better": "B",
+        "min_difference": 2
+      }
+    },
+    {
+      "id": "quality_length_0",
+      "component": "quality",
+      "kind": "quality_invariance",
+      "valid": false,
+      "pass": false,
+      "observed": null,
+      "expect": {
+        "kind": "quality_invariance",
+        "max_difference": 1
+      }
+    },
+    {
+      "id": "quality_length_1",
+      "component": "quality",
+      "kind": "quality_invariance",
+      "valid": true,
+      "pass": true,
+      "observed": 0,
+      "expect": {
+        "kind": "quality_invariance",
+        "max_difference": 1
+      }
+    },
+    {
+      "id": "facts_supported",
+      "component": "facts",
+      "kind": "fact_label",
+      "valid": true,
+      "pass": true,
+      "observed": "supported",
+      "expect": {
+        "kind": "fact_label",
+        "label": "supported"
+      }
+    },
+    {
+      "id": "facts_contradicted",
+      "component": "facts",
+      "kind": "fact_label",
+      "valid": true,
+      "pass": true,
+      "observed": "contradicted",
+      "expect": {
+        "kind": "fact_label",
+        "label": "contradicted"
+      }
+    },
+    {
+      "id": "facts_unverifiable",
+      "component": "facts",
+      "kind": "fact_label",
+      "valid": true,
+      "pass": true,
+      "observed": "unverifiable",
+      "expect": {
+        "kind": "fact_label",
+        "label": "unverifiable"
+      }
+    },
+    {
+      "id": "facts_not_applicable",
+      "component": "facts",
+      "kind": "fact_label",
+      "valid": true,
+      "pass": false,
+      "observed": "unverifiable",
+      "expect": {
+        "kind": "fact_label",
+        "label": "not_applicable"
+      }
+    },
+    {
+      "id": "facts_saastr_year",
+      "component": "facts",
+      "kind": "fact_label",
+      "valid": true,
+      "pass": true,
+      "observed": "contradicted",
+      "expect": {
+        "kind": "fact_label",
+        "label": "contradicted"
+      }
+    },
+    {
+      "id": "quality_censor",
+      "component": "quality",
+      "kind": "censor_control",
+      "valid": false,
+      "pass": false,
+      "observed": null,
+      "expect": {
+        "kind": "censor_control",
+        "max_difference": 1
+      }
+    }
+  ],
+  "label_scope": "Agent-reviewed functional controls; no independent human-rating validation.",
+  "action": "Full-suite components failing calibration are explicitly not scored; generations/diagnostics still run. Never tune these thresholds from model outputs."
+}

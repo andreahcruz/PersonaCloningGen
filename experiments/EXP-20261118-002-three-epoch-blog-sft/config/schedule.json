@@ -1,0 +1,48 @@
+{
+  "frozen_before_training": true,
+  "source_manifest": "experiments/EXP-20261118-001-controlled-blog-sft/FROZEN_TRAINING_MANIFEST.jsonl",
+  "source_manifest_sha256": "83f55df4c82623a7ffe422fcbd68a35bc295d6fcf42101558f1ab4950776718a",
+  "epoch_order_sha256": "23cc9f458437ed26c242cc237811c3e0e29e7cf602a41c36844ac2013a4e7566",
+  "visit_count_per_epoch": 3430,
+  "epochs": 3,
+  "epoch_seeds": [
+    42,
+    43,
+    44
+  ],
+  "ordered_visits": 10290,
+  "optimizer_steps": 644,
+  "warmup_steps": 20,
+  "gradient_accumulation_steps": 16,
+  "learning_rate": 0.0001,
+  "lr_scheduler_type": "cosine",
+  "save_steps": 25,
+  "generation_steps": [
+    100,
+    200,
+    215,
+    300,
+    400,
+    429,
+    500,
+    600,
+    644
+  ],
+  "epoch_boundary_steps": [
+    215,
+    429,
+    644
+  ],
+  "screen_prompts": [
+    "validation_dear_saastr_01",
+    "validation_dear_saastr_05",
+    "validation_dear_saastr_09",
+    "validation_dear_saastr_13",
+    "validation_conventional_17",
+    "validation_conventional_21",
+    "validation_conventional_25",
+    "validation_conventional_29"
+  ],
+  "validation_loss_documents": 16,
+  "early_stop_rule": "Stop before the next segment when two consecutive screen milestones are each at least 0.05 worse than the best earlier milestone on both style and perspective, and validation loss is higher than it was at that best milestone."
+}

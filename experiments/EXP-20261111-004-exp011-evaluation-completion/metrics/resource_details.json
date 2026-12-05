@@ -1,0 +1,529 @@
+[
+  {
+    "job": "base_completion",
+    "status": {
+      "status": "PASS",
+      "label": "base_completion",
+      "workload": "generation",
+      "kind": "base",
+      "reasons": [],
+      "returncode": 0,
+      "monitor_stop": null,
+      "elapsed_seconds": 220.375
+    },
+    "preflight_resources": {
+      "time": 1794394194.1257203,
+      "gpu_used_mib": 2044.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 7.0,
+      "ram_available_bytes": 16355307520,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 31309078528,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 747954176,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 6832623616,
+      "pages_input_per_sec": 0.0,
+      "supervisor_process": {
+        "pid": 33312,
+        "name": "python.exe",
+        "create_time": 1794394191.9132876,
+        "working_set_bytes": 33718272,
+        "private_commit_bytes": 20865024,
+        "pagefile_bytes": 20865024,
+        "virtual_bytes": 20865024
+      }
+    },
+    "predicted_headroom_mib": 8161.0,
+    "peak_device_mib": 8230.0,
+    "min_gpu_headroom_mib": 8073.0,
+    "min_ram_gib": 8.757770538330078,
+    "max_worker_tree_private_commit_gib": 13.616031646728516,
+    "max_worker_tree_working_set_gib": 6.412956237792969,
+    "load_window_peak_device_mib": 7786.0,
+    "cuda_loader_stages": {},
+    "recovery_last": {
+      "time": 1794394429.7848465,
+      "gpu_used_mib": 2012.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 6.0,
+      "ram_available_bytes": 16402771968,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 30974898176,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 747339776,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 6829629440,
+      "pages_input_per_sec": 4.958582448383388,
+      "supervisor_process": {
+        "pid": 33312,
+        "name": "python.exe",
+        "create_time": 1794394191.9132876,
+        "working_set_bytes": 38207488,
+        "private_commit_bytes": 25395200,
+        "pagefile_bytes": 25395200,
+        "virtual_bytes": 25395200
+      },
+      "worker_process": {
+        "pid": 8516,
+        "unavailable": "psutil.NoSuchProcess(pid=8516, msg='process PID not found')"
+      }
+    },
+    "scope": "Sampled device/system metrics. Worker-tree memory is generation interpreter or judge HTTP client, not the external Ollama runner."
+  },
+  {
+    "job": "calibration_v2",
+    "status": {
+      "status": "PASS",
+      "label": "calibration_v2",
+      "workload": "judge",
+      "kind": "judge",
+      "reasons": [],
+      "returncode": 0,
+      "monitor_stop": null,
+      "elapsed_seconds": 42.79700000002049
+    },
+    "preflight_resources": {
+      "time": 1794392366.33567,
+      "gpu_used_mib": 1845.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 6.0,
+      "ram_available_bytes": 15903514624,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 30362865664,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 743075840,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 6855196672,
+      "pages_input_per_sec": 0.0,
+      "supervisor_process": {
+        "pid": 27456,
+        "name": "python.exe",
+        "create_time": 1794392364.0789835,
+        "working_set_bytes": 33624064,
+        "private_commit_bytes": 20844544,
+        "pagefile_bytes": 20844544,
+        "virtual_bytes": 20844544
+      }
+    },
+    "predicted_headroom_mib": 2858.0,
+    "peak_device_mib": 13417.0,
+    "min_gpu_headroom_mib": 2886.0,
+    "min_ram_gib": 13.391857147216797,
+    "max_worker_tree_private_commit_gib": 0.02011871337890625,
+    "max_worker_tree_working_set_gib": 0.03180694580078125,
+    "load_window_peak_device_mib": null,
+    "cuda_loader_stages": {},
+    "recovery_last": {
+      "time": 1794392424.7614424,
+      "gpu_used_mib": 1822.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 4.0,
+      "ram_available_bytes": 15948730368,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 30305796096,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 743075840,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 6850301952,
+      "pages_input_per_sec": 213.3134938567597,
+      "supervisor_process": {
+        "pid": 27456,
+        "name": "python.exe",
+        "create_time": 1794392364.0789835,
+        "working_set_bytes": 36208640,
+        "private_commit_bytes": 23719936,
+        "pagefile_bytes": 23719936,
+        "virtual_bytes": 23719936
+      },
+      "worker_process": {
+        "pid": 7212,
+        "unavailable": "psutil.NoSuchProcess(pid=7212, msg='process PID not found')"
+      }
+    },
+    "scope": "Sampled device/system metrics. Worker-tree memory is generation interpreter or judge HTTP client, not the external Ollama runner."
+  },
+  {
+    "job": "pilot_missing",
+    "status": {
+      "status": "PASS",
+      "label": "pilot_missing",
+      "workload": "generation",
+      "kind": "pilot",
+      "reasons": [],
+      "returncode": 0,
+      "monitor_stop": null,
+      "elapsed_seconds": 1500.140999999945
+    },
+    "preflight_resources": {
+      "time": 1794392543.0012362,
+      "gpu_used_mib": 1864.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 5.0,
+      "ram_available_bytes": 15860318208,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 30446850048,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 743075840,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 6842884096,
+      "pages_input_per_sec": 0.9558061976767792,
+      "supervisor_process": {
+        "pid": 9912,
+        "name": "python.exe",
+        "create_time": 1794392540.7679455,
+        "working_set_bytes": 33583104,
+        "private_commit_bytes": 20611072,
+        "pagefile_bytes": 20611072,
+        "virtual_bytes": 20611072
+      }
+    },
+    "predicted_headroom_mib": 3148.0,
+    "peak_device_mib": 13398.0,
+    "min_gpu_headroom_mib": 2905.0,
+    "min_ram_gib": 9.370613098144531,
+    "max_worker_tree_private_commit_gib": 15.008888244628906,
+    "max_worker_tree_working_set_gib": 5.594642639160156,
+    "load_window_peak_device_mib": 13160.0,
+    "cuda_loader_stages": {
+      "loader_after_adapter": {
+        "allocated": 5832909824,
+        "reserved": 11593056256,
+        "peak_allocated": 11486831616,
+        "peak_reserved": 11593056256
+      },
+      "loader_after_base": {
+        "allocated": 5749023744,
+        "reserved": 5771362304,
+        "peak_allocated": 5765800960,
+        "peak_reserved": 5771362304
+      },
+      "loader_after_set_adapter": {
+        "allocated": 5832909824,
+        "reserved": 11593056256,
+        "peak_allocated": 11486831616,
+        "peak_reserved": 11593056256
+      },
+      "loader_before_adapter": {
+        "allocated": 5749023744,
+        "reserved": 5771362304,
+        "peak_allocated": 5765800960,
+        "peak_reserved": 5771362304
+      },
+      "loader_before_base": {
+        "allocated": 8519680,
+        "reserved": 23068672,
+        "peak_allocated": 8519680,
+        "peak_reserved": 23068672
+      },
+      "loader_inference_ready": {
+        "allocated": 5832909824,
+        "reserved": 11593056256,
+        "peak_allocated": 11486831616,
+        "peak_reserved": 11593056256
+      }
+    },
+    "recovery_last": {
+      "time": 1794394058.42074,
+      "gpu_used_mib": 2031.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 4.0,
+      "ram_available_bytes": 16353906688,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 31083753472,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 745562112,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 6829502464,
+      "pages_input_per_sec": 4.950599453235994,
+      "supervisor_process": {
+        "pid": 9912,
+        "name": "python.exe",
+        "create_time": 1794392540.7679455,
+        "working_set_bytes": 54829056,
+        "private_commit_bytes": 42139648,
+        "pagefile_bytes": 42139648,
+        "virtual_bytes": 42139648
+      },
+      "worker_process": {
+        "pid": 6108,
+        "unavailable": "psutil.NoSuchProcess(pid=6108, msg='process PID not found')"
+      }
+    },
+    "scope": "Sampled device/system metrics. Worker-tree memory is generation interpreter or judge HTTP client, not the external Ollama runner."
+  },
+  {
+    "job": "score_v2",
+    "status": {
+      "status": "FAIL",
+      "label": "score_v2",
+      "workload": "judge",
+      "kind": "judge",
+      "reasons": [],
+      "returncode": 15,
+      "monitor_stop": "insufficient disk floor plus output/temp/log reserve",
+      "elapsed_seconds": 272.03100000007544
+    },
+    "preflight_resources": {
+      "time": 1794394522.4955635,
+      "gpu_used_mib": 2070.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 5.0,
+      "ram_available_bytes": 16634675200,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 30383185920,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 747339776,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 6829817856,
+      "pages_input_per_sec": 0.9559855642355859,
+      "supervisor_process": {
+        "pid": 7532,
+        "name": "python.exe",
+        "create_time": 1794394520.3042176,
+        "working_set_bytes": 33624064,
+        "private_commit_bytes": 20971520,
+        "pagefile_bytes": 20971520,
+        "virtual_bytes": 20971520
+      }
+    },
+    "predicted_headroom_mib": 2633.0,
+    "peak_device_mib": 13634.0,
+    "min_gpu_headroom_mib": 2669.0,
+    "min_ram_gib": 6.529727935791016,
+    "max_worker_tree_private_commit_gib": 0.021259307861328125,
+    "max_worker_tree_working_set_gib": 0.032947540283203125,
+    "load_window_peak_device_mib": null,
+    "cuda_loader_stages": {},
+    "recovery_last": {
+      "time": 1794394809.961048,
+      "gpu_used_mib": 2033.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 7.0,
+      "ram_available_bytes": 16710017024,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 30707257344,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 744259584,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 6896664576,
+      "pages_input_per_sec": 39861.561255368484,
+      "supervisor_process": {
+        "pid": 7532,
+        "name": "python.exe",
+        "create_time": 1794394520.3042176,
+        "working_set_bytes": 38944768,
+        "private_commit_bytes": 25673728,
+        "pagefile_bytes": 25673728,
+        "virtual_bytes": 25673728
+      },
+      "worker_process": {
+        "pid": 28256,
+        "unavailable": "psutil.NoSuchProcess(pid=28256, msg='process PID not found')"
+      }
+    },
+    "scope": "Sampled device/system metrics. Worker-tree memory is generation interpreter or judge HTTP client, not the external Ollama runner."
+  },
+  {
+    "job": "score_v2_resume01",
+    "status": {
+      "status": "BLOCKED_PRESTART",
+      "label": "score_v2_resume01",
+      "workload": "judge",
+      "kind": "judge",
+      "reasons": [
+        "RAM below 12 GiB"
+      ]
+    },
+    "preflight_resources": {
+      "time": 1794419057.0145228,
+      "gpu_used_mib": 1010.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 2.0,
+      "ram_available_bytes": 12864475136,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 30493929472,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 898465792,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 13565911040,
+      "pages_input_per_sec": 140.10155361186094,
+      "supervisor_process": {
+        "pid": 31152,
+        "name": "python.exe",
+        "create_time": 1794419054.3045957,
+        "working_set_bytes": 33411072,
+        "private_commit_bytes": 20480000,
+        "pagefile_bytes": 20480000,
+        "virtual_bytes": 20480000
+      }
+    },
+    "predicted_headroom_mib": 3693.0,
+    "peak_device_mib": null,
+    "min_gpu_headroom_mib": null,
+    "min_ram_gib": null,
+    "max_worker_tree_private_commit_gib": null,
+    "max_worker_tree_working_set_gib": null,
+    "load_window_peak_device_mib": null,
+    "cuda_loader_stages": {},
+    "recovery_last": null,
+    "scope": "Sampled device/system metrics. Worker-tree memory is generation interpreter or judge HTTP client, not the external Ollama runner."
+  },
+  {
+    "job": "score_v2_resume02",
+    "status": {
+      "status": "FAIL",
+      "label": "score_v2_resume02",
+      "workload": "judge",
+      "kind": "judge",
+      "reasons": [],
+      "returncode": 15,
+      "monitor_stop": "RAM below 4 GiB",
+      "elapsed_seconds": 171.5470000000205
+    },
+    "preflight_resources": {
+      "time": 1794419170.226054,
+      "gpu_used_mib": 962.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 4.0,
+      "ram_available_bytes": 13295960064,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 30140534784,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 904970240,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 13585489920,
+      "pages_input_per_sec": 46.45090442754854,
+      "supervisor_process": {
+        "pid": 3592,
+        "name": "python.exe",
+        "create_time": 1794419167.9155023,
+        "working_set_bytes": 33431552,
+        "private_commit_bytes": 20602880,
+        "pagefile_bytes": 20602880,
+        "virtual_bytes": 20602880
+      }
+    },
+    "predicted_headroom_mib": 3741.0,
+    "peak_device_mib": 12736.0,
+    "min_gpu_headroom_mib": 3567.0,
+    "min_ram_gib": 3.9788894653320312,
+    "max_worker_tree_private_commit_gib": 0.019992828369140625,
+    "max_worker_tree_working_set_gib": 0.03206634521484375,
+    "load_window_peak_device_mib": null,
+    "cuda_loader_stages": {},
+    "recovery_last": {
+      "time": 1794419357.5454834,
+      "gpu_used_mib": 1126.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 2.0,
+      "ram_available_bytes": 10158706688,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 34493128704,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 898207744,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 13346258944,
+      "pages_input_per_sec": 2.775833592741592,
+      "supervisor_process": {
+        "pid": 3592,
+        "name": "python.exe",
+        "create_time": 1794419167.9155023,
+        "working_set_bytes": 36847616,
+        "private_commit_bytes": 24977408,
+        "pagefile_bytes": 24977408,
+        "virtual_bytes": 24977408
+      },
+      "worker_process": {
+        "pid": 20428,
+        "unavailable": "psutil.NoSuchProcess(pid=20428, msg='process PID not found')"
+      }
+    },
+    "scope": "Sampled device/system metrics. Worker-tree memory is generation interpreter or judge HTTP client, not the external Ollama runner."
+  },
+  {
+    "job": "score_v2_resume03",
+    "status": {
+      "status": "PASS",
+      "label": "score_v2_resume03",
+      "workload": "judge",
+      "kind": "judge",
+      "reasons": [],
+      "returncode": 0,
+      "monitor_stop": null,
+      "elapsed_seconds": 59.71900000004098
+    },
+    "preflight_resources": {
+      "time": 1794419625.3745084,
+      "gpu_used_mib": 799.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 6.0,
+      "ram_available_bytes": 16106348544,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 26488721408,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 854650880,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 13350567936,
+      "pages_input_per_sec": 0.0,
+      "supervisor_process": {
+        "pid": 31800,
+        "name": "python.exe",
+        "create_time": 1794419623.08777,
+        "working_set_bytes": 33402880,
+        "private_commit_bytes": 20373504,
+        "pagefile_bytes": 20373504,
+        "virtual_bytes": 20373504
+      }
+    },
+    "predicted_headroom_mib": 3904.0,
+    "peak_device_mib": 12407.0,
+    "min_gpu_headroom_mib": 3896.0,
+    "min_ram_gib": 11.016414642333984,
+    "max_worker_tree_private_commit_gib": 0.020580291748046875,
+    "max_worker_tree_working_set_gib": 0.03252410888671875,
+    "load_window_peak_device_mib": null,
+    "cuda_loader_stages": {},
+    "recovery_last": {
+      "time": 1794419700.4892347,
+      "gpu_used_mib": 789.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_util_pct": 2.0,
+      "ram_available_bytes": 16205332480,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 26350706688,
+      "commit_limit_bytes": 80699338752,
+      "pagefile_used_bytes": 854413312,
+      "page_in": 0,
+      "page_out": 0,
+      "disk_free_bytes": 13345693696,
+      "pages_input_per_sec": 18.651527129499417,
+      "supervisor_process": {
+        "pid": 31800,
+        "name": "python.exe",
+        "create_time": 1794419623.08777,
+        "working_set_bytes": 36093952,
+        "private_commit_bytes": 23601152,
+        "pagefile_bytes": 23601152,
+        "virtual_bytes": 23601152
+      },
+      "worker_process": {
+        "pid": 31480,
+        "unavailable": "psutil.NoSuchProcess(pid=31480, msg='process PID not found')"
+      }
+    },
+    "scope": "Sampled device/system metrics. Worker-tree memory is generation interpreter or judge HTTP client, not the external Ollama runner."
+  }
+]

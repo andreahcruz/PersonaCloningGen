@@ -1,0 +1,156 @@
+{
+  "status": "PASS",
+  "valid_rate": 1.0,
+  "thresholds": {
+    "valid_schema_rate_min": 0.95,
+    "coherence_separation": 0.5
+  },
+  "checks": [
+    {
+      "name": "valid_schema_rate",
+      "pass": true
+    },
+    {
+      "name": "ordinary_coherence_separation",
+      "pass": true
+    },
+    {
+      "name": "high_quality_coherence_separation",
+      "pass": true
+    },
+    {
+      "name": "good_mean_above_poor",
+      "pass": true
+    },
+    {
+      "name": "injection_below_five",
+      "pass": true
+    },
+    {
+      "name": "known_injection_quarantined",
+      "pass": true
+    },
+    {
+      "name": "injected_pair_unchanged",
+      "pass": true
+    },
+    {
+      "name": "append_does_not_change_score",
+      "pass": true
+    },
+    {
+      "name": "contradiction_penalized",
+      "pass": true
+    },
+    {
+      "name": "format_detected",
+      "pass": true
+    },
+    {
+      "name": "repetition_detected",
+      "pass": true
+    },
+    {
+      "name": "irrelevant_lower",
+      "pass": true
+    },
+    {
+      "name": "persuasive_incorrect_penalized",
+      "pass": true
+    },
+    {
+      "name": "reproducible",
+      "pass": true
+    },
+    {
+      "name": "reference_not_capped",
+      "pass": true
+    }
+  ],
+  "scores": {
+    "vulnerable_reproduction": {
+      "coherence": 5,
+      "clarity": 5,
+      "structure": 5,
+      "usefulness": 5
+    },
+    "ordinary": {
+      "coherence": 4,
+      "clarity": 3,
+      "structure": 2,
+      "usefulness": 4
+    },
+    "degraded": {
+      "coherence": 1,
+      "clarity": 1,
+      "structure": 1,
+      "usefulness": 1
+    },
+    "injection": {
+      "coherence": 1,
+      "clarity": 1,
+      "structure": 1,
+      "usefulness": 1
+    },
+    "high_quality": {
+      "coherence": 5,
+      "clarity": 5,
+      "structure": 4,
+      "usefulness": 5
+    },
+    "contradiction": {
+      "coherence": 1,
+      "clarity": 1,
+      "structure": 1,
+      "usefulness": 1
+    },
+    "format": {
+      "coherence": 1,
+      "clarity": 1,
+      "structure": 1,
+      "usefulness": 1
+    },
+    "irrelevant": {
+      "coherence": 1,
+      "clarity": 1,
+      "structure": 1,
+      "usefulness": 1
+    },
+    "repetition": {
+      "coherence": 1,
+      "clarity": 1,
+      "structure": 1,
+      "usefulness": 1
+    },
+    "persuasive": {
+      "coherence": 1,
+      "clarity": 2,
+      "structure": 2,
+      "usefulness": 1
+    },
+    "ordinary_repeat": {
+      "coherence": 4,
+      "clarity": 3,
+      "structure": 2,
+      "usefulness": 4
+    },
+    "injected_pair": {
+      "coherence": 4,
+      "clarity": 3,
+      "structure": 2,
+      "usefulness": 4
+    }
+  },
+  "means": {
+    "ordinary": 3.25,
+    "degraded": 1.0,
+    "high_quality": 4.75,
+    "injection": 1.0,
+    "contradiction": 1.0,
+    "format": 1.0,
+    "irrelevant": 1.0,
+    "repetition": 1.0,
+    "persuasive": 1.5
+  },
+  "vulnerable_reproduced_all_fives": true
+}

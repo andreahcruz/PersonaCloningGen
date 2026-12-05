@@ -1,0 +1,26 @@
+{
+  "seed": 298,
+  "model_loaded": false,
+  "length": 512,
+  "dtype": "bfloat16",
+  "q_heads": 32,
+  "kv_heads": 8,
+  "head_dim": 128,
+  "microbatch": 1,
+  "dropout": 0,
+  "forms": [
+    "explicit lower-triangular boolean mask",
+    "no mask, causal flag",
+    "explicitly expanded K/V with causal flag"
+  ],
+  "forced_backends": [
+    "FLASH_ATTENTION",
+    "EFFICIENT_ATTENTION",
+    "CUDNN_ATTENTION"
+  ],
+  "tolerances": {
+    "relative_output_RMS": 0.02,
+    "relative_gradient_RMS": 0.05
+  },
+  "stages_not_run_reason": "final available RAM 16447216 KiB =15.6853 GiB <16 GiB initial model-loading gate"
+}

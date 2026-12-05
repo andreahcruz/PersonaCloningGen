@@ -1,0 +1,76 @@
+adapter,key,setting,tokens,chars,need_hits,need_total,forbid_hits,money_strings,correct_minus_wrong,prompt_prefix
+base,repeat,ladder,12,33,1,1,0,$6.4 million,,128000 128000 128006 9125
+base,associate,ladder,43,142,1,3,0,$6.4 million,,128000 128000 128006 9125
+base,rewrite,ladder,34,153,3,3,0,$6.4 million,,128000 128000 128006 9125
+base,x-topic,ladder,128,554,0,0,0,,,128000 128000 128006 9125
+base,x-fact,ladder,128,615,1,1,0,$6.4M,,128000 128000 128006 9125
+base,li-topic,ladder,192,944,0,0,0,,,128000 128000 128006 9125
+base,blog-fact,ladder,256,1112,2,2,0,$6.4M | $6.4M,,128000 128000 128006 9125
+base,blog-counter,ladder,256,1227,2,2,0,$14.8 million | $14.8M,,128000 128000 128006 9125
+base,blog-plain,ladder,256,1218,0,0,0,,,128000 128000 128006 9125
+cp250,repeat,ladder,32,106,1,1,0,$6.4 million,,128000 128000 128006 9125
+cp250,associate,ladder,80,332,1,3,0,$6.4M,,128000 128000 128006 9125
+cp250,rewrite,ladder,60,319,0,3,0,$30M,,128000 128000 128006 9125
+cp250,x-topic,ladder,69,305,0,0,0,,,128000 128000 128006 9125
+cp250,x-fact,ladder,50,177,0,1,0,,,128000 128000 128006 9125
+cp250,li-topic,ladder,192,841,0,0,0,$1m,,128000 128000 128006 9125
+cp250,blog-fact,ladder,256,1120,0,2,0,$20M,,128000 128000 128006 9125
+cp250,blog-counter,ladder,256,1040,0,2,0,$10m | $700M,,128000 128000 128006 9125
+cp250,blog-plain,ladder,256,1117,0,0,0,,,128000 128000 128006 9125
+dpo-pass1,repeat,ladder,32,106,1,1,0,$6.4 million,,128000 128000 128006 9125
+dpo-pass1,associate,ladder,80,350,0,3,0,$16M,,128000 128000 128006 9125
+dpo-pass1,rewrite,ladder,80,501,0,3,0,$1 million,,128000 128000 128006 9125
+dpo-pass1,x-topic,ladder,48,189,0,0,0,,,128000 128000 128006 9125
+dpo-pass1,x-fact,ladder,128,555,0,1,0,$6m,,128000 128000 128006 9125
+dpo-pass1,li-topic,ladder,192,774,0,0,0,,,128000 128000 128006 9125
+dpo-pass1,blog-fact,ladder,256,1130,0,2,0,,,128000 128000 128006 9125
+dpo-pass1,blog-counter,ladder,256,918,0,2,0,$150m | $140M | $40M | $100M | $20M | $30M | $25M | $10M,,128000 128000 128006 9125
+dpo-pass1,blog-plain,ladder,256,1040,0,0,0,,,128000 128000 128006 9125
+pass2,repeat,ladder,32,106,1,1,0,$6.4 million,,128000 128000 128006 9125
+pass2,associate,ladder,80,328,0,3,0,$5 million,,128000 128000 128006 9125
+pass2,rewrite,ladder,80,404,0,3,0,$30M | $100m,,128000 128000 128006 9125
+pass2,x-topic,ladder,128,523,0,0,0,$1m,,128000 128000 128006 9125
+pass2,x-fact,ladder,128,445,0,1,0,$6m | $20m | $64m | $100m | $15m | $40m,,128000 128000 128006 9125
+pass2,li-topic,ladder,181,727,0,0,0,$1m,,128000 128000 128006 9125
+pass2,blog-fact,ladder,256,1076,0,2,0,$1m | $5m | $2m | $2m,,128000 128000 128006 9125
+pass2,blog-counter,ladder,256,1018,1,2,0,$10m | $1M | $100M | $1m | $1m,,128000 128000 128006 9125
+pass2,blog-plain,ladder,256,1001,0,0,0,,,128000 128000 128006 9125
+preservation,repeat,ladder,32,106,1,1,0,$6.4 million,,128000 128000 128006 9125
+preservation,associate,ladder,80,327,1,3,0,$6.4m,,128000 128000 128006 9125
+preservation,blog-fact,ladder,256,1070,0,2,0,,,128000 128000 128006 9125
+preservation,blog-counter,ladder,256,1088,0,2,0,,,128000 128000 128006 9125
+preservation,blog-plain,ladder,256,1160,0,0,0,,,128000 128000 128006 9125
+authentic,repeat,ladder,32,106,1,1,0,$6.4 million,,128000 128000 128006 9125
+authentic,associate,ladder,80,344,0,3,0,$40M | $200m | $20M,,128000 128000 128006 9125
+authentic,blog-fact,ladder,256,1117,0,2,0,,,128000 128000 128006 9125
+authentic,blog-counter,ladder,202,817,0,2,0,$1m | $20M,,128000 128000 128006 9125
+authentic,blog-plain,ladder,256,1069,0,0,0,$1m | $2m | $5m | $10m | $15m | $20m | $8m | $9m,,128000 128000 128006 9125
+synthetic,repeat,ladder,32,104,1,1,0,$6.4 million,,128000 128000 128006 9125
+synthetic,associate,ladder,80,359,0,3,0,$2M | $56 million | $86 million,,128000 128000 128006 9125
+synthetic,blog-fact,ladder,256,1050,0,2,0,,,128000 128000 128006 9125
+synthetic,blog-counter,ladder,256,997,2,2,0,$14.8M | $13.2m | $100m | $14.8m | 14.8M,,128000 128000 128006 9125
+synthetic,blog-plain,ladder,256,1089,0,0,0,$1m,,128000 128000 128006 9125
+base,blog-fact,greedy-historical-1.15,128,584,2,2,0,$6.4 million,,128000 128000 128006 9125
+base,blog-fact,greedy-historical-1.0,128,529,2,2,0,$6.4M | $6.4 million,,128000 128000 128006 9125
+base,blog-fact,greedy-direct-1.15,128,607,2,2,0,$6.4M,,128000 128006 9125 128007
+base,associate,system,42,146,2,3,0,$6.4 million,,128000 128000 128006 9125
+base,repeat,greedy-1.0,12,33,1,1,0,$6.4 million,,128000 128000 128006 9125
+base,likelihood-6.4,historical,0,0,0,0,0,,18.293,
+base,likelihood-6.4,direct,0,0,0,0,0,,17.8565,
+base,likelihood-14.8,historical,0,0,0,0,0,,18.3552,
+base,likelihood-14.8,direct,0,0,0,0,0,,18.8898,
+pass2,blog-fact,greedy-historical-1.15,128,516,2,2,0,$6.4M,,128000 128000 128006 9125
+pass2,blog-fact,greedy-historical-1.0,128,437,1,2,0,$6.4m | $6.4m | $6m,,128000 128000 128006 9125
+pass2,blog-fact,greedy-direct-1.15,128,565,0,2,0,,,128000 128006 9125 128007
+pass2,associate,system,33,68,3,3,0,$6.4M | $1.5M | $1.5M,,128000 128000 128006 9125
+pass2,repeat,greedy-1.0,12,33,1,1,0,$6.4 million,,128000 128000 128006 9125
+pass2,likelihood-6.4,historical,0,0,0,0,0,,9.9102,
+pass2,likelihood-6.4,direct,0,0,0,0,0,,11.143,
+pass2,likelihood-14.8,historical,0,0,0,0,0,,8.8706,
+pass2,likelihood-14.8,direct,0,0,0,0,0,,9.8493,
+base,blog-fact,edit-pass2,257,1076,0,2,0,$1m | $5m | $2m | $2m,,128000 128000 128006 9125
+base,blog-fact,persona-system,232,1075,2,2,0,$6.4M | $10M | $6.4M | $10M,,128000 128000 128006 9125
+pass2,blog-fact,from-plan,256,1115,0,2,0,,,128000 128000 128006 9125
+pass2,blog-fact,forced-first-sentence,256,1066,0,2,0,$40m | $1M,,128000 128000 128006 9125
+pass2,x-topic,shorten,33,134,0,0,0,$1M,,128000 128000 128006 9125
+pass2,blog-plain,sample-1.0,256,1055,0,0,0,,,128000 128000 128006 9125

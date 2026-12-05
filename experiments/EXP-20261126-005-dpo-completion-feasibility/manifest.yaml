@@ -1,0 +1,40 @@
+experiment_id: EXP-20261126-005-dpo-completion-feasibility
+timestamp: "2026-11-26T19:08:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-005-dpo-completion-feasibility/config/audit_sequences.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-005-dpo-completion-feasibility/config/stopping_probe.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-005-dpo-completion-feasibility/config/completion_bias.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-005-dpo-completion-feasibility/config/memory_smoke.py"
+status: complete
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "frozen preference files from EXP-20261124-001, EXP-20261126-003, and EXP-20261126-004; development generations were read and not regenerated"
+  source_hashes:
+    topics_sha256: "f032f58e84205c2e564f9fb058a2312d9c3a8a84105709816dc0c845328c3d46"
+  processed_dataset_hash: "no new preference file was written"
+  split_manifest_hash: "assignments were not changed"
+  gold_eval_hash: "n/a; the 30-topic gold file was not read"
+rag:
+  persona_profile_hash: "n/a; persona off"
+  chroma_collection: "n/a; retrieval off"
+  index_version_or_snapshot: "n/a; LightRAG off"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed; existing adapters were loaded and not saved"
+  config: "diagnostic only; DPO gradient smoke test at 896, 2048, 4096, and the full 5137-token article; no optimizer step"
+  random_seed: "n/a; no sampling and no training seed"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; unchanged October distances used only for a fragmentation probe"
+  judge_config: "development generations already on disk; confirmation and the 32-topic test were not read"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti 16GB"
+outputs:
+  raw: "no new generations or adapters"
+  metrics: "metrics/sequence_audit.json; metrics/termination_probs.jsonl; metrics/stopping_and_style.json; metrics/memory_smoke.json"
+  warnings_and_failures: "The 5137-token backward pass allocated 20.6 GiB and used memory beyond the 16 GiB card. The 4096-token pass took 311 seconds. No adapter was saved. Weights were unchanged."

@@ -1,0 +1,38 @@
+experiment_id: EXP-20261125-015-popp
+timestamp: "2026-11-25T21:02:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-015-popp/config/train.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-015-popp/config/generate.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "four content-matched Lemkin and paraphrase pairs"
+  source_hashes:
+    pairs: "experiments/EXP-20261125-003-tinystyler-finetune/raw/pairs.jsonl"
+  processed_dataset_hash: "content overlap 0.538, 0.286, 0.278, 0.500"
+  split_manifest_hash: "train pairs only"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "AnnaWegmann/Style-Embedding revision d7d0f5ca829316a8f5695e49dfce80b86db5e76c"
+model:
+  model_name: "pinned Llama 3.1 4-bit snapshot"
+  model_or_adapter_hash: "70b8a86a30e8b831ac3c4c458f1c8a856ff17daf1f22415af9c38162643ebb4f"
+  config: "layer 16 contrastive residual, predicted residual, rank-4 q/v hypernetwork, matched direct LoRA"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October style on one 48-token greedy draft"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti"
+outputs:
+  raw: "D:/hf-models/literature/EXP-20261125-015/"
+  metrics: "metrics/training.json; metrics/generations.json"
+  warnings_and_failures: "Full-strength matched steering emitted an empty draft. STAR is not local. One layer replaces the paper's validation-chosen subset."
+status: complete

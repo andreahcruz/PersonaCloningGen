@@ -1,0 +1,262 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a personal preference and does not provide specific evidence to verify."
+      },
+      {
+        "id": "A_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a personal opinion and does not provide specific evidence to verify."
+      },
+      {
+        "id": "A_c3",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a personal experience and does not provide specific evidence to verify."
+      },
+      {
+        "id": "A_c4",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text mentions that Jason Lemkin was invited to speak at BoxWorks and describes the event's VIP access, supporting the claim."
+      },
+      {
+        "id": "A_c5",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a personal opinion and does not provide specific evidence to verify."
+      },
+      {
+        "id": "A_c6",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a general statement about company practices and does not provide specific evidence to verify."
+      },
+      {
+        "id": "A_c7",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a general statement about company practices and does not provide specific evidence to verify."
+      },
+      {
+        "id": "A_c8",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a general statement about company practices and does not provide specific evidence to verify."
+      },
+      {
+        "id": "B_c1",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a personal opinion and does not provide specific evidence to verify."
+      },
+      {
+        "id": "B_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a personal opinion and does not provide specific evidence to verify."
+      },
+      {
+        "id": "B_c3",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a rhetorical statement and does not assert a checkable real-world event."
+      },
+      {
+        "id": "B_c4",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is advice and does not assert a checkable real-world event."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:48:55.7772174Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a personal preference and does not provide specific evidence to verify.\"},{\"id\":\"A_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a personal opinion and does not provide specific evidence to verify.\"},{\"id\":\"A_c3\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a personal experience and does not provide specific evidence to verify.\"},{\"id\":\"A_c4\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text mentions that Jason Lemkin was invited to speak at BoxWorks and describes the event's VIP access, supporting the claim.\"},{\"id\":\"A_c5\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a personal opinion and does not provide specific evidence to verify.\"},{\"id\":\"A_c6\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a general statement about company practices and does not provide specific evidence to verify.\"},{\"id\":\"A_c7\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a general statement about company practices and does not provide specific evidence to verify.\"},{\"id\":\"A_c8\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a general statement about company practices and does not provide specific evidence to verify.\"},{\"id\":\"B_c1\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a personal opinion and does not provide specific evidence to verify.\"},{\"id\":\"B_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a personal opinion and does not provide specific evidence to verify.\"},{\"id\":\"B_c3\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a rhetorical statement and does not assert a checkable real-world event.\"},{\"id\":\"B_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is advice and does not assert a checkable real-world event.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 6926414600,
+        "load_duration": 4932600,
+        "prompt_eval_count": 2744,
+        "prompt_eval_cached_count": 394,
+        "prompt_eval_duration": 688404000,
+        "eval_count": 447,
+        "eval_duration": 6132508000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "I love visiting San Francisco for events like Dreamforce (Salesforce) and Boxworks (Box).",
+        "sentence_index": 0
+      },
+      {
+        "id": "A_c2",
+        "text": "It’s really one of my favorite parts of being a B2B SaaS CEO — it feels like you’re on stage as much as off.",
+        "sentence_index": 1
+      },
+      {
+        "id": "A_c3",
+        "text": "Even when I’m asked to speak at these things, sometimes the rest of the room gets some sort of special “VIP only” access.",
+        "sentence_index": 7
+      },
+      {
+        "id": "A_c4",
+        "text": "And don’t even get started on BoxWorks which has been very generous over the years in inviting me onstage to do their annual user conference keynote, but then somehow limiting who can attend to just existing customers and partners.",
+        "sentence_index": 8
+      },
+      {
+        "id": "A_c5",
+        "text": "In fact, I think Box did the right thing by opening up its entire user conference to anyone — both employees and customers.",
+        "sentence_index": 13
+      },
+      {
+        "id": "A_c6",
+        "text": "At our own companies, we try to strike a balance between recognizing our top-tier customers without making everyone else feel left out.",
+        "sentence_index": 36
+      },
+      {
+        "id": "A_c7",
+        "text": "We reserve our highest level tiers for customers that truly need or deserve extra attention due to exceptional circumstances – not just because of their deal size.",
+        "sentence_index": 37
+      },
+      {
+        "id": "A_c8",
+        "text": "For example, we might grant early access to critical features to a select few, depending on their specific business needs and commitment to our ecosystem.",
+        "sentence_index": 38
+      },
+      {
+        "id": "B_c1",
+        "text": "Meanwhile, you have events like BoxWorks, which is more like the indie music festival down the street.",
+        "sentence_index": 3
+      },
+      {
+        "id": "B_c2",
+        "text": "BoxWorks isn't trying to be everything to everyone; they're laser-focused on serving the needs of their specific audience.",
+        "sentence_index": 6
+      },
+      {
+        "id": "B_c3",
+        "text": "Now, I know some folks might call this \"arse-kissing\" (I won't repeat what that phrase means here).",
+        "sentence_index": 7
+      },
+      {
+        "id": "B_c4",
+        "text": "So next time you're planning an event or marketing push, ask yourself: am I aiming for broad appeal or deep connection?",
+        "sentence_index": 17
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "Back in the day, I was meeting with one of Adobe Sign’s largest customers at that time, Groupon.  I’d flown all the from the Bay Area to Chicago in the darn middle of a windy winter.  And as I was coming in, someone else was leaving – Marc Benioff, CEO of Salesforce. He’d come as well (flying private I assume, and possibly straight from Hawaii) to … kiss the customer’s arse, as near as I could tell.  At the time, Groupon was one of Salesforce’s largest next-generation internet customers, adding thousands of seats a quarter.  But this wasn’t a sales call.  It was an in-person, fuel up the jet, arse-kissing customer call by the CEO of Salesforce to the CEO of a top customer.\nIt did surprise me.  I mean, Marc Benioff didn’t and doesn’t have to kiss anyone’s arse.  He’s a billionaire and the OG king of SaaS.  And most importantly, he has people.  Lots of people.  Strong people.  Who can go do arse kissing for him.\nSo what was up?  It took me a while to process.  Then I went to the first Dreamforce I didn’t have to do booth duty at.  Which gave me time to walk around and reflect reflect.  After that, Aaron Levie was kind enough to invite me to moderate a panel at BoxWorks and I had a chance to talk to a bunch of customers that for the first time, I wasn’t trying to sell to myself.  And so many talked to me about the personal relationships they felt they had with Aaron.\nAnd then it became clear.\nCustomer events and communication are all about\nmaintaining (not creating, but maintaining) attitudinal loyalty\n(whether everyone realizes it or not)\n.  Yes, sales reps will tell you they close the most deals of the year at Dreamforce, or at least that they used to.  But I think that’s really secondary.\nCreating Attitudinal Loyalty is one of the single most important things you can do.  It builds 30+ year customers, and importantly, it primes them to buy not just more licenses from you — but more products.\nIf you haven’t explored the difference between Behavioral and Attitudinal loyalty, it’s one of the most important things you can understand in SaaS customer success.  Basically, the theory states that customers are loyal for one of two reasons:  habit, or habit+they love you.\nThe classic example of Behavioral Loyalty is say United Airlines.\nAlmost no one loves United.\nBut the customers are still loyal, i.e. they are still repeat customers, because (1) they get invested in the frequent flyer program and (2) the particular flights are understood and familiar.\nThe classic extreme example of Attitudinal Loyalty are say Apple and Tesla.  Both at times come up short on service and more\n.\nYet, we not only love them.  We want to buy\nall\ntheir new stuff.  Everything from them.\nNote that both have brands.  The United brand is as strong as Apple or Tesla, or close to it.  But the type of loyalty is very different.\nThe key difference market researchers say between Behavioral and Attitudinal loyalty isn’t what you’d expect — the initial churn rate.  The gross churn rate is often similar in the early days.\nThe difference is the upsell\n.  Brands we are attitudinally loyalty to, we want to buy more stuff from.  Apple comes out with a watch, headphones, even maybe someday a car?  We’ll take a look for sure.  United comes out with a car rental program?  No way I’ll waste 5 seconds looking at it.\nAnd in SaaS, brands we are attitudinal loyalty to, we buy more from.  We buy site licenses.  We buy more seats.  We buy more products and modules, e.g. for Salesforce, the Service Cloud, and the Marketing Cloud, etc. etc.  The customer may or may not buy.  But if they are attitudinally loyal — they will at least take a look.\nOk, so what does this have to do with Dreamforce, BoxWorks, and Benioff’s courtesy call?\nWell, here’s what I think happens with SaaS.  You need to structure your team to evolve this way:\nAt first, your customers buy your product because it is better\n.\nOften, 10x better than what is out there.  Otherwise, why change?\nAnd in the beginning, they are in fact attitudinally loyal by definition\n.  They bought something 10x better.  It’s cool.  They love your brand, so long as you keep adding cool features, and your site stay up.\nI think that works for about 18-24 mos\n.\nGreat product = great success for your buyer/champion = attitudinal loyalty.\nAnd then … you have to kiss some arse\n.\nAt least in the enterprise.  You gotta get on a plane, and go kiss some arse.  You have to do more customer Zooms.  Integrate them into your roadmap.  Do customer events and steak dinners and more.  As much of it as you can.\nAnd overstaff your customer success department as long as you can\n.  Make sure someone always is there to help, to pick up the phone.  Make sure you do QBRs, and roadmap reviews.\nMake sure as many of your customers as possible know who their personal CS manager is\n— and are reached out to proactively by them regularly.\nAnd make sure you are spending a significant amount of time and money in\ncustomer marketing\n.  Marketing doesn’t end once the deal closes.  More on that\nhere\n.\nYou can upsell in the early days without Attitudinal Loyalty, if you have a 10x feature no one else has.  But after that, you need to keep the personal connection going to maintain attitudinal loyalty.  You don’t have to get on a plane and/or do 10+ customer Zooms a week.  You’ll probably keep the customer due to behavioral loyalty.  But they’ll fall out of love, and you’ll find it hard to sell them anything more, or anything else."
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "A_c5",
+                "A_c6",
+                "A_c7",
+                "A_c8",
+                "B_c1",
+                "B_c2",
+                "B_c3",
+                "B_c4"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 12,
+        "maxItems": 12
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

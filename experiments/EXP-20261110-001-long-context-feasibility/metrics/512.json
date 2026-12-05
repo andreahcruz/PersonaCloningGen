@@ -1,0 +1,20 @@
+{
+  "limit": 512,
+  "status": "FAIL",
+  "gradients": [],
+  "steps": [],
+  "microstep_losses": [],
+  "error": "UnicodeEncodeError('charmap', '\ud83e\udda5 Unsloth: Padding-free auto-enabled, enabling faster training.', 0, 1, 'character maps to <undefined>')",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261110-001-long-context-feasibility\\config\\run.py\", line 126, in worker\n    ft.main();trainer=captured[0];assert trainer.state.global_step==3;result['parameter_changed']=not torch.equal(trainer.before,trainer.probe.detach().cpu());assert result['parameter_changed']\n    ^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\finetune.py\", line 471, in main\n    trainer = SFTTrainer(\n              ^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261110-001-long-context-feasibility\\config\\run.py\", line 104, in __init__\n    super().__init__(*a,**kw);self.add_callback(Check());captured.append(self)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Lib\\site-packages\\unsloth\\trainer.py\", line 587, in new_init\n    print(message)\n  File \"C:\\Users\\okevi\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\encodings\\cp1252.py\", line 19, in encode\n    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'charmap' codec can't encode character '\\U0001f9a5' in position 0: character maps to <undefined>\n",
+  "returncode": 1,
+  "monitor_stop": null,
+  "elapsed_seconds": 19.641000000061467,
+  "observed_resources": {
+    "max_gpu_used_mib": 8789.0,
+    "min_ram_available_bytes": 13149433856,
+    "max_commit_used_bytes": 39928926208,
+    "max_pagefile_used_bytes": 872701952,
+    "max_pages_input_per_sec": 13797.166298501701,
+    "min_gpu_headroom_mib": 7514.0
+  }
+}

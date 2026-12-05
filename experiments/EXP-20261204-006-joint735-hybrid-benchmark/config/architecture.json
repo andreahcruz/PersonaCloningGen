@@ -1,0 +1,40 @@
+{
+  "arm": "Joint735-Hybrid",
+  "adapter_directory_hash": "f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43",
+  "adapter_path": "experiments/EXP-20261202-002-interleaved-sft/raw/dpo/step_0735",
+  "base": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "components": {
+    "blog": {
+      "joint735": true,
+      "dense_rag": true,
+      "style_exemplars": 1,
+      "persona_profile": false,
+      "lightrag": false,
+      "detailed_format": false,
+      "medium_contract": "Medium: blog."
+    },
+    "linkedin": {
+      "joint735": true,
+      "dense_rag": false,
+      "style_exemplars": 0,
+      "persona_profile": false,
+      "lightrag": false,
+      "detailed_format": false,
+      "medium_contract": "Medium: linkedin. Do not exceed 3000 characters."
+    },
+    "x": {
+      "joint735": true,
+      "dense_rag": false,
+      "style_exemplars": 0,
+      "persona_profile": false,
+      "lightrag": false,
+      "detailed_format": false,
+      "medium_contract": "Medium: x. Do not exceed 280 characters."
+    }
+  },
+  "blog_context": "generator-context.v1 via experiments/EXP-20261204-004-joint735-inference/config/prepare.py dense_hits and style_hit. One train-only exemplar clipped to 70 words. Dense evidence capped at 240 words.",
+  "retrieval_collection": "lemkin_train_only",
+  "embedding_model": "nomic-embed-text",
+  "weights_modified": false
+}

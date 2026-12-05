@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social topic review</title>
+<style>
+  body { font-family: Georgia, serif; margin: 0; background: #f4f1ea; color: #1c1a16; }
+  header { position: sticky; top: 0; background: #1c1a16; color: #f4f1ea; padding: 12px 20px; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+  button, select { font: 15px Segoe UI, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .pill { background: #fff; border: 1px solid #d9d2c5; border-radius: 999px; padding: 4px 10px; font: 13px Segoe UI, sans-serif; }
+  .post, .topic { background: #fff; border: 1px solid #d9d2c5; padding: 16px; white-space: pre-wrap; }
+  .topic { border-left: 4px solid #8a5a00; margin: 12px 0; }
+  h2 { font-size: 16px; margin: 16px 0 6px; font-family: Segoe UI, sans-serif; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choices button { text-align: left; padding: 10px 12px; background: #fff; border: 1px solid #1c1a16; cursor: pointer; }
+  .choices button.active { background: #1c1a16; color: #f4f1ea; }
+  textarea { width: 100%; min-height: 70px; margin-top: 8px; font: 15px Segoe UI, sans-serif; }
+  .nav { display: flex; gap: 8px; margin-top: 12px; }
+  .nav button, header button { padding: 8px 12px; cursor: pointer; }
+  .saved { font: 13px Segoe UI, sans-serif; }
+</style>
+</head>
+<body>
+<header>
+  <div id="progress">Loading</div>
+  <div>
+    <button id="undecided" type="button">Next undecided</button>
+    <button id="export" type="button">Export decisions</button>
+  </div>
+</header>
+<main>
+  <div class="meta" id="meta"></div>
+  <h2>Original post</h2>
+  <div class="post" id="post"></div>
+  <h2>Proposed topic</h2>
+  <div class="topic" id="topic"></div>
+  <div id="verifier"></div>
+  <h2>Your decision</h2>
+  <div class="choices" id="choices"></div>
+  <textarea id="note" placeholder="Optional explanation"></textarea>
+  <div class="nav">
+    <button id="prev" type="button">Previous</button>
+    <button id="save" type="button">Save</button>
+    <button id="next" type="button">Next</button>
+    <span class="saved" id="saved"></span>
+  </div>
+</main>
+<script>
+const DECISIONS = [
+  ["accept_topic", "Accept topic"],
+  ["reject_incorrect_topic", "Reject incorrect topic"],
+  ["reject_unsuitable_content", "Reject unsuitable content type"],
+  ["reject_answer_leakage", "Reject answer leakage"],
+  ["reject_insufficient_context", "Reject insufficient context"],
+  ["needs_further_review", "Needs further review"]
+];
+let rows = [];
+let saved = {};
+let index = 0;
+let choice = null;
+
+function flags(decision) {
+  if (decision === "accept_topic") {
+    return {style_suitable: true, topic_suitable: true, final_human_verification: "accepted", rejection_reason: null};
+  }
+  if (decision === "needs_further_review") {
+    return {style_suitable: null, topic_suitable: null, final_human_verification: "needs_further_review", rejection_reason: decision};
+  }
+  const style = decision !== "reject_unsuitable_content";
+  return {style_suitable: style, topic_suitable: false, final_human_verification: "rejected", rejection_reason: decision};
+}
+
+function render() {
+  const row = rows[index];
+  const done = Object.keys(saved).length;
+  document.getElementById("progress").textContent = `${index + 1} of ${rows.length} · ${done} saved · ${row.review_id}`;
+  const bits = [
+    row.platform, row.content_class, `${row.words} words`, `${row.supervised_tokens} tokens`,
+    `topic ${row.topic_words} words`, row.source_document_id, `family ${row.group_id}`,
+    row.authorship || "", row.author || "", row.username || "", row.created_at || "",
+    row.title || "", row.source_url || "",
+    row.is_reply ? "reply" : "", row.is_repost_or_quote ? "repost or quote" : "", row.origin
+  ];
+  document.getElementById("meta").innerHTML = bits.filter(Boolean).map(bit => `<span class="pill">${bit}</span>`).join("");
+  document.getElementById("post").textContent = row.body;
+  document.getElementById("topic").textContent = row.topic;
+  document.getElementById("verifier").textContent = `Verifier ${row.verifier_decision}: ${(row.verifier_reasons || []).join(", ") || "none"}. ${row.verifier_note || ""}`;
+  const prior = saved[row.review_id];
+  choice = prior ? prior.decision : null;
+  document.getElementById("note").value = prior ? (prior.explanation || "") : "";
+  document.getElementById("choices").innerHTML = DECISIONS.map(([id, label]) =>
+    `<button type="button" data-id="${id}" class="${choice === id ? "active" : ""}">${label}</button>`).join("");
+  document.querySelectorAll("#choices button").forEach(button => {
+    button.onclick = () => { choice = button.dataset.id; render(); };
+  });
+  document.getElementById("saved").textContent = prior ? "Saved" : "Not saved";
+}
+
+async function save() {
+  const row = rows[index];
+  if (!choice) {
+    document.getElementById("saved").textContent = "Choose a decision first";
+    return;
+  }
+  const payload = {
+    review_id: row.review_id,
+    source_document_id: row.source_document_id,
+    group_id: row.group_id,
+    platform: row.platform,
+    decision: choice,
+    explanation: document.getElementById("note").value,
+    ...flags(choice),
+    saved_at: new Date().toISOString()
+  };
+  const response = await fetch("/decision", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)});
+  if (!response.ok && response.status !== 204) {
+    document.getElementById("saved").textContent = "Save failed";
+    return;
+  }
+  saved[row.review_id] = payload;
+  render();
+}
+
+document.getElementById("prev").onclick = () => { if (index > 0) { index -= 1; render(); } };
+document.getElementById("next").onclick = () => { if (index < rows.length - 1) { index += 1; render(); } };
+document.getElementById("save").onclick = save;
+document.getElementById("undecided").onclick = () => {
+  const start = (index + 1) % rows.length;
+  for (let step = 0; step < rows.length; step += 1) {
+    const cursor = (start + step) % rows.length;
+    if (!saved[rows[cursor].review_id]) { index = cursor; render(); return; }
+  }
+};
+document.getElementById("export").onclick = () => {
+  const blob = new Blob([Object.values(saved).map(row => JSON.stringify(row)).join("\n") + "\n"], {type: "application/jsonl"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "human_decisions.jsonl";
+  link.click();
+};
+
+Promise.all([fetch("/candidates").then(r => r.json()), fetch("/decisions").then(r => r.json())]).then(([candidates, decisions]) => {
+  rows = candidates;
+  decisions.forEach(row => { saved[row.review_id] = row; });
+  const first = rows.findIndex(row => !saved[row.review_id]);
+  index = first === -1 ? 0 : first;
+  render();
+});
+</script>
+</body>
+</html>

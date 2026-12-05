@@ -1,0 +1,56 @@
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+W1112 00:32:54.751000 28876 host_finetune\.venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\unsloth_zoo\temporary_patches\moe_utils.py:167: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:39.)
+  x = torch.ones((1, 8), device=device, dtype=dtype)
+Unsloth: Your Flash Attention 2 installation seems to be broken. Using Xformers instead. No performance changes will be seen.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+[finetune] VRAM cap: 85% of 17.09 GB = 14.53 GB usable (currently 15.68 GB free)
+[finetune] SPLIT_MANIFEST set: skipping dataset prep so the frozen file C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\config\execution_dataset.jsonl is not rewritten. The grouped 80/10/10 assignment replaces the in-memory 90/10 shuffle.
+Loaded 4016 training rows from C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\config\execution_dataset.jsonl
+Loading C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec via Unsloth (4-bit, explicit_nf4dq=True)...
+==((====))==  Unsloth 2026.5.2: Fast Llama patching. Transformers: 5.5.0.
+   \\   /|    NVIDIA GeForce RTX 5070 Ti. Num GPUs = 1. Max memory: 15.92 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.10.0+cu128. CUDA: 12.0. CUDA Toolkit: 12.8. Triton: 3.6.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.35. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<01:10,  4.11it/s]Loading weights:   1%|          | 2/291 [00:00<01:14,  3.86it/s]Loading weights:   8%|▊         | 24/291 [00:00<00:04, 56.25it/s]Loading weights:  18%|█▊        | 53/291 [00:00<00:02, 115.02it/s]Loading weights:  28%|██▊       | 81/291 [00:00<00:01, 158.81it/s]Loading weights:  35%|███▌      | 103/291 [00:00<00:01, 169.40it/s]Loading weights:  45%|████▍     | 130/291 [00:01<00:00, 196.25it/s]Loading weights:  53%|█████▎    | 155/291 [00:01<00:00, 210.10it/s]Loading weights:  63%|██████▎   | 184/291 [00:01<00:00, 232.90it/s]Loading weights:  72%|███████▏  | 209/291 [00:01<00:00, 229.05it/s]Loading weights:  83%|████████▎ | 242/291 [00:01<00:00, 254.02it/s]Loading weights:  93%|█████████▎| 270/291 [00:01<00:00, 255.18it/s]Loading weights: 100%|██████████| 291/291 [00:01<00:00, 178.52it/s]
+Unsloth: Will load C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec as a legacy tokenizer.
+format Llama-3 chat (apply_chat_template):   0%|          | 0/4016 [00:00<?, ? examples/s]format Llama-3 chat (apply_chat_template): 100%|██████████| 4016/4016 [00:00<00:00, 40053.28 examples/s]format Llama-3 chat (apply_chat_template): 100%|██████████| 4016/4016 [00:00<00:00, 40053.28 examples/s]
+[finetune] grouped split train=4000 validation=16 held_out_test=0
+train=4000 eval=16
+[finetune] Llama-3 chat SFT | train_on_responses_only markers len(user_header)=42 len(assistant_header)=47
+[finetune] LoRA targets=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'] r=16 alpha=32
+Unsloth 2026.5.2 patched 32 layers with 32 QKV layers, 32 O layers and 32 MLP layers.
+warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+🦥 Unsloth: Padding-free auto-enabled, enabling faster training.
+Map:   0%|          | 0/4000 [00:00<?, ? examples/s]Map:  25%|██▌       | 1000/4000 [00:00<00:00, 3040.32 examples/s]Map:  50%|█████     | 2000/4000 [00:00<00:00, 3499.12 examples/s]Map:  75%|███████▌  | 3000/4000 [00:00<00:00, 3556.23 examples/s]Map: 100%|██████████| 4000/4000 [00:01<00:00, 3677.97 examples/s]Map: 100%|██████████| 4000/4000 [00:01<00:00, 3554.65 examples/s]
+Filter:   0%|          | 0/4000 [00:00<?, ? examples/s]Filter:  25%|██▌       | 1000/4000 [00:00<00:00, 3462.20 examples/s]Filter:  50%|█████     | 2000/4000 [00:00<00:00, 3514.70 examples/s]Filter:  75%|███████▌  | 3000/4000 [00:00<00:00, 3449.83 examples/s]Filter: 100%|██████████| 4000/4000 [00:01<00:00, 3580.58 examples/s]Filter: 100%|██████████| 4000/4000 [00:01<00:00, 3540.99 examples/s]
+Map:   0%|          | 0/16 [00:00<?, ? examples/s]Map: 100%|██████████| 16/16 [00:00<?, ? examples/s]
+Filter:   0%|          | 0/16 [00:00<?, ? examples/s]Filter: 100%|██████████| 16/16 [00:00<00:00, 4293.32 examples/s]
+Resuming from checkpoint ('C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261111-010-multitask-training\\adapter\\checkpoint-50')...
+Training: Llama-3 chat + assistant-only loss | save every 50 (keep 3), eval=every 50, packing=False, workers=0, max_length=16384, optim=adamw_8bit, liger=off, ce_target_gb=0.5, max_steps=250 (caps run length)
+[vram:pre-train] alloc=5.92GB reserved=5.94GB peak_alloc=5.92GB free=9.75GB / total=17.09GB
+Traceback (most recent call last):
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\diagnoses\adapter-002\config\worker.py", line 240, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\diagnoses\adapter-002\config\worker.py", line 11, in main
+    try:train(report)
+        ^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\diagnoses\adapter-002\config\worker.py", line 229, in train
+    ft.main();t=captured[0]
+    ^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\finetune.py", line 516, in main
+    trainer.train(**train_kw)
+  File "C:\Users\okevi\SJSU\DATA298\298P\unsloth_compiled_cache\UnslothSFTTrainer.py", line 84, in wrapper
+    output = f(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\diagnoses\adapter-002\config\worker.py", line 224, in checked_train
+    diagnose(self,checkpoint,report,R)
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\diagnoses\adapter-002\config\adapter_diagnosis.py", line 44, in diagnose
+    restore_adapter_exact(t.model,checkpoint)
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\diagnoses\adapter-002\config\adapter_diagnosis.py", line 17, in restore_adapter_exact
+    assert all(current[k].dtype==v.dtype for k,v in saved.items()),'requires original adapter dtype before loading'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: requires original adapter dtype before loading

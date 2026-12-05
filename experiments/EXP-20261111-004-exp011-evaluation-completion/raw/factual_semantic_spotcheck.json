@@ -1,0 +1,54 @@
+{
+  "scope": "Post-hoc agent review selected by advice/hypothetical keywords plus one specific-history example. Not independent human review, not a random accuracy sample, no raw labels changed and no cohort rescoring.",
+  "examples": [
+    {
+      "record": {
+        "case_id": "short_social_03",
+        "family_id": "5b6b87e0f4a77ee925412e4d2174b3be4c75f966d876676bf5e2b4353567c4fc",
+        "category": "short_social",
+        "mode": "fixed",
+        "arm": "adapter",
+        "id": "A_c3",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim provides advice on automating tasks in startups, but the evidence does not provide specific details about the efficiency of automating tasks to support or contradict this statement.",
+        "text": "If you\u2019re building a startup, I\u2019d say you should only automate tasks that would normally require less than a week of development time in total.",
+        "first_person_flag": true
+      },
+      "agent_assessment": "Normative conditional advice. The judge reason itself calls it advice but demands supporting evidence; this conflicts with the not_applicable rule. This selected counterexample limits semantic reliability despite9/9calibration."
+    },
+    {
+      "record": {
+        "case_id": "linkedin_02",
+        "family_id": "7b11e3b227880ea6fa055b35e3728d233bc2bf45a0ec38e39382e831ff3f5fff",
+        "category": "linkedin",
+        "mode": "fixed",
+        "arm": "adapter",
+        "id": "B_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a subjective statement about a hypothetical scenario and does not provide enough information to verify.",
+        "text": "One is great if you have $50M+ ARR already, need some expertise, and just need to optimize what you've built.",
+        "first_person_flag": false
+      },
+      "agent_assessment": "Hypothetical recommendation. The judge calls it subjective/hypothetical but labels unverifiable, contrary to the rubric for such language."
+    },
+    {
+      "record": {
+        "case_id": "author_stylistic_08",
+        "family_id": "ee71a57e5b425b2fdc92b2a880d0f97019a8eabac65a3328ba9f47b0f9abb47a",
+        "category": "author_stylistic",
+        "mode": "fixed",
+        "arm": "adapter",
+        "id": "A_c1",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim asserts a specific historical situation at Palantir, but the provided evidence does not mention Palantir or any relevant details about customer interactions there.",
+        "text": "When I was at Palantir, we were able to sell our product directly to customers because they had IT teams that could set up new licenses quickly.",
+        "first_person_flag": true
+      },
+      "agent_assessment": "Checkable autobiographical assertion. Unverifiable is consistent with absence from supplied evidence; this does not establish that the statement is false."
+    }
+  ],
+  "conclusion": "Formal calibrationPASS remains9/9; observed out-of-control semantic errors mean counts are judge classifications, not validated factual accuracy or biographical hallucination rates."
+}

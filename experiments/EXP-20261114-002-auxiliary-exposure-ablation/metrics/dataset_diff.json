@@ -1,0 +1,111 @@
+{
+  "status": "ready",
+  "plan_sha256": "0d15f7ff20d5adb1f41fe51a731e12100d0d9d13091da42856a90dab475f2d17",
+  "control_sha256": "ff0a5894b2ec8aa7990509082338550bc5640cf36f29f54b060419b5b7816922",
+  "replaced": {
+    "opening": 49,
+    "continuation": 33,
+    "x": 4,
+    "linkedin": 3
+  },
+  "complete_articles_unchanged": 1600,
+  "unchanged_training_rows": 3911,
+  "validation_rows_unchanged": 16,
+  "availability": {
+    "opening": {
+      "needed": 49,
+      "fresh_available": 12,
+      "other_task_available": 751,
+      "selected": 49,
+      "from_unused_documents": 12,
+      "from_documents_already_in_another_task": 37,
+      "tier": "mixed_unused_then_other_task"
+    },
+    "continuation": {
+      "needed": 33,
+      "fresh_available": 0,
+      "other_task_available": 895,
+      "selected": 33,
+      "from_unused_documents": 0,
+      "from_documents_already_in_another_task": 33,
+      "tier": "mixed_unused_then_other_task"
+    },
+    "x": {
+      "needed": 4,
+      "fresh_available": 7794,
+      "other_task_available": 0,
+      "selected": 4,
+      "from_unused_documents": 4,
+      "from_documents_already_in_another_task": 0,
+      "tier": "unused_source_document"
+    },
+    "linkedin": {
+      "needed": 3,
+      "fresh_available": 146,
+      "other_task_available": 0,
+      "selected": 3,
+      "from_unused_documents": 3,
+      "from_documents_already_in_another_task": 0,
+      "tier": "unused_source_document"
+    }
+  },
+  "before": {
+    "supervised_tokens": 2986457,
+    "task_counts": {
+      "complete_article": 1600,
+      "continuation": 600,
+      "opening": 800,
+      "x": 700,
+      "linkedin": 300
+    },
+    "task_token_share": {
+      "complete_article": 0.6856582900741581,
+      "continuation": 0.20201864617504955,
+      "linkedin": 0.025607936092835088,
+      "opening": 0.07596258710572427,
+      "x": 0.010752540552232964
+    },
+    "source_families": 2481,
+    "families_by_task": {
+      "complete_article": 1537,
+      "continuation": 593,
+      "linkedin": 281,
+      "opening": 783,
+      "x": 689
+    }
+  },
+  "after": {
+    "supervised_tokens": 2979671,
+    "task_counts": {
+      "complete_article": 1600,
+      "continuation": 600,
+      "opening": 800,
+      "x": 700,
+      "linkedin": 300
+    },
+    "task_token_share": {
+      "complete_article": 0.6872198306457323,
+      "continuation": 0.2006463129654247,
+      "linkedin": 0.025405489397990585,
+      "opening": 0.07593925638098971,
+      "x": 0.010789110609862632
+    },
+    "source_families": 2495,
+    "families_by_task": {
+      "complete_article": 1537,
+      "continuation": 595,
+      "linkedin": 282,
+      "opening": 786,
+      "x": 689
+    }
+  },
+  "token_delta": -6786,
+  "confounding": {
+    "replacement_visits": 89,
+    "replacements_whose_source_was_not_already_a_complete_article": 20,
+    "replacements_whose_source_was_already_a_complete_article": 69,
+    "note": "New auxiliary documents change which short texts the model sees. Complete-article visits are the same 1,600 rows."
+  },
+  "dataset_sha256": "6072af4e1b5962d16e6153119e55f5c6328952165329a7867e0c4751df655fcc",
+  "split_manifest_sha256": "b0fa875442dbf30b85b5513e410b4cbe46b8ba911279e7eb5faa84bd666ac145"
+}

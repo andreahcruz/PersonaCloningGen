@@ -1,0 +1,37 @@
+experiment_id: EXP-20261117-004-generation-consolidation
+timestamp: 2026-11-17T01:15:00-08:00
+status: measured
+execution_commands:
+  - python -B experiments/EXP-20261117-004-generation-consolidation/config/scan_saved.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261117-001-production-inference/raw/budget_pilot.jsonl
+  source_hashes:
+    prior_handoff: experiments/EXP-20261117-001-production-inference/CHATGPT_HANDOFF.md
+  processed_dataset_hash: n/a
+  split_manifest_hash: n/a
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: no new generation; reads the EXP-20261117-001 checkpoint-250 drafts
+  random_seed: n/a
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: n/a
+  judge_config: existing style and completion figures cited from EXP-20261116-003 and EXP-20261117-001; October evaluator not run
+environment:
+  python_version: 3.14.0
+  package_snapshot: n/a
+  hardware: CPU read of saved JSONL
+outputs:
+  raw: n/a
+  metrics: metrics/saved_scan.json
+  warnings_and_failures: Development counts are not an October rescore. No model file was written.

@@ -1,0 +1,40 @@
+experiment_id: EXP-20261125-006-astrapop
+timestamp: "2026-11-25T17:06:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-006-astrapop/config/calibrate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-006-astrapop/config/train_sft.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-006-astrapop/config/sample_preferences.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-006-astrapop/config/train_dpo.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-006-astrapop/config/evaluate.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261125-003-tinystyler-finetune/raw/pairs.jsonl; raw/preferences.jsonl"
+  source_hashes: {}
+  processed_dataset_hash: "64 SFT pairs, 29 critic-ranked preference pairs, 16 held-out paraphrases"
+  split_manifest_hash: "train-only pairs from EXP-20261125-003; slices do not overlap"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "AnnaWegmann/Style-Embedding revision d7d0f5ca829316a8f5695e49dfce80b86db5e76c"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "98eafe63e7396ddc729b1c915dfb6c0324fd1713adb0b09ef6686adb303f7025"
+  config: "SFT 24 steps lr 5e-5; DPO 16 steps beta 0.5 lr 2e-6; reward T - (LP^0.5 - 1)"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October style and perspective on 16 held-out short paraphrases"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti; DPO peak allocated 14280.3 MiB"
+outputs:
+  raw: "raw/preferences.jsonl; raw/generations.jsonl; D:/hf-models/astrapop/EXP-20261125-006/"
+  metrics: "metrics/calibration.json; metrics/calibration_full_reward.json; metrics/sft.json; metrics/dpo.json; metrics/transfer_scores.json"
+  warnings_and_failures: "The full toward-plus-away reward preferred fragments and was not used. Greedy DPO outputs match the SFT outputs on all 16 held-out paraphrases. Not a promotion."
+status: complete

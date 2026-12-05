@@ -1,0 +1,212 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a general statement about behavior at scale, and the evidence does not provide specific instances to support or contradict it."
+      },
+      {
+        "id": "A_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a general statement about behavior, and the evidence does not provide specific instances to support or contradict it."
+      },
+      {
+        "id": "A_c3",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a general statement about behavior at a specific scale, and the evidence does not provide specific instances to support or contradict it."
+      },
+      {
+        "id": "A_c4",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a general statement about behavior, and the evidence does not provide specific instances to support or contradict it."
+      },
+      {
+        "id": "A_c5",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a general statement about behavior, and the evidence does not provide specific instances to support or contradict it."
+      },
+      {
+        "id": "A_c6",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a general statement about behavior, and the evidence does not provide specific instances to support or contradict it."
+      },
+      {
+        "id": "A_c7",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a general statement about behavior at a specific scale, and the evidence does not provide specific instances to support or contradict it."
+      },
+      {
+        "id": "A_c8",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a general statement about behavior and preferences, and the evidence does not provide specific instances to support or contradict it."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:54:43.5888486Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a general statement about behavior at scale, and the evidence does not provide specific instances to support or contradict it.\"},{\"id\":\"A_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a general statement about behavior, and the evidence does not provide specific instances to support or contradict it.\"},{\"id\":\"A_c3\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a general statement about behavior at a specific scale, and the evidence does not provide specific instances to support or contradict it.\"},{\"id\":\"A_c4\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a general statement about behavior, and the evidence does not provide specific instances to support or contradict it.\"},{\"id\":\"A_c5\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a general statement about behavior, and the evidence does not provide specific instances to support or contradict it.\"},{\"id\":\"A_c6\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a general statement about behavior, and the evidence does not provide specific instances to support or contradict it.\"},{\"id\":\"A_c7\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a general statement about behavior at a specific scale, and the evidence does not provide specific instances to support or contradict it.\"},{\"id\":\"A_c8\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a general statement about behavior and preferences, and the evidence does not provide specific instances to support or contradict it.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 5545606400,
+        "load_duration": 4597200,
+        "prompt_eval_count": 1915,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 559979000,
+        "eval_count": 361,
+        "eval_duration": 4915199000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "If you’re at scale (meaning you have more than $100m+ ARR), there’s often no one left who cares enough to make it happen on their own.",
+        "sentence_index": 0
+      },
+      {
+        "id": "A_c2",
+        "text": "The rest of us just kind of “go through the motions” because we think we should.",
+        "sentence_index": 10
+      },
+      {
+        "id": "A_c3",
+        "text": "So if you have $1B+ in ARR, stop assuming anyone else is going to keep up.",
+        "sentence_index": 11
+      },
+      {
+        "id": "A_c4",
+        "text": "We all say we do, but only people who really do something — even small stuff!",
+        "sentence_index": 14
+      },
+      {
+        "id": "A_c5",
+        "text": "We shouldn’t need reminders, but honestly?",
+        "sentence_index": 24
+      },
+      {
+        "id": "A_c6",
+        "text": "Some of us need constant nudges to keep showing up like we said we would.",
+        "sentence_index": 25
+      },
+      {
+        "id": "A_c7",
+        "text": "So if you’ve got $500M in ARR and you haven’t done anything proactive to build a diverse workplace in years … why?",
+        "sentence_index": 26
+      },
+      {
+        "id": "A_c8",
+        "text": "Even if they did, I’m pretty sure most companies would rather buy from the real thing.",
+        "sentence_index": 34
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "So at the end of\nSaaStr Annual\nthis year, I shared a bunch of statistics and metrics.  Including one where, for the first time ever, we came up short:\nWe missed our inclusion goal for the first time since we set one at Annual.\nWe only had about 680 qualified attendees on our no-cost Equality and Inclusion program.  We’d always hit our goal of 1,000 since we rolled out the program in 2018.\nWhat happened?\nThere are a number of root causes I think, but one is clear: many folks don’t care anymore.  At least, not as much.\nA lot of folks in the community that helped support our goals here in the past — to be direct — didn’t help this year\n.   For whatever reasons.  Folks that promoted the program before, mostly … didn’t.  It’s fine.  But I didn’t expect\nall\nthe interest to evaporate.\nOur internal team was less focused here\n.  Everything was harder in 2024, and most folks on our tiny team worked twice as hard to hit the Top 3 goals.  While Inclusion was close a the Top 3 goal, it’s not in our Top 3.  So it didn’t get as much attention in a harder year.  Despite the core team working on this being 70%+ women and majority less historically inclusive.\nWe had a lot of cheaters in our 2024 program — a record number, by far\n.  That burned us out.  It’s a huge amount of work for a tiny team to screen applicants.  Usually, about 25% or so aren’t qualified.  This year, 50%+ of folks that applied weren’t eligible.  50%!  And so many of that 50% … argued.  As a result, it took so, so many more cycles to process the applicants than ever before.\nWe still, barely, did hit our goals here on speakers\n.  For every year since 2018, we’ve had a majority of women speakers, and 60%+ less represented speakers.  That’s easier, because the denominator is smaller.  But even so, we barely hit the goals here.  We cruised past it the past 4 years or so.\nThe reality is we’re in a much different world than we were a few years ago. More different I think than we realize.\nAnd building an inclusive company, an inclusive community, an inclusive culture is truly your goal — you are going to have to own more of it yourself.  Step up more.  Make it a Top 5 Goal, at least.  And work on it every week, not just … when you can.\nIt may only be you at the top that truly cares the most about building a truly diverse team.\nAnd if you don’t, you may end up with a company that looks a lot like you.  That’s more stable to start.  But in the end, far more brittle.\nAnd let me note — I’m a white male of privilege writing this.  I don’t claim to be an expert.  I may get things wrong here, I apologize.  I just claim to be someone that cares deeply about building truly diverse teams.\nIn first first start-up, I was the only white male of privilege in the original team, and there were only 2 in the First 15.  It was the most diverse team I’ve ever worked on.  And the only one where we all, 100% believed we could do the impossible.  And we did."
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "A_c5",
+                "A_c6",
+                "A_c7",
+                "A_c8"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 8,
+        "maxItems": 8
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

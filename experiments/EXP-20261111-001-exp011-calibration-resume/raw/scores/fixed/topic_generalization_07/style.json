@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Uses direct address, plain diction, and concise paragraphs. Offers actionable framing with clear examples and bullet points. Conversational rhythm with asterisks for emphasis and logical progression of ideas."
+    },
+    "B": {
+      "author_style": 2,
+      "observations": "Lacks conversational rhythm and plain diction. Uses bullet points but lacks examples and conversational tone. Reads more like a list of rules than a discussion."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:54:28.806836Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Uses direct address, plain diction, and concise paragraphs. Offers actionable framing with clear examples and bullet points. Conversational rhythm with asterisks for emphasis and logical progression of ideas.\"},\"B\":{\"author_style\":2,\"observations\":\"Lacks conversational rhythm and plain diction. Uses bullet points but lacks examples and conversational tone. Reads more like a list of rules than a discussion.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1480514200,
+        "load_duration": 6386900,
+        "prompt_eval_count": 1168,
+        "prompt_eval_cached_count": 642,
+        "prompt_eval_duration": 170891000,
+        "eval_count": 90,
+        "eval_duration": 1190766000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "blog",
+    "style_excerpts": [
+      {
+        "id": "anchor_blog_1",
+        "text": "“Thanks for the discussion, but we’ve have 4 years more on our contract with your competitor.  Talk to you in a few years.”\n— email forwarded from SaaStr community CEO a little ways back\n_______\nOnce you’ve been selling for even a little while, you’ll start to assemble a list of the common “objections” to buying your app.  These so-called objections will bother you, not because they are wrong per se — but because they are coming from\nleads\n.  Truly qualified leads and prospects. Especially, in-bound leads.\nI mean — why did the prospect even bother to in-bound if they aren’t interested in buying?\nIt’s the most common objection"
+      },
+      {
+        "id": "anchor_blog_3",
+        "text": "I remember the first time I had a “head of product” in SaaS.  I’d known him for many years, and knew he was great … but didn’t really know what help he could give us.  I just knew we needed help around $2m-$3m so I asked him to help.  I told him just to help us however he thought best.\nHe went away and first did something I didn’t totally get.  The first thing he did was meet in person or on a web conference with our Top 20 customers.  I thought it was sort of training for him.  I thought I knew what they all thought (our top 20"
+      }
+    ],
+    "A": "When it comes to add-ons for your product, you've got two primary options: charge for them or offer them as part of the core experience. Let's dive into what works and what doesn't.\n\n**Charge-for-it scenarios**\n\nYou can charge extra for features that:\n\n1. **Require significant additional development**: If adding a new feature necessitates substantial coding efforts, consider billing customers separately.\n2. **Offer premium functionality**: Advanced features that provide tangible value beyond the standard offering often warrant an upcharge.\n3. **Involve third-party integrations**: Integrating external services may incur additional costs due to API fees or support requirements.\n\nExample: A project management tool charges $10/month extra for advanced reporting capabilities developed by their dedicated team.\n\n**Don't-charge scenarios**\n\nOn the other hand, avoid charging for:\n\n1. **Minor tweaks or customizations**: Small modifications shouldn't justify separate billing; they're usually bundled into the base price.\n2. **Basic feature expansions**: Core functionalities should remain intact without added costs; users expect these features within the main package.\n3. **Security and bug fixes**: These essential updates are already factored into your pricing model and shouldn't be billed as extras.\n\nExample: Providing basic data export options would typically fall under the original purchase agreement rather than being offered at an additional cost.\n\n**Actionable takeaway**\n\nConsider the following when deciding whether to charge for add-ons:\n* **Developed features vs. core expectations**: Differentiate between substantial new developments and expected core functionalities.\n* **Additional effort required**: Assess whether implementing an add-on demands considerable resources from your team.\nBy making this distinction, you'll create clear, fair pricing structures that benefit both your business and your customers.",
+    "B": "At scale, you can charge for add-ons that:\n\n1. Require a separate database.\n2. Require integration into your core product.\n3. Need to be sold separately due to compliance reasons (e.g., GDPR).\n4. Create value on their own.\n5. Are used by only some customers.\n\nBut at scale, you should never charge for:\n\n1. Features added as part of bug fixes.\n2. New features requested by more than one customer before launch.\n3. Changes required to comply with regulatory requirements.\n4. Small tweaks to existing functionality.\n5. Anything that’s already included in the standard license agreement."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

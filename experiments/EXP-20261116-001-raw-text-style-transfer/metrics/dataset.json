@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "source": "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261111-007-multitask-preparation-repair\\config\\admitted_documents.jsonl",
+  "source_sha256": "a953f84ece3cda67cf2d4ea5b9d7f938be202f8491f46aa6bbee4d96f5b1f441",
+  "tokenizer": "C:\\Users\\okevi\\.cache\\huggingface\\hub\\models--meta-llama--Llama-3.1-8B-Instruct\\snapshots\\0e9e39f249a16976918f6564b8830bc894c89659",
+  "boundary": {
+    "bos": 128000,
+    "end_of_text": 128001,
+    "not_used": 128009
+  },
+  "documents": 1637,
+  "excluded": [
+    {
+      "id": "blog:2126",
+      "title": "Top 10 Sessions for SaaStr Annual 2023 \u2014 So Far:  Monday.com, Craft Ventures, Datadog, YCombinator, Lattice and More!!",
+      "group_id": "be879beed7af393677d955b65251ba43ec5045b465967d418d4c2901c1b58427",
+      "source_file": "jasonlemkin_blog.jsonl",
+      "source_line": 2126,
+      "authorship": "ordinary_source_record",
+      "authorship_rule": "user_attested_blog_without_conflicting_marker",
+      "reason": "Third-party session roundup. Primary prose is the SaaStr Annual 2023 session list, not an essay by Jason Lemkin."
+    },
+    {
+      "id": "blog:2409",
+      "title": "Our Top 10 Sessions and YouTubes of 2022!",
+      "group_id": "dc211eff2d7c759daf32ccaff82e94e5337b8e7ee52402ec5037f77257a9fa05",
+      "source_file": "jasonlemkin_blog.jsonl",
+      "source_line": 2409,
+      "authorship": "ordinary_source_record",
+      "authorship_rule": "user_attested_blog_without_conflicting_marker",
+      "reason": "Title matches the known third-party session-roundup pattern."
+    },
+    {
+      "id": "blog:2998",
+      "title": "The Top 10 Most Popular Sessions for 2021 SaaStr Annual \u2014 So Far!",
+      "group_id": "6b0b12330e13b423310a500e21a7e836064d79aabe6283b1bdabb72aca783afc",
+      "source_file": "jasonlemkin_blog.jsonl",
+      "source_line": 2998,
+      "authorship": "ordinary_source_record",
+      "authorship_rule": "user_attested_blog_without_conflicting_marker",
+      "reason": "Third-party session roundup. Primary prose is the 2021 SaaStr Annual session list, not an essay by Jason Lemkin."
+    },
+    {
+      "id": "blog:3055",
+      "title": "The 5 Most Popular Sessions at FREE SaaStr Money July 14 \u2014 So Far!!",
+      "group_id": "3ab16607323e08604b9a1673f41eb1992496a5968912856cabff2b2ab60c0435",
+      "source_file": "jasonlemkin_blog.jsonl",
+      "source_line": 3055,
+      "authorship": "ordinary_source_record",
+      "authorship_rule": "user_attested_blog_without_conflicting_marker",
+      "reason": "Title matches the known third-party session-roundup pattern."
+    },
+    {
+      "id": "blog:3356",
+      "title": "500,000+ Tuned into Our Digital Events in 2020.  Here Were The Top 10 Sessions.",
+      "group_id": "0e89518a1f7f3ee12b7fc7aea9e5e0d9275bf6bfde922d1b20d13d867326d8e9",
+      "source_file": "jasonlemkin_blog.jsonl",
+      "source_line": 3356,
+      "authorship": "ordinary_source_record",
+      "authorship_rule": "user_attested_blog_without_conflicting_marker",
+      "reason": "Title matches the known third-party session-roundup pattern."
+    }
+  ],
+  "authorship_counts_train_blogs": {
+    "ordinary_source_record": 1642
+  },
+  "tokens": 2094318,
+  "supervised_tokens": 2092681,
+  "max_tokens": 13433,
+  "min_tokens": 83,
+  "limit": 16384,
+  "over_limit": 0,
+  "dataset_sha256": "06e339e1cdc0bffef0076a0f3069d08fc64f41fe53688f33218403d2504110b2",
+  "title_in_training_text": false,
+  "documents_split": false,
+  "packing": false
+}

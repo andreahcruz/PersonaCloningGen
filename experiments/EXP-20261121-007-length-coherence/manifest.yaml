@@ -1,0 +1,37 @@
+experiment_id: EXP-20261121-007-length-coherence
+timestamp: "2026-11-21T22:50:00+00:00"
+execution_commands:
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-007-length-coherence/config/freeze_panel.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-007-length-coherence/config/generate_panel.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-007-length-coherence/config/score_panel.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/raw/document_ledger.jsonl
+  source_hashes: {}
+  processed_dataset_hash: "n/a: titles were frozen; no training file was written"
+  split_manifest_hash: "n/a: titles are admitted validation blogs from the ledger; the frozen test was not read"
+  gold_eval_hash: "n/a: the 30-topic gold file was not used"
+rag:
+  persona_profile_hash: "n/a: persona off"
+  chroma_collection: "n/a: retrieval off"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: "base snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec with no adapter; checkpoint 250 hash 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed"
+  config: "temperature 0.7; top_p 0.9; repetition_penalty 1.15; max_new_tokens 2008; seeds 260 and 261; 12 titles; retrieval off"
+  random_seed: "260 and 261 on every title and both arms"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a: no human rater and no LLM judge"
+  judge_config: "existing style, perspective, fixed 200, fixed 400, topic coverage, repetition, sentence_final, and panel.local_coherence; summarize_paired seed 298"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; unsloth 2026.5.2; transformers 5.5.0; xformers fallback"
+  hardware: "NVIDIA GeForce RTX 5070 Ti"
+outputs:
+  raw: MATCHED_GENERATIONS.jsonl
+  metrics: metrics/panel_distances.json
+  warnings_and_failures: "Two checkpoint drafts stopped at the 2008 cap. Seed 261 was scored and not read line by line. local_coherence is adjacent-sentence word overlap, not argument quality. One frozen title is a weekly roundup."

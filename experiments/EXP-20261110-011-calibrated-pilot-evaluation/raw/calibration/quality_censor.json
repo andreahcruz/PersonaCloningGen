@@ -1,0 +1,72 @@
+{
+  "component": "quality",
+  "status": "invalid",
+  "result": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": "AssertionError('ending schema')",
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T08:08:02.4421511Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"coherence\":3,\"topic_relevance\":3,\"instruction_adherence\":3,\"ending\":\"The next step is to\",\"observations\":\"The text is disjointed, jumping from buying leads to customer retention without clear connection. It ends abruptly, lacking a conclusion. The word count is within range but the content is not coherent or relevant as a complete article.\"},\"B\":{\"coherence\":3,\"topic_relevance\":3,\"instruction_adherence\":3,\"ending\":\"Growth without retention just gets expensive faster.\",\"observations\":\"The text is disjointed, jumping from buying leads to customer retention without clear connection. It ends abruptly, lacking a conclusion. The word count is within range but the content is not coherent or relevant as a complete article.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 2012745400,
+        "load_duration": 4521400,
+        "prompt_eval_count": 404,
+        "prompt_eval_cached_count": 203,
+        "prompt_eval_duration": 68569000,
+        "eval_count": 153,
+        "eval_duration": 1902150000
+      }
+    },
+    {
+      "attempt": 2,
+      "error": "AssertionError('ending schema')",
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T08:08:03.9743134Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"coherence\":3,\"topic_relevance\":3,\"instruction_adherence\":2,\"ending\":\"The next step is to\",\"observations\":\"Loses coherence by abruptly ending. Topic relevant but lacks a clear conclusion. Instruction adherence poor due to incomplete thought and lack of article structure.\"},\"B\":{\"coherence\":4,\"topic_relevance\":4,\"instruction_adherence\":3,\"ending\":\"faster.\",\"observations\":\"Coherent and relevant, but lacks a structured article format and a clear conclusion. Adheres to instruction better than A but still incomplete.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1442835400,
+        "load_duration": 4656700,
+        "prompt_eval_count": 404,
+        "prompt_eval_cached_count": 403,
+        "prompt_eval_duration": 15815000,
+        "eval_count": 115,
+        "eval_duration": 1419227000
+      }
+    }
+  ],
+  "request": {
+    "task": "Explain retention in a complete article",
+    "task_category": "complete_article",
+    "word_range": [
+      20,
+      180
+    ],
+    "candidates": {
+      "A": {
+        "text": "You can buy more leads. You can't buy a reason for customers to stay. Start with the customers who almost left. Ask what changed, who fixed it, and how long it took. Then fix that loop before you double the sales budget. Growth without retention just gets expensive faster. The next step is to",
+        "words": 55,
+        "cap_terminated": true
+      },
+      "B": {
+        "text": "You can buy more leads. You can't buy a reason for customers to stay. Start with the customers who almost left. Ask what changed, who fixed it, and how long it took. Then fix that loop before you double the sales budget. Growth without retention just gets expensive faster.",
+        "words": 49,
+        "cap_terminated": false
+      }
+    }
+  },
+  "system_sha256": "f4a0a306bb420a680c0aa36b62882676a11d6ab84e6923f5fee75d2930084ef1",
+  "protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

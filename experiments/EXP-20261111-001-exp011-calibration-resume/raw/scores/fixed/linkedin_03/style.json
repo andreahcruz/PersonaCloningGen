@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "Uses direct address, plain diction, and concise paragraphs. Offers actionable advice with a conversational tone but lacks the practical contrasts and specific examples seen in the style excerpts."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Offers practical contrasts and concise, actionable advice. Matches the rhythm and plain diction of the style excerpts but is more focused on hiring timelines than the broader startup context."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:47:10.2620203Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"Uses direct address, plain diction, and concise paragraphs. Offers actionable advice with a conversational tone but lacks the practical contrasts and specific examples seen in the style excerpts.\"},\"B\":{\"author_style\":4,\"observations\":\"Offers practical contrasts and concise, actionable advice. Matches the rhythm and plain diction of the style excerpts but is more focused on hiring timelines than the broader startup context.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1399780200,
+        "load_duration": 5952100,
+        "prompt_eval_count": 898,
+        "prompt_eval_cached_count": 326,
+        "prompt_eval_duration": 172845000,
+        "eval_count": 89,
+        "eval_duration": 1153216000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_1",
+        "text": "Things we do at SaaStr we couldn’t 180 days ago: - Have 40,000+ conversations with founders on our AI - Rewrite our core flows on SaaStr website with Loveable + Claude Code - Automate outbound to 20,000 alumni of our events - Generate $600,000 in pipeline without a human A good start to 2025. Let’s see what 2H’25 brings."
+      },
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      }
+    ],
+    "A": "When it comes to founding a startup, there's one thing that trumps all others: the quality of your hires.\n\nLet me be clear - you can't build a great company without making some bad hires along the way. But what I'm talking about here is the opposite problem: when good founders make subpar hiring decisions because they're afraid to say no.\n\nHere's my rule of thumb: If someone can't explain why they want to work at your startup in five sentences or less, don't hire them. \n\nIt sounds simple, but this test cuts through a lot of noise. When an applicant can articulate their passion for your mission, product, or team in under a minute, you know they've been paying attention and will be motivated to help drive results. Conversely, when they ramble on (or worse, claim \"it's just a job\")... trust me, you'll regret the decision later.",
+    "B": "The more senior the role you’re hiring for, the longer it’s going to take to hire someone who actually works out.\nSo on your best hires:\nFounder — 90 days (or even up to 180) before launch\nVP Engineering / Product Leader — 60-90 days\nCMO/Marketing VP — 30-45 days\nCEO/VPE — 15-30 days\nInterns — Immediately"
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

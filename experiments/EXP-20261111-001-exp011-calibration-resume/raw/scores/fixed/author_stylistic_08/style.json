@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "Uses direct address, plain diction, and practical contrasts. However, the text is more narrative and less concise compared to the excerpts, lacking the conversational rhythm and actionable framing."
+    },
+    "B": {
+      "author_style": 5,
+      "observations": "Matches the concise paragraphs, actionable framing, and conversational rhythm of the style excerpts. Uses direct address and plain diction effectively."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:56:16.25929Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"Uses direct address, plain diction, and practical contrasts. However, the text is more narrative and less concise compared to the excerpts, lacking the conversational rhythm and actionable framing.\"},\"B\":{\"author_style\":5,\"observations\":\"Matches the concise paragraphs, actionable framing, and conversational rhythm of the style excerpts. Uses direct address and plain diction effectively.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1373881100,
+        "load_duration": 4138500,
+        "prompt_eval_count": 1410,
+        "prompt_eval_cached_count": 601,
+        "prompt_eval_duration": 238692000,
+        "eval_count": 84,
+        "eval_duration": 1077161000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_1",
+        "text": "Things we do at SaaStr we couldn’t 180 days ago: - Have 40,000+ conversations with founders on our AI - Rewrite our core flows on SaaStr website with Loveable + Claude Code - Automate outbound to 20,000 alumni of our events - Generate $600,000 in pipeline without a human A good start to 2025. Let’s see what 2H’25 brings."
+      },
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      }
+    ],
+    "A": "The most important thing for an early-stage B2B software company is to figure out who you can sell the least expensive way possible to get traction.\nWhen I was at Palantir, we were able to sell our product directly to customers because they had IT teams that could set up new licenses quickly. If you have similar access — like a sales team at a Fortune 500 company that’s already buying technology from you — it might be easier to start selling immediately.\nBut what happens when your target customer doesn’t have that infrastructure? In my case, it was small businesses without dedicated IT staff. That meant that every single deal required more time and effort on both sides than it would’ve taken larger companies to buy something similar.\nAnd here’s the critical point:\nIf you’re starting with an SMB-focused product and you don’t have existing relationships with key decision-makers, there’s only so much revenue growth you can do before you burn yourself out trying to close deals manually. At some point, you need either automation or partners who can help push those products through their organizations faster.\nIn my experience, this isn’t just true for SMBs. Even large enterprises want to move as fast as possible once they decide to adopt a piece of software. So if you can automate the parts of the process that aren’t unique to each specific organization, you’ll be better positioned for success long-term.\nHere’s how we did it:\nWe focused on building integrations into other systems where they existed (like QuickBooks) rather than forcing users to manually input data. We also tried to make sure that the setup process was really easy to understand, even for people without technical backgrounds. But beyond that, we relied heavily on partnerships to speed things along. For example, we partnered with accounting firms to offer joint services packages that made implementation simpler for everyone involved.\nSo how can you apply these lessons?\n#1: Look for ways to reduce friction in your sales process by integrating with tools your customers already use. This will give them confidence that they won’t have to spend extra money elsewhere to get started with your platform.\n#2: Don’t try to build everything yourself. Identify strategic partners who share your goals and find opportunities to work together to drive adoption. It may require creative thinking to identify potential collaborators outside your usual network.\nActionable Test: Take stock of all the different processes your ideal customers go through to implement your type of solution. Which ones are common across multiple accounts? Are there any pain points that repeat frequently enough to warrant investing in custom integrations? Start",
+    "B": "As an investor in over 70 B2B software companies, I've seen my fair share of founders struggling to get traction.\n\n**Tradeoff Alert:** You can't have it both ways when it comes to growth hacking and customer success. In the early days, you'll need to make tough decisions about which customers to prioritize for support vs. those who just want a free trial. If everyone gets great support, you'll burn through cash fast.\n\nHere are two key takeaways:\n\n1. **Know your numbers**: As a founder, you're too close to your business to be objective about its progress. Make sure someone on your team is tracking metrics like MRR (monthly recurring revenue), churn rate, and customer acquisition costs. This will give you a clear picture of where things stand.\n2. **Focus on your top customers**: Identify your most valuable customers – the ones that drive the majority of your revenue. Give them extra attention, offer customized solutions, and prioritize their needs above others. This will help you retain these high-value customers and reduce churn.\n\nNow here's a simple test to see how well you understand this concept: \n\nWhat would happen to your company's growth trajectory if every single customer got exceptional support from day one? Would you pass this \"cash-burning\" stress test?"
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

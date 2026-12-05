@@ -1,0 +1,316 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a title or introduction and does not assert a specific factual event."
+      },
+      {
+        "id": "A_c2",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence mentions HashiCorp's ARR nearing $600 million and a valuation exceeding $60 billion."
+      },
+      {
+        "id": "A_c3",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is a rhetorical question and does not assert a specific factual event."
+      },
+      {
+        "id": "A_c4",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a learning point and does not assert a specific factual event."
+      },
+      {
+        "id": "A_c5",
+        "label": "contradicted",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence states HashiCorp was founded in 2012, contradicting the claim of 2008."
+      },
+      {
+        "id": "A_c6",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim asserts a general statement about customer base expansion without specific evidence."
+      },
+      {
+        "id": "A_c7",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a learning point and does not assert a specific factual event."
+      },
+      {
+        "id": "A_c8",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence mentions HashiCorp's strong customer support and efficient troubleshooting processes."
+      },
+      {
+        "id": "B_c1",
+        "label": "contradicted",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence states HashiCorp was founded in 2012, contradicting the claim of 2008."
+      },
+      {
+        "id": "B_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim asserts a general statement about fundraising without specific evidence."
+      },
+      {
+        "id": "B_c3",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is an opinion and does not assert a specific factual event."
+      },
+      {
+        "id": "B_c4",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is an opinion and does not assert a specific factual event."
+      },
+      {
+        "id": "B_c5",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is an opinion and does not assert a specific factual event."
+      },
+      {
+        "id": "B_c6",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is an opinion and does not assert a specific factual event."
+      },
+      {
+        "id": "B_c7",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is an opinion and does not assert a specific factual event."
+      },
+      {
+        "id": "B_c8",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is an advice and does not assert a specific factual event."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:58:40.6572624Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a title or introduction and does not assert a specific factual event.\"},{\"id\":\"A_c2\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence mentions HashiCorp's ARR nearing $600 million and a valuation exceeding $60 billion.\"},{\"id\":\"A_c3\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is a rhetorical question and does not assert a specific factual event.\"},{\"id\":\"A_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a learning point and does not assert a specific factual event.\"},{\"id\":\"A_c5\",\"label\":\"contradicted\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence states HashiCorp was founded in 2012, contradicting the claim of 2008.\"},{\"id\":\"A_c6\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim asserts a general statement about customer base expansion without specific evidence.\"},{\"id\":\"A_c7\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a learning point and does not assert a specific factual event.\"},{\"id\":\"A_c8\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence mentions HashiCorp's strong customer support and efficient troubleshooting processes.\"},{\"id\":\"B_c1\",\"label\":\"contradicted\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence states HashiCorp was founded in 2012, contradicting the claim of 2008.\"},{\"id\":\"B_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim asserts a general statement about fundraising without specific evidence.\"},{\"id\":\"B_c3\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is an opinion and does not assert a specific factual event.\"},{\"id\":\"B_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is an opinion and does not assert a specific factual event.\"},{\"id\":\"B_c5\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is an opinion and does not assert a specific factual event.\"},{\"id\":\"B_c6\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is an opinion and does not assert a specific factual event.\"},{\"id\":\"B_c7\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is an opinion and does not assert a specific factual event.\"},{\"id\":\"B_c8\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is an advice and does not assert a specific factual event.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 8582659500,
+        "load_duration": 4661700,
+        "prompt_eval_count": 2265,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 644704000,
+        "eval_count": 586,
+        "eval_duration": 7793233000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "HashiCorp's Journey to $6 Billion in Revenue",
+        "sentence_index": 0
+      },
+      {
+        "id": "A_c2",
+        "text": "HashiCorp is an incredible story of innovation and growth, with a valuation now exceeding $60 billion and annual recurring revenue (ARR) nearing $600 million.",
+        "sentence_index": 1
+      },
+      {
+        "id": "A_c3",
+        "text": "What can we learn from their journey?",
+        "sentence_index": 2
+      },
+      {
+        "id": "A_c4",
+        "text": "**Learning #1: The Importance of Founding Team Chemistry**",
+        "sentence_index": 3
+      },
+      {
+        "id": "A_c5",
+        "text": "When Ben Dinh, Yvonne Kuan, Armon Dadgar, Mitchell Hashimoto, and Chris Wensel came together in 2008, they had a shared vision for infrastructure automation and formed the foundation of HashiCorp.",
+        "sentence_index": 4
+      },
+      {
+        "id": "A_c6",
+        "text": "This allowed smaller organizations and individual developers to experience the benefits of HashiCorp technology firsthand, further expanding the customer base.",
+        "sentence_index": 14
+      },
+      {
+        "id": "A_c7",
+        "text": "**Learning #5: Establishing Long-Term Partnerships Through Customer Support**",
+        "sentence_index": 29
+      },
+      {
+        "id": "A_c8",
+        "text": "Excellent customer service has been integral to HashiCorp's success, facilitating seamless integrations, smooth deployments, and efficient troubleshooting processes.",
+        "sentence_index": 30
+      },
+      {
+        "id": "B_c1",
+        "text": "The company was founded by Mitchell Hashimoto and Adam Leventhal in 2012.",
+        "sentence_index": 3
+      },
+      {
+        "id": "B_c2",
+        "text": "It raised money quietly until its Series D round in 2019, when it raised $270M on a valuation of nearly $7B.",
+        "sentence_index": 4
+      },
+      {
+        "id": "B_c3",
+        "text": "One reason why I’m interested here isn’t just that they’re huge and private and doing amazing things.",
+        "sentence_index": 6
+      },
+      {
+        "id": "B_c4",
+        "text": "In fact, some of our own portfolio companies have gone even longer between rounds.",
+        "sentence_index": 9
+      },
+      {
+        "id": "B_c5",
+        "text": "That’s harder for SaaS vendors to achieve, since we often aren’t building end-to-end stacks ourselves.",
+        "sentence_index": 27
+      },
+      {
+        "id": "B_c6",
+        "text": "As I’ve said elsewhere, “your architecture is your API.” Having one codebase allows Hashicorp to ensure consistency across the board.",
+        "sentence_index": 56
+      },
+      {
+        "id": "B_c7",
+        "text": "Overall, Hashicorp’s UX is the best I’ve seen anywhere in enterprise software — period.",
+        "sentence_index": 69
+      },
+      {
+        "id": "B_c8",
+        "text": "I know what you’re thinking: “How do I apply these lessons in my own startup?” Well, let me break it down a bit.",
+        "sentence_index": 83
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "So almost every Cloud infrastructure leader has done pretty well at least during these “macro impacted” times.  They’ve seen some impacts, but not as many as others in many cases.  Everyone has spent the past year managing their budgets more carefully, but the awesome force of simply running more workflows in the Cloud has still pulled growth forward.\nHashiCorp is one example to look at.  They’ve had some macro headwinds no doubt.  But, growth it still 26% at almost $600,000,000 in ARR.  Strong,\nalthough down significantly from 51% growth at $400m in ARR\n.\nAlso, importantly, for them Q1’23 seemed to be their low point of macro impacts\n.  We’ve seen this also with MongoDB, ZoomInfo, Zoom, and many — though not all — Cloud and SaaS leaders.  Things may not be easy going forward.  But we do seem to be past the lows.\nQuarterly net new ARR trends. As a reminder, I calculate ARR as quarterly subscription rev x 4. It's the best \"swag\" for public companies when ARR isn't disclosed.\npic.twitter.com/6H4Knebr0A\n— Jamin Ball (@jaminball)\nAugust 31, 2023\n5 Interesting Learnings:\n#1.  Big Customers Take Years to Get Huge.  And That’s OK.\nWe’ve seen a similar pattern with MongoDB.  HashiCorp’s mega-customers don’t always start that way.  But that’s OK.  It leads to just an awesome force of nature years down the road.\n#2.  NRR Down a Bit, Yes, But Still Impressive At 124%.\nHere’s where we can see some macro impacts, but not enough to stop the train.  Still, the drop the past quarters has dented growth, even if it hasn’t stopped it.\n#3.  RPO Back To An All-Time High.\nThis is the most encouraging “tea leaf reading” sign.  RPO is a measure of revenue under contract that hasn’t been delivered yet.  And after a dip at the start of the year — a dip almost everyone else saw — HashiCorp has come back with its higher RPO ever.\n#4.\nNot\nMuch More Efficient — Yet\nUnlike most other Cloud and SaaS leaders\n, HashiCorp didn’t get radically more efficient the past 12-15 months.  They’re still trading at $5.3 Billion in ARR, so at 10x ARR, strong, so perhaps delaying getting more profitable is fine for them.   Still, they’ve traded up on 6% this year, when other efficient leaders have traded up far more.  So likely Wall Street is partially punishing them for continuing to invest heavily in growth.  While CAC I find hard to accurately calculate from public numbers, you can see Jamin Ball is estimating a 60+ month CAC.  That can make it harder to magically get more efficient overnight.\n#5.  20% of Customers Pay $100,000 a Year or More.\nWe’ve seen a similar pattern with MongoDB and other open source adjacent and open source and COSS leaders.  The smallest customers they don’t really try to monetize, so the ACV ends up being relatively high.  They have 4,217 total customers, of which 851 pay $100k or more."
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "A_c5",
+                "A_c6",
+                "A_c7",
+                "A_c8",
+                "B_c1",
+                "B_c2",
+                "B_c3",
+                "B_c4",
+                "B_c5",
+                "B_c6",
+                "B_c7",
+                "B_c8"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 16,
+        "maxItems": 16
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

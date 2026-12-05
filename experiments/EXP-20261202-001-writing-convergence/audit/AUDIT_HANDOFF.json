@@ -1,0 +1,108 @@
+{
+  "audit": "training-lineage-and-schedule",
+  "completed": "2026-12-02",
+  "status": "complete",
+  "training_performed": false,
+  "pass2_hash_verified": "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a",
+  "pass2_path": "experiments/EXP-20261128-001-dpo-cp250-multitask/raw/multitask/step_8000/adapter",
+  "datasets": {
+    "relabel_qlora": {
+      "path": "experiments/EXP-20261003-004-relabel-continuations/raw/dataset.jsonl",
+      "sha256": "1231835ecc5dcb608fefa0357d325affb2afbdc3aeade2a63b1dc42b2920897b",
+      "rows": 26545
+    },
+    "checkpoint_250_execution": {
+      "path": "experiments/EXP-20261111-010-multitask-training/config/execution_dataset.jsonl",
+      "sha256": "ff0a5894b2ec8aa7990509082338550bc5640cf36f29f54b060419b5b7816922",
+      "eligible_rows": 4000,
+      "unique_source_ids": 2630
+    },
+    "historical_multitask_dpo_pairs_sha256": "57b3427ee926605fcfa65cd309657cc4c70ce6058abeb30502df059551101c6e",
+    "joint_sft": {
+      "path": "experiments/EXP-20261201-006-targeted-joint/raw/joint.jsonl",
+      "newline_normalized_sha256": "6cce97641c6808c1f6ebe7356e713ce607b59479d67adf369aea12e937cdc294",
+      "packed_rows": 5778,
+      "visits": 720,
+      "unique_rows_reconstructed": 624
+    },
+    "coverage_curriculum": {
+      "path": "experiments/EXP-20261202-001-writing-convergence/raw/coverage_curriculum.jsonl",
+      "sha256": "bf25b2f203d78be2e857fbfd78bbe625393b49c9cd11af9eeb9a6542420351bc",
+      "built_rows": 14547,
+      "packed_rows": 14525,
+      "supervised_tokens": 3490389,
+      "prompt_tokens": 993656
+    },
+    "latest_dpo_pairs": {
+      "path": "experiments/EXP-20261202-001-writing-convergence/raw/preference_pairs.jsonl",
+      "constructed_pairs": 580,
+      "optimizer_steps": 579
+    }
+  },
+  "checkpoints": {
+    "joint_step_120": "experiments/EXP-20261201-006-targeted-joint/raw/joint/step_0120",
+    "coverage_steps": [
+      "experiments/EXP-20261202-001-writing-convergence/raw/coverage/step_0363",
+      "experiments/EXP-20261202-001-writing-convergence/raw/coverage/step_0908",
+      "experiments/EXP-20261202-001-writing-convergence/raw/coverage/step_1816",
+      "experiments/EXP-20261202-001-writing-convergence/raw/coverage/step_2724",
+      "experiments/EXP-20261202-001-writing-convergence/raw/coverage/step_3632"
+    ],
+    "dpo_step_579": "experiments/EXP-20261202-001-writing-convergence/raw/dpo/step_0579",
+    "rejected_continuation_step_40": "experiments/EXP-20261202-001-writing-convergence/raw/continuation/step_0040"
+  },
+  "original_coverage_config": {
+    "start": "joint step 120",
+    "seed": 29872,
+    "sequence_limit": 2048,
+    "effective_batch": 4,
+    "learning_rate_start": 2e-5,
+    "learning_rate_floor": 2e-6,
+    "warmup_steps": 108,
+    "scheduler": "cosine to 0.1 of the base rate",
+    "loss": "mean per supervised token across the optimizer step",
+    "order": "pool exhaustion: long, social, topic, then dense-realization-guided-style"
+  },
+  "substantial_training_order_imbalance": true,
+  "imbalance_evidence": {
+    "steps_1817_2724_longest_same_medium_run": 128,
+    "steps_2725_3632_long_form_token_share": 0.0,
+    "steps_2725_3632_rows": {"x": 3457, "linkedin": 172},
+    "token_weighted_learning_rate": {"blog": 1.604e-5, "x": 9.37e-6, "linkedin": 1.158e-5}
+  },
+  "proposed_interleaved_schedule": {
+    "path": "experiments/EXP-20261202-001-writing-convergence/audit/PROPOSED_INTERLEAVED_ORDER.csv",
+    "method": "deficit round-robin across 12 strata, family cooldown 8, deterministic sha256 order within each stratum",
+    "rows": 14525,
+    "unique_ids": 14525,
+    "longest_same_medium_run": 9,
+    "token_weighted_learning_rate_blog": 1.076e-5,
+    "token_weighted_learning_rate_x": 1.099e-5
+  },
+  "recommended_next_training_branch": "New experiment directory. Matched interleaved SFT from joint step 120 using PROPOSED_INTERLEAVED_ORDER.csv. Screen before a second epoch or improved DPO. Do not call train_coverage.py train.",
+  "blockers": [
+    "train_coverage.py train resumes the finished coverage run and must not be launched",
+    "coverage holdout loss was not logged",
+    "checkpoint 250 wall-clock duration is not in trainer_state.json",
+    "historical multitask DPO wall-clock duration was not remeasured",
+    "one of 580 constructed DPO pairs was excluded by the 2048 pack and its id was not logged",
+    "the installed completion scorer is completion-assessment.v2; v1 was overwritten"
+  ],
+  "estimated_workload_seconds": {
+    "matched_interleaved_sft_steps": 8000,
+    "matched_screen": 300,
+    "second_epoch_if_screen_allows": 8000,
+    "preference_construction": 600,
+    "improved_dpo_about_740_pairs": 3500,
+    "post_dpo_screen": 300,
+    "architecture_screen_if_time_remains": 400
+  },
+  "eight_hour_order": [
+    "matched interleaved SFT",
+    "four-prompt screen",
+    "improved DPO if the screen keeps blogs finished",
+    "second epoch only if the screen supports it and DPO construction is blocked",
+    "architecture screen last"
+  ],
+  "if_blocked": "If the interleaved trainer cannot load step 120 or the proposed order, stop. Do not fall through to train_coverage.py train, do not resume raw/coverage/resume, and do not start the second epoch from coverage step 3632."
+}

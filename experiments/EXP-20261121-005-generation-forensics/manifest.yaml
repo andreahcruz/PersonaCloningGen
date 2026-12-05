@@ -1,0 +1,38 @@
+experiment_id: EXP-20261121-005-generation-forensics
+timestamp: "2026-11-21T21:20:00+00:00"
+execution_commands:
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-005-generation-forensics/config/overlap_scan.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-005-generation-forensics/config/passage_similarity.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-005-generation-forensics/config/multisource_overlap.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-005-generation-forensics/config/quote_contexts.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/raw/document_ledger.jsonl
+  source_hashes: {}
+  processed_dataset_hash: "n/a: train lines were read for overlap; no training file was written"
+  split_manifest_hash: "n/a: split was taken from the ledger field split=train; the frozen test file was not read"
+  gold_eval_hash: "n/a: the 30-topic gold file and the final blog test were not used"
+rag:
+  persona_profile_hash: "n/a: no retrieval profile was built"
+  chroma_collection: "n/a: Chroma was not queried; overlap is lexical"
+  index_version_or_snapshot: "train ledger lines only: 1642 admitted blogs, 452 other train blogs, 11552 X posts, 566 LinkedIn posts"
+  embedding_model: "n/a: no embedding model was called"
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: "saved production drafts only; no new generation and no change to temperature, top_p, repetition penalty, or token caps"
+  random_seed: "250, 251, 252, 253 on the already saved drafts"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a: no judge and no new style or perspective score"
+  judge_config: "alphabetic 8-word tokenizer matches score_suite.grams; the scorer was not edited or run"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "stdlib json, re, hashlib, difflib; no new packages"
+  hardware: "CPU overlap scan; the GPU was not used"
+outputs:
+  raw: "raw/overlap_scan.json, raw/passage_similarity.json, raw/multisource_overlap.json"
+  metrics: "n/a: passage labels are in PASSAGE_PROVENANCE.jsonl; they are not a new metric"
+  warnings_and_failures: "Validation and test bodies were not searched, so an unidentified passage can still exist there. IDF-nearest blog windows were dominated by ordinary 2- to 4-word clauses and were not treated as copies."

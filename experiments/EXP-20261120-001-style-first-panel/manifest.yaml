@@ -1,0 +1,41 @@
+experiment_id: EXP-20261120-001-style-first-panel
+timestamp: "2026-11-20T09:57:19+00:00"
+execution_commands:
+  - "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261120-001-style-first-panel/config/prepare.py"
+  - "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261120-001-style-first-panel/config/generate.py development"
+  - "C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261120-001-style-first-panel/config/score_executed.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/raw/document_ledger.jsonl
+  source_hashes:
+    ledger: 385efb8fefd88952a9b7a50e2aae201f78d51c0be5d4cccd467785133ccaef48
+    cleaned_blog: 07dc0623f567ec5e05cee71b3577e62be143ddf651bec4257b9955593f2a7bab
+    frozen_validation_ids: 837643fbf01b5a17f4a3ca400e5f4296b9407634c2daa2c852de624446749e6b
+    frozen_test_ids: 08e291d327c8ac5325d81076be18b48f443a369a1bd22d45d8f998fc203e68e5
+  processed_dataset_hash: "n/a: no new processed training file"
+  split_manifest_hash: 385efb8fefd88952a9b7a50e2aae201f78d51c0be5d4cccd467785133ccaef48
+  gold_eval_hash: "d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e; hashed by the unused prepare.py pass; not a generation input"
+rag:
+  persona_profile_hash: a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513
+  chroma_collection: "n/a: retrieval is off for this panel"
+  index_version_or_snapshot: "n/a: retrieval is off for this panel"
+  embedding_model: "n/a: retrieval is off for this panel"
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: checkpoint 250; temperature 0.7; top_p 0.9; repetition_penalty 1.15; max_new_tokens 768; window 4096
+  random_seed: 20261120 + topic index; confirmation adds 100
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a: no paid or local LLM judge; blind preference is the character n-gram verifier"
+  judge_config: October voice_distance unchanged; complementary metrics in config/panel.py
+environment:
+  python_version: 3.11.9
+  package_snapshot: recorded after generation in metrics/environment.json
+  hardware: "NVIDIA GeForce RTX 5070 Ti; torch 2.10.0+cu128; see metrics/environment.json"
+outputs:
+  raw: raw/generations.jsonl
+  metrics: metrics/development_contrasts.json
+  warnings_and_failures: "Condition E not generated. Confirmation not generated. Half the drafts hit the 768-token ceiling. FROZEN_TOPICS.jsonl was not the executed panel."

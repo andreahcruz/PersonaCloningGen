@@ -1,0 +1,52 @@
+{
+  "operational_output_ceiling": 4096,
+  "rows": [
+    {
+      "phase": "capacity",
+      "key": "prefill-2008",
+      "ceiling": 2008,
+      "prefill_tokens": 2008,
+      "generated_tokens": 32,
+      "seconds": 3.221,
+      "status": "ok",
+      "peak_allocated_mib": 7192.2,
+      "nvidia_used_mib": 9209.0,
+      "nvidia_total_mib": 16303.0,
+      "shared_mib": 0.0
+    },
+    {
+      "phase": "capacity",
+      "key": "prefill-4096",
+      "ceiling": 4096,
+      "prefill_tokens": 4096,
+      "generated_tokens": 32,
+      "seconds": 4.463,
+      "status": "ok",
+      "peak_allocated_mib": 11209.0,
+      "nvidia_used_mib": 13071.0,
+      "nvidia_total_mib": 16303.0,
+      "shared_mib": 0.0
+    },
+    {
+      "phase": "capacity",
+      "key": "prefill-8192",
+      "ceiling": 8192,
+      "prefill_tokens": 8192,
+      "generated_tokens": 32,
+      "seconds": 210.668,
+      "status": "ok",
+      "peak_allocated_mib": 26155.2,
+      "nvidia_used_mib": 15642.0,
+      "nvidia_total_mib": 16303.0,
+      "shared_mib": 0.0
+    },
+    {
+      "phase": "capacity",
+      "key": "prefill-16384",
+      "ceiling": 16384,
+      "status": "failed",
+      "error": "CUDA out of memory. Tried to allocate 32.00 GiB. GPU 0 has a total capacity of 15.92 GiB of which 6.24 GiB is free. Of the allocated memory 8.30 GiB is allocated by PyTorch, and 90.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+    }
+  ],
+  "rule": "largest successful prefill-plus-32 whose nvidia used memory stayed under 14500 MiB"
+}

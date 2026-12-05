@@ -1,0 +1,14 @@
+{
+  "threshold_chat_tokens": 2048,
+  "admitted_validation_max": 1552,
+  "admitted_validation_over_threshold": 0,
+  "admitted_test_max": 1524,
+  "admitted_train_over_threshold": 289,
+  "excluded_validation_blogs_scanned": 131,
+  "excluded_validation_blogs_over_threshold": 0,
+  "longest_excluded_validation_blog": {"id": "blog:6", "body_tokens": 1201, "authorship": "ordinary_source_record", "reasons": ["gold_family", "prompt_target_overlap"]},
+  "usable_without_changing_gates_or_splits": 0,
+  "reason_counts": {},
+  "longest_excluded": [],
+  "limitation": "No validation-owned blog above 2048 tokens is both attributable and free of an existing exclusion. Unresolved, train-owned, and test-owned long documents were not reassigned. The 54 uncertain records stay out. An independent long validation set cannot be established from the frozen splits."
+}

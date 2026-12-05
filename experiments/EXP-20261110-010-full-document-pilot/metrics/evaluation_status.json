@@ -1,0 +1,131 @@
+{
+  "status": "PROVISIONAL_INVALID_JUDGMENTS",
+  "n_families": 8,
+  "invalid_judgments": [
+    "blog:2050:2ca81abcef79"
+  ],
+  "aggregates": {
+    "unchanged_base": {
+      "mean_words": 392.875,
+      "word_lengths": [
+        437,
+        414,
+        448,
+        455,
+        539,
+        482,
+        224,
+        144
+      ],
+      "token_lengths": [
+        566,
+        543,
+        616,
+        607,
+        693,
+        595,
+        292,
+        192
+      ],
+      "mean_repetition": 0.006056882863901358,
+      "short_outputs": 0,
+      "token_limit_stops": 1,
+      "mean_style_distance_diagnostic": 1.1839297037871794,
+      "judge_means": {
+        "author_style": 3.5714285714285716,
+        "organization_coherence": 4.285714285714286,
+        "instruction_adherence": 3.7142857142857144,
+        "topic_relevance": 4.142857142857143,
+        "factual_support": 3.142857142857143
+      }
+    },
+    "pilot": {
+      "mean_words": 533.125,
+      "word_lengths": [
+        708,
+        655,
+        774,
+        518,
+        792,
+        370,
+        293,
+        155
+      ],
+      "token_lengths": [
+        880,
+        804,
+        1024,
+        676,
+        1024,
+        457,
+        384,
+        192
+      ],
+      "mean_repetition": 0.0013913126869372619,
+      "short_outputs": 0,
+      "token_limit_stops": 4,
+      "mean_style_distance_diagnostic": 0.6471236215913003,
+      "judge_means": {
+        "author_style": 3.5714285714285716,
+        "organization_coherence": 4.142857142857143,
+        "instruction_adherence": 3.5714285714285716,
+        "topic_relevance": 4,
+        "factual_support": 3.4285714285714284
+      }
+    }
+  },
+  "paired_intervals": {
+    "author_style": {
+      "mean": 0.0,
+      "low": -1.2857142857142858,
+      "high": 1.1428571428571428,
+      "n_families": 7,
+      "interpretation": "exploratory small-pilot descriptive interval; no confirmatory significance claim"
+    },
+    "organization_coherence": {
+      "mean": -0.14285714285714285,
+      "low": -1.0,
+      "high": 0.7142857142857143,
+      "n_families": 7,
+      "interpretation": "exploratory small-pilot descriptive interval; no confirmatory significance claim"
+    },
+    "instruction_adherence": {
+      "mean": -0.14285714285714285,
+      "low": -1.4285714285714286,
+      "high": 1.0,
+      "n_families": 7,
+      "interpretation": "exploratory small-pilot descriptive interval; no confirmatory significance claim"
+    },
+    "topic_relevance": {
+      "mean": -0.14285714285714285,
+      "low": -1.0,
+      "high": 0.7142857142857143,
+      "n_families": 7,
+      "interpretation": "exploratory small-pilot descriptive interval; no confirmatory significance claim"
+    },
+    "factual_support": {
+      "mean": 0.2857142857142857,
+      "low": -0.5714285714285714,
+      "high": 1.1428571428571428,
+      "n_families": 7,
+      "interpretation": "exploratory small-pilot descriptive interval; no confirmatory significance claim"
+    }
+  },
+  "primary_exploratory": {
+    "mean": -0.07142857142857142,
+    "low": -1.1428571428571428,
+    "high": 0.8571428571428571,
+    "n_families": 7,
+    "interpretation": "exploratory small-pilot descriptive interval; no confirmatory significance claim"
+  },
+  "validation_stable": true,
+  "plausible_quality_benefit": false,
+  "major_deterministic_regression": false,
+  "recommend_scaling": false,
+  "limitations": [
+    "8 families/one generation seed; exploratory uncalibrated LLM judgments, not confirmatory statistical significance.",
+    "Factual support is against incomplete frozen source evidence, not external verification.",
+    "Style distance is an uncalibrated surface diagnostic.",
+    "No full-corpus training is authorized by a positive recommendation."
+  ]
+}

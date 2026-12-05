@@ -1,0 +1,26 @@
+{
+  "frozen_before_model_comparison": true,
+  "judge": "ollama qwen2.5:14b",
+  "temperature": 0,
+  "distinct_from_evaluated_adapters": "Qwen2.5 14B Instruct, not Llama 3.1",
+  "blinding": "The prompt contains the draft text and the title only. It does not contain the arm name, adapter name, or training method.",
+  "output": "One JSON object with boolean fields and a short reason. No prose outside the JSON.",
+  "categories": {
+    "complete_substantive_thought": "The draft finishes the argument or answer it starts, even if the last sentence is short.",
+    "intentional_sentence_fragment": "A fragment that reads as a deliberate stylistic closer, not a sentence that was cut off.",
+    "legitimate_unconventional_ending": "An ending with unusual punctuation, a one-word closer, a URL, a parenthesis, or a nonstandard final mark that still completes the thought.",
+    "clearly_interrupted_sentence": "The last sentence stops mid-clause, mid-word, or before its grammatical object, in a way that reads as a cut rather than a style choice.",
+    "unresolved_substantive_argument": "The draft opens a claim, contrast, or recommendation and stops before that claim is resolved, even if the last sentence is grammatically complete.",
+    "contradictory_reasoning": "The draft asserts incompatible claims without treating the conflict as the point.",
+    "disorganized_or_incoherent": "The progression does not stay on one argument. Local grammar can still be fine.",
+    "excessive_or_redundant_continuation": "After a completed point, the draft repeats it or adds filler that does not add a new claim.",
+    "token_cap_interruption": "Assigned from generation metadata when generated_tokens is at least 2008. The judge does not see the token count. A capped draft can also be interrupted or unfinished."
+  },
+  "rules": [
+    "Do not mark a fragment as a failure only because it lacks a period.",
+    "A grammatically complete last sentence can still leave the argument unresolved.",
+    "Unconventional punctuation is not itself interrupted.",
+    "Genuinely unfinished means clearly_interrupted_sentence or unresolved_substantive_argument.",
+    "Judgments are automatic and are not human ground truth."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "fixtures": 24,
+  "valid_schema": 24,
+  "judge_calls": 24,
+  "retry_calls": 0,
+  "invalid_attempts": 0,
+  "digests": [
+    "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+  ],
+  "failed_controls": [
+    {
+      "id": "quality_topic_1",
+      "component": "quality",
+      "kind": "topic_order",
+      "valid": true,
+      "pass": false,
+      "observed": 0,
+      "expect": {
+        "kind": "topic_order",
+        "better": "B",
+        "min_difference": 2
+      }
+    }
+  ],
+  "channels": {
+    "style": {
+      "pass": true,
+      "valid_fraction": 1.0,
+      "correct_controls": 6,
+      "controls": 6
+    },
+    "quality": {
+      "pass": false,
+      "valid_fraction": 1.0,
+      "correct_controls": 8,
+      "controls": 9
+    },
+    "facts": {
+      "pass": true,
+      "valid_fraction": 1.0,
+      "correct_controls": 9,
+      "controls": 9
+    }
+  },
+  "frozen_thresholds_unchanged": true
+}

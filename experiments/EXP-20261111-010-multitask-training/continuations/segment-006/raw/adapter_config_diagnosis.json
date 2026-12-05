@@ -1,0 +1,31 @@
+{
+  "raw_fields_that_differ": [
+    "target_modules"
+  ],
+  "raw_differences": [
+    {
+      "field": "target_modules",
+      "reference": [
+        "o_proj",
+        "down_proj",
+        "gate_proj",
+        "up_proj",
+        "v_proj",
+        "q_proj",
+        "k_proj"
+      ],
+      "candidate": [
+        "o_proj",
+        "down_proj",
+        "k_proj",
+        "q_proj",
+        "v_proj",
+        "up_proj",
+        "gate_proj"
+      ]
+    }
+  ],
+  "canonical_fields_that_differ": [],
+  "canonical_equal": true,
+  "cause": "peft_set_serialization_order"
+}

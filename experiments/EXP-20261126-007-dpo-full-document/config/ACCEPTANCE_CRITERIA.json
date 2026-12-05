@@ -1,0 +1,14 @@
+{
+  "declared_before_followup": true,
+  "absolute_element_tolerance_1e3": "remains a recorded failure from EXP-20261126-006 and is not an acceptance line",
+  "training_may_proceed_only_if": {
+    "float64_cosine_min": 0.999,
+    "relative_l2_max": 0.01,
+    "relative_error_max_when_abs_eager_at_least_1": 0.01,
+    "one_step_adamw_weight_abs_max": 1e-5,
+    "logprob_abs_max": 0.005,
+    "fp32_hidden_gradient_relative_l2_max": 0.0001,
+    "chunk_boundary_2048_relative_l2_max": 0.01
+  },
+  "notes": "Cosine and relative L2 are computed in float64 on the concatenated LoRA gradients. The fp32 check compares a single full-vocabulary cross-entropy gradient with the same loss computed in 1024-token chunks, both in float32, on detached hidden states. A failure of that check is an implementation error. A bf16 LoRA gap that stays inside the relative lines, with the fp32 check passing, is treated as rounding and accumulation order."
+}

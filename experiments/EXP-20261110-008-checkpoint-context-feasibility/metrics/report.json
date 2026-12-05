@@ -1,0 +1,53 @@
+{
+  "max_context": 512,
+  "actual_train_tokens": 508,
+  "actual_validation_tokens": 509,
+  "status": "FAIL",
+  "failure_category": "harness checkpoint-argument serialization",
+  "updates_completed": 3,
+  "microsteps_completed": 48,
+  "finite_nonzero_gradient_checks": [
+    {
+      "step": 0,
+      "finite": true,
+      "nonzero": true
+    },
+    {
+      "step": 1,
+      "finite": true,
+      "nonzero": true
+    },
+    {
+      "step": 2,
+      "finite": true,
+      "nonzero": true
+    }
+  ],
+  "backward_recomputation_verified": true,
+  "supervised_tokens_per_microstep": 437,
+  "warm_step_seconds": 6.8406054000370204,
+  "warm_supervised_tokens_per_second": 1022.1317545903408,
+  "cold_step_seconds": 8.61680949991569,
+  "peak_allocated_gib": 6.164798736572266,
+  "peak_reserved_gib": 6.609375,
+  "peak_total_device_gib": 8.9072265625,
+  "min_available_ram_gib": 13.433971405029297,
+  "min_gpu_headroom_gib": 7.013671875,
+  "validation_loss": 2.5417423248291016,
+  "checkpoint_reload": "NOT REACHED",
+  "direct_before_after_parameter_assertion": "NOT REACHED",
+  "saved_adapter_B_tensors": "224 finite and nonzero; zero init configured; see raw CPU inspection",
+  "prior_baseline_allocated_gib": 7.835346221923828,
+  "allocated_reduction_vs_prior_gib": 1.6705474853515625,
+  "comparison_caveat": "Independent short processes; descriptive difference, not controlled repeated benchmark.",
+  "sampled_layer_counts": {
+    "base_model.model.model.layers.0": {
+      "training_forward_and_recompute": 96,
+      "validation_forwards": 2
+    },
+    "base_model.model.model.layers.31": {
+      "training_forward_and_recompute": 96,
+      "validation_forwards": 2
+    }
+  }
+}

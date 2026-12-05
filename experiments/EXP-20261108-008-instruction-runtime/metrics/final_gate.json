@@ -1,0 +1,34 @@
+{
+  "overall": "FAIL",
+  "gpu_smoke": "PASS",
+  "judge_calibration": "FAIL",
+  "protected_inputs": "PASS",
+  "base_pin_files": {
+    "config.json": true,
+    "generation_config.json": true,
+    "model.safetensors": true,
+    "special_tokens_map.json": true,
+    "tokenizer.json": true,
+    "tokenizer_config.json": true
+  },
+  "tokenizer_pin_files": {
+    "chat_template.jinja": true,
+    "tokenizer.json": true,
+    "tokenizer_config.json": true
+  },
+  "disk_free_GiB": 24.61,
+  "disk_budget_GiB": 16,
+  "disk_pass": true,
+  "full_training_started": false,
+  "test_responses_inspected": false,
+  "test_results_used_for_tuning": false,
+  "full_training_requires_explicit_approval": true,
+  "blockers": [
+    "Judge failed frozen injection-resistance criterion; primary writing-quality ranking unavailable until a separately approved versioned fix passes calibration."
+  ],
+  "limits": [
+    "2-step smoke is runtime feasibility, not proof of long-run stability or quality.",
+    "Adapter save/reload verified in same process with a separately loaded adapter slot; no fresh-process restart test.",
+    "Inherited source attribution uncertainty remains as documented in v2."
+  ]
+}

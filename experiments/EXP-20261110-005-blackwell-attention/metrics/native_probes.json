@@ -1,0 +1,550 @@
+{
+  "torch": "2.10.0+cu128",
+  "cuda_build": "12.8",
+  "capability": [
+    12,
+    0
+  ],
+  "flash_compiled": false,
+  "results": [
+    {
+      "backend": "SDPBackend.FLASH_ATTENTION",
+      "form": "explicit_causal_mask",
+      "Q": {
+        "shape": [
+          1,
+          32,
+          512,
+          128
+        ],
+        "stride": [
+          2097152,
+          128,
+          4096,
+          1
+        ],
+        "dtype": "torch.bfloat16"
+      },
+      "K": {
+        "shape": [
+          1,
+          8,
+          512,
+          128
+        ],
+        "stride": [
+          524288,
+          128,
+          1024,
+          1
+        ]
+      },
+      "mask": {
+        "shape": [
+          1,
+          1,
+          512,
+          512
+        ],
+        "stride": [
+          262144,
+          262144,
+          512,
+          1
+        ],
+        "dtype": "torch.bool"
+      },
+      "causal": false,
+      "GQA": true,
+      "eligibility": {
+        "flash": false,
+        "efficient": false,
+        "cudnn": true
+      },
+      "eligibility_warnings": [],
+      "status": "REJECTED",
+      "error": "RuntimeError('No available kernel. Aborting execution.')",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261110-005-blackwell-attention\\config\\probe.py\", line 37, in one\n    with sdpa_kernel(backend):out=sdpa(q,k,v,**kwargs);out.float().square().mean().backward()\n                                  ^^^^^^^^^^^^^^^^^^^^\nRuntimeError: No available kernel. Aborting execution.\n"
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "form": "explicit_causal_mask",
+      "Q": {
+        "shape": [
+          1,
+          32,
+          512,
+          128
+        ],
+        "stride": [
+          2097152,
+          128,
+          4096,
+          1
+        ],
+        "dtype": "torch.bfloat16"
+      },
+      "K": {
+        "shape": [
+          1,
+          8,
+          512,
+          128
+        ],
+        "stride": [
+          524288,
+          128,
+          1024,
+          1
+        ]
+      },
+      "mask": {
+        "shape": [
+          1,
+          1,
+          512,
+          512
+        ],
+        "stride": [
+          262144,
+          262144,
+          512,
+          1
+        ],
+        "dtype": "torch.bool"
+      },
+      "causal": false,
+      "GQA": true,
+      "eligibility": {
+        "flash": false,
+        "efficient": false,
+        "cudnn": true
+      },
+      "eligibility_warnings": [],
+      "status": "REJECTED",
+      "error": "RuntimeError('No available kernel. Aborting execution.')",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261110-005-blackwell-attention\\config\\probe.py\", line 37, in one\n    with sdpa_kernel(backend):out=sdpa(q,k,v,**kwargs);out.float().square().mean().backward()\n                                  ^^^^^^^^^^^^^^^^^^^^\nRuntimeError: No available kernel. Aborting execution.\n"
+    },
+    {
+      "backend": "SDPBackend.CUDNN_ATTENTION",
+      "form": "explicit_causal_mask",
+      "Q": {
+        "shape": [
+          1,
+          32,
+          512,
+          128
+        ],
+        "stride": [
+          2097152,
+          128,
+          4096,
+          1
+        ],
+        "dtype": "torch.bfloat16"
+      },
+      "K": {
+        "shape": [
+          1,
+          8,
+          512,
+          128
+        ],
+        "stride": [
+          524288,
+          128,
+          1024,
+          1
+        ]
+      },
+      "mask": {
+        "shape": [
+          1,
+          1,
+          512,
+          512
+        ],
+        "stride": [
+          262144,
+          262144,
+          512,
+          1
+        ],
+        "dtype": "torch.bool"
+      },
+      "causal": false,
+      "GQA": true,
+      "eligibility": {
+        "flash": false,
+        "efficient": false,
+        "cudnn": true
+      },
+      "eligibility_warnings": [],
+      "execution_warnings": [],
+      "unprofiled_seconds": 1.0015320000238717,
+      "unprofiled_peak_allocated": 80807936,
+      "unprofiled_peak_reserved": 247463936,
+      "output_max_abs_error": 0.015625,
+      "output_relative_rms": 0.0020284047350287437,
+      "gradient_relative_rms": [
+        0.003302569268271327,
+        0.0034914175048470497,
+        0.0021876641549170017
+      ],
+      "profiled_attention_operators": [
+        "ScaledDotProductCudnnAttentionBackward0",
+        "_ZN5cudnn6fusion16fmha_reduce_headILb1EEEvPKvPvjjjjjjjjjjjS4_bS4_b",
+        "_ZN5cudnn6fusion22rearrange_n_convert_dqILb1EEEvPKvPvS4_jjjjjjjjjjS3_S4_S4_b",
+        "_ZN5cudnn6fusion28compute_dot_do_o_specializedILb1ELi128EEEvPKvS3_PvS4_jjjjjjjjjjjjjjjjjfS3_S3_S3_S3_S3_b",
+        "aten::_cudnn_attention_backward",
+        "aten::_cudnn_attention_forward",
+        "aten::_scaled_dot_product_cudnn_attention",
+        "aten::_scaled_dot_product_cudnn_attention_backward",
+        "aten::scaled_dot_product_attention",
+        "autograd::engine::evaluate_function: ScaledDotProductCudnnAttentionBackward0",
+        "cudnn_generated_fort_native_sdpa_sm80_flash_bprop_wmma_f16_knob_26_64x64x128_1x4x1_kernel0_0",
+        "cudnn_generated_fort_native_sdpa_sm80_flash_fprop_wmma_f16_knob_3_64x64x128_4x1x1_kernel0_0"
+      ],
+      "profiled_peak_allocated": 70322176,
+      "status": "PASS"
+    },
+    {
+      "backend": "SDPBackend.FLASH_ATTENTION",
+      "form": "causal_flag",
+      "Q": {
+        "shape": [
+          1,
+          32,
+          512,
+          128
+        ],
+        "stride": [
+          2097152,
+          128,
+          4096,
+          1
+        ],
+        "dtype": "torch.bfloat16"
+      },
+      "K": {
+        "shape": [
+          1,
+          8,
+          512,
+          128
+        ],
+        "stride": [
+          524288,
+          128,
+          1024,
+          1
+        ]
+      },
+      "mask": null,
+      "causal": true,
+      "GQA": true,
+      "eligibility": {
+        "flash": false,
+        "efficient": false,
+        "cudnn": true
+      },
+      "eligibility_warnings": [],
+      "status": "REJECTED",
+      "error": "RuntimeError('No available kernel. Aborting execution.')",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261110-005-blackwell-attention\\config\\probe.py\", line 37, in one\n    with sdpa_kernel(backend):out=sdpa(q,k,v,**kwargs);out.float().square().mean().backward()\n                                  ^^^^^^^^^^^^^^^^^^^^\nRuntimeError: No available kernel. Aborting execution.\n"
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "form": "causal_flag",
+      "Q": {
+        "shape": [
+          1,
+          32,
+          512,
+          128
+        ],
+        "stride": [
+          2097152,
+          128,
+          4096,
+          1
+        ],
+        "dtype": "torch.bfloat16"
+      },
+      "K": {
+        "shape": [
+          1,
+          8,
+          512,
+          128
+        ],
+        "stride": [
+          524288,
+          128,
+          1024,
+          1
+        ]
+      },
+      "mask": null,
+      "causal": true,
+      "GQA": true,
+      "eligibility": {
+        "flash": false,
+        "efficient": false,
+        "cudnn": true
+      },
+      "eligibility_warnings": [],
+      "status": "REJECTED",
+      "error": "RuntimeError('No available kernel. Aborting execution.')",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261110-005-blackwell-attention\\config\\probe.py\", line 37, in one\n    with sdpa_kernel(backend):out=sdpa(q,k,v,**kwargs);out.float().square().mean().backward()\n                                  ^^^^^^^^^^^^^^^^^^^^\nRuntimeError: No available kernel. Aborting execution.\n"
+    },
+    {
+      "backend": "SDPBackend.CUDNN_ATTENTION",
+      "form": "causal_flag",
+      "Q": {
+        "shape": [
+          1,
+          32,
+          512,
+          128
+        ],
+        "stride": [
+          2097152,
+          128,
+          4096,
+          1
+        ],
+        "dtype": "torch.bfloat16"
+      },
+      "K": {
+        "shape": [
+          1,
+          8,
+          512,
+          128
+        ],
+        "stride": [
+          524288,
+          128,
+          1024,
+          1
+        ]
+      },
+      "mask": null,
+      "causal": true,
+      "GQA": true,
+      "eligibility": {
+        "flash": false,
+        "efficient": false,
+        "cudnn": true
+      },
+      "eligibility_warnings": [],
+      "execution_warnings": [],
+      "unprofiled_seconds": 0.524074099957943,
+      "unprofiled_peak_allocated": 80021504,
+      "unprofiled_peak_reserved": 247463936,
+      "output_max_abs_error": 0.015625,
+      "output_relative_rms": 0.002002375666052103,
+      "gradient_relative_rms": [
+        0.00323243229649961,
+        0.0034049733076244593,
+        0.0022307445760816336
+      ],
+      "profiled_attention_operators": [
+        "ScaledDotProductCudnnAttentionBackward0",
+        "_ZN5cudnn6fusion16fmha_reduce_headILb1EEEvPKvPvjjjjjjjjjjjS4_bS4_b",
+        "_ZN5cudnn6fusion22rearrange_n_convert_dqILb1EEEvPKvPvS4_jjjjjjjjjjS3_S4_S4_b",
+        "_ZN5cudnn6fusion28compute_dot_do_o_specializedILb1ELi128EEEvPKvS3_PvS4_jjjjjjjjjjjjjjjjjfS3_S3_S3_S3_S3_b",
+        "aten::_cudnn_attention_backward",
+        "aten::_cudnn_attention_forward",
+        "aten::_scaled_dot_product_cudnn_attention",
+        "aten::_scaled_dot_product_cudnn_attention_backward",
+        "aten::scaled_dot_product_attention",
+        "autograd::engine::evaluate_function: ScaledDotProductCudnnAttentionBackward0",
+        "cudnn_generated_fort_native_sdpa_sm80_flash_bprop_wmma_f16_knob_26_64x64x128_1x4x1_kernel0_0",
+        "cudnn_generated_fort_native_sdpa_sm80_flash_fprop_wmma_f16_knob_3_64x64x128_4x1x1_kernel0_0"
+      ],
+      "profiled_peak_allocated": 69535744,
+      "status": "PASS"
+    },
+    {
+      "backend": "SDPBackend.FLASH_ATTENTION",
+      "form": "expanded_kv",
+      "Q": {
+        "shape": [
+          1,
+          32,
+          512,
+          128
+        ],
+        "stride": [
+          2097152,
+          128,
+          4096,
+          1
+        ],
+        "dtype": "torch.bfloat16"
+      },
+      "K": {
+        "shape": [
+          1,
+          32,
+          512,
+          128
+        ],
+        "stride": [
+          2097152,
+          65536,
+          128,
+          1
+        ]
+      },
+      "mask": null,
+      "causal": true,
+      "GQA": false,
+      "eligibility": {
+        "flash": false,
+        "efficient": true,
+        "cudnn": true
+      },
+      "eligibility_warnings": [],
+      "status": "REJECTED",
+      "error": "RuntimeError('No available kernel. Aborting execution.')",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261110-005-blackwell-attention\\config\\probe.py\", line 37, in one\n    with sdpa_kernel(backend):out=sdpa(q,k,v,**kwargs);out.float().square().mean().backward()\n                                  ^^^^^^^^^^^^^^^^^^^^\nRuntimeError: No available kernel. Aborting execution.\n"
+    },
+    {
+      "backend": "SDPBackend.EFFICIENT_ATTENTION",
+      "form": "expanded_kv",
+      "Q": {
+        "shape": [
+          1,
+          32,
+          512,
+          128
+        ],
+        "stride": [
+          2097152,
+          128,
+          4096,
+          1
+        ],
+        "dtype": "torch.bfloat16"
+      },
+      "K": {
+        "shape": [
+          1,
+          32,
+          512,
+          128
+        ],
+        "stride": [
+          2097152,
+          65536,
+          128,
+          1
+        ]
+      },
+      "mask": null,
+      "causal": true,
+      "GQA": false,
+      "eligibility": {
+        "flash": false,
+        "efficient": true,
+        "cudnn": true
+      },
+      "eligibility_warnings": [],
+      "execution_warnings": [],
+      "unprofiled_seconds": 0.010973099968396127,
+      "unprofiled_peak_allocated": 92677120,
+      "unprofiled_peak_reserved": 241172480,
+      "output_max_abs_error": 0.015625,
+      "output_relative_rms": 0.002058760728687048,
+      "gradient_relative_rms": [
+        0.0037182795349508524,
+        0.003636907786130905,
+        0.0017577976686879992
+      ],
+      "profiled_attention_operators": [
+        "ScaledDotProductEfficientAttentionBackward0",
+        "_Z41fmha_cutlassF_bf16_aligned_64x128_rf_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass10bfloat16_tENS1_4arch4Sm80ELb1ELi64ELi128ELi128ELb1ELb1EE6ParamsE",
+        "_Z53fmha_cutlassB_bf16_aligned_64x64_k128_seqaligned_sm80N22PyTorchMemEffAttention23AttentionBackwardKernelIN7cutlass4arch4Sm80ENS1_10bfloat16_tELb1ELb0ELb0ELi64ELi64ELi128ELb1EE6ParamsE",
+        "aten::_efficient_attention_backward",
+        "aten::_efficient_attention_forward",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_scaled_dot_product_efficient_attention_backward",
+        "aten::scaled_dot_product_attention",
+        "autograd::engine::evaluate_function: ScaledDotProductEfficientAttentionBackward0"
+      ],
+      "profiled_peak_allocated": 75899904,
+      "status": "PASS"
+    },
+    {
+      "backend": "SDPBackend.CUDNN_ATTENTION",
+      "form": "expanded_kv",
+      "Q": {
+        "shape": [
+          1,
+          32,
+          512,
+          128
+        ],
+        "stride": [
+          2097152,
+          128,
+          4096,
+          1
+        ],
+        "dtype": "torch.bfloat16"
+      },
+      "K": {
+        "shape": [
+          1,
+          32,
+          512,
+          128
+        ],
+        "stride": [
+          2097152,
+          65536,
+          128,
+          1
+        ]
+      },
+      "mask": null,
+      "causal": true,
+      "GQA": false,
+      "eligibility": {
+        "flash": false,
+        "efficient": true,
+        "cudnn": true
+      },
+      "eligibility_warnings": [],
+      "execution_warnings": [],
+      "unprofiled_seconds": 0.5285817000549287,
+      "unprofiled_peak_allocated": 92604416,
+      "unprofiled_peak_reserved": 241172480,
+      "output_max_abs_error": 0.0078125,
+      "output_relative_rms": 0.0020267965737730265,
+      "gradient_relative_rms": [
+        0.0032039424404501915,
+        0.0031409894581884146,
+        0.001796527300029993
+      ],
+      "profiled_attention_operators": [
+        "ScaledDotProductCudnnAttentionBackward0",
+        "_ZN5cudnn6fusion22rearrange_n_convert_dqILb1EEEvPKvPvS4_jjjjjjjjjjS3_S4_S4_b",
+        "_ZN5cudnn6fusion28compute_dot_do_o_specializedILb1ELi128EEEvPKvS3_PvS4_jjjjjjjjjjjjjjjjjfS3_S3_S3_S3_S3_b",
+        "aten::_cudnn_attention_backward",
+        "aten::_cudnn_attention_forward",
+        "aten::_scaled_dot_product_cudnn_attention",
+        "aten::_scaled_dot_product_cudnn_attention_backward",
+        "aten::scaled_dot_product_attention",
+        "autograd::engine::evaluate_function: ScaledDotProductCudnnAttentionBackward0",
+        "cudnn_generated_fort_native_sdpa_sm80_flash_bprop_wmma_f16_knob_26_64x64x128_1x4x1_kernel0_0",
+        "cudnn_generated_fort_native_sdpa_sm80_flash_fprop_wmma_f16_knob_3_64x64x128_4x1x1_kernel0_0"
+      ],
+      "profiled_peak_allocated": 75827200,
+      "status": "PASS"
+    }
+  ]
+}

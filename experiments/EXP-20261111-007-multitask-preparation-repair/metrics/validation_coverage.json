@@ -1,0 +1,29 @@
+{
+  "chat_token_bands": {
+    "train": {
+      "medium": 1269,
+      "long": 289,
+      "short": 9283
+    },
+    "validation": {
+      "medium": 337,
+      "short": 1467
+    },
+    "test": {
+      "short": 1439,
+      "medium": 350
+    }
+  },
+  "max_chat_tokens": {
+    "train": 13494,
+    "validation": 1552,
+    "test": 1524
+  },
+  "proposal_counts": {
+    "short": 8,
+    "medium": 8
+  },
+  "proposal_uses_validation_owners_only": true,
+  "long_validation_documents": 0,
+  "limitation": "No admitted validation document exceeds 2048 chat tokens. Train documents were not borrowed. A later long-document evaluation needs a separately approved held-out collection."
+}

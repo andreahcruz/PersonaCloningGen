@@ -1,0 +1,64 @@
+{
+  "visits": 5407,
+  "optimizer_steps": 338,
+  "warmup_steps": 11,
+  "pad_anchors": 6,
+  "added_social_posts": 1319,
+  "added_windows": 88,
+  "visits_by_task": {
+    "complete_article": 1691,
+    "continuation": 598,
+    "opening": 799,
+    "complete_short": 2319
+  },
+  "visits_by_source": {
+    "blog": 3088,
+    "x": 2018,
+    "linkedin": 301
+  },
+  "supervised_tokens": 3149952,
+  "supervised_tokens_by_task": {
+    "complete_article": 2170253,
+    "continuation": 601776,
+    "opening": 226562,
+    "complete_short": 151361
+  },
+  "supervised_tokens_by_source": {
+    "blog": 2998591,
+    "x": 74798,
+    "linkedin": 76563
+  },
+  "token_share_by_source": {
+    "blog": 0.9519481566703238,
+    "x": 0.02374575866552887,
+    "linkedin": 0.024306084664147264
+  },
+  "distinct_sources": 3946,
+  "sources_repeated": 1122,
+  "max_visits_per_source": 5,
+  "validation_rows": 16,
+  "readiness": {
+    "new_distinct_social": 1319,
+    "minimum_new_social": 1000,
+    "complete_article_visits": 1691,
+    "opening_visits": 799,
+    "continuation_visits": 598,
+    "label_file_complete": true,
+    "checkpoint_250_unchanged": true,
+    "cross_split_rows": 0,
+    "passed": true
+  },
+  "checkpoint_250_comparison": {
+    "visits": 4000,
+    "optimizer_steps": 250,
+    "supervised_tokens": 2986457,
+    "social_visits": 1000,
+    "unique_social": 1007
+  },
+  "expanded_sft_comparison": {
+    "documents": 2465,
+    "optimizer_steps": 155,
+    "supervised_tokens": 2234485,
+    "social_posts": 828
+  }
+}

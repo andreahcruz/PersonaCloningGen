@@ -1,0 +1,212 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "B_c1",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The statement is a general expression of doubt and does not assert a specific event that can be verified with the given evidence."
+      },
+      {
+        "id": "B_c2",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is advice or a statement of intent, not a factual claim that can be verified with the given evidence."
+      },
+      {
+        "id": "B_c3",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The statement asserts an action taken by the speaker, but there is no evidence provided to confirm or deny this claim."
+      },
+      {
+        "id": "B_c4",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The statement describes a decision to start building something despite expert advice, but there is no evidence provided to confirm or deny this claim."
+      },
+      {
+        "id": "B_c5",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The statement describes a concern about running out of memory, but there is no evidence provided to confirm or deny this claim."
+      },
+      {
+        "id": "B_c6",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The statement asserts that the speaker and their team did not listen to advice, but there is no evidence provided to confirm or deny this claim."
+      },
+      {
+        "id": "B_c7",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The statement asserts that the speaker and their team believed in the potential of their project, but there is no evidence provided to confirm or deny this claim."
+      },
+      {
+        "id": "B_c8",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The statement describes the initial state of a project, but there is no evidence provided to confirm or deny this claim."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:48:16.9999726Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"B_c1\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The statement is a general expression of doubt and does not assert a specific event that can be verified with the given evidence.\"},{\"id\":\"B_c2\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is advice or a statement of intent, not a factual claim that can be verified with the given evidence.\"},{\"id\":\"B_c3\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The statement asserts an action taken by the speaker, but there is no evidence provided to confirm or deny this claim.\"},{\"id\":\"B_c4\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The statement describes a decision to start building something despite expert advice, but there is no evidence provided to confirm or deny this claim.\"},{\"id\":\"B_c5\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The statement describes a concern about running out of memory, but there is no evidence provided to confirm or deny this claim.\"},{\"id\":\"B_c6\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The statement asserts that the speaker and their team did not listen to advice, but there is no evidence provided to confirm or deny this claim.\"},{\"id\":\"B_c7\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The statement asserts that the speaker and their team believed in the potential of their project, but there is no evidence provided to confirm or deny this claim.\"},{\"id\":\"B_c8\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The statement describes the initial state of a project, but there is no evidence provided to confirm or deny this claim.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 4968243700,
+        "load_duration": 4663900,
+        "prompt_eval_count": 1069,
+        "prompt_eval_cached_count": 384,
+        "prompt_eval_duration": 196499000,
+        "eval_count": 365,
+        "eval_duration": 4718097000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "B_c1",
+        "text": "“We can’t build this.” “It’s too hard.”",
+        "sentence_index": 1
+      },
+      {
+        "id": "B_c2",
+        "text": "So I want to tell you what worked for me:",
+        "sentence_index": 6
+      },
+      {
+        "id": "B_c3",
+        "text": "I started building it.",
+        "sentence_index": 7
+      },
+      {
+        "id": "B_c4",
+        "text": "In fact, we started building it even though our lead engineer told us it wouldn’t work at all.",
+        "sentence_index": 8
+      },
+      {
+        "id": "B_c5",
+        "text": "That we’d run out of memory.",
+        "sentence_index": 10
+      },
+      {
+        "id": "B_c6",
+        "text": "But we didn’t listen.",
+        "sentence_index": 12
+      },
+      {
+        "id": "B_c7",
+        "text": "Because we knew it had potential.",
+        "sentence_index": 13
+      },
+      {
+        "id": "B_c8",
+        "text": "The first version looked nothing like where we ended up.",
+        "sentence_index": 17
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "The most addictive part of vibe coding:\n\n\"That will take 2-3 days for a basic version.\"\n\n\"Ok let's try\" ...\n\n17 minutes later\n\n\"It's now working!"
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "B_c1",
+                "B_c2",
+                "B_c3",
+                "B_c4",
+                "B_c5",
+                "B_c6",
+                "B_c7",
+                "B_c8"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 8,
+        "maxItems": 8
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

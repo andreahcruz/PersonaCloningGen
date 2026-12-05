@@ -1,0 +1,264 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a fragmentary statement and not a complete claim."
+      },
+      {
+        "id": "A_c2",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a numbered list item and not a complete claim."
+      },
+      {
+        "id": "A_c3",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is a numbered list item and not a complete claim."
+      },
+      {
+        "id": "B_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence supports the claim that the speaker is providing advice to founders based on their experience."
+      },
+      {
+        "id": "B_c2",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence supports the claim that the speaker is providing advice to founders based on their experience."
+      },
+      {
+        "id": "B_c3",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence supports the claim that the speaker advises founders to attend customer meetings when revenue is less than $1 million."
+      },
+      {
+        "id": "B_c4",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence supports the claim that the speaker advises founders to aim for once per quarter customer meetings after the first $1M in ARR."
+      },
+      {
+        "id": "B_c5",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence supports the claim that the speaker warns founders about getting too caught up in meeting with customers."
+      },
+      {
+        "id": "B_c6",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence supports the claim that the speaker advises founders to focus on customer calls when revenue is less than $100K MRR."
+      },
+      {
+        "id": "B_c7",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence supports the claim that the speaker advises founders to spend 30% of their week on customer calls."
+      },
+      {
+        "id": "B_c8",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence supports the claim that the speaker advises founders to aim for 2-5 deep customer calls per month."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:55:51.0989188Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a fragmentary statement and not a complete claim.\"},{\"id\":\"A_c2\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a numbered list item and not a complete claim.\"},{\"id\":\"A_c3\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a numbered list item and not a complete claim.\"},{\"id\":\"B_c1\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence supports the claim that the speaker is providing advice to founders based on their experience.\"},{\"id\":\"B_c2\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence supports the claim that the speaker is providing advice to founders based on their experience.\"},{\"id\":\"B_c3\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence supports the claim that the speaker advises founders to attend customer meetings when revenue is less than $1 million.\"},{\"id\":\"B_c4\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence supports the claim that the speaker advises founders to aim for once per quarter customer meetings after the first $1M in ARR.\"},{\"id\":\"B_c5\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence supports the claim that the speaker warns founders about getting too caught up in meeting with customers.\"},{\"id\":\"B_c6\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence supports the claim that the speaker advises founders to focus on customer calls when revenue is less than $100K MRR.\"},{\"id\":\"B_c7\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence supports the claim that the speaker advises founders to spend 30% of their week on customer calls.\"},{\"id\":\"B_c8\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence supports the claim that the speaker advises founders to aim for 2-5 deep customer calls per month.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 6235569000,
+        "load_duration": 4822900,
+        "prompt_eval_count": 1823,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 505713000,
+        "eval_count": 433,
+        "eval_duration": 5682961000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "but only for really big deals (think >$100k).**",
+        "sentence_index": 8
+      },
+      {
+        "id": "A_c2",
+        "text": "1.",
+        "sentence_index": 9
+      },
+      {
+        "id": "A_c3",
+        "text": "2.",
+        "sentence_index": 12
+      },
+      {
+        "id": "B_c1",
+        "text": "When I'm building my own companies or helping other CEOs build their teams, they often ask me:",
+        "sentence_index": 0
+      },
+      {
+        "id": "B_c2",
+        "text": "So here’s what I tell founders to do.",
+        "sentence_index": 8
+      },
+      {
+        "id": "B_c3",
+        "text": "If you have less than $1 million in revenue, be at every single meeting where a customer will let you attend.",
+        "sentence_index": 9
+      },
+      {
+        "id": "B_c4",
+        "text": "After the first $1M in ARR (and after your product is built), aim for once per quarter.",
+        "sentence_index": 12
+      },
+      {
+        "id": "B_c5",
+        "text": "I’ve seen founders get so caught up in meeting with customers that they forget to prioritize features, hire engineers, or make payroll.",
+        "sentence_index": 22
+      },
+      {
+        "id": "B_c6",
+        "text": "If you’re just starting out (<$100K MRR):",
+        "sentence_index": 27
+      },
+      {
+        "id": "B_c7",
+        "text": "Spend 30% of your week on customer calls.",
+        "sentence_index": 28
+      },
+      {
+        "id": "B_c8",
+        "text": "Aim to do 2-5 deep customer calls per month.",
+        "sentence_index": 32
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "I just wrapped up my 78th customer call since stepping back into the Flexport CEO role 6 weeks ago. I’m a fan of business in the same the way some people are fans of sports. That means I have the greatest job in the world, getting a backstage pass to see how these awesome…\n— Ryan Petersen (@typesfast)\nOctober 20, 2023\nAt our first big digital event, SaaStr Summit: Bridging the Gap, Stewart Butterfield, CEO of Slack, shared a funny story.\nHe said with work-from-home, he was able to talk to a lot more customers.\nA lot more\n. And that he was Zooming with a smaller enterprise customer they’d just closed, who told him “She was worried about Slack.”\n“Why are you worried about the company?” Stewart asked.\n“Because the CEO has time to talk to me! That’s always a bad sign!”\nOk, laugh. But there’s a bunch of interesting points in that story. Stewart had more time to talk to more customers — and go further down the list and talk to customers he didn’t have time to before.\nOne thing I’ve learned over 15+ years of selling in SaaS is that I truly have\nnever\nlost a customer I’ve ever visited in person.  And I rarely lost a customer talked I to “in person” over a lengthy Zoom or two.\nIn other words, I almost never lost a customer that as CEO I had a personal connection to.\nCustomers love to talk to the CEO\n.  Especially if the CEO listens to their concerns.  They feel respected.  They feel heard.  They feel a bond.  A bond that lasts years.\nAnd it turns out, it even works in a 5 person company.  Maybe even\njust\nas well.\n\"Why every founder can at least be decent at sales:\nCustomers want to talk to an expert.  Subject matter experts that will solve their problems.\nAnd that you can do well as a founder.\"\npic.twitter.com/7cbObYZi3S\n\nYour customers have invested a lot in your product.  It means a lot to them to talk to the CEO, even when the vendor is tiny.  It may even mean more.   So don’t wait until you are a bigger start-up to start talking to more customers.  Leverage the fact that the title “CEO” matters to customers, no matter how new and raw your startup is.\nLeverage that.  It’s a retention and upsell weapon.  Customers love to talk to the CEO.\nSo do 2x more customer meetings than you’re doing now.  Talk to at least 10 customers a week over Zoom.  20 if you can make it happen.  Go visit 5-10 a month, one way or another.\nThey’ll trust you more.  Stay longer.  And buy more.\nI Never Lost a Customer I Actually Visited In Person"
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "B_c1",
+                "B_c2",
+                "B_c3",
+                "B_c4",
+                "B_c5",
+                "B_c6",
+                "B_c7",
+                "B_c8"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 11,
+        "maxItems": 11
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

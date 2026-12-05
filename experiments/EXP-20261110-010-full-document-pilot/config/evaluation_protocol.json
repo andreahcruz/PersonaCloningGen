@@ -1,0 +1,58 @@
+{
+  "version": "pilot-eval.v1.1",
+  "suite_hash": "b2b2082825ca5b9d2643d52f65a5442273a7abdecc887fec3f394ef6d6ca39b2",
+  "arms": [
+    "unchanged_base",
+    "pilot"
+  ],
+  "seeds": [
+    42
+  ],
+  "generation": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "max_context": 16384,
+    "budgets": "fixed per prompt; no hidden truncation"
+  },
+  "judge": {
+    "model": "qwen2.5:14b",
+    "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+    "seed": 298,
+    "temperature": 0,
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "blind": "anonymous randomized A/B, no arm names; reference is evidence data"
+  },
+  "dimensions": [
+    "author_style",
+    "organization_coherence",
+    "instruction_adherence",
+    "topic_relevance",
+    "factual_support"
+  ],
+  "factual_interpretation": "unsupported by frozen reference is not necessarily false; source is not exhaustive world evidence",
+  "diagnostics": [
+    "repeated_4gram_fraction",
+    "premature_stop",
+    "stop_reason",
+    "words",
+    "tokens",
+    "style_distance_to_train_only_profile"
+  ],
+  "statistics": "paired by source family;95% percentile bootstrap10000 seed298; small descriptive pilot; no statistical significance claim",
+  "scaling": "only plausible quality benefit and no major regression; successful training alone is insufficient",
+  "primary_exploratory": "paired mean of author_style and organization_coherence",
+  "plausible_benefit_threshold": 0.25,
+  "regression_checks": {
+    "mean_repeated_4gram_increase_max": 0.05,
+    "additional_short_or_format_failures_max": 1,
+    "short_output_min_words": {
+      "blog": 120,
+      "linkedin": 30,
+      "x": 10
+    },
+    "validation_final_increase_max": 0.1
+  },
+  "context_note": "8192 permits two candidates plus full reference and rubric without planned truncation. Updated during CPU preparation before any model generation or training; prior preparatory version preserved."
+}

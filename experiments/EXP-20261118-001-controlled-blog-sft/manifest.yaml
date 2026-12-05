@@ -1,0 +1,44 @@
+experiment_id: EXP-20261118-001-controlled-blog-sft
+timestamp: 2026-11-18T01:20:00-08:00
+status: measured
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+  - python -B experiments/EXP-20261118-001-controlled-blog-sft/config/census.py
+  - python -B experiments/EXP-20261118-001-controlled-blog-sft/config/build_contract.py
+  - host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261118-001-controlled-blog-sft/config/continue_training.py
+  - host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261118-001-controlled-blog-sft/config/generate_suite.py validation
+  - python -B experiments/EXP-20261118-001-controlled-blog-sft/config/score_suite.py validation
+  - python -B experiments/EXP-20261118-001-controlled-blog-sft/config/select_checkpoint.py
+data:
+  source_manifest: data/cleaned/jasonlemkin_blog.jsonl
+  source_hashes:
+    cleaned_blogs: data/cleaned/jasonlemkin_blog.jsonl
+    split_assignments: experiments/EXP-20261001-008-repaired-balanced-split/raw/split_assignments.jsonl
+  processed_dataset_hash: 83f55df4c82623a7ffe422fcbd68a35bc295d6fcf42101558f1ab4950776718a
+  split_manifest_hash: 1e3ae21d2dd857c097b8d6816bb0941376d3f6719d142bd0f78a8c1848a8b3f6
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: n/a
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 2f1fa7001d63e3a13affcc1150201572a04209c2a2feaa48cd0dd9d6b8869702
+  config: fresh rank-16 train-only blog LoRA, 215 steps; checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed is not loaded and stays selected
+  random_seed: 42
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: none
+  judge_config: frozen validation then one test; October 2026 evaluator is not modified or rerun
+environment:
+  python_version: 3.11.9
+  package_snapshot: host_finetune/.venv
+  hardware: NVIDIA GeForce RTX 5070 Ti 16 GB
+outputs:
+  raw: raw/
+  metrics: metrics/training.json
+  warnings_and_failures: Host RAM stopped training at steps 82, 102, and 159. Resumes kept optimizer state. No checkpoint beat checkpoint 250 on the frozen validation rule, so the test sample was not generated. The new adapter was not promoted.
+notes: notes.md

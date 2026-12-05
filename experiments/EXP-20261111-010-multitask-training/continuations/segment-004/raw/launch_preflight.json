@@ -1,0 +1,97 @@
+{
+  "samples": [
+    {
+      "time": 1794544473.485999,
+      "gpu_used_mib": 1999.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_headroom_mib": 14304.0,
+      "gpu_util_pct": 2.0,
+      "ram_available_bytes": 14451511296,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 31803600896,
+      "commit_limit_bytes": 80699338752,
+      "commit_fraction": 0.3940998945943879,
+      "pagefile_used_bytes": 732479488,
+      "disk_free_bytes": 3847004160,
+      "pages_input_per_sec": 22.17983409484097
+    },
+    {
+      "time": 1794544474.5317583,
+      "gpu_used_mib": 1934.0,
+      "gpu_total_mib": 16303.0,
+      "gpu_headroom_mib": 14369.0,
+      "gpu_util_pct": 1.0,
+      "ram_available_bytes": 14457200640,
+      "ram_total_bytes": 33454698496,
+      "commit_used_bytes": 31796666368,
+      "commit_limit_bytes": 80699338752,
+      "commit_fraction": 0.3940139641752885,
+      "pagefile_used_bytes": 732479488,
+      "disk_free_bytes": 3847012352,
+      "pages_input_per_sec": 20.04571951341975
+    }
+  ],
+  "checkpoint_bytes": 188107886,
+  "conflicts": [],
+  "failed": [],
+  "policy": {
+    "amendment": "Approved 2026-11-12 operational resource policy for the checkpoint-100 continuation only.",
+    "does_not_rewrite": "experiments/EXP-20261111-010-multitask-training/config/run_protocol.json",
+    "resume_global_step": 100,
+    "target_global_step": 250,
+    "save_every_global_steps": 25,
+    "eval_every_global_steps": 50,
+    "recovery_checkpoints_kept": 3,
+    "ram_warn_bytes": 1073741824,
+    "ram_emergency_bytes": 107374182,
+    "ram_emergency_sustain_seconds": 30,
+    "thrash_pages_input_per_sec": 5000,
+    "thrash_requires_available_below_bytes": 1073741824,
+    "thrash_sustain_seconds": 60,
+    "commit_warn_fraction": 0.9,
+    "commit_critical_fraction": 0.98,
+    "commit_critical_sustain_seconds": 30,
+    "monitor_delay_seconds": 15,
+    "unresponsive_sustain_seconds": 30,
+    "stall_heartbeat_seconds": 1800,
+    "overall_watchdog_seconds": null,
+    "log_margin_bytes": 268435456,
+    "removed_stops": [
+      "16 GiB startup available RAM",
+      "4 GiB runtime available RAM",
+      "1536 MiB free GPU",
+      "512 MiB predictive GPU margin",
+      "90 percent commit as an unconditional stop",
+      "isolated paging spike",
+      "unconditional 4 GiB disk reserve",
+      "validation-loss early stop",
+      "30 minute total runtime"
+    ]
+  },
+  "schedule": {
+    "status": "PASS",
+    "device": "cpu",
+    "model_loaded": false,
+    "restored_trainer_state_save_steps": 50,
+    "restored_schedule_would_save": [
+      150,
+      200,
+      250
+    ],
+    "effective_save_steps": 25,
+    "effective_eval_steps": 50,
+    "recovery_checkpoints": [
+      125,
+      150,
+      175,
+      200,
+      225,
+      250
+    ],
+    "validation_steps": [
+      150,
+      200,
+      250
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "x:11090:46b57f019374",
+  "group_id": "5f880be2e8939d8c61726391c9805dac53a06fcbf850fc32f81df11cc4986c40",
+  "status": "scored",
+  "anonymous_key": {
+    "A": "unchanged_base",
+    "B": "pilot"
+  },
+  "scores": {
+    "A": {
+      "author_style": 3,
+      "organization_coherence": 4,
+      "instruction_adherence": 3,
+      "topic_relevance": 4,
+      "factual_support": 3,
+      "unsupported_spans": [
+        "its founder Drew Houston charged users $99 per year for unlimited storage!",
+        "Fast forward to now: most cloud-based"
+      ],
+      "explanation": "Candidate A attempts to capture Jason Lemkin's voice but veers into a historical anecdote about Dropbox that is not directly relevant to the task. The factual support is weak as the claim about Drew Houston's pricing is not substantiated. The post is coherent but lacks the direct advice and repetition of the reference."
+    },
+    "B": {
+      "author_style": 4,
+      "organization_coherence": 4,
+      "instruction_adherence": 4,
+      "topic_relevance": 4,
+      "factual_support": 4,
+      "unsupported_spans": [
+        "$40k — per seat!",
+        "If a customer needs one of our products and another similar competitor’s product as well … that’s only half as efficient as using us alone!"
+      ],
+      "explanation": "Candidate B captures Jason Lemkin's voice well and adheres closely to the task of discussing SaaS pricing and growth. The post is coherent and relevant, with a clear focus on pricing strategy. However, the specific claim about $40k per seat and the efficiency comparison are unsupported and speculative."
+    }
+  },
+  "attempts": [
+    {
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T02:51:33.7026531Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"A\": {\n    \"author_style\": 3,\n    \"organization_coherence\": 4,\n    \"instruction_adherence\": 3,\n    \"topic_relevance\": 4,\n    \"factual_support\": 3,\n    \"unsupported_spans\": [\"its founder Drew Houston charged users $99 per year for unlimited storage!\", \"Fast forward to now: most cloud-based\"],\n    \"explanation\": \"Candidate A attempts to capture Jason Lemkin's voice but veers into a historical anecdote about Dropbox that is not directly relevant to the task. The factual support is weak as the claim about Drew Houston's pricing is not substantiated. The post is coherent but lacks the direct advice and repetition of the reference.\"\n  },\n  \"B\": {\n    \"author_style\": 4,\n    \"organization_coherence\": 4,\n    \"instruction_adherence\": 4,\n    \"topic_relevance\": 4,\n    \"factual_support\": 4,\n    \"unsupported_spans\": [\"$40k — per seat!\", \"If a customer needs one of our products and another similar competitor’s product as well … that’s only half as efficient as using us alone!\"],\n    \"explanation\": \"Candidate B captures Jason Lemkin's voice well and adheres closely to the task of discussing SaaS pricing and growth. The post is coherent and relevant, with a clear focus on pricing strategy. However, the specific claim about $40k per seat and the efficiency comparison are unsupported and speculative.\"\n  }\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 4141280800,
+        "load_duration": 5295900,
+        "prompt_eval_count": 712,
+        "prompt_eval_cached_count": 195,
+        "prompt_eval_duration": 146815000,
+        "eval_count": 316,
+        "eval_duration": 3937396000
+      },
+      "valid": true
+    }
+  ],
+  "protocol_sha256": "0f7c97484ad351f98689bec525b9f810a627ae729c8ab247887d7d16c01c96a8",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

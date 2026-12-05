@@ -12,7 +12,7 @@ Aligned to the criteria in `10_rubric_compliance_matrix.md`. Each section names 
 
 - Sources and the relabel file `EXP-20261003-004`.
 - Gold file hash `d7c4f997…e520e`.
-- Chroma `lemkin_train_only`, 21,193 documents, and the older 21,194 note left unresolved.
+- Chroma `lemkin_train_only`, 21,193 persisted documents. The older 21,194 figure is the 2026-10-04 build-exit log, before `train_26148` was absent.
 - Graph-ready 13,140 eligible documents; frozen snapshot 2,713 completed.
 - What is public and what stays in the private zip.
 - Evidence: `03_lightrag_graph_construction.md`, `figures/20_indexed_vs_eligible_coverage.png`.

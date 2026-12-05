@@ -1,0 +1,42 @@
+experiment_id: EXP-20261127-007-dpo-full-blog
+timestamp: "2026-11-28T09:20:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-007-dpo-full-blog/config/generate_blog_rejected.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-007-dpo-full-blog/config/freeze_blog.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-007-dpo-full-blog/config/train_blog.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-007-dpo-full-blog/config/generate_blog.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261127-007-dpo-full-blog/config/score_blog.py"
+status: complete
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261111-007-multitask-preparation-repair/raw/document_ledger.jsonl; data/cleaned/jasonlemkin_blog.jsonl"
+  source_hashes:
+    pairs_sha256: "10e0fe581cd0e97bd6aa74323240063f3ba2336a44bc053905faa6109e2977fd"
+    topics_sha256: "f032f58e84205c2e564f9fb058a2312d9c3a8a84105709816dc0c845328c3d46"
+  processed_dataset_hash: "10e0fe581cd0e97bd6aa74323240063f3ba2336a44bc053905faa6109e2977fd"
+  split_manifest_hash: "assignments were not changed"
+  gold_eval_hash: "n/a; the 30-topic gold file was not read"
+rag:
+  persona_profile_hash: "n/a; persona off"
+  chroma_collection: "n/a; retrieval off"
+  index_version_or_snapshot: "n/a; LightRAG off"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed; step 1577 ad9d4bca1c2894d739084be151dcda10c164742394c555ac9999538a6da4ca95; step 3154 957016262fdfa23ca250db02f650dea45c0e7d93edc91e9b0763654e782b96a4"
+  config: "locked recipe learning rate 5e-7; sequence-summed DPO; 1577 pairs; two passes; 3154 steps; ceiling 5137"
+  random_seed: "pair order seeds 2981577 and 2981578; rejection seed base 2981577; generation uses the frozen topic seeds; dropout 0"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge was not used"
+  judge_config: "October evaluators; development panel; endpoints steps 1577 and 3154"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; trl 0.24.0; peft 0.19.1; bitsandbytes 0.49.2; unsloth 2026.5.2; unsloth_zoo 2026.5.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/pairs.jsonl; raw/rejected_generated.jsonl; raw/full_blog steps 32, 394, 789, 1577, 3154; raw/generations.jsonl"
+  metrics: "metrics/dataset_manifest.json; metrics/pair_order.json; metrics/token_exposure.json; metrics/steps.jsonl; metrics/panel.jsonl; metrics/identity.json; metrics/scored.jsonl; metrics/paired.json"
+  warnings_and_failures: "Eleven chosen articles were truncated at 5137 tokens. The 1e-3 gradient test and the 0.01 relative-L2 gate remain failed. Pass-2 full style and perspective against checkpoint 250 include zero. Pass-2 perspective against the original 12-pair adapter excludes zero and favors that adapter. Pass-1 perspective against checkpoint 250 excludes zero and favors pass 1. Pass 2 is farther from the author on perspective than pass 1. No adapter was promoted. Intermediate checkpoints were not scored."

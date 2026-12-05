@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "Uses formal tone, complex sentences, and theoretical examples. Lacks the practical, actionable framing and conversational rhythm of the style excerpts."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Matches the conversational tone, practical advice, and concise paragraphs of the style excerpts."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:56:12.3649505Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"Uses formal tone, complex sentences, and theoretical examples. Lacks the practical, actionable framing and conversational rhythm of the style excerpts.\"},\"B\":{\"author_style\":4,\"observations\":\"Matches the conversational tone, practical advice, and concise paragraphs of the style excerpts.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1060515400,
+        "load_duration": 4680900,
+        "prompt_eval_count": 1046,
+        "prompt_eval_cached_count": 601,
+        "prompt_eval_duration": 126065000,
+        "eval_count": 66,
+        "eval_duration": 834682000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_1",
+        "text": "Things we do at SaaStr we couldn’t 180 days ago: - Have 40,000+ conversations with founders on our AI - Rewrite our core flows on SaaStr website with Loveable + Claude Code - Automate outbound to 20,000 alumni of our events - Generate $600,000 in pipeline without a human A good start to 2025. Let’s see what 2H’25 brings."
+      },
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      }
+    ],
+    "A": "Fundraising is hard. Venture capital is harder still.\n\nConventional wisdom often boils down to this: \"Raise as much money as you can from VCs.\" But what if that approach leads to more pain than gain? Consider Example Co., which raised $5 million from top-tier VCs but ended up with a valuation cap of $50 million - only to have the market tank 12 months later.\n\nThis leaves your company with an awkward decision: dilute further by raising more cash at a lower valuation, or fight to maintain control while cutting back on growth plans.\n\nHere are two key takeaways:\n\n1. **Don't overvalue yourself**: Be honest about your startup's true worth and don't get seduced by big valuations.\n2. **Consider alternative funding options**: Don't assume VC is always the best way forward. Explore other paths like bootstrapping, crowdfunding, or debt financing before committing to equity investors.",
+    "B": "Founders are often told to raise more money than they need for their first round of funding. And some investors will explicitly tell you that you should raise $5M instead of $2M. But this approach is almost always wrong.\nIf you start with too much money, you'll inevitably spend it on things you don't really need. You might build an unnecessary engineering team at the beginning of your product development process. Or you might throw resources into marketing campaigns that won't pay off until months later.\nThe real goal of your first round isn’t to maximize how long your cash lasts. It’s to get as close as possible to proving that your idea works without burning through all your seed money. This means building something real enough that potential customers want to buy from you, but not so big that it costs millions to keep going.\nHere’s what actually happens when founders raise too much:\nYou end up spending time and energy convincing VCs to invest in you, rather than building products people care about. Your burn rate rises because you’re adding staff and features before anyone has even tried to use your product. You waste precious runway by focusing on growth instead of iteration."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

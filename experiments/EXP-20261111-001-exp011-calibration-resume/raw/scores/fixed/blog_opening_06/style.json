@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "Direct address, plain diction, conversational tone, practical examples, concise paragraphs, actionable framing, contrasts ROI and value, specific company example"
+    },
+    "B": {
+      "author_style": 1,
+      "observations": "Lacks direct address, overly formal, lacks conversational rhythm, lacks practical contrasts, long paragraphs, theoretical framing, does not match plain diction"
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:57:00.6380814Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"Direct address, plain diction, conversational tone, practical examples, concise paragraphs, actionable framing, contrasts ROI and value, specific company example\"}, \"B\":{\"author_style\":1,\"observations\":\"Lacks direct address, overly formal, lacks conversational rhythm, lacks practical contrasts, long paragraphs, theoretical framing, does not match plain diction\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1370020700,
+        "load_duration": 5427300,
+        "prompt_eval_count": 1217,
+        "prompt_eval_cached_count": 325,
+        "prompt_eval_duration": 246043000,
+        "eval_count": 80,
+        "eval_duration": 1025570999
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "blog",
+    "style_excerpts": [
+      {
+        "id": "anchor_blog_2",
+        "text": "SaaStr Annual 2021 is back and better than ever this year in the SF Bay Area — 100% outdoors, 100% vaccinated, 100% tested, and 100% awesome.\nBut many of you can’t make the trek this year, so we’ve added a\nFREE Digital Day\n!  Speakers include:\nPresident of Shopify\nCEO of YCombinator\nCEO of Checkr\nCEO of Neo4j\nCEO of Automation Anywhere\nCEO of Xactly\nCMO of Blackline\nCMO of Atlassian\nCEO mmhmm\nCEO SendBird\nCMO Canva\nVPE Freshworks\nVPP Loom\nCMO Tipalti\nCMO Atlassian\nCMO Miro\nVPM Workato\nVPS Dooly\nCEO Treasure Data\nCEO PartnerStack\nVPM Guru\nVPP Xero\nCRO Pilot\nCOO Dataiku\nVPCS Verifone\nGM Dropbox\nand much"
+      },
+      {
+        "id": "anchor_blog_3",
+        "text": "I remember the first time I had a “head of product” in SaaS.  I’d known him for many years, and knew he was great … but didn’t really know what help he could give us.  I just knew we needed help around $2m-$3m so I asked him to help.  I told him just to help us however he thought best.\nHe went away and first did something I didn’t totally get.  The first thing he did was meet in person or on a web conference with our Top 20 customers.  I thought it was sort of training for him.  I thought I knew what they all thought (our top 20"
+      }
+    ],
+    "A": "Dreamforce is one of those events that's either super valuable or an utter waste of time - depending on your goals. Let me tell you, I've seen plenty of companies send their teams to San Francisco for three days of \"learning\" (and some actual learning does happen), but what they really get out of it is... well, let's just say, 'inspiration'. Now, here's the thing: most people attend Dreamforce because someone higher up thinks it'll be good for business. But if you're looking at it from an ROI perspective, it better not be all about schmoozing with Salesforce execs.\n\nFor instance, consider Example Co., which sent its entire sales team to Dreamforce last year. They spent $200k on tickets alone, plus another $50k on flights, hotels, etc. That's $250k down the drain before we even talk about how much 'productivity' was lost while everyone was away. What did they actually achieve? Well, one rep said she learned a ton about AI-powered CRM tools... which would have been worth the investment if anyone back home knew anything about implementing them properly.",
+    "B": "At SaaStr we’re always looking for ways to help B2B founders grow faster.\nAnd at Dreamforce this year it’s clear that the best way to drive growth is by driving behavioral loyalty.\nLet me explain what I mean:\nBehavioral loyalty comes from when you create something so good, people can’t stop using your product.\nAttitudinal loyalty is when they like you more than the other options out there.\nSo at Dreamforce, everyone was talking about how they were winning with behavioral loyalty — and losing on attitudinal.\nFor example, Zoom won because their video meetings worked better. It wasn’t just that people liked them more.\nAirtable won because they made workflows work better. Not just that they loved Airtable.\nThat same pattern held across all the winners I saw:\nThey created products that just worked better.\nThey didn’t spend much time on branding or marketing at first.\nIt wasn’t until later that they realized that customers started to love them too.\nBut even then, most customers said they chose the winner because “it works” rather than because “I love them”.\nThe leaders who told me otherwise … well, let’s just say I’ve been around long enough to know when someone is being polite."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

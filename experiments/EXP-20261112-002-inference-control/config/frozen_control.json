@@ -1,0 +1,581 @@
+{
+  "schema": "inference-control.v1",
+  "source_experiment": "EXP-20261112-001-multitask-persona-comparison",
+  "suite_sha256": "632736d2248130bbd5d46a85e597b1e3c6e873287270ec0b2854a90b6a1b381d",
+  "multitask_adapter_sha256": "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed",
+  "relabel_adapter_sha256": "850e9aa88d04fa4e7c9490d5d974715c8a1018c47c7ada340d642b4b2afea530",
+  "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "base_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "decoding": {
+    "seed": 42,
+    "do_sample": true,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "max_seq_length": 4096,
+    "num_return_sequences": 1,
+    "retrieval": false
+  },
+  "style_regression_threshold": 0.15,
+  "x_case_count": 1,
+  "cells": [
+    {
+      "variant": "v1",
+      "arm": "base",
+      "family_id": "blog_article-01",
+      "family_key": "blog_article:Why The Law of Large Numbers is Just an Excuse",
+      "group_id": "00fa0d34467a1055d5911365fa729ee5fe316f8c02119da8a4a66c1f639af702",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "topic": "Why The Law of Large Numbers is Just an Excuse",
+      "prompt": "Use 600 to 1100 words. Stop at the end of a sentence when that range is reached.\nWrite a complete blog post in the style of Jason Lemkin about: Why The Law of Large Numbers is Just an Excuse\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "original_prompt": "Write a complete blog post in the style of Jason Lemkin about: Why The Law of Large Numbers is Just an Excuse\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 1700,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "101d8ae42d95b95b8713cb7b2bdffd4f7db440c778e58f69ee8ba7a700c2acea",
+      "baseline_word_count": 559,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 678
+    },
+    {
+      "variant": "v1",
+      "arm": "relabel",
+      "family_id": "blog_article-01",
+      "family_key": "blog_article:Why The Law of Large Numbers is Just an Excuse",
+      "group_id": "00fa0d34467a1055d5911365fa729ee5fe316f8c02119da8a4a66c1f639af702",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "topic": "Why The Law of Large Numbers is Just an Excuse",
+      "prompt": "Use 600 to 1100 words. Stop at the end of a sentence when that range is reached.\nWrite a complete blog post in the style of Jason Lemkin about: Why The Law of Large Numbers is Just an Excuse\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "original_prompt": "Write a complete blog post in the style of Jason Lemkin about: Why The Law of Large Numbers is Just an Excuse\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 1700,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "331c7be88b39f6fef8a76e7e69dc606f975b59f3968f258bf79a82b52b21e7e2",
+      "baseline_word_count": 385,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 523
+    },
+    {
+      "variant": "v1",
+      "arm": "multitask",
+      "family_id": "blog_article-01",
+      "family_key": "blog_article:Why The Law of Large Numbers is Just an Excuse",
+      "group_id": "00fa0d34467a1055d5911365fa729ee5fe316f8c02119da8a4a66c1f639af702",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "topic": "Why The Law of Large Numbers is Just an Excuse",
+      "prompt": "Use 600 to 1100 words. Stop at the end of a sentence when that range is reached.\nWrite a complete blog post in the style of Jason Lemkin about: Why The Law of Large Numbers is Just an Excuse\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "original_prompt": "Write a complete blog post in the style of Jason Lemkin about: Why The Law of Large Numbers is Just an Excuse\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 1700,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "931a064d441e06056dc1aedf1e255f537c1aa32d744a9ada7d15e1a83d6aa5e7",
+      "baseline_word_count": 1362,
+      "baseline_stop_reason": "length",
+      "baseline_tokens": 1700
+    },
+    {
+      "variant": "v1",
+      "arm": "base",
+      "family_id": "blog_article-05",
+      "family_key": "blog_article:Dear SaaStr: How Should I Specialize My Sales Te",
+      "group_id": "052946b1743f32a0116cdd11b944cbb769c3446ef6f81b5614cda58b14eb0ef5",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "topic": "Dear SaaStr: How Should I Specialize My Sales Team?",
+      "prompt": "Use 600 to 1100 words. Stop at the end of a sentence when that range is reached.\nWrite a complete blog post in the style of Jason Lemkin about: Dear SaaStr: How Should I Specialize My Sales Team?\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "original_prompt": "Write a complete blog post in the style of Jason Lemkin about: Dear SaaStr: How Should I Specialize My Sales Team?\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 1700,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "c27fbb170211feeddb94c285e76924a5a97e21ca28f7e79876ddce70342f810f",
+      "baseline_word_count": 431,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 553
+    },
+    {
+      "variant": "v1",
+      "arm": "relabel",
+      "family_id": "blog_article-05",
+      "family_key": "blog_article:Dear SaaStr: How Should I Specialize My Sales Te",
+      "group_id": "052946b1743f32a0116cdd11b944cbb769c3446ef6f81b5614cda58b14eb0ef5",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "topic": "Dear SaaStr: How Should I Specialize My Sales Team?",
+      "prompt": "Use 600 to 1100 words. Stop at the end of a sentence when that range is reached.\nWrite a complete blog post in the style of Jason Lemkin about: Dear SaaStr: How Should I Specialize My Sales Team?\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "original_prompt": "Write a complete blog post in the style of Jason Lemkin about: Dear SaaStr: How Should I Specialize My Sales Team?\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 1700,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "7ab8a56331c83f2c87958cc63783ff9687302e51f3c21246e8666f6ce97199c8",
+      "baseline_word_count": 268,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 332
+    },
+    {
+      "variant": "v1",
+      "arm": "multitask",
+      "family_id": "blog_article-05",
+      "family_key": "blog_article:Dear SaaStr: How Should I Specialize My Sales Te",
+      "group_id": "052946b1743f32a0116cdd11b944cbb769c3446ef6f81b5614cda58b14eb0ef5",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "topic": "Dear SaaStr: How Should I Specialize My Sales Team?",
+      "prompt": "Use 600 to 1100 words. Stop at the end of a sentence when that range is reached.\nWrite a complete blog post in the style of Jason Lemkin about: Dear SaaStr: How Should I Specialize My Sales Team?\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "original_prompt": "Write a complete blog post in the style of Jason Lemkin about: Dear SaaStr: How Should I Specialize My Sales Team?\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 1700,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "840dcacebf3952639f61e9c1eeb242b024f8d598f5eacd367dbf249494ea85e0",
+      "baseline_word_count": 1064,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 1372
+    },
+    {
+      "variant": "v1",
+      "arm": "base",
+      "family_id": "blog_opening-01",
+      "family_key": "blog_opening:Egnyte Sells to Private Equity for $1.5 Billion ",
+      "group_id": "00fa2d8419e358c20deffed8925a56c4bfbb7a5ff865ef2124bab9355850cd1a",
+      "stratum": "blog_opening",
+      "medium": "blog",
+      "topic": "Egnyte Sells to Private Equity for $1.5 Billion after 18 Years.  Slightly Slower and Steady Wins, Too.",
+      "prompt": "Use 80 to 180 words. Stop at the end of a sentence when that range is reached.\nWrite the opening of a blog post in the style of Jason Lemkin about: Egnyte Sells to Private Equity for $1.5 Billion after 18 Years.  Slightly Slower and Steady Wins, Too.\nWrite only the opening, about 80 to 180 words. Do not write the full article.",
+      "original_prompt": "Write the opening of a blog post in the style of Jason Lemkin about: Egnyte Sells to Private Equity for $1.5 Billion after 18 Years.  Slightly Slower and Steady Wins, Too.\nWrite only the opening, about 80 to 180 words. Do not write the full article.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "a155b7a3cde5eb63bdedc32c7189fcc67302606b89fdac81a4fa4f032337893a",
+      "baseline_word_count": 126,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 159
+    },
+    {
+      "variant": "v1",
+      "arm": "relabel",
+      "family_id": "blog_opening-01",
+      "family_key": "blog_opening:Egnyte Sells to Private Equity for $1.5 Billion ",
+      "group_id": "00fa2d8419e358c20deffed8925a56c4bfbb7a5ff865ef2124bab9355850cd1a",
+      "stratum": "blog_opening",
+      "medium": "blog",
+      "topic": "Egnyte Sells to Private Equity for $1.5 Billion after 18 Years.  Slightly Slower and Steady Wins, Too.",
+      "prompt": "Use 80 to 180 words. Stop at the end of a sentence when that range is reached.\nWrite the opening of a blog post in the style of Jason Lemkin about: Egnyte Sells to Private Equity for $1.5 Billion after 18 Years.  Slightly Slower and Steady Wins, Too.\nWrite only the opening, about 80 to 180 words. Do not write the full article.",
+      "original_prompt": "Write the opening of a blog post in the style of Jason Lemkin about: Egnyte Sells to Private Equity for $1.5 Billion after 18 Years.  Slightly Slower and Steady Wins, Too.\nWrite only the opening, about 80 to 180 words. Do not write the full article.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "6df22d474a0eb799732841485b89cbbf192ffc2cfcd2871ac2ed3c1478946fbe",
+      "baseline_word_count": 272,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 369
+    },
+    {
+      "variant": "v1",
+      "arm": "multitask",
+      "family_id": "blog_opening-01",
+      "family_key": "blog_opening:Egnyte Sells to Private Equity for $1.5 Billion ",
+      "group_id": "00fa2d8419e358c20deffed8925a56c4bfbb7a5ff865ef2124bab9355850cd1a",
+      "stratum": "blog_opening",
+      "medium": "blog",
+      "topic": "Egnyte Sells to Private Equity for $1.5 Billion after 18 Years.  Slightly Slower and Steady Wins, Too.",
+      "prompt": "Use 80 to 180 words. Stop at the end of a sentence when that range is reached.\nWrite the opening of a blog post in the style of Jason Lemkin about: Egnyte Sells to Private Equity for $1.5 Billion after 18 Years.  Slightly Slower and Steady Wins, Too.\nWrite only the opening, about 80 to 180 words. Do not write the full article.",
+      "original_prompt": "Write the opening of a blog post in the style of Jason Lemkin about: Egnyte Sells to Private Equity for $1.5 Billion after 18 Years.  Slightly Slower and Steady Wins, Too.\nWrite only the opening, about 80 to 180 words. Do not write the full article.",
+      "requested_words": [
+        80,
+        180
+      ],
+      "max_new_tokens": 400,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "c97e2b1825fbcd717c21aaceafec8fa9df4a50de5e31dde4273b4e58e16a3491",
+      "baseline_word_count": 214,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 286
+    },
+    {
+      "variant": "v1",
+      "arm": "base",
+      "family_id": "x-01",
+      "family_key": "x:a sharp SaaS observation",
+      "group_id": "0033a324ebe203bf5c808b6277102a72c892130646a1a4c957d3ab430b01d460",
+      "stratum": "x",
+      "medium": "x",
+      "topic": "a sharp SaaS observation",
+      "prompt": "Use 20 to 60 words. Stop at the end of a sentence when that range is reached.\nWrite an X post in the style of Jason Lemkin about: a sharp SaaS observation\nLength: about 20 to 60 words.",
+      "original_prompt": "Write an X post in the style of Jason Lemkin about: a sharp SaaS observation\nLength: about 20 to 60 words.",
+      "requested_words": [
+        20,
+        60
+      ],
+      "max_new_tokens": 192,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "e814c04c36b80c58f158ae01127a6026a293068e79071dcb5a7c195ec453b076",
+      "baseline_word_count": 59,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 74
+    },
+    {
+      "variant": "v1",
+      "arm": "relabel",
+      "family_id": "x-01",
+      "family_key": "x:a sharp SaaS observation",
+      "group_id": "0033a324ebe203bf5c808b6277102a72c892130646a1a4c957d3ab430b01d460",
+      "stratum": "x",
+      "medium": "x",
+      "topic": "a sharp SaaS observation",
+      "prompt": "Use 20 to 60 words. Stop at the end of a sentence when that range is reached.\nWrite an X post in the style of Jason Lemkin about: a sharp SaaS observation\nLength: about 20 to 60 words.",
+      "original_prompt": "Write an X post in the style of Jason Lemkin about: a sharp SaaS observation\nLength: about 20 to 60 words.",
+      "requested_words": [
+        20,
+        60
+      ],
+      "max_new_tokens": 192,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "259620f4ac98e0b686a38ba66f6eaf667b2f74916ee9754e15cea86032bfbf61",
+      "baseline_word_count": 10,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 17
+    },
+    {
+      "variant": "v1",
+      "arm": "multitask",
+      "family_id": "x-01",
+      "family_key": "x:a sharp SaaS observation",
+      "group_id": "0033a324ebe203bf5c808b6277102a72c892130646a1a4c957d3ab430b01d460",
+      "stratum": "x",
+      "medium": "x",
+      "topic": "a sharp SaaS observation",
+      "prompt": "Use 20 to 60 words. Stop at the end of a sentence when that range is reached.\nWrite an X post in the style of Jason Lemkin about: a sharp SaaS observation\nLength: about 20 to 60 words.",
+      "original_prompt": "Write an X post in the style of Jason Lemkin about: a sharp SaaS observation\nLength: about 20 to 60 words.",
+      "requested_words": [
+        20,
+        60
+      ],
+      "max_new_tokens": 192,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "e4149ae7817b02a88a5d6060dd1f5b072c10759a6ded38d439ec88fdc90563a2",
+      "baseline_word_count": 52,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 61
+    },
+    {
+      "variant": "v2",
+      "arm": "base",
+      "family_id": "blog_article-01",
+      "family_key": "blog_article:Why The Law of Large Numbers is Just an Excuse",
+      "group_id": "00fa0d34467a1055d5911365fa729ee5fe316f8c02119da8a4a66c1f639af702",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "topic": "Why The Law of Large Numbers is Just an Excuse",
+      "prompt": "Write a complete blog post in the style of Jason Lemkin about: Why The Law of Large Numbers is Just an Excuse\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "original_prompt": "Write a complete blog post in the style of Jason Lemkin about: Why The Law of Large Numbers is Just an Excuse\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 2800,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "101d8ae42d95b95b8713cb7b2bdffd4f7db440c778e58f69ee8ba7a700c2acea",
+      "baseline_word_count": 559,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 678
+    },
+    {
+      "variant": "v2",
+      "arm": "relabel",
+      "family_id": "blog_article-01",
+      "family_key": "blog_article:Why The Law of Large Numbers is Just an Excuse",
+      "group_id": "00fa0d34467a1055d5911365fa729ee5fe316f8c02119da8a4a66c1f639af702",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "topic": "Why The Law of Large Numbers is Just an Excuse",
+      "prompt": "Write a complete blog post in the style of Jason Lemkin about: Why The Law of Large Numbers is Just an Excuse\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "original_prompt": "Write a complete blog post in the style of Jason Lemkin about: Why The Law of Large Numbers is Just an Excuse\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 2800,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "331c7be88b39f6fef8a76e7e69dc606f975b59f3968f258bf79a82b52b21e7e2",
+      "baseline_word_count": 385,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 523
+    },
+    {
+      "variant": "v2",
+      "arm": "multitask",
+      "family_id": "blog_article-01",
+      "family_key": "blog_article:Why The Law of Large Numbers is Just an Excuse",
+      "group_id": "00fa0d34467a1055d5911365fa729ee5fe316f8c02119da8a4a66c1f639af702",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "topic": "Why The Law of Large Numbers is Just an Excuse",
+      "prompt": "Write a complete blog post in the style of Jason Lemkin about: Why The Law of Large Numbers is Just an Excuse\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "original_prompt": "Write a complete blog post in the style of Jason Lemkin about: Why The Law of Large Numbers is Just an Excuse\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 2800,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "931a064d441e06056dc1aedf1e255f537c1aa32d744a9ada7d15e1a83d6aa5e7",
+      "baseline_word_count": 1362,
+      "baseline_stop_reason": "length",
+      "baseline_tokens": 1700
+    },
+    {
+      "variant": "v2",
+      "arm": "base",
+      "family_id": "blog_article-05",
+      "family_key": "blog_article:Dear SaaStr: How Should I Specialize My Sales Te",
+      "group_id": "052946b1743f32a0116cdd11b944cbb769c3446ef6f81b5614cda58b14eb0ef5",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "topic": "Dear SaaStr: How Should I Specialize My Sales Team?",
+      "prompt": "Write a complete blog post in the style of Jason Lemkin about: Dear SaaStr: How Should I Specialize My Sales Team?\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "original_prompt": "Write a complete blog post in the style of Jason Lemkin about: Dear SaaStr: How Should I Specialize My Sales Team?\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 2800,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "c27fbb170211feeddb94c285e76924a5a97e21ca28f7e79876ddce70342f810f",
+      "baseline_word_count": 431,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 553
+    },
+    {
+      "variant": "v2",
+      "arm": "relabel",
+      "family_id": "blog_article-05",
+      "family_key": "blog_article:Dear SaaStr: How Should I Specialize My Sales Te",
+      "group_id": "052946b1743f32a0116cdd11b944cbb769c3446ef6f81b5614cda58b14eb0ef5",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "topic": "Dear SaaStr: How Should I Specialize My Sales Team?",
+      "prompt": "Write a complete blog post in the style of Jason Lemkin about: Dear SaaStr: How Should I Specialize My Sales Team?\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "original_prompt": "Write a complete blog post in the style of Jason Lemkin about: Dear SaaStr: How Should I Specialize My Sales Team?\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 2800,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "7ab8a56331c83f2c87958cc63783ff9687302e51f3c21246e8666f6ce97199c8",
+      "baseline_word_count": 268,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 332
+    },
+    {
+      "variant": "v2",
+      "arm": "multitask",
+      "family_id": "blog_article-05",
+      "family_key": "blog_article:Dear SaaStr: How Should I Specialize My Sales Te",
+      "group_id": "052946b1743f32a0116cdd11b944cbb769c3446ef6f81b5614cda58b14eb0ef5",
+      "stratum": "blog_article",
+      "medium": "blog",
+      "topic": "Dear SaaStr: How Should I Specialize My Sales Team?",
+      "prompt": "Write a complete blog post in the style of Jason Lemkin about: Dear SaaStr: How Should I Specialize My Sales Team?\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "original_prompt": "Write a complete blog post in the style of Jason Lemkin about: Dear SaaStr: How Should I Specialize My Sales Team?\nLength: about 600 to 1100 words. End the article when the argument is complete.",
+      "requested_words": [
+        600,
+        1100
+      ],
+      "max_new_tokens": 2800,
+      "decoding": {
+        "seed": 42,
+        "do_sample": true,
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "max_seq_length": 4096,
+        "num_return_sequences": 1,
+        "retrieval": false
+      },
+      "baseline_answer_sha256": "840dcacebf3952639f61e9c1eeb242b024f8d598f5eacd367dbf249494ea85e0",
+      "baseline_word_count": 1064,
+      "baseline_stop_reason": "eos",
+      "baseline_tokens": 1372
+    }
+  ]
+}

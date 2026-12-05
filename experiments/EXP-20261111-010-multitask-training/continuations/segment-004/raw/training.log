@@ -1,0 +1,72 @@
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu128).
+W1112 20:35:04.184000 49932 host_finetune\.venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\finetune.py:56: UserWarning: WARNING: Unsloth should be imported before [transformers, peft] to ensure all optimizations are applied. Your code may run slower or encounter memory issues without these optimizations.
+
+Please restructure your imports with 'import unsloth' at the top of your file.
+  from unsloth import FastLanguageModel  # noqa: E402
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+Unsloth: Your Flash Attention 2 installation seems to be broken. Using Xformers instead. No performance changes will be seen.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+[finetune] VRAM cap: 85% of 17.09 GB = 14.53 GB usable (currently 15.68 GB free)
+[finetune] SPLIT_MANIFEST set: skipping dataset prep so the frozen file C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\config\execution_dataset.jsonl is not rewritten. The grouped 80/10/10 assignment replaces the in-memory 90/10 shuffle.
+Loaded 4016 training rows from C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261111-010-multitask-training\config\execution_dataset.jsonl
+Loading C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec via Unsloth (4-bit, explicit_nf4dq=True)...
+==((====))==  Unsloth 2026.5.2: Fast Llama patching. Transformers: 5.5.0.
+   \\   /|    NVIDIA GeForce RTX 5070 Ti. Num GPUs = 1. Max memory: 15.92 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.10.0+cu128. CUDA: 12.0. CUDA Toolkit: 12.8. Triton: 3.6.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.35. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<02:11,  2.20it/s]Loading weights:   1%|          | 2/291 [00:01<02:47,  1.73it/s]Loading weights:   3%|▎         | 8/291 [00:01<00:31,  9.07it/s]Loading weights:   6%|▌         | 17/291 [00:01<00:12, 21.42it/s]Loading weights:  10%|▉         | 28/291 [00:01<00:07, 36.73it/s]Loading weights:  18%|█▊        | 53/291 [00:01<00:02, 79.52it/s]Loading weights:  29%|██▊       | 83/291 [00:01<00:01, 126.25it/s]Loading weights:  35%|███▍      | 101/291 [00:01<00:01, 123.62it/s]Loading weights:  40%|████      | 117/291 [00:01<00:01, 123.28it/s]Loading weights:  45%|████▌     | 132/291 [00:02<00:01, 118.01it/s]Loading weights:  50%|█████     | 146/291 [00:02<00:01, 117.19it/s]Loading weights:  55%|█████▍    | 159/291 [00:02<00:01, 106.67it/s]Loading weights:  59%|█████▉    | 171/291 [00:02<00:01, 108.37it/s]Loading weights:  63%|██████▎   | 183/291 [00:02<00:01, 96.34it/s] Loading weights:  67%|██████▋   | 194/291 [00:02<00:00, 97.54it/s]Loading weights:  70%|███████   | 205/291 [00:02<00:00, 97.45it/s]Loading weights:  75%|███████▍  | 218/291 [00:02<00:00, 102.22it/s]Loading weights:  79%|███████▊  | 229/291 [00:03<00:00, 96.92it/s] Loading weights:  83%|████████▎ | 242/291 [00:03<00:00, 103.67it/s]Loading weights:  87%|████████▋ | 253/291 [00:03<00:00, 103.45it/s]Loading weights:  91%|█████████ | 264/291 [00:03<00:00, 99.44it/s] Loading weights:  95%|█████████▍| 275/291 [00:03<00:00, 93.22it/s]Loading weights:  99%|█████████▉| 288/291 [00:03<00:00, 101.45it/s]Loading weights: 100%|██████████| 291/291 [00:03<00:00, 79.65it/s] 
+Unsloth: Will load C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec as a legacy tokenizer.
+format Llama-3 chat (apply_chat_template):   0%|          | 0/4016 [00:00<?, ? examples/s]format Llama-3 chat (apply_chat_template): 100%|██████████| 4016/4016 [00:00<00:00, 40159.08 examples/s]
+Unsloth 2026.5.2 patched 32 layers with 32 QKV layers, 32 O layers and 32 MLP layers.
+warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+[finetune] grouped split train=4000 validation=16 held_out_test=0
+train=4000 eval=16
+[finetune] Llama-3 chat SFT | train_on_responses_only markers len(user_header)=42 len(assistant_header)=47
+[finetune] LoRA targets=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'] r=16 alpha=32
+🦥 Unsloth: Padding-free auto-enabled, enabling faster training.
+Map:   0%|          | 0/4000 [00:00<?, ? examples/s]Map:  25%|██▌       | 1000/4000 [00:00<00:00, 3021.21 examples/s]Map:  50%|█████     | 2000/4000 [00:00<00:00, 3305.14 examples/s]Map:  75%|███████▌  | 3000/4000 [00:00<00:00, 3576.99 examples/s]Map: 100%|██████████| 4000/4000 [00:01<00:00, 3693.43 examples/s]Map: 100%|██████████| 4000/4000 [00:01<00:00, 3552.98 examples/s]
+Filter:   0%|          | 0/4000 [00:00<?, ? examples/s]Filter:  25%|██▌       | 1000/4000 [00:00<00:00, 3213.56 examples/s]Filter:  50%|█████     | 2000/4000 [00:00<00:00, 3411.86 examples/s]Filter:  75%|███████▌  | 3000/4000 [00:00<00:00, 3508.54 examples/s]Filter: 100%|██████████| 4000/4000 [00:01<00:00, 3633.60 examples/s]Filter: 100%|██████████| 4000/4000 [00:01<00:00, 3548.63 examples/s]
+Map:   0%|          | 0/16 [00:00<?, ? examples/s]Map: 100%|██████████| 16/16 [00:00<00:00, 3549.04 examples/s]
+Filter:   0%|          | 0/16 [00:00<?, ? examples/s]Filter: 100%|██████████| 16/16 [00:00<00:00, 3705.22 examples/s]
+Warning: The following arguments do not match the ones in the `trainer_state.json` within the checkpoint directory: 
+	save_steps: 25 (from args) != 50 (from trainer_state.json)
+==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1
+   \\   /|    Num examples = 4,000 | Num Epochs = 1 | Total steps = 250
+O^O/ \_/ \    Batch size per device = 1 | Gradient accumulation steps = 16
+\        /    Data Parallel GPUs = 1 | Total batch size (1 x 16 x 1) = 16
+ "-____-"     Trainable parameters = 41,943,040 of 8,072,204,288 (0.52% trained)
+Resuming from checkpoint ('C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261111-010-multitask-training\\continuations\\segment-003\\adapter\\checkpoint-100')...
+Training: Llama-3 chat + assistant-only loss | save every 25 (keep 3), eval=every 50, packing=False, workers=0, max_length=16384, optim=adamw_8bit, liger=off, ce_target_gb=0.5, max_steps=250 (caps run length)
+[vram:pre-train] alloc=5.92GB reserved=5.94GB peak_alloc=5.92GB free=9.75GB / total=17.09GB
+  0%|          | 0/250 [00:00<?, ?it/s]`use_return_dict` is deprecated! Use `return_dict` instead!
+ 40%|████      | 101/250 [00:34<00:50,  2.96it/s]                                                  40%|████      | 101/250 [00:34<00:50,  2.96it/s] 41%|████      | 102/250 [00:57<01:37,  1.52it/s]                                                  41%|████      | 102/250 [00:57<01:37,  1.52it/s] 41%|████      | 103/250 [01:18<02:36,  1.07s/it]                                                  41%|████      | 103/250 [01:19<02:36,  1.07s/it] 42%|████▏     | 104/250 [01:37<03:44,  1.54s/it]                                                  42%|████▏     | 104/250 [01:37<03:44,  1.54s/it] 42%|████▏     | 105/250 [01:54<05:07,  2.12s/it]                                                  42%|████▏     | 105/250 [01:54<05:07,  2.12s/it] 42%|████▏     | 106/250 [02:09<06:41,  2.79s/it]                                                  42%|████▏     | 106/250 [02:09<06:41,  2.79s/it] 43%|████▎     | 107/250 [02:31<09:44,  4.09s/it]                                                  43%|████▎     | 107/250 [02:31<09:44,  4.09s/it] 43%|████▎     | 108/250 [02:52<13:00,  5.50s/it]                                                  43%|████▎     | 108/250 [02:52<13:00,  5.50s/it] 44%|████▎     | 109/250 [03:15<17:34,  7.48s/it]                                                  44%|████▎     | 109/250 [03:15<17:34,  7.48s/it] 44%|████▍     | 110/250 [03:32<20:35,  8.83s/it]                                                  44%|████▍     | 110/250 [03:32<20:35,  8.83s/it] 44%|████▍     | 111/250 [03:52<24:36, 10.62s/it]                                                  44%|████▍     | 111/250 [03:52<24:36, 10.62s/it] 45%|████▍     | 112/250 [04:12<28:29, 12.39s/it]                                                  45%|████▍     | 112/250 [04:12<28:29, 12.39s/it] 45%|████▌     | 113/250 [04:30<31:16, 13.70s/it]                                                  45%|████▌     | 113/250 [04:30<31:16, 13.70s/it] 46%|████▌     | 114/250 [04:49<33:47, 14.91s/it]                                                  46%|████▌     | 114/250 [04:49<33:47, 14.91s/it] 46%|████▌     | 115/250 [05:08<35:27, 15.76s/it]                                                  46%|████▌     | 115/250 [05:08<35:27, 15.76s/it] 46%|████▋     | 116/250 [05:26<36:56, 16.54s/it]                                                  46%|████▋     | 116/250 [05:26<36:56, 16.54s/it] 47%|████▋     | 117/250 [05:45<37:44, 17.02s/it]                                                  47%|████▋     | 117/250 [05:45<37:44, 17.02s/it] 47%|████▋     | 118/250 [06:02<37:40, 17.13s/it]                                                  47%|████▋     | 118/250 [06:02<37:40, 17.13s/it] 48%|████▊     | 119/250 [06:23<39:44, 18.20s/it]                                                  48%|████▊     | 119/250 [06:23<39:44, 18.20s/it] 48%|████▊     | 120/250 [06:41<39:19, 18.15s/it]                                                  48%|████▊     | 120/250 [06:41<39:19, 18.15s/it] 48%|████▊     | 121/250 [06:58<38:09, 17.75s/it]                                                  48%|████▊     | 121/250 [06:58<38:09, 17.75s/it] 49%|████▉     | 122/250 [07:17<38:46, 18.18s/it]                                                  49%|████▉     | 122/250 [07:17<38:46, 18.18s/it] 49%|████▉     | 123/250 [07:42<42:34, 20.11s/it]                                                  49%|████▉     | 123/250 [07:42<42:34, 20.11s/it] 50%|████▉     | 124/250 [08:00<41:20, 19.69s/it]                                                  50%|████▉     | 124/250 [08:00<41:20, 19.69s/it] 50%|█████     | 125/250 [08:17<39:19, 18.87s/it]                                                  50%|█████     | 125/250 [08:17<39:19, 18.87s/it]Unsloth: Will smartly offload gradients to save VRAM!
+Unsloth: Double buffering enabled (parallel H2D + compute) for backward pass.
+{'loss': '2.277', 'grad_norm': '0.5391', 'learning_rate': '6.838e-05', 'epoch': '0.404'}
+{'loss': '2.152', 'grad_norm': '0.4688', 'learning_rate': '6.778e-05', 'epoch': '0.408'}
+{'loss': '2.014', 'grad_norm': '0.5039', 'learning_rate': '6.717e-05', 'epoch': '0.412'}
+{'loss': '2.151', 'grad_norm': '0.6406', 'learning_rate': '6.656e-05', 'epoch': '0.416'}
+{'loss': '1.965', 'grad_norm': '0.582', 'learning_rate': '6.594e-05', 'epoch': '0.42'}
+{'loss': '2.062', 'grad_norm': '0.8867', 'learning_rate': '6.533e-05', 'epoch': '0.424'}
+{'loss': '2.129', 'grad_norm': '0.5078', 'learning_rate': '6.471e-05', 'epoch': '0.428'}
+{'loss': '2.021', 'grad_norm': '0.5352', 'learning_rate': '6.409e-05', 'epoch': '0.432'}
+{'loss': '2.242', 'grad_norm': '0.4375', 'learning_rate': '6.346e-05', 'epoch': '0.436'}
+{'loss': '2.166', 'grad_norm': '0.5508', 'learning_rate': '6.284e-05', 'epoch': '0.44'}
+{'loss': '2.175', 'grad_norm': '0.5312', 'learning_rate': '6.221e-05', 'epoch': '0.444'}
+{'loss': '2.186', 'grad_norm': '0.5625', 'learning_rate': '6.158e-05', 'epoch': '0.448'}
+{'loss': '2.159', 'grad_norm': '0.5703', 'learning_rate': '6.095e-05', 'epoch': '0.452'}
+{'loss': '1.981', 'grad_norm': '0.5234', 'learning_rate': '6.031e-05', 'epoch': '0.456'}
+{'loss': '2.105', 'grad_norm': '0.5898', 'learning_rate': '5.967e-05', 'epoch': '0.46'}
+{'loss': '2.187', 'grad_norm': '0.5703', 'learning_rate': '5.904e-05', 'epoch': '0.464'}
+{'loss': '1.979', 'grad_norm': '0.5977', 'learning_rate': '5.84e-05', 'epoch': '0.468'}
+{'loss': '2.149', 'grad_norm': '0.5664', 'learning_rate': '5.776e-05', 'epoch': '0.472'}
+{'loss': '2.156', 'grad_norm': '0.4688', 'learning_rate': '5.712e-05', 'epoch': '0.476'}
+{'loss': '2.299', 'grad_norm': '0.6602', 'learning_rate': '5.647e-05', 'epoch': '0.48'}
+{'loss': '2.214', 'grad_norm': '0.5898', 'learning_rate': '5.583e-05', 'epoch': '0.484'}
+{'loss': '2.211', 'grad_norm': '0.5977', 'learning_rate': '5.518e-05', 'epoch': '0.488'}
+{'loss': '2.054', 'grad_norm': '0.3672', 'learning_rate': '5.454e-05', 'epoch': '0.492'}
+{'loss': '2.142', 'grad_norm': '0.543', 'learning_rate': '5.389e-05', 'epoch': '0.496'}
+{'loss': '2.137', 'grad_norm': '0.5898', 'learning_rate': '5.324e-05', 'epoch': '0.5'}
+ 50%|█████     | 125/250 [08:19<08:19,  3.99s/it]

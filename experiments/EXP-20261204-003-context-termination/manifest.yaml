@@ -1,0 +1,42 @@
+experiment_id: EXP-20261204-003-context-termination
+timestamp: "2026-12-04T11:30:00-08:00"
+status: complete
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-003-context-termination/config/audit_tokens.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-003-context-termination/config/build_jobs.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-003-context-termination/config/generate_ablation.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-003-context-termination/config/score_ablation.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-003-context-termination/config/train_diagnostic.py blog__dense__p0s1f0 --low-lr"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-003-context-termination/config/continue_saved.py blog__dense__p0s1f0"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261204-003-context-termination/config/train_diagnostic.py joint__none__p0s0f0"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261111-007-multitask-preparation-repair/config/admitted_documents.jsonl"
+  source_hashes: "unchanged admitted file; this run does not rewrite it"
+  processed_dataset_hash: "reads experiments/EXP-20261204-002-arch-search/raw/train and raw/eval_round1; those files are not modified"
+  split_manifest_hash: "admitted file; train/validation/test assignments are not modified"
+  gold_eval_hash: "d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e; gold file is not a scoring input"
+rag:
+  persona_profile_hash: "a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513"
+  chroma_collection: "lemkin_train_only"
+  index_version_or_snapshot: "cached evidence from EXP-20261204-002; LightRAG snapshot not modified"
+  embedding_model: "nomic-embed-text"
+model:
+  model_name: "unsloth/Llama-3.2-3B-Instruct"
+  model_or_adapter_hash: "EXP-20261204-002 step_0032 and step_0128 safetensors, plus new diagnostic adapters under raw/adapters"
+  config: "BF16 LoRA r=8 alpha=16 dropout=0; diagnostic generation and at most two continued trains; not installed"
+  random_seed: 29805
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "same deterministic metrics as EXP-20261204-002; no new composite; no LLM judge"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128, transformers 5.5.0, peft 0.19.1, unsloth 2026.5.2"
+  hardware: "RTX 5070 Ti 16303 MiB, driver 610.88, Ryzen 7 9800X3D"
+outputs:
+  raw: "raw/"
+  metrics: "metrics/"
+  warnings_and_failures: "notes.md"

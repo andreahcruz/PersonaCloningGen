@@ -1,0 +1,40 @@
+experiment_id: EXP-20261125-002-dpo-scale-32
+timestamp: "2026-11-25T02:24:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-002-dpo-scale-32/config/select_extra.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-002-dpo-scale-32/config/generate_extra.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-002-dpo-scale-32/config/train.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-002-dpo-scale-32/config/generate_eval.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-002-dpo-scale-32/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "raw/selected_extra.jsonl; raw/rejected_extra.jsonl"
+  source_hashes: {}
+  processed_dataset_hash: "original 12 base-rejection pairs plus 20 added train articles"
+  split_manifest_hash: "train only; development, confirmation, 32-topic ids, and blog:1 excluded"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "a0223737ab79cc7c256da1d28a9b6f937d072b6a2a5e25a535049d95481296d9"
+  config: "32 unique base-rejection pairs; 24 steps held fixed; beta 0.1; lr 5e-6; max length 896"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October metrics on the existing 24 development titles; not a selection screen"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti; peak allocated 11718.0 MiB"
+outputs:
+  raw: "raw/dpo_adapter; raw/generations.jsonl; raw/rejected_extra.jsonl"
+  metrics: "metrics/training.json; metrics/scored.jsonl; metrics/paired.json"
+  warnings_and_failures: "A 64-pair run was not launched. The 12-article SFT adapter is not a matched control for the added articles. No adapter was promoted."
+status: complete

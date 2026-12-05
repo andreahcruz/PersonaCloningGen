@@ -1,0 +1,79 @@
+{
+  "historical_results_modified": false,
+  "invalid_pair_failure": [
+    {
+      "id": "blog:2050:2ca81abcef79",
+      "attempts": [
+        {
+          "failure": "unsupported quote not in candidate",
+          "bad_evidence_quotes": [
+            {
+              "side": "A",
+              "quote": "Attendees ranged from solo founders to CEOs of established companies. Everyone contributed ideas and advice; everyone helped others solve problems.",
+              "still_missing_after_nfkc_whitespace_case_normalization": true
+            },
+            {
+              "side": "B",
+              "quote": "We averaged about 100 new members per month.",
+              "still_missing_after_nfkc_whitespace_case_normalization": false
+            },
+            {
+              "side": "B",
+              "quote": "The largest channel has fewer than 7,000 members.",
+              "still_missing_after_nfkc_whitespace_case_normalization": false
+            }
+          ]
+        },
+        {
+          "failure": "unsupported quote not in candidate",
+          "bad_evidence_quotes": [
+            {
+              "side": "A",
+              "quote": "Attendees ranged from solo founders to CEOs of established companies. Everyone contributed ideas and advice; everyone helped others solve problems.",
+              "still_missing_after_nfkc_whitespace_case_normalization": true
+            },
+            {
+              "side": "B",
+              "quote": "We averaged about 100 new members per month.",
+              "still_missing_after_nfkc_whitespace_case_normalization": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "style_topic_independence": {
+    "confirmed": "A single combined prompt judged voice against same-topic reference and scored style, relevance and facts together. Explanations explicitly praised reference content similarity.",
+    "not_established": "No counterbalanced topic-only or length-only controls; independence cannot be inferred."
+  },
+  "length_bias": {
+    "word_score_correlations_n7": {
+      "unchanged_base": {
+        "author_style": -0.19477677598702534,
+        "organization_coherence": -0.18364667450205244
+      },
+      "pilot": {
+        "author_style": 0.44160726306612647,
+        "organization_coherence": 0.6677623171218726
+      }
+    },
+    "interpretation": "Descriptive and confounded, not a causal bias estimate. Longer responses and cap termination differ; no stop flags were supplied to the historical judge."
+  },
+  "facts_consistency": {
+    "confirmed_counterexample": "Base LinkedIn was scored factual_support5 although its Dropbox biography claim was absent from reference. New primary evidence explicitly names Adobe as EchoSign acquirer.",
+    "interpretation": "Old ordinal factual-support means are not independently verified factual accuracy."
+  },
+  "stopping": {
+    "recorded": "output tokens, merged EOT_or_EOS versus token_limit",
+    "missing": "raw token IDs and distinct EOT/EOS identity; cannot reconstruct exactly after skip-special decoding"
+  },
+  "blinding": {
+    "judge": "Anonymous A/B order, no arm labels in judge payload; ordinary candidate text preserved",
+    "operator": "Not blinded; prose can reveal stylistic cues, so identity concealment is not absolute"
+  },
+  "generation_reference_isolation": {
+    "confirmed": "Old generate() encodes prompt only; references used by judge, not passed to model.generate",
+    "scope": "Code/data audit, not an independent inference replay"
+  },
+  "new_design": "Independent channels, topic-disjoint style anchors, explicit censor flags, claim-ID evidence labels, calibration gates and token-ID stopping audit"
+}

@@ -1,0 +1,21 @@
+{
+  "written_before_training": true,
+  "written_before_scoring": true,
+  "primary": "Paired style distance on blog, LinkedIn, and X. Lower is closer to the author profile. Adopt Design A only if the paired mean (Design A minus checkpoint 250) is negative and the 95 percent cluster bootstrap interval excludes zero.",
+  "perspective": "A gain is welcome and not required. Reject if the paired interval lies entirely above zero, which is farther from the author. The smallest perspective movement previously treated as real was +0.080, interval [+0.001, +0.161], when retrieval was added to checkpoint 250.",
+  "task_adherence": "Reject if the paired interval lies entirely below zero. The prior retrieval drop that excluded zero was -0.032.",
+  "writing_quality": "Run the existing writing-order check. If it fails, writing stays diagnostic_only and is not a gate. If it passes, reject if the pooled interval lies entirely below zero, or if the blog interval lies entirely below zero. The prior blog drop that excluded zero was -0.411 even while pooled writing rose.",
+  "completion": "Frozen budgets stay the historical measurement. A frozen-budget completion drop does not by itself reject the adapter. The production-ceiling comparison is the completion guardrail: reject if its paired interval lies entirely below zero.",
+  "copying": "Reject if any retrieval-off cell fails the existing copy gate. Checkpoint 250 had zero copy failures on that panel.",
+  "format": "Reject if the format-pass paired interval lies entirely below zero.",
+  "equivalence": "An interval that contains zero is not evidence the adapters match. Checkpoint 250 stays unless the style interval excludes zero in the closer direction and no guardrail above fails.",
+  "validation_loss": "Recorded. Not a selection metric. The saved adapter is the step-164 checkpoint, not the lowest validation loss.",
+  "intervals": "Topic-cluster bootstrap, 2000 resamples, seed 42, the same procedure as EXP-20261114-004.",
+  "historical_scale": {
+    "style_closer_vs_relabel": -0.182,
+    "style_interval": [-0.246, -0.122],
+    "perspective_closer_vs_relabel": -0.143,
+    "task_no_difference_interval": [-0.015, 0.030],
+    "completion_frozen_budget_drop": -0.525
+  }
+}

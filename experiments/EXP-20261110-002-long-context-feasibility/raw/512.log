@@ -1,0 +1,42 @@
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+W1110 00:12:32.327000 37300 host_finetune\.venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\unsloth_zoo\temporary_patches\moe_utils.py:167: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:39.)
+  x = torch.ones((1, 8), device=device, dtype=dtype)
+Unsloth: Your Flash Attention 2 installation seems to be broken. Using Xformers instead. No performance changes will be seen.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+[finetune] VRAM cap: 85% of 17.09 GB = 14.53 GB usable (currently 15.68 GB free)
+[finetune] SPLIT_MANIFEST set: skipping dataset prep so the frozen file C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-002-long-context-feasibility\config\512\dataset.jsonl is not rewritten. The grouped 80/10/10 assignment replaces the in-memory 90/10 shuffle.
+Loaded 17 training rows from C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-002-long-context-feasibility\config\512\dataset.jsonl
+Loading C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec via Unsloth (4-bit, explicit_nf4dq=True)...
+==((====))==  Unsloth 2026.5.2: Fast Llama patching. Transformers: 5.5.0.
+   \\   /|    NVIDIA GeForce RTX 5070 Ti. Num GPUs = 1. Max memory: 15.92 GB. Platform: Windows.
+O^O/ \_/ \    Torch: 2.10.0+cu128. CUDA: 12.0. CUDA Toolkit: 12.8. Triton: 3.6.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.35. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   1%|          | 2/291 [00:00<00:47,  6.06it/s]Loading weights:   9%|▉         | 26/291 [00:00<00:03, 75.97it/s]Loading weights:  19%|█▉        | 55/291 [00:00<00:01, 139.64it/s]Loading weights:  28%|██▊       | 81/291 [00:00<00:01, 171.02it/s]Loading weights:  38%|███▊      | 112/291 [00:00<00:00, 209.01it/s]Loading weights:  49%|████▉     | 143/291 [00:00<00:00, 238.44it/s]Loading weights:  59%|█████▉    | 172/291 [00:00<00:00, 253.62it/s]Loading weights:  71%|███████   | 207/291 [00:01<00:00, 269.98it/s]Loading weights:  82%|████████▏ | 238/291 [00:01<00:00, 268.20it/s]Loading weights:  91%|█████████▏| 266/291 [00:01<00:00, 270.86it/s]Loading weights: 100%|██████████| 291/291 [00:01<00:00, 215.84it/s]
+Unsloth: Will load C:\Users\okevi\.cache\huggingface\hub\models--unsloth--Meta-Llama-3.1-8B-Instruct-bnb-4bit\snapshots\f15c379fb32bb402fa06a7ae9aecb1febf4b79ec as a legacy tokenizer.
+format Llama-3 chat (apply_chat_template):   0%|          | 0/17 [00:00<?, ? examples/s]format Llama-3 chat (apply_chat_template): 100%|██████████| 17/17 [00:00<?, ? examples/s]
+[finetune] grouped split train=16 validation=1 held_out_test=0
+train=16 eval=1
+[finetune] Llama-3 chat SFT | train_on_responses_only markers len(user_header)=42 len(assistant_header)=47
+[finetune] LoRA targets=['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'] r=16 alpha=32
+Unsloth 2026.5.2 patched 32 layers with 32 QKV layers, 32 O layers and 32 MLP layers.
+warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+Unsloth: Tokenizing ["text"]:   0%|          | 0/16 [00:00<?, ? examples/s]Unsloth: Tokenizing ["text"]: 100%|██████████| 16/16 [00:00<00:00, 5929.39 examples/s]
+Unsloth: Tokenizing ["text"]:   0%|          | 0/1 [00:00<?, ? examples/s]Unsloth: Tokenizing ["text"]: 100%|██████████| 1/1 [00:00<?, ? examples/s]
+🦥 Unsloth: Padding-free auto-enabled, enabling faster training.
+Traceback (most recent call last):
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-002-long-context-feasibility\config/run.py", line 181, in <module>
+    elif sys.argv[1]=='worker':worker(int(sys.argv[2]))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-002-long-context-feasibility\config/run.py", line 137, in worker
+    ft.main();trainer=captured[0];assert trainer.state.global_step==3;result['parameter_changed']=not torch.equal(trainer.before,trainer.probe.detach().cpu());assert result['parameter_changed']
+    ^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\host_finetune\finetune.py", line 471, in main
+    trainer = SFTTrainer(
+              ^^^^^^^^^^^
+  File "C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-002-long-context-feasibility\config/run.py", line 110, in __init__
+    raw=read(env['FINETUNE_DATASET'])[0 if ds is self.train_dataset else -1];expected=self.processing_class(ft.training_text_from_row(self.processing_class,raw['instruction'],raw['input'],raw['output']),add_special_tokens=False)['input_ids'];assert ids==expected,'unexpected truncation or tokenization change'
+                                                                                                                                                                                                                                                         ^^^^^^^^^^^^^
+AssertionError: unexpected truncation or tokenization change

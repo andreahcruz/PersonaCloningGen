@@ -1,0 +1,61 @@
+{
+  "id": "blog:1771:94cde7b54797",
+  "group_id": "d53ddd80a49df940b52bfd222db14a18da668e3841427a213c615287faf7626c",
+  "status": "scored",
+  "anonymous_key": {
+    "A": "unchanged_base",
+    "B": "pilot"
+  },
+  "scores": {
+    "A": {
+      "author_style": 3,
+      "organization_coherence": 4,
+      "instruction_adherence": 3,
+      "topic_relevance": 4,
+      "factual_support": 2,
+      "unsupported_spans": [
+        "Roblox has tapped into the rising demand for interactive entertainment among younger generations.",
+        "Honeycomb aims to revolutionize the way organizations monitor, troubleshoot, and optimize complex distributed systems.",
+        "Snowflake has established itself as a leader in the fast-growing cloud data management sector."
+      ],
+      "explanation": "The candidate diverges from the reference by focusing on a broader range of technology companies rather than strictly SaaS. It also includes unsupported specific claims about companies like Roblox and Honeycomb that are not mentioned in the reference."
+    },
+    "B": {
+      "author_style": 5,
+      "organization_coherence": 5,
+      "instruction_adherence": 5,
+      "topic_relevance": 5,
+      "factual_support": 4,
+      "unsupported_spans": [
+        "Stripe began generating profitably last year and saw revenue jump 32%",
+        "Threat detection platforms like Cybereason and Bugcrowd have seen significant increases in adoption",
+        "Cloud management platforms like Turbonomic are seeing renewed attention due to rising costs associated with scaling multi-cloud environments."
+      ],
+      "explanation": "The candidate closely follows Jason Lemkin's authorial voice and provides a coherent narrative about the resurgence of SaaS decacorns. However, it includes specific claims about companies like Stripe, Cybereason, and Turbonomic that are not supported by the reference."
+    }
+  },
+  "attempts": [
+    {
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T02:51:04.6926411Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"A\": {\n    \"author_style\": 3,\n    \"organization_coherence\": 4,\n    \"instruction_adherence\": 3,\n    \"topic_relevance\": 4,\n    \"factual_support\": 2,\n    \"unsupported_spans\": [\n      \"Roblox has tapped into the rising demand for interactive entertainment among younger generations.\",\n      \"Honeycomb aims to revolutionize the way organizations monitor, troubleshoot, and optimize complex distributed systems.\",\n      \"Snowflake has established itself as a leader in the fast-growing cloud data management sector.\"\n    ],\n    \"explanation\": \"The candidate diverges from the reference by focusing on a broader range of technology companies rather than strictly SaaS. It also includes unsupported specific claims about companies like Roblox and Honeycomb that are not mentioned in the reference.\"\n  },\n  \"B\": {\n    \"author_style\": 5,\n    \"organization_coherence\": 5,\n    \"instruction_adherence\": 5,\n    \"topic_relevance\": 5,\n    \"factual_support\": 4,\n    \"unsupported_spans\": [\n      \"Stripe began generating profitably last year and saw revenue jump 32%\",\n      \"Threat detection platforms like Cybereason and Bugcrowd have seen significant increases in adoption\",\n      \"Cloud management platforms like Turbonomic are seeing renewed attention due to rising costs associated with scaling multi-cloud environments.\"\n    ],\n    \"explanation\": \"The candidate closely follows Jason Lemkin's authorial voice and provides a coherent narrative about the resurgence of SaaS decacorns. However, it includes specific claims about companies like Stripe, Cybereason, and Turbonomic that are not supported by the reference.\"\n  }\n}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 5387853100,
+        "load_duration": 4685400,
+        "prompt_eval_count": 2717,
+        "prompt_eval_cached_count": 206,
+        "prompt_eval_duration": 693477000,
+        "eval_count": 353,
+        "eval_duration": 4585991000
+      },
+      "valid": true
+    }
+  ],
+  "protocol_sha256": "0f7c97484ad351f98689bec525b9f810a627ae729c8ab247887d7d16c01c96a8",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

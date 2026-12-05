@@ -1,0 +1,240 @@
+{
+  "version": "instruction-pair.v1",
+  "before": {
+    "train:blog:opening": 1478,
+    "train:blog:continuation": 7745,
+    "validation:blog:opening": 387,
+    "validation:blog:continuation": 469,
+    "validation:blog:unchanged": 208,
+    "test:blog:opening": 383,
+    "test:blog:unchanged": 207,
+    "test:blog:continuation": 463,
+    "train:blog:unchanged": 211,
+    "test:linkedin:unchanged": 115,
+    "train:linkedin:unchanged": 431,
+    "validation:linkedin:unchanged": 117,
+    "train:linkedin:opening": 131,
+    "train:linkedin:continuation": 151,
+    "test:linkedin:opening": 4,
+    "test:linkedin:continuation": 4,
+    "validation:linkedin:opening": 2,
+    "validation:linkedin:continuation": 2,
+    "train:x:unchanged": 10974,
+    "validation:x:unchanged": 1399,
+    "test:x:unchanged": 1400,
+    "train:x:opening": 97,
+    "train:x:continuation": 119,
+    "validation:x:continuation": 1,
+    "test:x:continuation": 2,
+    "test:x:opening": 1,
+    "train:youtube_jason:opening": 5,
+    "train:youtube_jason:continuation": 35,
+    "test:youtube_jason:opening": 1,
+    "validation:youtube_jason:continuation": 2,
+    "validation:youtube_jason:opening": 1
+  },
+  "included": {
+    "train:blog:opening": 1360,
+    "train:blog:continuation": 7731,
+    "validation:blog:continuation": 466,
+    "validation:blog:opening": 327,
+    "test:blog:opening": 325,
+    "test:blog:unchanged": 173,
+    "test:blog:continuation": 463,
+    "validation:blog:unchanged": 172,
+    "train:blog:unchanged": 170
+  },
+  "quarantine": {
+    "title_answer_prefix_requires_review": 347,
+    "missing_continuation_context": 13,
+    "paired_context_overflow": 3,
+    "standalone_scope_requires_review": 1,
+    "independent_topic_requires_review": 14994
+  },
+  "lengths": {
+    "control:train:full_tokens": {
+      "n": 9261,
+      "min": 78,
+      "p50": 375,
+      "p95": 487,
+      "max": 512,
+      "sum": 3114146
+    },
+    "control:train:prompt_tokens": {
+      "n": 9261,
+      "min": 53,
+      "p50": 98,
+      "p95": 136,
+      "max": 209,
+      "sum": 925245
+    },
+    "control:train:supervised_tokens": {
+      "n": 9261,
+      "min": 3,
+      "p50": 273,
+      "p95": 389,
+      "max": 438,
+      "sum": 2188901
+    },
+    "independent:train:full_tokens": {
+      "n": 9261,
+      "min": 73,
+      "p50": 369,
+      "p95": 483,
+      "max": 512,
+      "sum": 3048725
+    },
+    "independent:train:prompt_tokens": {
+      "n": 9261,
+      "min": 53,
+      "p50": 90,
+      "p95": 128,
+      "max": 198,
+      "sum": 859824
+    },
+    "independent:train:supervised_tokens": {
+      "n": 9261,
+      "min": 3,
+      "p50": 273,
+      "p95": 389,
+      "max": 438,
+      "sum": 2188901
+    },
+    "control:validation:full_tokens": {
+      "n": 965,
+      "min": 92,
+      "p50": 422,
+      "p95": 487,
+      "max": 512,
+      "sum": 360824
+    },
+    "control:validation:prompt_tokens": {
+      "n": 965,
+      "min": 49,
+      "p50": 78,
+      "p95": 114,
+      "max": 164,
+      "sum": 78995
+    },
+    "control:validation:supervised_tokens": {
+      "n": 965,
+      "min": 8,
+      "p50": 344,
+      "p95": 404,
+      "max": 438,
+      "sum": 281829
+    },
+    "independent:validation:full_tokens": {
+      "n": 965,
+      "min": 92,
+      "p50": 422,
+      "p95": 486,
+      "max": 512,
+      "sum": 360237
+    },
+    "independent:validation:prompt_tokens": {
+      "n": 965,
+      "min": 49,
+      "p50": 78,
+      "p95": 110,
+      "max": 164,
+      "sum": 78408
+    },
+    "independent:validation:supervised_tokens": {
+      "n": 965,
+      "min": 8,
+      "p50": 344,
+      "p95": 404,
+      "max": 438,
+      "sum": 281829
+    },
+    "control:test:full_tokens": {
+      "n": 961,
+      "min": 81,
+      "p50": 425,
+      "p95": 490,
+      "max": 512,
+      "sum": 365643
+    },
+    "control:test:prompt_tokens": {
+      "n": 961,
+      "min": 54,
+      "p50": 78,
+      "p95": 115,
+      "max": 163,
+      "sum": 78560
+    },
+    "control:test:supervised_tokens": {
+      "n": 961,
+      "min": 5,
+      "p50": 346,
+      "p95": 401,
+      "max": 433,
+      "sum": 287083
+    },
+    "independent:test:full_tokens": {
+      "n": 961,
+      "min": 81,
+      "p50": 425,
+      "p95": 489,
+      "max": 512,
+      "sum": 365325
+    },
+    "independent:test:prompt_tokens": {
+      "n": 961,
+      "min": 54,
+      "p50": 78,
+      "p95": 113,
+      "max": 163,
+      "sum": 78242
+    },
+    "independent:test:supervised_tokens": {
+      "n": 961,
+      "min": 5,
+      "p50": 346,
+      "p95": 401,
+      "max": 433,
+      "sum": 287083
+    }
+  },
+  "leakage": {
+    "control": {
+      "train": {
+        "n": 9261,
+        "prefix_hits": 326
+      },
+      "validation": {
+        "n": 965,
+        "prefix_hits": 1
+      },
+      "test": {
+        "n": 961,
+        "prefix_hits": 0
+      }
+    },
+    "independent": {
+      "train": {
+        "n": 9261,
+        "prefix_hits": 0
+      },
+      "validation": {
+        "n": 965,
+        "prefix_hits": 0
+      },
+      "test": {
+        "n": 961,
+        "prefix_hits": 0
+      }
+    }
+  },
+  "supervised_token_delta": 0,
+  "checks": {
+    "identical_targets": true,
+    "parent_and_group_ownership": true,
+    "normalized_exact_overlap_absent": true,
+    "near_duplicate_overlap": "subset of unchanged parent targets and ownership; cannot introduce new pairs",
+    "actual_mask_all_admitted_rows": true,
+    "padding_mask": true,
+    "max_length": 512
+  }
+}

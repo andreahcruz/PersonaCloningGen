@@ -1,0 +1,4164 @@
+{
+  "before_repair": {
+    "UNSUITABLE": 33,
+    "QUESTIONABLE": 102,
+    "SUITABLE_CANDIDATE": 15
+  },
+  "after_repair": {
+    "UNSUITABLE": 31,
+    "QUESTIONABLE": 104,
+    "SUITABLE_CANDIDATE": 15
+  },
+  "repairs": 21,
+  "repair_transitions": {
+    "UNSUITABLE->UNSUITABLE": 6,
+    "QUESTIONABLE->QUESTIONABLE": 13,
+    "UNSUITABLE->QUESTIONABLE": 2
+  },
+  "by_medium": {
+    "blog": {
+      "UNSUITABLE": 13,
+      "QUESTIONABLE": 32,
+      "SUITABLE_CANDIDATE": 5
+    },
+    "linkedin": {
+      "UNSUITABLE": 7,
+      "SUITABLE_CANDIDATE": 2,
+      "QUESTIONABLE": 41
+    },
+    "x": {
+      "QUESTIONABLE": 31,
+      "UNSUITABLE": 11,
+      "SUITABLE_CANDIDATE": 8
+    }
+  },
+  "reason_counts_on_non_suitable": {
+    "numbers_hard": 7,
+    "entities_heuristic": 97,
+    "too_similar_hard": 22,
+    "numbers_soft": 20,
+    "paragraphs": 39,
+    "too_similar": 37,
+    "length_band": 14,
+    "rewrite_not_sentence_final": 7,
+    "negation": 5
+  },
+  "reason_count_distribution": {
+    "2": 45,
+    "1": 60,
+    "3": 23,
+    "4": 6,
+    "5": 1
+  },
+  "rows": [
+    {
+      "pair_id": "blog-001",
+      "medium": "blog",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 2,
+      "reasons": [
+        "numbers_hard",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9533,
+      "shared_run": 10,
+      "numeric_jaccard": 0.3333333333333333,
+      "dropped_content_numbers": [
+        "01",
+        "100",
+        "101"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.4166666666666667,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "numbers_hard"
+      ]
+    },
+    {
+      "pair_id": "blog-002",
+      "medium": "blog",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard"
+      ],
+      "word_ratio": 1.0,
+      "shared_run": 24,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Covid"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.7878787878787878,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "blog-003",
+      "medium": "blog",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_soft",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.8439,
+      "shared_run": 10,
+      "numeric_jaccard": 0.5,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.3684210526315789,
+      "paragraph_gap": 4,
+      "hard_reasons": [
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "blog-004",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.0327,
+      "shared_run": 16,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Big Tech Company",
+        "Candidate Candidate",
+        "Engineer.",
+        "Mr. Guy"
+      ],
+      "added_names": [
+        "CTO",
+        "CTO CTO",
+        "Candidate.",
+        "Mr. Guy CTO",
+        "VP"
+      ],
+      "entity_jaccard": 0.43333333333333335,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-005",
+      "medium": "blog",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard",
+        "paragraphs"
+      ],
+      "word_ratio": 1.0124,
+      "shared_run": 24,
+      "numeric_jaccard": 0.75,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Cognitive Load Higher",
+        "Managing",
+        "QAs"
+      ],
+      "added_names": [
+        "Agents",
+        "Cognitive Load"
+      ],
+      "entity_jaccard": 0.5757575757575758,
+      "paragraph_gap": 3,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "blog-006",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar"
+      ],
+      "word_ratio": 1.012,
+      "shared_run": 13,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Annual",
+        "Integration Problem Haunts Every B2B Company",
+        "US."
+      ],
+      "added_names": [
+        "SaaStr Annual. Integration Problem Haunts Every B2B Company",
+        "US"
+      ],
+      "entity_jaccard": 0.5909090909090909,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-007",
+      "medium": "blog",
+      "partition": "train",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [],
+      "word_ratio": 1.0132,
+      "shared_run": 8,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "CSMs",
+        "Only"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.5,
+      "paragraph_gap": 0
+    },
+    {
+      "pair_id": "blog-008",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.828,
+      "shared_run": 11,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AEs",
+        "Sales."
+      ],
+      "added_names": [
+        "AEs."
+      ],
+      "entity_jaccard": 0.47368421052631576,
+      "paragraph_gap": 4,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-009",
+      "medium": "blog",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard"
+      ],
+      "word_ratio": 0.994,
+      "shared_run": 19,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Work Like"
+      ],
+      "added_names": [
+        "Work"
+      ],
+      "entity_jaccard": 0.6363636363636364,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "blog-010",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar"
+      ],
+      "word_ratio": 0.9869,
+      "shared_run": 13,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [
+        "Account"
+      ],
+      "entity_jaccard": 0.65,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-011",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "paragraphs"
+      ],
+      "word_ratio": 1.2112,
+      "shared_run": 15,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Absolute Zero",
+        "Salesforce"
+      ],
+      "added_names": [
+        "ARR.",
+        "OpenAI",
+        "Salesforce.",
+        "Scratch"
+      ],
+      "entity_jaccard": 0.5806451612903226,
+      "paragraph_gap": 3,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-012",
+      "medium": "blog",
+      "partition": "train",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [],
+      "word_ratio": 0.8844,
+      "shared_run": 6,
+      "numeric_jaccard": 0.8,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [
+        "Sales"
+      ],
+      "entity_jaccard": 0.6,
+      "paragraph_gap": 1
+    },
+    {
+      "pair_id": "blog-013",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "numbers_soft"
+      ],
+      "word_ratio": 0.9536,
+      "shared_run": 8,
+      "numeric_jaccard": 0.6,
+      "dropped_content_numbers": [
+        "$200"
+      ],
+      "added_content_numbers": [
+        "$200,000"
+      ],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.5333333333333333,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "blog-014",
+      "medium": "blog",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar"
+      ],
+      "word_ratio": 0.9437,
+      "shared_run": 13,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Cognition",
+        "Cursor",
+        "Poolside"
+      ],
+      "added_names": [
+        "However"
+      ],
+      "entity_jaccard": 0.6,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-015",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "numbers_soft",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.8876,
+      "shared_run": 5,
+      "numeric_jaccard": 0.6666666666666666,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [
+        "500"
+      ],
+      "dropped_names": [
+        "Expand. Embrace Paid Pilots.",
+        "F500 Tech Company"
+      ],
+      "added_names": [
+        "Expand. Paid Pilots.",
+        "Fortune"
+      ],
+      "entity_jaccard": 0.17391304347826086,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "blog-016",
+      "medium": "blog",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard",
+        "paragraphs"
+      ],
+      "word_ratio": 0.915,
+      "shared_run": 20,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.8823529411764706,
+      "paragraph_gap": 5,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "blog-017",
+      "medium": "blog",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9434,
+      "shared_run": 9,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "GTM",
+        "SaaStr Wednesday",
+        "Territory Matters More Than Tech Stack Yasukochi",
+        "Unexpected GTM Learnings",
+        "VPS",
+        "Windsutf"
+      ],
+      "added_names": [
+        "SaaStr Workshop Wednesday",
+        "Sales",
+        "Sam's",
+        "Sam's CRO Confidential",
+        "Territory Design Trumps Technology Yasukochi",
+        "Unexpected GTM Insights",
+        "VP",
+        "Windsurf."
+      ],
+      "entity_jaccard": 0.3548387096774194,
+      "paragraph_gap": 2,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "blog-018",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar"
+      ],
+      "word_ratio": 1.0793,
+      "shared_run": 14,
+      "numeric_jaccard": 0.8333333333333334,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Invest"
+      ],
+      "added_names": [
+        "Investing"
+      ],
+      "entity_jaccard": 0.5,
+      "paragraph_gap": 2,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-019",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_soft",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.8333,
+      "shared_run": 5,
+      "numeric_jaccard": 0.5,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Good",
+        "Great"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.4090909090909091,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "blog-020",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar"
+      ],
+      "word_ratio": 1.0253,
+      "shared_run": 17,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.9166666666666666,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-021",
+      "medium": "blog",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard"
+      ],
+      "word_ratio": 1.0659,
+      "shared_run": 21,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Line Up Front Obrecht"
+      ],
+      "added_names": [
+        "Obrecht"
+      ],
+      "entity_jaccard": 0.8518518518518519,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "blog-022",
+      "medium": "blog",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9669,
+      "shared_run": 9,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Call Rates Went",
+        "Chris",
+        "Months"
+      ],
+      "added_names": [
+        "Call Rates Increased Less Than",
+        "Months.",
+        "More Than"
+      ],
+      "entity_jaccard": 0.47058823529411764,
+      "paragraph_gap": 1,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "blog-023",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9551,
+      "shared_run": 13,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Companies"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.3076923076923077,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-024",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "length_band",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.7614,
+      "shared_run": 6,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.4117647058823529,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "length_band"
+      ]
+    },
+    {
+      "pair_id": "blog-025",
+      "medium": "blog",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_soft",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.8553,
+      "shared_run": 10,
+      "numeric_jaccard": 0.6666666666666666,
+      "dropped_content_numbers": [
+        "50%"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Having Core Goals",
+        "Report Against"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.22727272727272727,
+      "paragraph_gap": 4,
+      "hard_reasons": [
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "blog-026",
+      "medium": "blog",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 2,
+      "reasons": [
+        "numbers_soft",
+        "too_similar_hard"
+      ],
+      "word_ratio": 1.1226,
+      "shared_run": 19,
+      "numeric_jaccard": 0.5555555555555556,
+      "dropped_content_numbers": [
+        "$250",
+        "$800"
+      ],
+      "added_content_numbers": [
+        "$250,000",
+        "$800,000"
+      ],
+      "dropped_names": [
+        "Annual",
+        "Customer ROI",
+        "Eight Figures ARR",
+        "GPT-4",
+        "Growth Trajectory",
+        "Makes Growth Unprecedented",
+        "Position",
+        "Size"
+      ],
+      "added_names": [
+        "Approximately",
+        "Around",
+        "Customers",
+        "Founded",
+        "GPT-4.",
+        "Late",
+        "Location",
+        "Major",
+        "Makes Unprecedented",
+        "Market Position",
+        "Reach Eight Figures ARR",
+        "Recognized"
+      ],
+      "entity_jaccard": 0.6744186046511628,
+      "paragraph_gap": 2,
+      "hard_reasons": [
+        "numbers_soft",
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "blog-027",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9317,
+      "shared_run": 7,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "CEO.",
+        "VC.",
+        "VP."
+      ],
+      "added_names": [
+        "VP"
+      ],
+      "entity_jaccard": 0.3888888888888889,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "blog-028",
+      "medium": "blog",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9667,
+      "shared_run": 10,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.4,
+      "paragraph_gap": 1,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "blog-029",
+      "medium": "blog",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard",
+        "paragraphs"
+      ],
+      "word_ratio": 0.9936,
+      "shared_run": 24,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Globalscape Cloud Index",
+        "YoY"
+      ],
+      "added_names": [
+        "AI-driven",
+        "After",
+        "Clear",
+        "Companies",
+        "Demonstrated",
+        "Globalscape Public Cloud Index",
+        "Notable",
+        "Public"
+      ],
+      "entity_jaccard": 0.6666666666666666,
+      "paragraph_gap": 8,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "blog-030",
+      "medium": "blog",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "length_band",
+        "too_similar_hard",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.7763,
+      "shared_run": 21,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Annual",
+        "Asymmetric Bets Karim",
+        "Bigger Bets Can Actually Less Risky",
+        "CTO Karim",
+        "Parabus",
+        "Power"
+      ],
+      "added_names": [
+        "Larger Bets Can Actually Less Risky",
+        "SaaStr Annual"
+      ],
+      "entity_jaccard": 0.4583333333333333,
+      "paragraph_gap": 6,
+      "hard_reasons": [
+        "length_band",
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "blog-031",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "length_band",
+        "numbers_soft",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.7616,
+      "shared_run": 9,
+      "numeric_jaccard": 0.6666666666666666,
+      "dropped_content_numbers": [
+        "$400",
+        "20%"
+      ],
+      "added_content_numbers": [
+        "27"
+      ],
+      "dropped_names": [
+        "SaaS.",
+        "Year-over-Year."
+      ],
+      "added_names": [
+        "SaaS"
+      ],
+      "entity_jaccard": 0.35714285714285715,
+      "paragraph_gap": 10,
+      "hard_reasons": [
+        "length_band",
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "blog-032",
+      "medium": "blog",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_soft",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 1.0446,
+      "shared_run": 6,
+      "numeric_jaccard": 0.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Big Logo",
+        "Year"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.36363636363636365,
+      "paragraph_gap": 5,
+      "hard_reasons": [
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "blog-033",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_soft",
+        "too_similar",
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.0225,
+      "shared_run": 12,
+      "numeric_jaccard": 0.6666666666666666,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Ask Customers Want Cancel",
+        "Cancel",
+        "Downgrade",
+        "Force Into",
+        "Impossible",
+        "Much",
+        "Much Expensive Edition Zoom",
+        "OK. Data",
+        "Scared",
+        "Scared Will Close",
+        "Will."
+      ],
+      "added_names": [
+        "Claude"
+      ],
+      "entity_jaccard": 0.16666666666666666,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "numbers_soft",
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-034",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.9079,
+      "shared_run": 15,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Regrets",
+        "Regrets.",
+        "Said Thank"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.35,
+      "paragraph_gap": 3,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-035",
+      "medium": "blog",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.141,
+      "shared_run": 9,
+      "numeric_jaccard": 0.9333333333333333,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [
+        "$25,"
+      ],
+      "dropped_names": [
+        "Inbound Bet Changed Everything"
+      ],
+      "added_names": [
+        "Annual",
+        "CAGR",
+        "Compound",
+        "Customers",
+        "HubSpot's",
+        "Inbound Strategy Changed Everything",
+        "Market",
+        "Share"
+      ],
+      "entity_jaccard": 0.4444444444444444,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "blog-036",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.8883,
+      "shared_run": 13,
+      "numeric_jaccard": 0.75,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Salesforce"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.47058823529411764,
+      "paragraph_gap": 9,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-037",
+      "medium": "blog",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 1.1242,
+      "shared_run": 20,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Great",
+        "OK",
+        "VPS"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.30434782608695654,
+      "paragraph_gap": 4,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "blog-038",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.0255,
+      "shared_run": 10,
+      "numeric_jaccard": 0.8,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Leave Sales. Matter Whom Hire",
+        "Never Get",
+        "Sales."
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.23529411764705882,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "blog-039",
+      "medium": "blog",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard"
+      ],
+      "word_ratio": 0.9573,
+      "shared_run": 24,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "ARR",
+        "Being",
+        "Jerry Maguire Moment",
+        "RevenueCat",
+        "Zullo"
+      ],
+      "added_names": [
+        "ARR. Zullo",
+        "Algolia",
+        "Becoming",
+        "Lightbank.",
+        "Moment",
+        "RevenueCat. SaaStr",
+        "SaaStr",
+        "Wary"
+      ],
+      "entity_jaccard": 0.5106382978723404,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "blog-040",
+      "medium": "blog",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard",
+        "paragraphs"
+      ],
+      "word_ratio": 1.0196,
+      "shared_run": 19,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Dynamics",
+        "Founder Jason Lemkin",
+        "VCs.",
+        "Where SaaS"
+      ],
+      "added_names": [
+        "Founder Jason Lemkin Takeaways Dynamics",
+        "State"
+      ],
+      "entity_jaccard": 0.6071428571428571,
+      "paragraph_gap": 6,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "blog-041",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar"
+      ],
+      "word_ratio": 1.0833,
+      "shared_run": 13,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "A-players",
+        "Even Close",
+        "Hire Beats Three Average Hires",
+        "Unexpected Learnings Changed Everything"
+      ],
+      "added_names": [
+        "Difference Significant",
+        "Hire Outweighs Three Average Hires",
+        "Unexpected Insights Changed Everything"
+      ],
+      "entity_jaccard": 0.6086956521739131,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-042",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.8889,
+      "shared_run": 8,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Christoph Janz"
+      ],
+      "added_names": [
+        "Janz"
+      ],
+      "entity_jaccard": 0.3684210526315789,
+      "paragraph_gap": 3,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "blog-043",
+      "medium": "blog",
+      "partition": "train",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [],
+      "word_ratio": 0.9281,
+      "shared_run": 10,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "More."
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.5555555555555556,
+      "paragraph_gap": 2
+    },
+    {
+      "pair_id": "blog-044",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar"
+      ],
+      "word_ratio": 0.9156,
+      "shared_run": 11,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.8461538461538461,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-045",
+      "medium": "blog",
+      "partition": "dev",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard"
+      ],
+      "word_ratio": 1.0979,
+      "shared_run": 24,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.9354838709677419,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "blog-046",
+      "medium": "blog",
+      "partition": "dev",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [
+        "paragraphs"
+      ],
+      "word_ratio": 0.9673,
+      "shared_run": 9,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.631578947368421,
+      "paragraph_gap": 4
+    },
+    {
+      "pair_id": "blog-047",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9677,
+      "shared_run": 7,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Cloud",
+        "Covid-19",
+        "VCs",
+        "Venture Capital"
+      ],
+      "added_names": [
+        "COVID-19",
+        "Zoom",
+        "Zoom."
+      ],
+      "entity_jaccard": 0.4444444444444444,
+      "paragraph_gap": 1,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "blog-048",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 1.0492,
+      "shared_run": 11,
+      "numeric_jaccard": 0.0,
+      "dropped_content_numbers": [
+        "95%"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AE",
+        "SaaS"
+      ],
+      "added_names": [
+        "SaaS."
+      ],
+      "entity_jaccard": 0.3333333333333333,
+      "paragraph_gap": 6,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "blog-049",
+      "medium": "blog",
+      "partition": "train",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [],
+      "word_ratio": 0.9067,
+      "shared_run": 7,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Spending"
+      ],
+      "added_names": [
+        "ARR."
+      ],
+      "entity_jaccard": 0.5,
+      "paragraph_gap": 0
+    },
+    {
+      "pair_id": "blog-050",
+      "medium": "blog",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.929,
+      "shared_run": 15,
+      "numeric_jaccard": 0.9230769230769231,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Building",
+        "Ramp",
+        "Rapid"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.3157894736842105,
+      "paragraph_gap": 2,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-001",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.9375,
+      "shared_run": 22,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AI Agent",
+        "ROI."
+      ],
+      "added_names": [
+        "AI"
+      ],
+      "entity_jaccard": 0.38461538461538464,
+      "paragraph_gap": 5,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "linkedin-002",
+      "medium": "linkedin",
+      "partition": "dev",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [],
+      "word_ratio": 0.8915,
+      "shared_run": 8,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Human Seats."
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.5238095238095238,
+      "paragraph_gap": 0
+    },
+    {
+      "pair_id": "linkedin-003",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.0978,
+      "shared_run": 15,
+      "numeric_jaccard": 0.8571428571428571,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AI.",
+        "Amelia Lerutte",
+        "CRM.",
+        "Managing"
+      ],
+      "added_names": [
+        "CRM",
+        "Lerutte"
+      ],
+      "entity_jaccard": 0.425,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-004",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.2091,
+      "shared_run": 6,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "SF."
+      ],
+      "added_names": [
+        "San Francisco."
+      ],
+      "entity_jaccard": 0.38461538461538464,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-005",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar"
+      ],
+      "word_ratio": 1.046,
+      "shared_run": 12,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [
+        "Regardless"
+      ],
+      "entity_jaccard": 0.6428571428571429,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-006",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.8608,
+      "shared_run": 16,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Dramatic Might Think Loom",
+        "Exit Options",
+        "Find Days.",
+        "Good",
+        "Harder",
+        "IPO",
+        "Need Cash",
+        "Parts",
+        "Quite",
+        "Removes",
+        "Rounds Can Create"
+      ],
+      "added_names": [
+        "Cash",
+        "Limits Exit Options",
+        "Might Think.",
+        "Need",
+        "Rounds Can Generate",
+        "Severe"
+      ],
+      "entity_jaccard": 0.2807017543859649,
+      "paragraph_gap": 8,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-007",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.1124,
+      "shared_run": 4,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Effortlessly",
+        "ROI."
+      ],
+      "added_names": [
+        "Double Double"
+      ],
+      "entity_jaccard": 0.3157894736842105,
+      "paragraph_gap": 1,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-008",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.8421,
+      "shared_run": 7,
+      "numeric_jaccard": 0.8888888888888888,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AI",
+        "Become",
+        "Great Scapegoat",
+        "Jobs AI",
+        "Look",
+        "Now Fine",
+        "OpenAi",
+        "Tenure",
+        "Year"
+      ],
+      "added_names": [
+        "AI-generated",
+        "Convenient Excuse",
+        "Dominates Job Applications",
+        "Year Tenure Common"
+      ],
+      "entity_jaccard": 0.22580645161290322,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-009",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "numbers_soft",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.8902,
+      "shared_run": 6,
+      "numeric_jaccard": 0.6666666666666666,
+      "dropped_content_numbers": [
+        "100%"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "IPO",
+        "VC",
+        "VP"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.3157894736842105,
+      "paragraph_gap": 7,
+      "hard_reasons": [
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "linkedin-010",
+      "medium": "linkedin",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9375,
+      "shared_run": 7,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.3,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-011",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.8192,
+      "shared_run": 6,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Agree It.",
+        "CEO Give",
+        "CEOs",
+        "Hide Stuff.",
+        "IRL.",
+        "Plan.",
+        "Product Cold Before Start",
+        "Prospect Meetings-Per-Month Commit Say",
+        "Real",
+        "Sales.",
+        "Zoom"
+      ],
+      "added_names": [
+        "Sales"
+      ],
+      "entity_jaccard": 0.15,
+      "paragraph_gap": 3,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-012",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_soft",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.992,
+      "shared_run": 10,
+      "numeric_jaccard": 0.6666666666666666,
+      "dropped_content_numbers": [
+        "24"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "He's",
+        "Moltbook's",
+        "SKILL"
+      ],
+      "added_names": [
+        "Moltbook",
+        "Moltbook SKILL"
+      ],
+      "entity_jaccard": 0.4827586206896552,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "linkedin-013",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar"
+      ],
+      "word_ratio": 1.1477,
+      "shared_run": 14,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [
+        "Also"
+      ],
+      "entity_jaccard": 0.6923076923076923,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-014",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_soft",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 1.0382,
+      "shared_run": 8,
+      "numeric_jaccard": 0.5,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "First"
+      ],
+      "added_names": [
+        "CEOs",
+        "CEOs. CEOs"
+      ],
+      "entity_jaccard": 0.34782608695652173,
+      "paragraph_gap": 4,
+      "hard_reasons": [
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "linkedin-015",
+      "medium": "linkedin",
+      "partition": "dev",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard",
+        "rewrite_not_sentence_final",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 1.0327,
+      "shared_run": 18,
+      "numeric_jaccard": 0.8666666666666667,
+      "dropped_content_numbers": [
+        "5000"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AI Shockingly Good",
+        "Aren",
+        "Big Deal",
+        "Correct",
+        "Data May Surprise Despite",
+        "Embed",
+        "Getting Rarer Everyone",
+        "Human Combo Creates",
+        "IRL",
+        "Mediocre",
+        "Perfect Often Better Than Me",
+        "Superpower One"
+      ],
+      "added_names": [
+        "AI Surprisingly Good",
+        "AI Won't Share",
+        "Becoming Common",
+        "Combination",
+        "Data Might Surprise",
+        "Human Creates",
+        "Humans",
+        "Major Issue",
+        "Often Better Than Me",
+        "Perfect",
+        "Share Information",
+        "Tasks"
+      ],
+      "entity_jaccard": 0.3333333333333333,
+      "paragraph_gap": 28,
+      "hard_reasons": [
+        "too_similar_hard",
+        "rewrite_not_sentence_final"
+      ]
+    },
+    {
+      "pair_id": "linkedin-016",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.8315,
+      "shared_run": 5,
+      "numeric_jaccard": 0.8,
+      "dropped_content_numbers": [
+        "90%"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AE"
+      ],
+      "added_names": [
+        "AEs"
+      ],
+      "entity_jaccard": 0.35714285714285715,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-017",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.8954,
+      "shared_run": 9,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AI Help",
+        "AI.",
+        "AND B2B",
+        "Bay Area",
+        "Role"
+      ],
+      "added_names": [
+        "Position",
+        "SF Bay Area"
+      ],
+      "entity_jaccard": 0.4,
+      "paragraph_gap": 7,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-018",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic",
+        "negation",
+        "paragraphs"
+      ],
+      "word_ratio": 0.9741,
+      "shared_run": 11,
+      "numeric_jaccard": 0.8888888888888888,
+      "dropped_content_numbers": [
+        "1000"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Annual",
+        "Cloud",
+        "Conduct",
+        "First",
+        "Founders",
+        "NO COST VIP Passes",
+        "OPEN",
+        "Requirements",
+        "SF Bay",
+        "SVP"
+      ],
+      "added_names": [
+        "Applicants",
+        "Conduct.",
+        "SVPs",
+        "San Francisco Bay Area"
+      ],
+      "entity_jaccard": 0.44680851063829785,
+      "paragraph_gap": 21,
+      "hard_reasons": [
+        "too_similar",
+        "negation"
+      ]
+    },
+    {
+      "pair_id": "linkedin-019",
+      "medium": "linkedin",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.8241,
+      "shared_run": 5,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Agents"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.2857142857142857,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-020",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.0155,
+      "shared_run": 8,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.4117647058823529,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-021",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 1.2129,
+      "shared_run": 11,
+      "numeric_jaccard": 0.9090909090909091,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [
+        "20"
+      ],
+      "dropped_names": [
+        "AI Platform Risk Nobody's Discussing",
+        "FMV",
+        "Founders",
+        "Harry Stebbings Rory O'Driscoll",
+        "Harvey Math",
+        "Jaspered",
+        "Message Tiger",
+        "NDR.",
+        "Nobody Cares About Down Rounds Anymore Every",
+        "Tiger's",
+        "Trillion Wave SpaceX",
+        "VCs."
+      ],
+      "added_names": [
+        "Every IPO",
+        "Harry Stebbings",
+        "NDR",
+        "Rory O'Driscoll.",
+        "SpaceX",
+        "Tiger"
+      ],
+      "entity_jaccard": 0.30612244897959184,
+      "paragraph_gap": 10,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-022",
+      "medium": "linkedin",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "numbers_soft",
+        "too_similar"
+      ],
+      "word_ratio": 0.9072,
+      "shared_run": 13,
+      "numeric_jaccard": 0.6666666666666666,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [
+        "10"
+      ],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.5,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "numbers_soft",
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-023",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 2,
+      "reasons": [
+        "numbers_hard",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.8839,
+      "shared_run": 7,
+      "numeric_jaccard": 0.3333333333333333,
+      "dropped_content_numbers": [
+        "100%"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Any B2B",
+        "OK.",
+        "SaaStr",
+        "What's"
+      ],
+      "added_names": [
+        "B2B",
+        "SaaStr."
+      ],
+      "entity_jaccard": 0.3548387096774194,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "numbers_hard"
+      ]
+    },
+    {
+      "pair_id": "linkedin-024",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 1.0667,
+      "shared_run": 7,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Alive",
+        "Brand",
+        "Dead",
+        "Events",
+        "Inside Sales.",
+        "True.",
+        "Webinars",
+        "Well",
+        "Well.",
+        "You."
+      ],
+      "added_names": [
+        "Building",
+        "Conducting",
+        "Engaging",
+        "Hosting",
+        "Utilizing"
+      ],
+      "entity_jaccard": 0.2682926829268293,
+      "paragraph_gap": 8,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-025",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar"
+      ],
+      "word_ratio": 1.0254,
+      "shared_run": 16,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Every",
+        "Time"
+      ],
+      "added_names": [
+        "There's"
+      ],
+      "entity_jaccard": 0.6666666666666666,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-026",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.8163,
+      "shared_run": 13,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Invest",
+        "Mediocre Growth None.",
+        "Planet Earth Wants",
+        "Startup",
+        "VC"
+      ],
+      "added_names": [
+        "Earth"
+      ],
+      "entity_jaccard": 0.3,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-027",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.8559,
+      "shared_run": 5,
+      "numeric_jaccard": 0.75,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "ARR",
+        "Genesys."
+      ],
+      "added_names": [
+        "Cloud-based",
+        "Genesys"
+      ],
+      "entity_jaccard": 0.39285714285714285,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-028",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.949,
+      "shared_run": 6,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.3888888888888889,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-029",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.1969,
+      "shared_run": 9,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AE"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.125,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-030",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 1.014,
+      "shared_run": 13,
+      "numeric_jaccard": 0.8333333333333334,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.45,
+      "paragraph_gap": 9,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-031",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "length_band"
+      ],
+      "word_ratio": 0.79,
+      "shared_run": 7,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.625,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "length_band"
+      ]
+    },
+    {
+      "pair_id": "linkedin-032",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "length_band",
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.3504,
+      "shared_run": 7,
+      "numeric_jaccard": 0.9333333333333333,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [
+        "20"
+      ],
+      "dropped_names": [
+        "Isaac Asimov",
+        "Today",
+        "VP Sales"
+      ],
+      "added_names": [
+        "Isaac Asimov.",
+        "Sales",
+        "VP"
+      ],
+      "entity_jaccard": 0.2647058823529412,
+      "paragraph_gap": 2,
+      "hard_reasons": [
+        "length_band"
+      ]
+    },
+    {
+      "pair_id": "linkedin-033",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.9434,
+      "shared_run": 13,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AI-native",
+        "ARR.",
+        "Already Exceeds All",
+        "Also Better Capital Efficiency.",
+        "Companies Burn More Cash",
+        "Companies Hitting",
+        "Complicated.",
+        "Deal Sizes Doubled YoY.",
+        "Here",
+        "Learnings",
+        "Paradox",
+        "People Traditional SaaS"
+      ],
+      "added_names": [
+        "Capital.",
+        "Companies Reach",
+        "Companies Spend",
+        "Efficient",
+        "GTM",
+        "People. SaaS",
+        "Post-Sales. B2B",
+        "Product GTM Strategies Different",
+        "Surpasses All"
+      ],
+      "entity_jaccard": 0.2982456140350877,
+      "paragraph_gap": 8,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-034",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9798,
+      "shared_run": 17,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "CEO",
+        "Going Long.",
+        "Twitter"
+      ],
+      "added_names": [
+        "CEO."
+      ],
+      "entity_jaccard": 0.21052631578947367,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-035",
+      "medium": "linkedin",
+      "partition": "dev",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard",
+        "paragraphs"
+      ],
+      "word_ratio": 0.9581,
+      "shared_run": 24,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "EXCITED",
+        "Founders' Lounge Presented",
+        "Great Speakers",
+        "NEXT WEEK",
+        "Sales Marchelle Renee Mooney",
+        "Sessions Added",
+        "Tue May",
+        "Wed May"
+      ],
+      "added_names": [
+        "Founders' Lounge",
+        "Marchelle Renee Mooney",
+        "Sales"
+      ],
+      "entity_jaccard": 0.6031746031746031,
+      "paragraph_gap": 14,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "linkedin-036",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "length_band",
+        "numbers_soft",
+        "too_similar",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 0.7686,
+      "shared_run": 13,
+      "numeric_jaccard": 0.7272727272727273,
+      "dropped_content_numbers": [
+        "$300",
+        "$400",
+        "39"
+      ],
+      "added_content_numbers": [
+        "$300,000",
+        "$39"
+      ],
+      "dropped_names": [
+        "B2B SaaS",
+        "Billion",
+        "Customers All Sizes",
+        "Go Global",
+        "Has Come Down",
+        "Interesting Learnings",
+        "Large Customers",
+        "Revenue",
+        "Revenue Outside",
+        "Revenue Per Employee",
+        "Small Ones",
+        "Still Strong"
+      ],
+      "added_names": [
+        "Cloudflare's",
+        "SaaS"
+      ],
+      "entity_jaccard": 0.12121212121212122,
+      "paragraph_gap": 17,
+      "hard_reasons": [
+        "length_band",
+        "numbers_soft",
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-037",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "negation",
+        "paragraphs"
+      ],
+      "word_ratio": 0.9918,
+      "shared_run": 4,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.7777777777777778,
+      "paragraph_gap": 11,
+      "hard_reasons": [
+        "negation"
+      ]
+    },
+    {
+      "pair_id": "linkedin-038",
+      "medium": "linkedin",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9595,
+      "shared_run": 8,
+      "numeric_jaccard": 0.8,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Looking",
+        "Make Money Least Amount",
+        "Shopify",
+        "Work."
+      ],
+      "added_names": [
+        "Aiming",
+        "Earn",
+        "Least Effort.",
+        "While"
+      ],
+      "entity_jaccard": 0.27586206896551724,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-039",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_hard",
+        "entities_heuristic",
+        "negation"
+      ],
+      "word_ratio": 0.9045,
+      "shared_run": 7,
+      "numeric_jaccard": 0.4,
+      "dropped_content_numbers": [
+        "50%"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Business Insider.",
+        "OK",
+        "Take"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.35714285714285715,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "numbers_hard",
+        "negation"
+      ]
+    },
+    {
+      "pair_id": "linkedin-040",
+      "medium": "linkedin",
+      "partition": "dev",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [
+        "paragraphs"
+      ],
+      "word_ratio": 0.988,
+      "shared_run": 9,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "FAST",
+        "They'll"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.5555555555555556,
+      "paragraph_gap": 11
+    },
+    {
+      "pair_id": "linkedin-041",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9023,
+      "shared_run": 21,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Doesn",
+        "Matter"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.47619047619047616,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "linkedin-042",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 2,
+      "reasons": [
+        "too_similar_hard",
+        "paragraphs"
+      ],
+      "word_ratio": 1.1044,
+      "shared_run": 19,
+      "numeric_jaccard": 0.85,
+      "dropped_content_numbers": [
+        "$10"
+      ],
+      "added_content_numbers": [
+        "$10,000",
+        "$100,000"
+      ],
+      "dropped_names": [
+        "Gross Retention While",
+        "IPO'd",
+        "Stunning",
+        "Users Non-designers"
+      ],
+      "added_names": [
+        "Annual Recurring Revenue",
+        "Gross Retention",
+        "Remarkable",
+        "SaaS",
+        "Service",
+        "Users"
+      ],
+      "entity_jaccard": 0.6046511627906976,
+      "paragraph_gap": 12,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "linkedin-043",
+      "medium": "linkedin",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_soft",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.8548,
+      "shared_run": 5,
+      "numeric_jaccard": 0.6,
+      "dropped_content_numbers": [
+        "40"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Hire",
+        "Someone",
+        "VP-level"
+      ],
+      "added_names": [
+        "VPs."
+      ],
+      "entity_jaccard": 0.3157894736842105,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "linkedin-044",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar"
+      ],
+      "word_ratio": 0.9645,
+      "shared_run": 12,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.5263157894736842,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-045",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar",
+        "paragraphs"
+      ],
+      "word_ratio": 1.0345,
+      "shared_run": 15,
+      "numeric_jaccard": 0.8888888888888888,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AEs Reality Check First",
+        "Congrats",
+        "Good",
+        "Meetings",
+        "There's"
+      ],
+      "added_names": [
+        "AEs Check",
+        "Congratulations",
+        "Daily"
+      ],
+      "entity_jaccard": 0.5483870967741935,
+      "paragraph_gap": 14,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "linkedin-046",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 1.0571,
+      "shared_run": 5,
+      "numeric_jaccard": 0.75,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Want"
+      ],
+      "added_names": [
+        "Interested",
+        "Looking"
+      ],
+      "entity_jaccard": 0.375,
+      "paragraph_gap": 6,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-047",
+      "medium": "linkedin",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic",
+        "negation",
+        "paragraphs"
+      ],
+      "word_ratio": 1.0794,
+      "shared_run": 7,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AI Agents.",
+        "MILLION",
+        "No Gain Era",
+        "No Pain"
+      ],
+      "added_names": [
+        "AI",
+        "Salesforce"
+      ],
+      "entity_jaccard": 0.36363636363636365,
+      "paragraph_gap": 8,
+      "hard_reasons": [
+        "negation"
+      ]
+    },
+    {
+      "pair_id": "linkedin-048",
+      "medium": "linkedin",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "entities_heuristic",
+        "negation"
+      ],
+      "word_ratio": 0.8517,
+      "shared_run": 6,
+      "numeric_jaccard": 0.8181818181818182,
+      "dropped_content_numbers": [
+        "20"
+      ],
+      "added_content_numbers": [
+        "2020"
+      ],
+      "dropped_names": [
+        "Best",
+        "Cloud Times"
+      ],
+      "added_names": [
+        "AI."
+      ],
+      "entity_jaccard": 0.34615384615384615,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "negation"
+      ]
+    },
+    {
+      "pair_id": "linkedin-049",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.1165,
+      "shared_run": 6,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Excited",
+        "SF Bay",
+        "SF Bay Area."
+      ],
+      "added_names": [
+        "Diamond Partner.",
+        "San Francisco Bay Area."
+      ],
+      "entity_jaccard": 0.3181818181818182,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "linkedin-050",
+      "medium": "linkedin",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.8276,
+      "shared_run": 6,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AI.",
+        "GTM",
+        "Rapidly. CROs"
+      ],
+      "added_names": [
+        "AI"
+      ],
+      "entity_jaccard": 0.3684210526315789,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-001",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.2414,
+      "shared_run": 3,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.0,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-002",
+      "medium": "x",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.075,
+      "shared_run": 6,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "FWIW",
+        "First",
+        "Normalcy",
+        "Shelter-at-Home"
+      ],
+      "added_names": [
+        "Larger",
+        "Return",
+        "Shelter-at-home"
+      ],
+      "entity_jaccard": 0.2857142857142857,
+      "paragraph_gap": 1,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-003",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9583,
+      "shared_run": 10,
+      "numeric_jaccard": 0.5,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.4166666666666667,
+      "paragraph_gap": 2,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-004",
+      "medium": "x",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar"
+      ],
+      "word_ratio": 1.0,
+      "shared_run": 13,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "SO"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.5,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "x-005",
+      "medium": "x",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 2,
+      "reasons": [
+        "numbers_hard",
+        "paragraphs"
+      ],
+      "word_ratio": 1.0513,
+      "shared_run": 3,
+      "numeric_jaccard": 0.3333333333333333,
+      "dropped_content_numbers": [
+        "12",
+        "2020"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.0,
+      "paragraph_gap": 3,
+      "hard_reasons": [
+        "numbers_hard"
+      ]
+    },
+    {
+      "pair_id": "x-006",
+      "medium": "x",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_hard",
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.1538,
+      "shared_run": 3,
+      "numeric_jaccard": 0.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.25,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "numbers_hard"
+      ]
+    },
+    {
+      "pair_id": "x-007",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "length_band",
+        "numbers_soft",
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.3333,
+      "shared_run": 4,
+      "numeric_jaccard": 0.0,
+      "dropped_content_numbers": [
+        "10"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "VC"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.14285714285714285,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "length_band",
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "x-008",
+      "medium": "x",
+      "partition": "train",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [],
+      "word_ratio": 1.0833,
+      "shared_run": 9,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Billion Fortune",
+        "Venture Global IPO Mints Each Co-Founder"
+      ],
+      "added_names": [
+        "Global's IPO",
+        "LNG"
+      ],
+      "entity_jaccard": 0.5,
+      "paragraph_gap": 0
+    },
+    {
+      "pair_id": "x-009",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.16,
+      "shared_run": 8,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Trillion"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.1111111111111111,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-010",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "too_similar",
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.1034,
+      "shared_run": 15,
+      "numeric_jaccard": 0.75,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [
+        "00"
+      ],
+      "dropped_names": [
+        "Team SaaStr",
+        "ZERO LINES"
+      ],
+      "added_names": [
+        "SaaStr",
+        "ZERO LINES."
+      ],
+      "entity_jaccard": 0.2857142857142857,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "x-011",
+      "medium": "x",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 2,
+      "reasons": [
+        "numbers_hard",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9756,
+      "shared_run": 8,
+      "numeric_jaccard": 0.42857142857142855,
+      "dropped_content_numbers": [
+        "1000"
+      ],
+      "added_content_numbers": [
+        "000"
+      ],
+      "dropped_names": [
+        "SF"
+      ],
+      "added_names": [
+        "August",
+        "San Francisco..."
+      ],
+      "entity_jaccard": 0.46153846153846156,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "numbers_hard"
+      ]
+    },
+    {
+      "pair_id": "x-012",
+      "medium": "x",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.16,
+      "shared_run": 8,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.46153846153846156,
+      "paragraph_gap": 1,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-013",
+      "medium": "x",
+      "partition": "dev",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.1786,
+      "shared_run": 7,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Best",
+        "Braindate Sessions Best",
+        "Mentorship",
+        "SF Bay",
+        "SaaStrAnnual.com Sep",
+        "VCs"
+      ],
+      "added_names": [
+        "SaaStrAnnual.com September",
+        "San Francisco Bay Area"
+      ],
+      "entity_jaccard": 0.25,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-014",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.0588,
+      "shared_run": 7,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "February."
+      ],
+      "added_names": [
+        "February",
+        "IPO"
+      ],
+      "entity_jaccard": 0.4,
+      "paragraph_gap": 1,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-015",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.2273,
+      "shared_run": 7,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.125,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-016",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_soft",
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 1.0345,
+      "shared_run": 3,
+      "numeric_jaccard": 0.0,
+      "dropped_content_numbers": [
+        "$0"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "CEO",
+        "TopeAwotona"
+      ],
+      "added_names": [
+        "CEO Tope Awotona"
+      ],
+      "entity_jaccard": 0.1,
+      "paragraph_gap": 4,
+      "hard_reasons": [
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "x-017",
+      "medium": "x",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_hard",
+        "rewrite_not_sentence_final",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.8889,
+      "shared_run": 9,
+      "numeric_jaccard": 0.0,
+      "dropped_content_numbers": [
+        "30"
+      ],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [
+        "Ideal First Sales Representatives"
+      ],
+      "entity_jaccard": 0.25,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "numbers_hard",
+        "rewrite_not_sentence_final"
+      ]
+    },
+    {
+      "pair_id": "x-018",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9231,
+      "shared_run": 6,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.14285714285714285,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-019",
+      "medium": "x",
+      "partition": "train",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [],
+      "word_ratio": 0.9333,
+      "shared_run": 8,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.5,
+      "paragraph_gap": 1
+    },
+    {
+      "pair_id": "x-020",
+      "medium": "x",
+      "partition": "dev",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard",
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.1667,
+      "shared_run": 24,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Park",
+        "She's"
+      ],
+      "added_names": [
+        "Menlo Park"
+      ],
+      "entity_jaccard": 0.375,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "x-021",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.2045,
+      "shared_run": 7,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [
+        "AI."
+      ],
+      "entity_jaccard": 0.375,
+      "paragraph_gap": 2,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-022",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic",
+        "paragraphs"
+      ],
+      "word_ratio": 1.0,
+      "shared_run": 10,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Uber"
+      ],
+      "added_names": [
+        "United States."
+      ],
+      "entity_jaccard": 0.4,
+      "paragraph_gap": 3,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-023",
+      "medium": "x",
+      "partition": "dev",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_soft",
+        "too_similar",
+        "rewrite_not_sentence_final",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.973,
+      "shared_run": 15,
+      "numeric_jaccard": 0.5,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.375,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "numbers_soft",
+        "too_similar",
+        "rewrite_not_sentence_final"
+      ]
+    },
+    {
+      "pair_id": "x-024",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "length_band"
+      ],
+      "word_ratio": 1.3721,
+      "shared_run": 9,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AE.",
+        "CSAT",
+        "SF Bay."
+      ],
+      "added_names": [
+        "San Francisco Bay Area."
+      ],
+      "entity_jaccard": 0.5,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "length_band"
+      ]
+    },
+    {
+      "pair_id": "x-025",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "length_band"
+      ],
+      "word_ratio": 1.2581,
+      "shared_run": 5,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Conversely"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.3333333333333333,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "length_band"
+      ]
+    },
+    {
+      "pair_id": "x-026",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "length_band",
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.2821,
+      "shared_run": 3,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AirBnb",
+        "IPOs",
+        "VC"
+      ],
+      "added_names": [
+        "Airbnb"
+      ],
+      "entity_jaccard": 0.42857142857142855,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "length_band"
+      ]
+    },
+    {
+      "pair_id": "x-027",
+      "medium": "x",
+      "partition": "train",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [],
+      "word_ratio": 1.0769,
+      "shared_run": 5,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.6,
+      "paragraph_gap": 0
+    },
+    {
+      "pair_id": "x-028",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.2188,
+      "shared_run": 8,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.3333333333333333,
+      "paragraph_gap": 2,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-029",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "length_band",
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.3171,
+      "shared_run": 3,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.2,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "length_band"
+      ]
+    },
+    {
+      "pair_id": "x-030",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9841,
+      "shared_run": 6,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AI Shockingly Good",
+        "Perfect Often Better Than Me",
+        "Things"
+      ],
+      "added_names": [
+        "AI Surprisingly Effective",
+        "Certain Tasks",
+        "Flawless Often Superior"
+      ],
+      "entity_jaccard": 0.3333333333333333,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-031",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9412,
+      "shared_run": 4,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.16666666666666666,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-032",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "too_similar"
+      ],
+      "word_ratio": 1.025,
+      "shared_run": 17,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.5555555555555556,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "x-033",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_soft",
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.0217,
+      "shared_run": 6,
+      "numeric_jaccard": 0.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Largest Customer",
+        "SaaStr"
+      ],
+      "added_names": [
+        "Immediate",
+        "Transparency"
+      ],
+      "entity_jaccard": 0.2857142857142857,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "x-034",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.0,
+      "shared_run": 4,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.14285714285714285,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-035",
+      "medium": "x",
+      "partition": "train",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [
+        "paragraphs"
+      ],
+      "word_ratio": 1.1707,
+      "shared_run": 8,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.6,
+      "paragraph_gap": 6
+    },
+    {
+      "pair_id": "x-036",
+      "medium": "x",
+      "partition": "train",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [],
+      "word_ratio": 0.9773,
+      "shared_run": 8,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.3333333333333333,
+      "paragraph_gap": 0
+    },
+    {
+      "pair_id": "x-037",
+      "medium": "x",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "length_band",
+        "too_similar",
+        "rewrite_not_sentence_final"
+      ],
+      "word_ratio": 1.303,
+      "shared_run": 16,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Job Well Done Far"
+      ],
+      "added_names": [
+        "June"
+      ],
+      "entity_jaccard": 0.5,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "length_band",
+        "too_similar",
+        "rewrite_not_sentence_final"
+      ]
+    },
+    {
+      "pair_id": "x-038",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "length_band",
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.3056,
+      "shared_run": 10,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "ROI"
+      ],
+      "added_names": [
+        "Net Promoter Score"
+      ],
+      "entity_jaccard": 0.25,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "length_band"
+      ]
+    },
+    {
+      "pair_id": "x-039",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.0926,
+      "shared_run": 3,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "I'll"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.3,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-040",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "numbers_soft",
+        "entities_heuristic"
+      ],
+      "word_ratio": 0.9655,
+      "shared_run": 5,
+      "numeric_jaccard": 0.6666666666666666,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Covid Beneficiaries'",
+        "March",
+        "SaaS VC Portfolio"
+      ],
+      "added_names": [
+        "Covid Beneficiaries",
+        "March.",
+        "SaaS VC"
+      ],
+      "entity_jaccard": 0.125,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "numbers_soft"
+      ]
+    },
+    {
+      "pair_id": "x-041",
+      "medium": "x",
+      "partition": "dev",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [],
+      "word_ratio": 1.1429,
+      "shared_run": 10,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.6,
+      "paragraph_gap": 1
+    },
+    {
+      "pair_id": "x-042",
+      "medium": "x",
+      "partition": "train",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [],
+      "word_ratio": 1.2115,
+      "shared_run": 6,
+      "numeric_jaccard": 0.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.5714285714285714,
+      "paragraph_gap": 0
+    },
+    {
+      "pair_id": "x-043",
+      "medium": "x",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard",
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.1875,
+      "shared_run": 20,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "LA",
+        "Lifeguards",
+        "Newport Beach Friday",
+        "Thursday."
+      ],
+      "added_names": [
+        "Friday",
+        "Los Angeles"
+      ],
+      "entity_jaccard": 0.18181818181818182,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar_hard"
+      ]
+    },
+    {
+      "pair_id": "x-044",
+      "medium": "x",
+      "partition": "train",
+      "label": "SUITABLE_CANDIDATE",
+      "attempt": 1,
+      "reasons": [],
+      "word_ratio": 1.1944,
+      "shared_run": 8,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Things Wish Knew Before Vibe Coding."
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.5,
+      "paragraph_gap": 0
+    },
+    {
+      "pair_id": "x-045",
+      "medium": "x",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard",
+        "rewrite_not_sentence_final"
+      ],
+      "word_ratio": 1.0698,
+      "shared_run": 24,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [
+        "SaaS"
+      ],
+      "entity_jaccard": 0.5555555555555556,
+      "paragraph_gap": 1,
+      "hard_reasons": [
+        "too_similar_hard",
+        "rewrite_not_sentence_final"
+      ]
+    },
+    {
+      "pair_id": "x-046",
+      "medium": "x",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "length_band",
+        "too_similar_hard",
+        "rewrite_not_sentence_final",
+        "paragraphs"
+      ],
+      "word_ratio": 0.7931,
+      "shared_run": 24,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "Official List"
+      ],
+      "added_names": [],
+      "entity_jaccard": 0.7777777777777778,
+      "paragraph_gap": 4,
+      "hard_reasons": [
+        "length_band",
+        "too_similar_hard",
+        "rewrite_not_sentence_final"
+      ]
+    },
+    {
+      "pair_id": "x-047",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.1951,
+      "shared_run": 7,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [
+        "AI.",
+        "September"
+      ],
+      "added_names": [
+        "AI",
+        "September."
+      ],
+      "entity_jaccard": 0.23076923076923078,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-048",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 1,
+      "reasons": [
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.0667,
+      "shared_run": 6,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.3,
+      "paragraph_gap": 0,
+      "hard_reasons": []
+    },
+    {
+      "pair_id": "x-049",
+      "medium": "x",
+      "partition": "train",
+      "label": "QUESTIONABLE",
+      "attempt": 2,
+      "reasons": [
+        "too_similar"
+      ],
+      "word_ratio": 1.0303,
+      "shared_run": 12,
+      "numeric_jaccard": 1.0,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.5,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar"
+      ]
+    },
+    {
+      "pair_id": "x-050",
+      "medium": "x",
+      "partition": "train",
+      "label": "UNSUITABLE",
+      "attempt": 1,
+      "reasons": [
+        "too_similar_hard",
+        "rewrite_not_sentence_final",
+        "entities_heuristic"
+      ],
+      "word_ratio": 1.0588,
+      "shared_run": 24,
+      "numeric_jaccard": null,
+      "dropped_content_numbers": [],
+      "added_content_numbers": [],
+      "dropped_names": [],
+      "added_names": [],
+      "entity_jaccard": 0.42857142857142855,
+      "paragraph_gap": 0,
+      "hard_reasons": [
+        "too_similar_hard",
+        "rewrite_not_sentence_final"
+      ]
+    }
+  ]
+}

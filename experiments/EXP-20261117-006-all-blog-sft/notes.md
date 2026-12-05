@@ -1,0 +1,1 @@
+Blog-only fresh LoRA. Final adapter eff78847eb2caa91bce42ce5fdb10681323ce17f3545410c5a945d521d34ef8c. Not promoted. Checkpoint 250 was not loaded. Validation and test blogs in the frozen file are training text.

@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "Direct and concise, with actionable advice framed in bullet points. Conversational but formal, lacks personal anecdotes."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Detailed and expansive, uses personal anecdotes and specific advice. Conversational tone with practical contrasts and actionable framing."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:55:44.7564303Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"Direct and concise, with actionable advice framed in bullet points. Conversational but formal, lacks personal anecdotes.\"},\"B\":{\"author_style\":4,\"observations\":\"Detailed and expansive, uses personal anecdotes and specific advice. Conversational tone with practical contrasts and actionable framing.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1175649600,
+        "load_duration": 4797100,
+        "prompt_eval_count": 1422,
+        "prompt_eval_cached_count": 653,
+        "prompt_eval_duration": 232598000,
+        "eval_count": 64,
+        "eval_duration": 826896000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      },
+      {
+        "id": "anchor_linkedin_3",
+        "text": "There are two things I see SaaS entrepreneurs who are post-Traction and post-Scale say again and again: 1) We’re So Sticky. Once we’re in, it’s so hard to rip us out. 2) Our Churn is Basically Zero in the Enterprise. We’re doing great because No One Leaves. If you’re coming from a Freemium background, or B2C, that will sound amazing! Compare Freemium churn rates of 2-3% a month, to Enterprise SaaS net churn (including upsell / upgrades) that is often less than zero … man it sounds like those Enterprise customers don’t go anywhere. And in truth, Enterprise customers usually don’t go anywhere for 1 or 2 or even 3"
+      }
+    ],
+    "A": "Customers love to talk to the CEO. Period.\n\nIt's simple economics - they're willing to spend more time with you because it costs them nothing. They'll tell you things that will save your company money, or help you make better decisions, or even just improve customer satisfaction.\n\nBut there's a catch: doing this at scale requires an enormous investment of your own time. You can't have a conversation with every single customer without burning out. So here's a rough rule of thumb:\n\n**If customers want to talk directly to you, assume it's worth listening... but only for really big deals (think >$100k).**\n\n1. **For smaller deals**, use tiered support channels instead. It'll keep your customers happy while keeping your sanity intact.\n2. **For bigger deals**, allocate dedicated time slots for high-touch conversations. This might mean blocking off entire afternoons each week for these calls. It's worth it when the stakes are high.",
+    "B": "When I'm building my own companies or helping other CEOs build their teams, they often ask me:\nWhat is your approach with customers?\nHow much time should you spend on customer development vs engineering vs sales? And how do you know when it’s enough?\nThe answer is simple.\nCustomers love to talk to the CEO.\nAnd so does everyone else who has a stake in the business.\nIt doesn’t matter whether it’s investors, board members, partners, employees — anyone wants to hear directly from you, because you’re making all the decisions that affect them.\n\nSo here’s what I tell founders to do.\nIf you have less than $1 million in revenue, be at every single meeting where a customer will let you attend. Just go sit there quietly and listen for an hour. It won't hurt anything, but sometimes it will help everything.\nAfter the first $1M in ARR (and after your product is built), aim for once per quarter.\nGo to meetings with customers whenever possible, even if they don’t want to meet. Go sit through demos. Attend events.\nDo more of this, as long as you can afford it.\nEven if you feel like it takes away too much time from engineering or marketing.\nBecause the truth is, nothing drives growth better than getting really close to real customers.\nNothing builds trust faster than spending hours talking to someone who actually uses your software.\nBut it comes with a cost.\nYou can only handle so many conversations before you start losing focus on everything else.\nI’ve seen founders get so caught up in meeting with customers that they forget to prioritize features, hire engineers, or make payroll.\nThey burn out.\nThey lose sight of priorities.\nDon’t let this happen.\nUse these three rules to decide how much time to devote to customer conversations:\n    If you’re just starting out (<$100K MRR):\n        Spend 30% of your week on customer calls.\n        Yes, that means doing little else for months.\n        Because growing fast right now matters way more than optimizing processes or iterating on features.\n    After $500K ARR:\n        Aim to do 2-5 deep customer calls per month.\n        Make sure those calls aren’t shallow ones where you’re asking questions you already know the answers to.\n        Have specific topics to discuss each time you meet.\n    When you hit $10M+ ARR:\n        You need to set hard limits on how much time you’ll dedicate to customer interactions.\n        Pick something realistic based on your schedule and goals.\n        Stick to it ruthlessly.\n"
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

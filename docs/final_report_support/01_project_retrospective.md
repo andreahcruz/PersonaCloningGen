@@ -15,7 +15,7 @@ The gold task file used for the shared panel is `data/openai_ft/lemkin_gold_eval
 | Through 2026-10-03 | Audit of historical workbooks, model-name conflict, and proposed experiment matrix. `docs/research/model_catalog.md` refuses to merge two incompatible M-number schemes. | Historical proposals; not a completed five-model lineup |
 | 2026-10-03 | Whole-source SFT candidates `EXP-20261003-001/002/003`. Latest candidate fails the content-quality gate (`experiments/README.md`). | MEASURED preparation, not promoted |
 | 2026-10-03 to 2026-10-04 | Relabel file `EXP-20261003-004` and rank-16 train `EXP-20261003-005`. Best eval loss 1.3316. Adapter `host_finetune/output/lemkin_lora_relabel`. Decision `DEC-006`. | Train MEASURED; adapter not in Git |
-| 2026-10-04 | Train-only Chroma embed. Context records 21,194 documents. Later parity records 21,193 with `train_26148` absent (`docs/architecture/LIGHTRAG_MODEL_F.md`). | MEASURED index; count conflict left in place |
+| 2026-10-04 | Train-only Chroma embed. The build log records 21,194 documents. The persisted index used afterward is 21,193, with `train_26148` absent (`experiments/EXP-20261004-009-dense-rag-v1/metrics/corpus.json`). | MEASURED index; historical exit count preserved |
 | 2026-10-04 to 2026-10-05 | Unified evaluator and Qwen 14B judge (`DEC-008`, `DEC-009`). Relabel plus dense RAG scored as `EXP-20261005-003`. Deployment note selects that path (`docs/deployment/DEPLOYMENT_HANDOFF.md`). | MEASURED |
 | 2026-10-27 to 2026-10-31 | LightRAG 1.5.7 added as an optional backend (`DEC-010`). Pilot index, five query modes, relationship conditioning, resumable expansion. | MEASURED development runs; not the 120-cell panel |
 | 2026-11-01 | Four-arm runner and graph-context code handed off. CPU tests recorded as 156 passed in `docs/handoff/MODEL_F_HANDOFF_MANIFEST.md`. The 36-question run `EXP-20261101-009` is described as not executed in the Nov 2 transfer note. | IMPLEMENTED and TESTED as code; that named run is absent |
@@ -60,7 +60,7 @@ The protocol note says PersonaRAG is approximate. Relabel seeds 43 and 44 retrie
 
 ## Stale documents
 
-`docs/evaluation/UNIFIED_120_COMPARISON.md` says Model F on the 120-cell panel is not measured and prints dashes for Model F. `docs/model_f_results.md` and `results/model-f-handoff-v1/architecture_comparison.json` contain the measured Model F row. The later files are the score source. The protocol note is still the source for how Base, PersonaRAG, and the Relabel rows were produced, and for the statement that this repository does not label those rows A–E.
+`docs/evaluation/UNIFIED_120_COMPARISON.md` now includes the official F-REL row. `results/model-f-handoff-v1/architecture_comparison.json` remains the unrounded score source. The protocol note is still the source for how Base, PersonaRAG, and the Relabel rows were produced, and for the statement that this repository does not label those rows A–E.
 
 `docs/rubric_matrix.md` is a 2026-10-03 planning matrix. It predates the measured Relabel and Model F panels.
 

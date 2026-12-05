@@ -1,0 +1,37 @@
+experiment_id: EXP-20261125-018-patel-eval
+timestamp: "2026-11-25T23:03:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-018-patel-eval/config/evaluate.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "four original prompted labels and held-out pair rows 8 and 9"
+  source_hashes:
+    labels: "experiments/EXP-20261125-013-patel/metrics/lisa.json"
+  processed_dataset_hash: "train MSE 0.0417"
+  split_manifest_hash: "head fit on pairs 0:4; scored on pairs 8:10"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "pinned Llama 3.1 4-bit and checkpoint 250"
+  model_or_adapter_hash: "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed"
+  config: "repeat linear head on six attributes; hidden states truncated to 128 tokens"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "sigmoid head probabilities; not a generation score"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti"
+outputs:
+  raw: "n/a"
+  metrics: "metrics/attributes.json"
+  warnings_and_failures: "The original head was not saved. Every held-out probability rounds to 0. EncT5 was not trained."
+status: complete

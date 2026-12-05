@@ -1,0 +1,74 @@
+{
+  "status": "proposed",
+  "installed": false,
+  "decision": "DEC-046",
+  "experiment": "EXP-20261202-003-model-tournament",
+  "evaluator": "completion-assessment.v2",
+  "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+  "base_revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+  "quantization": "4-bit NF4, double quant, bfloat16 compute",
+  "prompt_template": "direct Llama-3 chat template; apply_chat_template tokenize=True add_generation_prompt=True; one user turn",
+  "historical_closeout_template": "not used; it added a second beginning-of-sequence risk and put all four pass 2 screen X posts over 280 characters",
+  "total_token_limit": 4096,
+  "output_budget": "4096 minus prompt tokens; do not lower the ceiling to enforce a character limit",
+  "decoding": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.15,
+    "eos_token_ids": [128009, 128001, "tokenizer.eos_token_id"],
+    "do_sample": true
+  },
+  "context_components": {
+    "medium_guidance": false,
+    "style_examples": false,
+    "dense_retrieval": false,
+    "lightrag": false,
+    "personarag": false,
+    "persona_profile": false
+  },
+  "component_budgets": {
+    "guidance_tokens": 0,
+    "style_example_tokens": 0,
+    "dense_tokens": 0,
+    "lightrag_tokens": 0,
+    "personarag_tokens": 0
+  },
+  "routing": {
+    "blog": "pass2",
+    "dear_saastr": "pass2",
+    "opening": "pass2",
+    "continuation": "pass2",
+    "x": "dpo735",
+    "linkedin": "dpo735"
+  },
+  "qa": "not separately measured; do not treat Dear SaaStr results as a QA result",
+  "adapters": {
+    "pass2": {
+      "path": "experiments/EXP-20261128-001-dpo-cp250-multitask/raw/multitask/step_8000/adapter",
+      "hash": "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a",
+      "role": "operational writer for conventional blogs, Dear SaaStr, openings, and continuations"
+    },
+    "dpo735": {
+      "path": "experiments/EXP-20261202-002-interleaved-sft/raw/dpo/step_0735",
+      "hash": "f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43",
+      "role": "proposed route for X and LinkedIn; not installed"
+    }
+  },
+  "ordinary_writing": "supported as a development proposal for the routed mediums above, pending independent evaluation",
+  "grounded_writing": "unsupported on every persona adapter in the matched 7-prompt probe; the base model passed 5 of 7 and failed the distractor",
+  "unsupported": [
+    "grounded persona writing",
+    "QA as its own measured task",
+    "a unified adapter",
+    "context stacks as a default",
+    "mechanical truncation to 280 or 3000 characters"
+  ],
+  "validation_requirements": [
+    "Use the reserved evaluation sets only under a separate instruction. This development panel is not that evaluation.",
+    "Score with completion-assessment.v2. Keep platform length separate from finished.",
+    "Report finished counts, platform counts, paired differences, sample size, and the unfinished reasons. Do not publish an unvalidated aggregate score.",
+    "Read a concealed sample. Do not treat a lower style distance on an off-subject or over-limit draft as a win.",
+    "Keep a separate grounded probe. Do not describe grounded persona writing as supported from ordinary-writing scores.",
+    "Do not install either adapter as part of scoring."
+  ]
+}

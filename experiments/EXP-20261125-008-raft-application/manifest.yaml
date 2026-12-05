@@ -1,0 +1,37 @@
+experiment_id: EXP-20261125-008-raft-application
+timestamp: "2026-11-25T20:05:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-008-raft-application/config/generate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-008-raft-application/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "raw/evidence.json"
+  source_hashes: {}
+  processed_dataset_hash: "four development titles; two train-only BM25 passages each"
+  split_manifest_hash: "retrieval excludes development, confirmation, 32-topic ids, and the title source id"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "in-script BM25 over train blog openings"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "0d66046113275770636ac81d5636238d8dd314dcb1d4e0520def1d45e9cc721a"
+  config: "temperature 0.7, top_p 0.9, repetition_penalty 1.15, max_new_tokens 2008; no retraining"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October style and perspective, topic coverage, and retrieved-word overlap on four titles"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; unsloth not imported"
+  hardware: "NVIDIA GeForce RTX 5070 Ti"
+outputs:
+  raw: "raw/generations.jsonl; raw/evidence.json"
+  metrics: "metrics/scores.json"
+  warnings_and_failures: "Four reused development titles. Evidence-word overlap is not factual correctness. RAFT is farther on style than checkpoint 250. No adapter was promoted."
+status: complete

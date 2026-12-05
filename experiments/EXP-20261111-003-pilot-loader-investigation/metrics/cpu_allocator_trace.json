@@ -1,0 +1,40 @@
+{
+  "base_parameter_entries": 291,
+  "adapter_entries": 448,
+  "adapter_bytes": 83886080,
+  "full_parameter_warmup": {
+    "metadata_bytes": 5675425792,
+    "mock_temporary_allocation_bytes": 5608316928,
+    "calls": [
+      {
+        "bytes": 5608316928,
+        "kwargs": {
+          "dtype": "float16",
+          "device": "Device(name='cuda:0', type='cuda', index=0)",
+          "requires_grad": "False"
+        }
+      }
+    ],
+    "scope": "Installed function arithmetic on checkpoint storage metadata with simulated64MiB unused cache; no CUDA, no tensor allocation, not a runtime reproduction."
+  },
+  "adapter_only_counterfactual": {
+    "metadata_bytes": 83886080,
+    "mock_temporary_allocation_bytes": 0,
+    "calls": [
+      {
+        "bytes": 0,
+        "kwargs": {
+          "dtype": "float16",
+          "device": "Device(name='cuda:0', type='cuda', index=0)",
+          "requires_grad": "False"
+        }
+      }
+    ],
+    "scope": "Installed function arithmetic on checkpoint storage metadata with simulated64MiB unused cache; no CUDA, no tensor allocation, not a runtime reproduction."
+  },
+  "limitations": [
+    "Checkpoint storage metadata approximates live parameter storage; live devices/dtypes/quantizer metadata not captured in failed worker.",
+    "Simulation demonstrates code behavior and scale, not proof this exact function/memory state caused the historical peak.",
+    "Do not disable or patch allocator warmup in this investigation."
+  ]
+}

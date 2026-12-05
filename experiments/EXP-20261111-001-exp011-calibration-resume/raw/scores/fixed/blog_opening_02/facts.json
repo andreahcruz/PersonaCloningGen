@@ -1,0 +1,192 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence describes an explosion in AI adoption and growth, supporting the claim that we are on the cusp of a significant moment similar to ChatGPT's impact."
+      },
+      {
+        "id": "A_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The statement is a personal observation and does not provide specific evidence to verify or contradict it."
+      },
+      {
+        "id": "A_c3",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The statement is a general observation about startups and their revenue growth, without specific evidence to support or contradict it."
+      },
+      {
+        "id": "A_c4",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The statement is a forward-looking declaration about future content and does not assert a checkable event or state."
+      },
+      {
+        "id": "B_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The evidence discusses the rapid growth of ChatGPT and compares it to historical growth patterns, supporting the claim that the ChatGPT moment is significant for B2B software."
+      },
+      {
+        "id": "B_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The statement is a general claim about market dynamics and does not provide specific evidence to verify or contradict it."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:56:39.2342204Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence describes an explosion in AI adoption and growth, supporting the claim that we are on the cusp of a significant moment similar to ChatGPT's impact.\"},{\"id\":\"A_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The statement is a personal observation and does not provide specific evidence to verify or contradict it.\"},{\"id\":\"A_c3\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The statement is a general observation about startups and their revenue growth, without specific evidence to support or contradict it.\"},{\"id\":\"A_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The statement is a forward-looking declaration about future content and does not assert a checkable event or state.\"},{\"id\":\"B_c1\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence discusses the rapid growth of ChatGPT and compares it to historical growth patterns, supporting the claim that the ChatGPT moment is significant for B2B software.\"},{\"id\":\"B_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The statement is a general claim about market dynamics and does not provide specific evidence to verify or contradict it.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 4348587200,
+        "load_duration": 4950900,
+        "prompt_eval_count": 2389,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 677792000,
+        "eval_count": 273,
+        "eval_duration": 3625978000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "The ChatGPT moment - it feels like we're on the cusp of an explosion.",
+        "sentence_index": 0
+      },
+      {
+        "id": "A_c2",
+        "text": "Sounds crazy, but let me tell you, I've seen some wild stuff happen in SaaS.",
+        "sentence_index": 2
+      },
+      {
+        "id": "A_c3",
+        "text": "Here's the thing: most startups take forever to reach their first $1M ARR (Annual Recurring Revenue).",
+        "sentence_index": 3
+      },
+      {
+        "id": "A_c4",
+        "text": "In my next post, I'll dive into the strategies you need to survive...and thrive during this chaotic period.",
+        "sentence_index": 11
+      },
+      {
+        "id": "B_c1",
+        "text": "The ChatGPT moment is here for B2B software — it’s like what happened to consumer internet around 2010-12.",
+        "sentence_index": 0
+      },
+      {
+        "id": "B_c2",
+        "text": "And when I say “your entire market,” I mean the small businesses that were never worth serving because there wasn’t enough ROI per rep.",
+        "sentence_index": 6
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "This\nchart from Altimeter Capital\ntells one of the most dramatic stories in software history.\nGoogle took 15 years to reach 1.2 trillion annual searches. That catapulted it into the $2 Trillion leader it is today.\nChatGPT? It hit 1 billion searches per day in\nunder a year\n:\nLet’s put this in perspective: ChatGPT compressed what took Google over a decade into roughly 300 days. That’s not just viral growth – that’s a fundamental shift in how humans interact with information.\nThe AI Adoption Explosion Across the Board\nBut ChatGPT isn’t alone. The entire AI ecosystem is experiencing this vertical growth pattern:\nCursor’s Developer Revolution\n: The ultimate growth story. Cursor is the fastest-growing SaaS company of all time, going from $1M to $100M ARR in just 12 months—apparently faster than Wiz (18 months), Deel (20 months), and Ramp (24 months). But here’s the kicker: Anysphere’s ARR has been doubling approximately every two months, surpassing $500 million in ARR by June 2025. Despite having spent almost no direct dollars on marketing, they reached 360,000 paying customers at an average ACV of $276—compared to enterprise darlings like Wiz who hit $100M with 260 customers at $384K each.\nClaude’s Enterprise Rocket Ship\n: Anthropic’s Claude\nhit $3 billion in annualized revenue by May 2025\n, jumping from nearly $1 billion in December 2024 – that’s 200% growth in 5 months. Claude now has 18.9 million monthly active users, with the majority of revenue coming from selling AI models as a service to other companies.\nMidjourney’s Creative Empire\n: From zero to 19.26 million registered Discord users by March 2024, generating $300 million in revenue in 2024, up from $200 million in 2023. The kicker? They achieved this with $0 invested in marketing and just 131 employees.\nEnterprise AI Goes Mainstream\n: 78% of organizations now use AI in at least one business function.\nThe “8 Years Ahead” Reality\nNotice that dotted line? OpenAI projects ChatGPT is running about 8 years ahead of Google’s original trajectory. But – they might be underselling it.\nGoogle’s growth curve was constrained by:\nDial-up internet in the early days\nLimited mobile adoption\nSlower global internet penetration\nChatGPT launched into a world with:\n5+ billion internet users\nUniversal smartphone adoption\nAI-native expectations from consumers\nThe Numbers That Matter\nGlobal AI adoption is expected to surge 20% in 2025, reaching 378.8 million users worldwide, with Americans accounting for one-third of all new AI users.\nBut adoption isn’t just about consumers:\nAlmost all organizations report measurable ROI with GenAI in their most advanced initiatives, with 20% reporting ROI in excess of 30%\nManufacturing, information services, and healthcare companies report AI adoption rates of about 12%\nWhat This Means for SaaS Founders\n1.\nThe New Adoption Ceiling is Vertical\n– Traditional S-curves are getting compressed. By 2025, AI might eliminate 85 million jobs but create 97 million new ones. Plan for explosive growth, not gradual ramps.\n2.\nWord-of-Mouth is the New Growth Engine\n– Cursor became one of the fastest-growing startups of all time with zero marketing spend. Cursor has over 1 million users worldwide, an impressive milestone achieved primarily through word-of-mouth. Build for sharing from day one.\n3.\nThe Enterprise Play is Real\n– A key driver for AI revenue growth is code generation, with businesses willing to pay premium rates for AI that can actually do work, not just chat.\n4.\nInfrastructure Planning is Critical\n– Can your systems handle 100x growth in 6 months? Anthropic went from 240 employees in 2023 to 1,035 by September 2024 – a 331% increase. Cursor achieved $100M ARR with just 12 people on their team, showing that AI-native companies can scale differently.\n5.\nQuality Beats Quantity\n– The leaders fight fiercely for technological supremacy.  This was much less of a clear path to #1 in the pre-AI age.\nThe Reality Check\nNot everything is hockey sticks. 42% of businesses don’t intend to allocate additional funds to AI in 2025, and monthly AI churn rates are significantly higher at 3.25% compared to traditional B2B tools.\nThe winners are separating fast: Only 4% of companies have developed cutting-edge AI capabilities across functions and consistently generate significant value, with an additional 22% implementing AI strategy and beginning to realize substantial gains.\nBut here’s what’s really unprecedented\n: Cursor’s trajectory shows that AI-native products can achieve impossible economics. They’ve reached over 1 million users with 360,000 paying customers, primarily through word-of-mouth growth. Their latest $900M funding round at a $9.9B valuation came after OpenAI reportedly tried to acquire them, showing just how valuable pure-play AI tools have become.\nThe Bottom Line\nThe age of “growth hacking” is over. Welcome to the age of growth lightning.\nWe’re witnessing the fastest technology adoption in human history. The AI market is expected to grow by at least 120% year-over-year, with only a third of consumers thinking they are using AI platforms, while actual usage is 77%.\nCursor’s story is the new playbook: Start with developers, build something genuinely useful, let word-of-mouth do the marketing, and scale at speeds that would have been impossible in the pre-AI era. They went from $4M ARR in April to $48M ARR in October 2024 – that’s 12x growth in 6 months.\nThe question isn’t whether AI will transform your industry – it’s whether you’ll be building the tools doing the transforming, or watching from the sidelines."
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "B_c1",
+                "B_c2"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 6,
+        "maxItems": 6
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

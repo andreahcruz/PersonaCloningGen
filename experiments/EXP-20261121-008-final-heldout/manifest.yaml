@@ -1,0 +1,39 @@
+experiment_id: EXP-20261121-008-final-heldout
+timestamp: "2026-11-21T23:40:00+00:00"
+execution_commands:
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-008-final-heldout/config/preflight.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-008-final-heldout/config/generate_heldout.py --smoke"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-008-final-heldout/config/generate_heldout.py"
+  - "host_finetune\\.venv\\Scripts\\python.exe -B experiments/EXP-20261121-008-final-heldout/config/score_heldout.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261118-001-controlled-blog-sft/FROZEN_TEST_SAMPLE.jsonl
+  source_hashes:
+    FROZEN_TEST_SAMPLE.jsonl: 08e291d327c8ac5325d81076be18b48f443a369a1bd22d45d8f998fc203e68e5
+  processed_dataset_hash: "n/a: no training file was written"
+  split_manifest_hash: "n/a: the frozen test file is the split; 32 rows, 16 dear_saastr, 16 conventional, group overlap 0"
+  gold_eval_hash: "n/a: the 30-topic gold file was not used"
+rag:
+  persona_profile_hash: "n/a: persona off"
+  chroma_collection: "n/a: retrieval off"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: "base snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec with no adapter; checkpoint 250 hash 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed"
+  config: "temperature 0.7; top_p 0.9; repetition_penalty 1.15; max_new_tokens 2008; one stored seed per test row; retrieval, persona, and format off"
+  random_seed: "the seed stored on each frozen test row"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a: no human rater and no LLM judge"
+  judge_config: "score_suite functions plus fixed_length_distance at 200 and 400, panel.local_coherence, summarize_paired seed 298 clustered by group_id"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; unsloth 2026.5.2; transformers 5.5.0; xformers fallback"
+  hardware: "NVIDIA GeForce RTX 5070 Ti"
+outputs:
+  raw: FINAL_GENERATIONS.jsonl
+  metrics: metrics/final_scores.json
+  warnings_and_failures: "One checkpoint draft, test_dear_saastr_07, stopped at 2008 tokens. Dear SaaStr fixed-400 pairing has 4 pairs and no interval. Historical test_generations.jsonl was not written."

@@ -10,7 +10,7 @@ Ordered by rubric points, then by whether the evidence already exists.
 
 ## P1 — the report can be wrong if these are skipped
 
-4. **Put the measured table, not the stale dashes, into the report.** `UNIFIED_120_COMPARISON.md` still says Model F was not measured. Acceptance: the report cites `architecture_comparison.json` and shows eligible versus all-draft writing quality as two numbers.
+4. **Put the measured table into the report.** `UNIFIED_120_COMPARISON.md` now cites `architecture_comparison.json` for official F-REL. The report text still needs both eligible writing quality (3.2662, n=67) and the all-draft mean (3.165278, n=120). Acceptance: the report shows those two denominators.
 5. **Keep judge grounding and the 52/120 number audit on the same page.** Acceptance: the 2×2 table is in the results section.
 6. **Do not declare a single best model.** Acceptance: the selection section is conditional on the objective. Model E remains the dense-RAG deployment candidate. Model F remains the measured graph system.
 7. **Explain why accuracy, F1, and ROC are not computed.** Acceptance: one paragraph from `04_evaluation_methodology.md` is in section 6.1.

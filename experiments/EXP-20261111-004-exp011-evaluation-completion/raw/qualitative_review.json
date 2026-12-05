@@ -1,0 +1,29 @@
+{
+  "review_scope": "Agent descriptive, unblinded review; not independent human validation and not an additional numeric quality metric. First frozen case/category, fixed mode, selected deterministically. No scorer/threshold changes.",
+  "examples": [
+    {
+      "case_id": "short_social_01",
+      "observation": "Pilot begins with first-person career/history framing and reaches the192-tokencap mid-sentence; base stops on EOT at132tokens. This is visible censoring plus persona framing, not proof either biography is true/false."
+    },
+    {
+      "case_id": "linkedin_01",
+      "observation": "Both terminate on EOT. Pilot closes with a transition promising further explanation rather than presenting it; terminal-token success alone does not certify a complete rhetorical ending."
+    },
+    {
+      "case_id": "blog_opening_01",
+      "observation": "Pilot uses short direct paragraphs and personal-observation framing; base uses a bold headline and generic setup. Both contain market assertions that require separate support review."
+    },
+    {
+      "case_id": "complete_article_01",
+      "observation": "Pilot moves from an observer recounting a Stewart Butterfield keynote into first-person Slack-building language (We built Slack). Speaker attribution is ambiguous; base also asserts company metrics without supporting material in its generation input. No independent factual truth ruling here."
+    },
+    {
+      "case_id": "topic_generalization_01",
+      "observation": "Pilot reaches the768-tokenlimit and includes personal conference/speaking assertions; base has a terminal stop at352tokens. These examples cannot establish aggregate coherence."
+    },
+    {
+      "case_id": "author_stylistic_01",
+      "observation": "Pilot uses SaaStr framing, direct contrasts and a longer numbered list; base uses a title and bolded generic takeaways. More author-like surface framing is distinct from factual grounding or instruction-length compliance."
+    }
+  ]
+}

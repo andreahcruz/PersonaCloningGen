@@ -1,0 +1,72 @@
+{
+  "component": "quality",
+  "status": "invalid",
+  "result": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": "AssertionError('ending schema')",
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T08:07:46.4341841Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"coherence\":5,\"topic_relevance\":5,\"instruction_adherence\":5,\"ending\":\"Growth without retention just gets expensive faster.\",\"observations\":\"The text is coherent, relevant to customer retention, and adheres to the advice format within the word limit.\"},\"B\":{\"coherence\":5,\"topic_relevance\":3,\"instruction_adherence\":4,\"ending\":\"is the product.\",\"observations\":\"The text is coherent and adheres to the advice format but is less relevant to customer retention compared to candidate A.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1416854100,
+        "load_duration": 4824100,
+        "prompt_eval_count": 391,
+        "prompt_eval_cached_count": 204,
+        "prompt_eval_duration": 61188000,
+        "eval_count": 108,
+        "eval_duration": 1330468000
+      }
+    },
+    {
+      "attempt": 2,
+      "error": "AssertionError('ending schema')",
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T08:07:47.9023142Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"coherence\":5,\"topic_relevance\":5,\"instruction_adherence\":5,\"ending\":\"Growth without retention just gets expensive faster.\",\"observations\":\"The text is coherent, relevant to customer retention, and adheres to the advice format within the word range.\"},\"B\":{\"coherence\":5,\"topic_relevance\":3,\"instruction_adherence\":4,\"ending\":\"is the product.\",\"observations\":\"The text is coherent and adheres to the advice format, but it is more relevant to product development than customer retention.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1362380300,
+        "load_duration": 5361700,
+        "prompt_eval_count": 391,
+        "prompt_eval_cached_count": 390,
+        "prompt_eval_duration": 13374000,
+        "eval_count": 109,
+        "eval_duration": 1340657000
+      }
+    }
+  ],
+  "request": {
+    "task": "Give advice on customer retention",
+    "task_category": "calibration",
+    "word_range": [
+      20,
+      180
+    ],
+    "candidates": {
+      "A": {
+        "text": "You can buy more leads. You can't buy a reason for customers to stay. Start with the customers who almost left. Ask what changed, who fixed it, and how long it took. Then fix that loop before you double the sales budget. Growth without retention just gets expensive faster.",
+        "words": 49,
+        "cap_terminated": false
+      },
+      "B": {
+        "text": "Ship one useful agent before you announce ten. Pick a workflow someone already does every week. Measure whether the agent finishes it without a rescue. If it doesn't, keep the human fallback. A demo is a start. A workflow that keeps working is the product.",
+        "words": 45,
+        "cap_terminated": false
+      }
+    }
+  },
+  "system_sha256": "f4a0a306bb420a680c0aa36b62882676a11d6ab84e6923f5fee75d2930084ef1",
+  "protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

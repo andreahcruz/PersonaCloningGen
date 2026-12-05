@@ -1,0 +1,81 @@
+experiment_id: EXP-20261110-003-tokenization-contract
+timestamp: '2026-11-10T08:23:57.154477+00:00'
+status: CPU_TESTED_READINESS_FAIL_LEGACY
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+execution_commands:
+- PYTHONUTF8=1 PYTHONIOENCODING=utf-8 CUDA_VISIBLE_DEVICES=-1 host_finetune/.venv/Scripts/python.exe
+  -B C:\Users\okevi\SJSU\DATA298\298P\experiments\EXP-20261110-003-tokenization-contract\config\audit.py
+- PYTHONUTF8=1 PYTHONIOENCODING=utf-8 CUDA_VISIBLE_DEVICES=-1 host_finetune/.venv/Scripts/python.exe
+  -B -m pytest tests/test_tokenization_contract.py tests/test_instruction_eval.py
+  tests/test_instruction_judge.py -q -p no:cacheprovider
+data:
+  source_manifest: raw/protected.json
+  source_hashes:
+    C:\Users\okevi\SJSU\DATA298\298P\unsloth_compiled_cache\UnslothSFTTrainer.py: 9b149c36a3777572db980b340e7d17879c4241307a5b9891a0efbc0a85afb750
+    C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\unsloth_zoo\dataset_utils.py: b8638431daac9bef824c2a3ed756e7625da29393cc24fd65f1baa14acdd8282a
+    C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\unsloth_zoo\training_utils.py: f2be4b2dd740e288d2dc2d5f13bb85ad06cc5686009e19ca9eda8abd7a8d2607
+    C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\trl\trainer\sft_trainer.py: 570e544086f013195207c3c35dcc706e9bfae91d3f1ba67dfd2a279200c1b120
+    C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\unsloth\utils\packing.py: cc98e295b4ab2616a2e9461c86ec4d57024d01e0576ef820ccfa368ba8463ecc
+    C:\Users\okevi\SJSU\DATA298\298P\host_finetune\tokenization_contract.py: aefb2d68b7fc56ed584e711469e715cab8401420f39aedd9094912e5dba02dc9
+    data\cleaned\jasonlemkin_blog.jsonl: 07dc0623f567ec5e05cee71b3577e62be143ddf651bec4257b9955593f2a7bab
+    data\jasonlemkin_blog.jsonl: 8492ef11acacd767ce6bcdbdf6215467b6ba74d3e57dc50ffcd0af7deebc34a8
+    tests\test_tokenization_contract.py: 2140566e980c1d21f8988b4b23d1d326acadab8ef9a9d6dd5c5bc5770cf04b44
+    experiments\EXP-20261110-003-tokenization-contract\config\audit.py: 81eff200a13554e8909abb1645a323bf0e8545455f27b8fa16f0498c7b5a5e2a
+  processed_dataset_hash:
+    '512': 913239b943a4e7f5883e762af8f248e8a52bb3b057042d4910f2b6ecde5d4478
+    '2048': de7b06bd047b00a5724315f5133d131873d0e16250470d7d243fd647a962f1d6
+    '4096': 00629bd4bd2074ed5d2711954cfcfd99387b677363e07aa913c4106c3ca4b861
+    '8192': f1991241013d248000e318fdd3a08552cc298599684ff166c0b36621679bebe5
+    '16384': a8d749dd138014aacb234127daf8fdcff9114ff099a0a1043372254459453efd
+  split_manifest_hash:
+    '512': b9508108ce9d8ad1a8d9b4ff1607f355101cd0f6cc326abf07ac4084f37dd860
+    '2048': 9b6360e5ad213cf812fab987eb6620ab5fad1ad821cda2fd8c5f3c0a8da0c8c6
+    '4096': 36c7dbf9753c6baca83763da2f1644c06391ce8770d66aefe1c4edf47dc59568
+    '8192': cbc1095862f63023193e3158eba88189293229dc39a256b5d22ec0f5e4f97052
+    '16384': 8a6faa245160a55f25db773d6d6a2ea842995c1852182cc0c76cd8b5ca73025d
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: 'n/a: no retrieval'
+  chroma_collection: 'n/a: no retrieval'
+  index_version_or_snapshot: 'n/a: no retrieval'
+  embedding_model: 'n/a: no retrieval'
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit tokenizer only; no model
+    weights loaded
+  model_or_adapter_hash:
+    config.json: 4a1f6ac044b8d8d419d7ef3840aa463c225915857e4848bc66fcb1a3fd5a56ed
+    generation_config.json: 280388b9a56fc9ad1f05d9096dc399ff6b5cf4a9c0a0a48d9ccc1dbc15290f7f
+    model.safetensors: f6c8ab7a8b2790ce56f3ae3946ad39866fc5250b51b277c9d0eee83ac4f26a92
+    special_tokens_map.json: 94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f
+    tokenizer.json: 6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b
+    tokenizer_config.json: 4d18eae3017839b17cb3598f589b62ec212652d183582ee0fc33a4f1e8b3da67
+  config: CPU-only tokenizer and extracted preprocessing; proposed canonical-chat.v1
+    not activated for training
+  random_seed: 'n/a: deterministic preprocessing'
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: n/a
+  judge_config: n/a
+environment:
+  python_version: 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938
+    64 bit (AMD64)]
+  package_snapshot: config/packages.txt
+  hardware: Windows-10-10.0.26200-SP0 CPU; CUDA_VISIBLE_DEVICES=-1
+outputs:
+  raw:
+  - raw/
+  metrics:
+  - metrics/
+  warnings_and_failures:
+  - AST-extracted unchanged function bodies with CPU-only holder, not complete Trainer
+    or failed GPU worker reconstruction.
+  - canonical-chat.v1 is an explicit proposed training-preprocessing correction; historical
+    training remains unchanged.
+  - Confirmed duplicate BOS in unchanged installed plain-text preprocessing. Legacy
+    readiness FAIL.
+  - Proposed one-pass canonical-chat.v1 passes CPU contracts but is not activated
+    for training.
+  - Final response-only masking replaces padding-free collator; startup flag does
+    not describe final batches.

@@ -1,0 +1,81 @@
+{
+  "evaluator": "completion-assessment.v1",
+  "authentic_blogs": 1112,
+  "claimed_positive": 732,
+  "claimed_by_kind": {
+    "terminal": 579,
+    "parenthetical_note": 138,
+    "closed_quote": 15
+  },
+  "false_negatives": 20,
+  "false_negative_rate": 0.0273,
+  "false_negatives_by_kind": {
+    "terminal": 15,
+    "closed_quote": 3,
+    "parenthetical_note": 2
+  },
+  "false_negative_reasons": {
+    "unclosed": 12,
+    "dangling": 7,
+    "unpunctuated_prose": 1
+  },
+  "positive_floor": "at least 80 words, so a short authentic post is not counted as a miss",
+  "corpus_closing_class": {
+    "terminal": 574,
+    "short_unpunctuated": 126,
+    "parenthetical_note": 140,
+    "unpunctuated_prose": 112,
+    "embed_line": 20,
+    "signature_or_title": 10,
+    "colon_lead_in": 99,
+    "balanced_paren": 8,
+    "closed_quote": 15,
+    "dangling": 8
+  },
+  "corruptions": 800,
+  "false_positives": 3,
+  "false_positive_rate": 0.0037,
+  "false_positives_by_corruption": {
+    "early_cut": 2,
+    "mid_sentence": 1
+  },
+  "dec043_blog_arm_a": {
+    "pass2": {
+      "n": 5,
+      "old_punctuation_complete": 1,
+      "finished": 5,
+      "eos": 5,
+      "ceiling": 0
+    },
+    "joint-120": {
+      "n": 5,
+      "old_punctuation_complete": 1,
+      "finished": 5,
+      "eos": 5,
+      "ceiling": 0
+    },
+    "joint-60": {
+      "n": 3,
+      "old_punctuation_complete": 3,
+      "finished": 3,
+      "eos": 3,
+      "ceiling": 0
+    },
+    "joint-180": {
+      "n": 3,
+      "old_punctuation_complete": 1,
+      "finished": 2,
+      "eos": 3,
+      "ceiling": 0
+    }
+  },
+  "historical_punctuation_rule": {
+    "used_in": [
+      "experiments/EXP-20261201-007-writing-selection/config/score.py completed flag",
+      "experiments/EXP-20261201-007-writing-selection/config/gates.json ordinary_blog.completed_requires"
+    ],
+    "not_used_to_select_step_120": "EXP-20261201-006 ranked checkpoints by plain-blog style under a 768-token ceiling. DEC-042 did not use the punctuation rule.",
+    "not_used_for_dpo_pairs": "No preference builder in the repository references terminal_punctuation. The failed Qwen judge is a separate system.",
+    "effect": "DEC-043 refused continuation because the punctuation rule marked one of five EOS blogs complete on each side. Those metrics are unchanged in EXP-20261201-007."
+  }
+}

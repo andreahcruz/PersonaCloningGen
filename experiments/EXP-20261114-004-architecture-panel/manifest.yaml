@@ -1,0 +1,40 @@
+experiment_id: EXP-20261114-004-architecture-panel
+timestamp: 2026-11-15T01:25:32.430335+00:00
+status: measured
+execution_commands:
+  - host_finetune/.venv/Scripts/python.exe -u experiments/EXP-20261114-004-architecture-panel/config/worker.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: data/openai_ft/lemkin_gold_eval.jsonl
+  source_hashes: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+  processed_dataset_hash: unchanged historical train-only rows
+  split_manifest_hash: unchanged historical split
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513
+  chroma_collection: lemkin_train_only
+  index_version_or_snapshot: v1 host_finetune/output/chroma_lemkin_train_only
+  embedding_model: nomic-embed-text
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash: 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed
+  config: checkpoint-250 rank 16 alpha 32; arms A no adapter, B retrieval off, C v1 top-4
+  random_seed: 42 plus topic index times 4 plus medium index
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: qwen2.5:14b
+  judge_config: temperature 0, blinded, candidate family llama, october-2026.v1
+environment:
+  python_version: 3.11.9
+  package_snapshot: torch 2.10.0+cu128; no dependency upgrade
+  hardware: local Windows GPU used by the Unsloth 4-bit loader
+outputs:
+  raw: NEW_GENERATIONS.jsonl
+  metrics: METRICS.json
+  warnings_and_failures: raw/worker.err
+warnings:
+  - The 30-topic gold file has known training-family exposure.
+  - Historical rows were not regenerated.
+  - Fixed-length style was not recomputed because the Kevin checkout is absent.

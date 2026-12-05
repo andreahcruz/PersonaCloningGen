@@ -1,0 +1,41 @@
+experiment_id: EXP-20261203-001-independent-architecture-eval
+status: measured
+timestamp: "2026-12-03T12:00:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261203-001-independent-architecture-eval/config/draw_sample.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261203-001-independent-architecture-eval/config/freeze_context.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261203-001-independent-architecture-eval/config/generate.py base p1"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261203-001-independent-architecture-eval/config/generate.py pass2 p1"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261203-001-independent-architecture-eval/config/generate.py dpo735 p1"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "INDEPENDENT_SAMPLE_MANIFEST.json; 30 reserved blogs, 30 test-split X, 30 test-split LinkedIn; consumed 64-title panel excluded"
+  source_hashes:
+    sample: "INDEPENDENT_SAMPLE_MANIFEST.json"
+  processed_dataset_hash: "n/a; this run does not train"
+  split_manifest_hash: "October test split plus the 2026-11-29 reserved blog draw; splits were not changed"
+  gold_eval_hash: "n/a; the 30-topic gold file was an exclusion list, not this panel"
+rag:
+  persona_profile_hash: "experiments/EXP-20261202-003-model-tournament/config/persona_profile_mapped.json"
+  chroma_collection: "lemkin_train_only"
+  index_version_or_snapshot: "experiments/EXP-20261201-001-medium-aware-architecture/raw/lightrag_query_copy/catalog.jsonl"
+  embedding_model: "nomic-embed-text"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit revision f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "pass 2 18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a; step 735 f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43"
+  config: "temperature 0.7; top_p 0.9; repetition_penalty 1.15; total 4096; end ids 128009 and 128001; no 128008"
+  random_seed: "blogs 2987601-2987630; X 2987701-2987730; LinkedIn 2987801-2987830"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge is not used"
+  judge_config: "completion-assessment.v2; topic and quality codes are one agent-assisted reading, not a human rating"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; bitsandbytes 0.49.2"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB dedicated"
+outputs:
+  raw: "raw/generations.jsonl has 495 valid drafts; raw/missing.jsonl has 45 retrieval misses"
+  metrics: "INDEPENDENT_CELL_RECONCILIATION.csv, INDEPENDENT_MECHANICAL_RESULTS.csv, INDEPENDENT_SEMANTIC_ASSESSMENTS.csv, INDEPENDENT_WRITING_QUALITY_ASSESSMENTS.csv, PAIRED_STATISTICAL_COMPARISONS.csv"
+  warnings_and_failures: "No generation failure and no pending cell. Forty-five cells are missing retrieval, including every LightRAG blog. No adapter is installed. The DEC-046 route is unchanged. Topic codes are agent-assisted."

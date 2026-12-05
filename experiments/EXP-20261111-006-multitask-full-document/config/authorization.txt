@@ -1,0 +1,222 @@
+# DATA 298B — Build and Train the Next Multi-Task Full-Document QLoRA Model
+
+I approve creating the next isolated DATA 298B fine-tuning experiment, using the historical fine-tuning reconstruction and the validated long-context training infrastructure.
+
+The objective is to preserve the relabeled model's gains in author-style resemblance and completion while adding complete-document supervision to improve long-form structure and coherence.
+
+I approve one bounded training run of up to 250 optimizer steps, conditional on passing all dataset, correctness, storage and resource gates below.
+
+Do not launch a full-corpus multi-epoch run.
+
+## 1. Recover and preserve the validated configurations
+
+Use the historical relabeled experiment as the reference for training-task design.
+
+Use EXP-009 and EXP-010 as the reference for validated GPU infrastructure.
+
+Preserve:
+
+- Pinned Llama 3.1 8B base-model identity.
+- NF4/BF16 QLoRA.
+- LoRA rank 16, alpha 32, dropout 0.
+- Seven established LoRA target module groups.
+- AdamW 8-bit.
+- Initial learning rate 1e-4, cosine schedule, 3% warm-up.
+- Gradient clipping 0.3.
+- Microbatch 1, gradient accumulation 16.
+- Canonical-chat.v1 tokenization.
+- Fused cuDNN SDPA.
+- Verified gradient checkpointing.
+- Assistant-only loss.
+- Dynamic sequences up to 16,384 tokens.
+
+Use a fresh adapter initialized from the pinned base model, not the historical relabeled or pilot adapter.
+
+Preserve all existing models, datasets and experimental artifacts.
+
+## 2. Construct the eligible dataset
+
+Reconcile the 24,235 length-eligible written documents against their historical source-family ownership.
+
+Exclude:
+
+- Validation and test families from training.
+- Cross-split near duplicates.
+- Known guest-authored and third-party material.
+- The 48 identified non-Jason LinkedIn posts.
+- Unattributed and mixed-speaker transcripts.
+- Known contaminated gold families.
+- Reposts, quoted material or other records where Jason authorship is not sufficiently established.
+
+Preserve uncertain blog authorship as a documented limitation, rather than claiming it is independently verified.
+
+Do not alter original source records.
+
+Publish exact train/validation/test document counts, family counts, exclusions, source distribution, target tokens and prepared-chat token distributions.
+
+Do not silently use the earlier length-audit denominator as the final train count.
+
+## 3. Construct the multi-task training dataset
+
+Use the established historical task patterns:
+
+A. Complete authored documents.
+
+B. Complete short-form posts.
+
+C. Explicitly labeled article openings.
+
+D. Sentence-final article continuations with the appropriate previous-context quotation.
+
+For complete articles, supervise the original complete document without artificial fragmentation.
+
+For derived tasks:
+
+- Preserve original family identity.
+- Restrict all derived examples to train-owned families.
+- Use natural sentence boundaries.
+- Clearly distinguish partial writing from complete posts.
+- Ensure correct EOS/EOT supervision.
+- Do not duplicate training text as supervised content inside the prompt.
+- Verify no target loss or truncation.
+
+Record provenance from every derived training row to its source document.
+
+Use the historical relabel instruction templates as the default. Do not reintroduce November instruction-only variations without evidence.
+
+## 4. Audit source and task weighting
+
+Start with the proposed example-level mixture:
+
+- 40% complete articles.
+- 25% complete short posts.
+- 20% labeled openings.
+- 15% sentence-final continuations.
+
+For short posts, begin with 30% LinkedIn and 70% X.
+
+These are provisional design choices, not validated optimal weights.
+
+Before training, compute:
+
+- Expected examples per task and source.
+- Expected supervised tokens per task.
+- Expected compute share by task.
+- Expected unique family coverage.
+- Repetition of source documents across derived tasks.
+- Loss normalization and effective weighting.
+- Risks of excessive article exposure or short-form overrepresentation.
+
+If this mixture creates severe unintended exposure imbalance, report it and propose the smallest correction before training. Do not silently change the frozen mixture after training begins.
+
+Use length-aware batching without changing the intended sampling probabilities.
+
+## 5. Pretraining validation gates
+
+Before starting the GPU run, require:
+
+1. Correct family and near-duplicate split isolation.
+2. Source-authorship exclusions and documented uncertainties.
+3. Complete-document target preservation.
+4. Correct opening and continuation labeling.
+5. Correct canonical tokenization.
+6. Actual assistant-label and EOS/EOT checks.
+7. No unintended truncation.
+8. Correct loss normalization.
+9. Deterministic sampling and provenance.
+10. Sufficient disk space for checkpoints and recovery.
+11. Verified resource-monitor and checkpoint configuration.
+
+Freeze and hash the dataset manifest, sampling plan, model configuration and evaluation protocol before training.
+
+If a correctness gate fails, stop before training and report the problem.
+
+## 6. Execute one bounded training experiment
+
+If all prerequisites pass, train for up to 250 optimizer steps, with no more than one pass through a task's available examples before any repeat.
+
+Use a frozen stratified validation subset covering short, medium and long documents.
+
+Evaluate and save every 50 optimizer steps.
+
+Keep the last three recovery checkpoints and separately preserve the best validation-loss checkpoint.
+
+Measure:
+
+- Loss and validation loss.
+- Supervised tokens and actual example exposure.
+- Gradient norms.
+- Checkpoint recomputation.
+- VRAM allocation/reservation and device-wide usage.
+- Available host RAM, commit and paging.
+- Step times and supervised tokens per second.
+- Checkpoint save/reload correctness.
+
+Honor established training safety thresholds. Do not assume that successful inference resource gates apply to training.
+
+If a resource, numerical or correctness failure occurs, stop safely and preserve the experiment.
+
+Do not automatically resume a failed run or change model settings to force completion.
+
+## 7. Evaluation
+
+Use the restored `october-2026.v1` persona-evaluation methodology.
+
+Do not modify metric definitions.
+
+Before live judge scoring, verify prospective calibration of the selected judge transport and applicable writing-quality gates. If calibration fails, keep the affected scores unavailable.
+
+Use retrieval-off, held-out prompts and matched generation settings.
+
+Record:
+
+- Surface-style distance by medium.
+- Separate fixed-length style diagnostic.
+- Six historical writing-quality dimensions, where calibrated.
+- Perspective and stance diagnostics.
+- Completion and cap-hit behavior.
+- Word-range and task adherence.
+- Repetition and 12-word train-copy detection.
+- Unsupported first-person events through existing evidence diagnostics, where applicable.
+
+Do not invent scores for unavailable metrics.
+
+Compare the new adapter with the original base and relabeled models only on genuinely matched prompts and decoding configurations.
+
+Avoid running the entire historical benchmark again merely to duplicate existing results.
+
+## 8. Training stop and decision rules
+
+Stop training on:
+
+- Nonfinite losses or gradients.
+- Missing or incorrect supervision.
+- Lost checkpointing or fused attention.
+- Resource-safety violation.
+- Failed checkpoint integrity.
+- Two consecutive increases in stratified validation loss after warm-up, using the frozen rule.
+
+Do not continue into another epoch automatically.
+
+Treat validation loss as checkpoint-selection evidence, not proof of persona improvement.
+
+If calibrated generation evaluation finds worse writing quality, more premature stopping, substantial format regression, or increased unsupported personal history, report those findings and do not recommend scaling automatically.
+
+## 9. Deliverables
+
+Register a fresh experiment and provide:
+
+1. Final train/validation/test ownership table.
+2. Dataset provenance and exclusion audit.
+3. Actual task and source distributions.
+4. Supervised-token exposure by task.
+5. Training curves and resource metrics.
+6. Checkpoint integrity results.
+7. Preliminary writing-quality and persona diagnostics.
+8. Comparison with the historical relabeled model where valid.
+9. Limitations and unresolved uncertainties.
+10. Recommendation for continuing training, changing the mixture, or stopping.
+
+Do not deploy, overwrite historical adapters, upgrade dependencies, or commit without separate approval.
+
+Stop after the bounded experiment and its report.

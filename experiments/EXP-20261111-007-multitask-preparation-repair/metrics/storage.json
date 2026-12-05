@@ -1,0 +1,25 @@
+{
+  "source": "pinned config.json architecture; weights were not loaded",
+  "hidden_size": 4096,
+  "intermediate_size": 14336,
+  "layers": 32,
+  "kv_out": 1024,
+  "rank": 16,
+  "trainable_parameters": 41943040,
+  "module_in_plus_out": {
+    "q_proj": 8192,
+    "k_proj": 5120,
+    "v_proj": 5120,
+    "o_proj": 8192,
+    "gate_proj": 18432,
+    "up_proj": 18432,
+    "down_proj": 18432
+  },
+  "adapter_bf16_bytes": 83886080,
+  "adamw8bit_moment_lower_bound_bytes": 83886080,
+  "lower_bound_note": "Two uint8 Adam moments are 2 bytes per parameter. Block scales and trainer overhead are extra and were not measured from a saved checkpoint.",
+  "recovery_plus_best_copies": 4,
+  "lower_bound_bytes": 671088640,
+  "disk_free_bytes": 12698238976,
+  "fits_on_current_disk": true
+}

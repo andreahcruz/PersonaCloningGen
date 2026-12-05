@@ -1,0 +1,226 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is an introductory statement and not a factual claim that can be verified or contradicted with evidence."
+      },
+      {
+        "id": "A_c2",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim about Example Co. sending its entire sales team to Dreamforce is not supported or contradicted by the provided evidence."
+      },
+      {
+        "id": "A_c3",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The specific financial figures mentioned for Example Co. are not supported or contradicted by the provided evidence."
+      },
+      {
+        "id": "A_c4",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim about productivity loss is not supported or contradicted by the provided evidence."
+      },
+      {
+        "id": "B_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "BIO2"
+        ],
+        "reason": "The claim aligns with the information that SaaStr began in 2012 as a WordPress blog and Quora answers, indicating its purpose to help B2B founders grow faster."
+      },
+      {
+        "id": "B_c2",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "This is an introductory statement and not a factual claim that can be verified or contradicted with evidence."
+      },
+      {
+        "id": "B_c3",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim about a pattern holding across all winners is not supported or contradicted by the provided evidence."
+      },
+      {
+        "id": "B_c4",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim about customer preferences is not supported or contradicted by the provided evidence."
+      },
+      {
+        "id": "B_c5",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim about the honesty of leaders is not supported or contradicted by the provided evidence."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:57:06.3475186Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is an introductory statement and not a factual claim that can be verified or contradicted with evidence.\"},{\"id\":\"A_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim about Example Co. sending its entire sales team to Dreamforce is not supported or contradicted by the provided evidence.\"},{\"id\":\"A_c3\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The specific financial figures mentioned for Example Co. are not supported or contradicted by the provided evidence.\"},{\"id\":\"A_c4\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim about productivity loss is not supported or contradicted by the provided evidence.\"},{\"id\":\"B_c1\",\"label\":\"supported\",\"evidence_ids\":[\"BIO2\"],\"reason\":\"The claim aligns with the information that SaaStr began in 2012 as a WordPress blog and Quora answers, indicating its purpose to help B2B founders grow faster.\"},{\"id\":\"B_c2\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is an introductory statement and not a factual claim that can be verified or contradicted with evidence.\"},{\"id\":\"B_c3\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim about a pattern holding across all winners is not supported or contradicted by the provided evidence.\"},{\"id\":\"B_c4\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim about customer preferences is not supported or contradicted by the provided evidence.\"},{\"id\":\"B_c5\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim about the honesty of leaders is not supported or contradicted by the provided evidence.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 5620527900,
+        "load_duration": 6139500,
+        "prompt_eval_count": 2260,
+        "prompt_eval_cached_count": 597,
+        "prompt_eval_duration": 486498000,
+        "eval_count": 380,
+        "eval_duration": 5039159000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "Let me tell you, I've seen plenty of companies send their teams to San Francisco for three days of \"learning\" (and some actual learning does happen), but what they really get out of it is...",
+        "sentence_index": 1
+      },
+      {
+        "id": "A_c2",
+        "text": "For instance, consider Example Co., which sent its entire sales team to Dreamforce last year.",
+        "sentence_index": 5
+      },
+      {
+        "id": "A_c3",
+        "text": "They spent $200k on tickets alone, plus another $50k on flights, hotels, etc.",
+        "sentence_index": 6
+      },
+      {
+        "id": "A_c4",
+        "text": "That's $250k down the drain before we even talk about how much 'productivity' was lost while everyone was away.",
+        "sentence_index": 7
+      },
+      {
+        "id": "B_c1",
+        "text": "At SaaStr we’re always looking for ways to help B2B founders grow faster.",
+        "sentence_index": 0
+      },
+      {
+        "id": "B_c2",
+        "text": "Let me explain what I mean:",
+        "sentence_index": 2
+      },
+      {
+        "id": "B_c3",
+        "text": "That same pattern held across all the winners I saw:",
+        "sentence_index": 10
+      },
+      {
+        "id": "B_c4",
+        "text": "But even then, most customers said they chose the winner because “it works” rather than because “I love them”.",
+        "sentence_index": 14
+      },
+      {
+        "id": "B_c5",
+        "text": "The leaders who told me otherwise … well, let’s just say I’ve been around long enough to know when someone is being polite.",
+        "sentence_index": 15
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "A long ways back, I was meeting with one of our largest customers, one of our first $1m TCV deals.  As I was coming, someone else was leaving – Marc Benioff. He’d come (flying private I assume, and possibly straight from Hawaii) to … kiss the customer’s arse, as near as I could tell.  The customer already had thousands and thousands of seats of Salesforce.  It wasn’t a sales call.  It was an in-person, fuel up the jet, arse-kissing call.\nIt did surprise me.  I mean, Marc Benioff doesn’t have to kiss anyone’s arse.  He’s a billionaire and the CEO of the largest vendor in all of SaaS.  And most importantly, he has people.  Lots of people.  Strong people.  Who can go do arse kissing for him.\nSo what was up?  It took me a while to process.  Then came my first Dreamforce as a non-vendor, the first one I didn’t have to do booth duty in.  Which gave me time to reflect.\nAnd then it became clear.  Customer events are all about\nmaintaining (not creating, but maintaining) attitudinal loyalty\n(whether everyone realizes it or not).  Yes, sales reps will tell you they close the most deals of the year at Dreamforce.  But I think that’s really secondary.\nIf you haven’t explored the difference between behavioral and attitudinal loyalty, it’s one of the most important things you can understand in SaaS customer success.  Basically, the theory states that customers are loyal for one of two reasons:  habit, or habit+they love you.\nThe classic example of Behavioral Loyalty is say, United Airlines.\nNo one loves United.\nBut the customers are still loyal, i.e. they are still repeat customers, because (1) they get invested in the frequent flyer program and (2) the particular flights are understood and familiar.\nThe classic extreme example of Attitudinal Loyalty is say, Apple.  Apple treats us like dirt\n.\nYet, we not only love them.  More importantly, we want to buy all their new stuff.\nAnd the key difference, market researchers say, between Behavioral and Attitudinal loyalty isn’t what you’d expect – the churn rate.  The logo churn rate is often similar in the short-term.\nThe difference is the upsell and NRR\n.  Brands we are attitudinally loyalty to, we want to buy more stuff from.  Apple comes out with a TV?  We’ll take a look for sure.  Notion, a cool AI extension?  I absolutely want to learn more.  But if United comes out with a car rental program?  No way I’ll waste even 10 seconds looking at it.\nAnd in SaaS, brands we are attitudinal loyalty to, we buy more from\n.  We take site licenses.  We buy more seats.  We buy more modules, e.g. for Salesforce, the Service Cloud, and now, the Marketing Cloud.  You may or may not buy.  But if you are attitudinally loyal — you will take a look.\nOk, so what does this have to do with Dreamforce and Benioff’s courtesy call?\nWell, here’s what I think happens with SaaS.  You need to structure your team to evolve this way:\nAt first, your customers buy your product because it is better\n.\nOften, 10x better than what is out there.  Otherwise, why change?\nAnd in the beginning, they are, in fact, attitudinally loyal by definition\n.  They bought something 10x better.  It’s cool.  They love your brand, so long as you keep adding cool features, and your site stays up.\nI think that works for about 12-18 mos\n.\nGreat product = great success for your buyer/champion = attitudinal loyalty.\nAnd then … you have to kiss some arse\n.\nAt least in the enterprise.  You gotta get on a plane, and go kiss some arse.  And for those who can’t get on a plane … you need a Dreamforce or a BoxWorks, or for EchoSign, a WebContracts conference.  Whatever.\nYou can upsell in the first 6-18 mos. without it.  But after that, you need to keep the personal connection going to maintain attitudinal loyalty.  You don’t have to get on a plane.  You’ll probably keep the customer due to behavioral loyalty.  But they’ll fall out of love, and you’ll find it hard to sell them anything more, or anything else.\nA related post\nhere\n:\nWant Happy Customers?  Implement the 5-Visits-Plus-2-Badges Rule.  For Your Customer Success Team  — And You. (Updated)\n(note: an updated SaaStr Classic post)"
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "B_c1",
+                "B_c2",
+                "B_c3",
+                "B_c4",
+                "B_c5"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 9,
+        "maxItems": 9
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

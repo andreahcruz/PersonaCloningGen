@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Uses direct address, plain diction, and practical contrasts. However, the paragraph length and conversational rhythm differ slightly from the excerpts."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Matches the plain diction, direct address, and practical contrasts of the excerpts. The conversational rhythm and concise paragraphs align well."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:48:57.2483897Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Uses direct address, plain diction, and practical contrasts. However, the paragraph length and conversational rhythm differ slightly from the excerpts.\"},\"B\":{\"author_style\":4,\"observations\":\"Matches the plain diction, direct address, and practical contrasts of the excerpts. The conversational rhythm and concise paragraphs align well.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1351943500,
+        "load_duration": 4884700,
+        "prompt_eval_count": 1730,
+        "prompt_eval_cached_count": 706,
+        "prompt_eval_duration": 274626000,
+        "eval_count": 75,
+        "eval_duration": 938082000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "blog",
+    "style_excerpts": [
+      {
+        "id": "anchor_blog_2",
+        "text": "SaaStr Annual 2021 is back and better than ever this year in the SF Bay Area — 100% outdoors, 100% vaccinated, 100% tested, and 100% awesome.\nBut many of you can’t make the trek this year, so we’ve added a\nFREE Digital Day\n!  Speakers include:\nPresident of Shopify\nCEO of YCombinator\nCEO of Checkr\nCEO of Neo4j\nCEO of Automation Anywhere\nCEO of Xactly\nCMO of Blackline\nCMO of Atlassian\nCEO mmhmm\nCEO SendBird\nCMO Canva\nVPE Freshworks\nVPP Loom\nCMO Tipalti\nCMO Atlassian\nCMO Miro\nVPM Workato\nVPS Dooly\nCEO Treasure Data\nCEO PartnerStack\nVPM Guru\nVPP Xero\nCRO Pilot\nCOO Dataiku\nVPCS Verifone\nGM Dropbox\nand much"
+      },
+      {
+        "id": "anchor_blog_3",
+        "text": "I remember the first time I had a “head of product” in SaaS.  I’d known him for many years, and knew he was great … but didn’t really know what help he could give us.  I just knew we needed help around $2m-$3m so I asked him to help.  I told him just to help us however he thought best.\nHe went away and first did something I didn’t totally get.  The first thing he did was meet in person or on a web conference with our Top 20 customers.  I thought it was sort of training for him.  I thought I knew what they all thought (our top 20"
+      }
+    ],
+    "A": "The Death of the QBR (Quality-Based Revenue). It's time to face it – this once-hallowed metric is no longer serving founders well.\n\nSo what exactly is a QBR? In simple terms, it measures how much revenue growth you're delivering versus your customer acquisition costs. For example, let's say you acquire a new client for $10,000 and they spend $20,000 with you over the next year. Your QBR would be +$10,000 because the client spent more than you paid to get them.\n\nHere's where things start getting tricky. As companies grow, their sales teams inevitably scale up too. More reps means higher upfront costs, but also increased potential revenue. However, measuring success solely by QBR can create problems:\n\n*   If a company has high churn rates or difficult customers, their QBR might look great even though profitability suffers.\n*   Conversely, a business with lower churn could have a low QBR simply due to having fewer, larger clients.\n*   Furthermore, as companies expand globally or into different markets, their pricing structures may change dramatically.\n\nIt gets worse when trying to optimize around just one number like this. To boost short-term numbers, businesses often resort to strategies that don't necessarily help long-term health:\n1\\. One-size-fits-all discounts on large deals\n2\\. Aggressive upselling at any cost \n3\\. Overemphasizing low-cost channels (which may cannibalize other areas)\n\nIn conclusion, relying purely on QBR does not account for various factors affecting real-world outcomes. Instead of optimizing for the \"right\" number, focus on metrics that give a more accurate view of overall performance such as profit margins, retention rates, and total lifetime value per customer. By shifting attention from single-metric optimization towards a broader set of KPIs, you'll build stronger foundations for sustained growth.",
+    "B": "The concept of Quality-Based Revenue (QBR) has been around for years and was popularized by Salesforce.com and other cloud-based companies as a way to measure customer satisfaction and revenue growth.\nIn this model, customers pay based on how much they use your product, rather than just paying for licenses upfront. This approach gives both parties more incentive to get value out of the relationship — you want them to use your software because that’s where the real money is, and they want it to be worth their while too.\nHowever, we’re starting to see evidence that this model isn’t sustainable at scale. Here’s why:\nWhen most people think about usage, they think about what features they can turn on versus off. But when every feature costs extra, even small ones add up fast. And since everyone wants access to all features, the cost per user rises sharply over time. It becomes prohibitively expensive to add new users, which kills adoption.\nSecondly, the complexity of managing these contracts increases exponentially with each additional feature and each additional company. Even simple things like adding someone to a team require negotiating new rates. And once you’ve got multiple products and multiple seats across those products, getting accurate invoices from one company to another becomes incredibly painful.\nAnd then there’s the issue of how companies actually calculate QBR. For example, do they charge per login? Per API call? Per gigabyte stored?\nOne of our founders had to deal with trying to negotiate down the price after discovering his SaaS provider was charging him $40k+ for something he thought would only cost him $20k/year. His contract included a variable component for “additional storage” but the actual billing broke down into some number of cents-per-gigabyte charged daily. He couldn’t figure out where the numbers were coming from without writing his own spreadsheet.\nSo here’s what’s happening instead:\nMore and more companies are moving towards tiered pricing models, where different tiers unlock specific sets of features at set prices. You might still have some flexibility within those tiers, but overall, it’s simpler for both sides.\nTiered pricing also allows you to control churn better. If you know exactly how many seats your best customers need and exactly what they’re paying for those seats, you can make sure they stay happy with the service as long as you deliver on that promise. When everything else changes except the amount they pay, they’ll stick with you longer.\nIf you don’t believe me, look at Slack. Their free plan includes unlimited messages, voice calls, screen sharing, file sharing, etc. They used to offer premium plans with add-ons for features like video conferencing. Now they just charge based on seat count.\nThis shift away from pure QBR towards tiered pricing doesn’t mean companies won’t try to upsell anymore – far from it! With fewer options and clearer expectations, customers will simply ask for upgrades when they feel they need them. And providers will happily oblige if the math works out."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

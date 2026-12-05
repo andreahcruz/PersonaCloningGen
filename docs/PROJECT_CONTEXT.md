@@ -8,7 +8,7 @@ AI-Driven Persona Cloning for B2B Content Generation, SJSU DATA 298B, repository
 
 The initial request required a read-first audit. The user subsequently approved implementation (“Approved, do what you need to do”) and requested resumption. Whole-source SFT preparation is implemented, tested and measured in three registered runs. The latest candidate passes structural checks but fails the content-quality gate. See [preparation evidence](data/COMPLETE_SOURCE_SFT.md).
 
-The user then accepted a separate label fix on the existing 512-token rows (DEC-006). EXP-20261003-004 is that file. EXP-20261003-005 finished training it to `host_finetune/output/lemkin_lora_relabel`. Trainer defaults and the repaired adapter weights were left in place. Generation results for the new adapter do not exist yet. On 2026-10-04 a separate CPU job embedded that file's train rows into Chroma collection `lemkin_train_only` (21,194 documents). It does not replace `lemkin_content` and was not part of the training step. See [state](project_state.md).
+The user then accepted a separate label fix on the existing 512-token rows (DEC-006). EXP-20261003-004 is that file. EXP-20261003-005 finished training it to `host_finetune/output/lemkin_lora_relabel`. Trainer defaults and the repaired adapter weights were left in place. Generation results for the new adapter do not exist yet. On 2026-10-04 a separate CPU job logged Chroma collection `lemkin_train_only` at 21,194 documents. The persisted index used by later retrieval has 21,193 documents, with `train_26148` absent. It does not replace `lemkin_content` and was not part of the training step. See [state](project_state.md).
 
 Separate three questions: what evidence grounds an answer; how the author expresses it; which source material reliably represents that author. Measure grounding, style, task completion, and copying separately. Compare complexity against simpler baselines.
 
@@ -26,15 +26,20 @@ Preserve AGENTS.md lifecycle labels: **PROPOSED, IMPLEMENTED, TESTED, MEASURED, 
 - `research/derived/demo1rubric(1).pdf`, pages 1–3: preprocessing, train/test preparation, analytics, ongoing ML evidence, slides and video. The saved page lists October 6 at noon; capture footer is September 21, 2026. Current LMS deadline/timezone has not been verified.
 - Ontological RAG is a user-reported professor requirement. Exact acceptance language was not found in these rubric pages. Preserve the requirement without equating it with generic GraphRAG or assuming LightRAG is mandatory.
 
+## Evaluation benchmark
+
+`data/openai_ft/lemkin_gold_eval.jsonl` (30 topics, SHA-256 `d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e`) is the established development and comparison benchmark. The train-only index record that reuses the identifier DEC-007 keeps gold-overlap families out of that index. The earlier DEC-007 is the voice-preference decision. The same topics were reused while prompts and retrieval were compared, so the file is not an untouched final test. Keep the file and the published results. New ontology work should tune on new questions, then confirm on an independent final set. A deeper leakage audit is TASK-002 in `docs/project/tasks.json`. That audit is not a blocker for this governance layer.
+
 ## Navigation and maintenance
 
+- [Operational snapshot](project/state.json), [tasks](project/tasks.json), [handoff](project/HANDOFF.md), [what to load](project/README.md)
 - [State and conflicts](project_state.md), [next task](PLAN.md), [decisions](DECISION_LOG.md)
 - [Architecture](architecture/ARCHITECTURE.md), [proposed experiments](architecture/EXPERIMENT_MATRIX.md)
 - [Data dictionary, provenance, cleaning](data/DATA_PROVENANCE.md), [splits](data/DATA_SPLITS.md), [current hashes](data/artifact_hashes.csv)
 - [Evaluation](evaluation/EVALUATION_PLAN.md), [experiment inventory](experiment_inventory.csv)
 - [Research index](research/INDEX.md), [model naming](research/model_catalog.md), [rubric mapping](rubric_matrix.md)
 
-Keep existing lowercase state/rubric paths canonical; do not create competing state files. Keep research/project documents out of the persona corpus. Raw sources and historical experiments stay immutable. Never change split ownership without explicit approval, fabricate metrics, reuse old slide scores as current results, or silently change accepted decisions. Update state, plan, decisions and run records as work progresses.
+Keep existing lowercase narrative paths canonical. DEC-011 adds `docs/project/state.json` as the operational snapshot; it does not replace this file or `project_state.md`. Keep research/project documents out of the persona corpus. Raw sources and historical experiments stay immutable. Never change split ownership without explicit approval, fabricate metrics, reuse old slide scores as current results, or silently change accepted decisions. Update state, plan, decisions and run records as work progresses.
 
 ## Terms and open assumptions
 

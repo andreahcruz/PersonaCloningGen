@@ -1,0 +1,39 @@
+experiment_id: EXP-20261126-006-dpo-memory-optimization
+timestamp: "2026-11-26T19:50:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-006-dpo-memory-optimization/config/probe.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-006-dpo-memory-optimization/config/diagnose_checkpoint.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261126-006-dpo-memory-optimization/config/stress.py"
+status: complete
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "original pairs from EXP-20261124-001; longest train document from EXP-20261110-009 config/longest_written.json, split train, source_line 2628"
+  source_hashes:
+    topics_sha256: "n/a; development topics were not read"
+  processed_dataset_hash: "no new preference file was written"
+  split_manifest_hash: "assignments were not changed"
+  gold_eval_hash: "n/a; the 30-topic gold file was not read"
+rag:
+  persona_profile_hash: "n/a; persona off"
+  chroma_collection: "n/a; retrieval off"
+  index_version_or_snapshot: "n/a; LightRAG off"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed; loaded only, not saved"
+  config: "diagnostic chunked DPO log probability; 1024-token logit chunks; cuDNN SDPA; no persistent training"
+  random_seed: "n/a; no sampling"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; no generation scoring"
+  judge_config: "confirmation panel and the 32-topic test were not read"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; trl 0.24.0; peft 0.19.1; bitsandbytes 0.49.2; unsloth 2026.5.2; unsloth_zoo 2026.5.1; liger_kernel imports"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "no generations and no saved adapter"
+  metrics: "metrics/optimization.json; metrics/checkpoint_inactive.json; metrics/stress.json"
+  warnings_and_failures: "Gradient elements miss the predeclared 1e-3 absolute tolerance by up to 0.039. The 13471-token stress step reserved 16544 MiB, above the 16303 MiB device, while device-used stayed at 15861 MiB. 16384 tokens were not run. No adapter was saved."

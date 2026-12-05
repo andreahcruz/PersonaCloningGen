@@ -1,0 +1,328 @@
+{
+  "component": "facts",
+  "status": "valid",
+  "result": {
+    "claims": [
+      {
+        "id": "A_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text discusses the excitement and focus on fundraising for startups, indicating that founders often find themselves caught up in this process."
+      },
+      {
+        "id": "A_c2",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text mentions spending countless hours perfecting pitches and networking with potential investors, which aligns with the claim."
+      },
+      {
+        "id": "A_c3",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text advises adopting a mindset where every decision reflects the assumption that the next round of funding may not come, supporting the claim."
+      },
+      {
+        "id": "A_c4",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a numbered list item and does not assert a real-world event or state."
+      },
+      {
+        "id": "A_c5",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a numbered list item and does not assert a real-world event or state."
+      },
+      {
+        "id": "A_c6",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a numbered list item and does not assert a real-world event or state."
+      },
+      {
+        "id": "A_c7",
+        "label": "not_applicable",
+        "evidence_ids": [],
+        "reason": "The claim is a numbered list item and does not assert a real-world event or state."
+      },
+      {
+        "id": "A_c8",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text explicitly advises shifting away from expecting the next round of funding, supporting the claim."
+      },
+      {
+        "id": "B_c1",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text mentions that Seed rounds have increased by an average of 17% from Q1 to Q2, supporting the claim."
+      },
+      {
+        "id": "B_c2",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text indicates that Seed investors are less active compared to the peak of startup investing in late 2021, supporting the claim."
+      },
+      {
+        "id": "B_c3",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text states that venture capital investment declined 30% in the last quarter compared to the same period in 2021, supporting the claim."
+      },
+      {
+        "id": "B_c4",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text mentions that angel investments dropped 22%, while growth-stage investments held steady, supporting the claim."
+      },
+      {
+        "id": "B_c5",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text notes that globally, VC investment fell 27% in the first half of the year compared to the previous six months, supporting the claim."
+      },
+      {
+        "id": "B_c6",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim asserts a specific market performance that is not directly supported or contradicted by the evidence provided."
+      },
+      {
+        "id": "B_c7",
+        "label": "unverifiable",
+        "evidence_ids": [],
+        "reason": "The claim is an anecdotal statement that does not provide enough context to verify or contradict it with the given evidence."
+      },
+      {
+        "id": "B_c8",
+        "label": "supported",
+        "evidence_ids": [
+          "SOURCE"
+        ],
+        "reason": "The source text describes the current market as the toughest since the dot-com bubble burst, supporting the claim."
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:59:25.4417242Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text discusses the excitement and focus on fundraising for startups, indicating that founders often find themselves caught up in this process.\"},{\"id\":\"A_c2\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text mentions spending countless hours perfecting pitches and networking with potential investors, which aligns with the claim.\"},{\"id\":\"A_c3\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text advises adopting a mindset where every decision reflects the assumption that the next round of funding may not come, supporting the claim.\"},{\"id\":\"A_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a numbered list item and does not assert a real-world event or state.\"},{\"id\":\"A_c5\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a numbered list item and does not assert a real-world event or state.\"},{\"id\":\"A_c6\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a numbered list item and does not assert a real-world event or state.\"},{\"id\":\"A_c7\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"The claim is a numbered list item and does not assert a real-world event or state.\"},{\"id\":\"A_c8\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text explicitly advises shifting away from expecting the next round of funding, supporting the claim.\"},{\"id\":\"B_c1\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text mentions that Seed rounds have increased by an average of 17% from Q1 to Q2, supporting the claim.\"},{\"id\":\"B_c2\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text indicates that Seed investors are less active compared to the peak of startup investing in late 2021, supporting the claim.\"},{\"id\":\"B_c3\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text states that venture capital investment declined 30% in the last quarter compared to the same period in 2021, supporting the claim.\"},{\"id\":\"B_c4\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text mentions that angel investments dropped 22%, while growth-stage investments held steady, supporting the claim.\"},{\"id\":\"B_c5\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text notes that globally, VC investment fell 27% in the first half of the year compared to the previous six months, supporting the claim.\"},{\"id\":\"B_c6\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim asserts a specific market performance that is not directly supported or contradicted by the evidence provided.\"},{\"id\":\"B_c7\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim is an anecdotal statement that does not provide enough context to verify or contradict it with the given evidence.\"},{\"id\":\"B_c8\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The source text describes the current market as the toughest since the dot-com bubble burst, supporting the claim.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 9856111700,
+        "load_duration": 4819200,
+        "prompt_eval_count": 2118,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 604780000,
+        "eval_count": 690,
+        "eval_duration": 9146006000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "As founders, we often find ourselves caught up in the excitement of fundraising.",
+        "sentence_index": 1
+      },
+      {
+        "id": "A_c2",
+        "text": "We spend countless hours perfecting our pitch, networking with potential investors, and preparing for meetings that can make or break our startup's future.",
+        "sentence_index": 2
+      },
+      {
+        "id": "A_c3",
+        "text": "To prepare for this inevitable scenario, I want you to adopt a mindset where every decision reflects the assumption that the next round never comes.",
+        "sentence_index": 12
+      },
+      {
+        "id": "A_c4",
+        "text": "1.",
+        "sentence_index": 15
+      },
+      {
+        "id": "A_c5",
+        "text": "2.",
+        "sentence_index": 19
+      },
+      {
+        "id": "A_c6",
+        "text": "3.",
+        "sentence_index": 22
+      },
+      {
+        "id": "A_c7",
+        "text": "4.",
+        "sentence_index": 25
+      },
+      {
+        "id": "A_c8",
+        "text": "We must shift away from expecting the next round of funding.",
+        "sentence_index": 43
+      },
+      {
+        "id": "B_c1",
+        "text": "For example, Seed rounds have gone up by an average of 17% from Q1 to Q2 — so far this year alone.",
+        "sentence_index": 5
+      },
+      {
+        "id": "B_c2",
+        "text": "Seed investors aren’t as active today as they were at the peak of startup investing in late 2021.",
+        "sentence_index": 7
+      },
+      {
+        "id": "B_c3",
+        "text": "In the US, venture capital investment declined 30% last quarter compared to the same period in 2021.",
+        "sentence_index": 8
+      },
+      {
+        "id": "B_c4",
+        "text": "While growth-stage investments (Series B and above) held steady, angel investments dropped 22%.",
+        "sentence_index": 9
+      },
+      {
+        "id": "B_c5",
+        "text": "This trend isn’t limited to just US VCs; globally, VC investment fell 27% in the first half of this year versus the previous six months.",
+        "sentence_index": 10
+      },
+      {
+        "id": "B_c6",
+        "text": "Last week, Nasdaq composite stocks rose 6%, while tech-heavy Nasdaq Composite ended flat.",
+        "sentence_index": 12
+      },
+      {
+        "id": "B_c7",
+        "text": "I saw this with several companies I worked with pre-pandemic.",
+        "sentence_index": 21
+      },
+      {
+        "id": "B_c8",
+        "text": "And we’re living through the toughest market since the dot-com bubble burst.",
+        "sentence_index": 50
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "TIRED:  “We’re raising a small $3m round before we do a Big $20m Series A later this year”\nWIRED:  “We’re raising $3m to build a $100m+ business.  Period.”\n\nI wrote a version of this post just a few months back, but since then, the venture markets in many ways have deteriorated further.  Cloud stocks are back to where they were 3 years ago, but that’s with tremendous revenue growth since then.  Valuations are down a stunning 75% from their peak last year.  It took a quarter or two to sink in in venture, but now the effects are clear:\nMuch of the growth market (Series B and later) has simply stopped investing, period\n.  They are still looking for an outlier deal, something growing at such insane rates it clearly will be worth $10B+ even in today’s world, but other than that, growth is mostly on hold.\nThe Series A market is still somewhat alive, but there is little appetite for high burn rates and “next round risk”\n.  Series A rounds are much harder to close, not just because valuations are down, but even more, because there’s no Series B backstop coming.  The money may have to last … forever.\nThe Seed market in Venture is active, mainly because it can go long.  But only up to a point\n.  Seed investors have such long time horizons that they expect up and down markets.  But … they still need the Series A, B, and C markets to carry the ball down the field.  With those markets much tighter, and even frozen, it puts a lot of pressure on.  Seed investors are looking for folks that are more capital efficient.  And inherently expecting more of them to fail due to lack of next-round capital.\nAnd perhaps most importantly\nFolks that raised significant money in the past 2 years may no longer be fundable — ever.\nIf you last raised at $100m, $200m+ valuation, you simply may never grow into that valuation if your growth has slowed, as it has for many,\nAs Jessica Baratos of Salesforce Ventures’s Jessica Bartos\nnoted\n, it’s now been an 18 month downturn really in SaaS investing:\nThe bottom line is this, and I think it’s the one message most founders haven’t heard yet.\nToday, you just have to\nassume\nthe next round isn’t coming.\nAt least until you are 90%+ sure you’ve got a real VC that wants to lead the next round, for sure.\nThat’s the way it used to be.  I remember when my Series Seed investor told me this back in the day, and it sunk in.  “Assume there’s no more money coming.”\nThis generally means your capital will have to stretch twice as long as you’d planned.  It can often be a big bummer.\nBut right now, it’s just prudent to assume the next round isn’t coming.  It almost certainly isn’t, for now, at Series B or later.  That makes Series A much harder.  And so on.\n100%\n— TJ Nahigian (@tjnahigian)\nJanuary 31, 2023"
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "A_c5",
+                "A_c6",
+                "A_c7",
+                "A_c8",
+                "B_c1",
+                "B_c2",
+                "B_c3",
+                "B_c4",
+                "B_c5",
+                "B_c6",
+                "B_c7",
+                "B_c8"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 16,
+        "maxItems": 16
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

@@ -1,0 +1,14 @@
+{
+  "method_id": "M-APR",
+  "legacy_handoff_number": 8,
+  "name": "Authorial perspective reframing",
+  "kind": "data_transform",
+  "compute": "cpu_for_paraphrase_prep_gpu_if_training",
+  "initialization": "base_model_then_optional_sft",
+  "full_experiment_runnable": false,
+  "frozen_test": "experiments/EXP-20261118-001-controlled-blog-sft/FROZEN_TEST_SAMPLE.jsonl",
+  "frozen_test_use": "closed",
+  "development_comparison": "validation titles only; do not retune on EXP-20261121-008",
+  "baseline": "checkpoint 250, one-line blog prompt, retrieval off, unless the paper requires a different no-intervention control",
+  "evaluator": "host_finetune.persona_evaluator october-2026.v1"
+}

@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Uses concise paragraphs, actionable framing, and practical contrasts. The text is direct and conversational, with a rhythm that is straightforward and to the point, similar to the style excerpts."
+    },
+    "B": {
+      "author_style": 2,
+      "observations": "Lacks the plain diction and concise paragraphs of the style excerpts. The text is more verbose and less direct, with a focus on analogies and explicit tradeoffs that are not characteristic of the excerpts."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:55:52.7913573Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Uses concise paragraphs, actionable framing, and practical contrasts. The text is direct and conversational, with a rhythm that is straightforward and to the point, similar to the style excerpts.\"},\"B\":{\"author_style\":2,\"observations\":\"Lacks the plain diction and concise paragraphs of the style excerpts. The text is more verbose and less direct, with a focus on analogies and explicit tradeoffs that are not characteristic of the excerpts.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1591030900,
+        "load_duration": 4206000,
+        "prompt_eval_count": 1085,
+        "prompt_eval_cached_count": 443,
+        "prompt_eval_duration": 194964000,
+        "eval_count": 99,
+        "eval_duration": 1279244000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "linkedin",
+    "style_excerpts": [
+      {
+        "id": "anchor_linkedin_1",
+        "text": "Things we do at SaaStr we couldn’t 180 days ago: - Have 40,000+ conversations with founders on our AI - Rewrite our core flows on SaaStr website with Loveable + Claude Code - Automate outbound to 20,000 alumni of our events - Generate $600,000 in pipeline without a human A good start to 2025. Let’s see what 2H’25 brings."
+      },
+      {
+        "id": "anchor_linkedin_2",
+        "text": "I think the hype around “vibe coding” has confused what it really does, and why it’s actually so disruptive. It’s not about “one shotting” Salesforce or Notion. That’s just not possible. You can’t build anything like that in 100 days let alone 5 minuets. You can’t just imagine a complex B2B app and out it comes in one prompt, minutes later. But it’s better than that. Vibe coding is about talking to an AI agent in Plain English and having them build what you want. Without needing developers. That is super powerful. It may still take weeks or even months to get a decent v1 build. One that isn’t just"
+      }
+    ],
+    "A": "You want to build the world’s best team?\nBuild the world’s best product.\nA great team will help you get there faster,\nbut only a truly exceptional product will attract that talent.\n\nThe best engineers don’t just join companies — they build them.\nIf your company isn’t the most interesting place to work at any given time,\nthey’ll go somewhere else.\nAnd if you’re building something truly innovative but haven’t yet proven its value,\nyou may need to hire very early before others catch on.\nBut even then, it takes a lot of effort to make this work.\nIt doesn’t scale easily.\n1. Hire early when you have something unique,\nand can offer stock options to someone who wants to be part of something revolutionary.\n2. But focus first on getting your core team built:\nif you’re too small for outside engineering hires, spend all your time finding and recruiting top talent internally.\nThen hire more once you’ve created a critical mass.\nThis helps prevent burnout and makes everyone more productive.",
+    "B": "What is the #1 thing that will determine whether your startup succeeds or fails? Is it your product-market fit? Your fundraising strategy? No - it's who you hire.\n\nAs a founder, your team will either make you or break you. And when I say \"your\" team, I mean the people you bring on board from day one. You can't just assemble a bunch of talented individuals and expect them to magically form a cohesive unit. That's like trying to build a plane by snapping together random parts without any blueprint.\n\nHere's an explicit tradeoff you need to consider:\n\nYou want founders who are experienced but may lack the passion for your specific mission.\nOr, you want passionate beginners who don't know what they're getting themselves into.\n\n2 key takeaways:\n\n1. **Hire for culture first**: When interviewing candidates, ask behavioral questions that assess their values, work ethic, and willingness to adapt. This ensures you get people who share your company's DNA.\n2. **Develop talent before scaling**: Focus on building strong relationships with early hires and provide opportunities for growth and mentorship. Don't rush to scale until your team has developed the skills and expertise needed to support rapid expansion."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

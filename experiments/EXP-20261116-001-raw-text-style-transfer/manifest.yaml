@@ -1,0 +1,44 @@
+experiment_id: EXP-20261116-001-raw-text-style-transfer
+timestamp: 2026-11-16T03:30:00-08:00
+status: measured
+execution_commands:
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261116-001-raw-text-style-transfer/config/preflight_static.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261116-001-raw-text-style-transfer/config/build_dataset.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261116-001-raw-text-style-transfer/config/preflight_load.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261116-001-raw-text-style-transfer/config/train.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261116-001-raw-text-style-transfer/config/transfer_verify.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261116-001-raw-text-style-transfer/config/generate_panel.py
+  - host_finetune\.venv\Scripts\python.exe -B experiments/EXP-20261116-001-raw-text-style-transfer/config/score_panel.py
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/config/admitted_documents.jsonl
+  source_hashes:
+    admitted_documents: a953f84ece3cda67cf2d4ea5b9d7f938be202f8491f46aa6bbee4d96f5b1f441
+    train_sequences: 06e339e1cdc0bffef0076a0f3069d08fc64f41fe53688f33218403d2504110b2
+  processed_dataset_hash: 06e339e1cdc0bffef0076a0f3069d08fc64f41fe53688f33218403d2504110b2
+  split_manifest_hash: n/a
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+rag:
+  persona_profile_hash: 0f97c8be314bba99bd88a34394ed262f4f56efaadef70f049bcb842e60f1a358
+  chroma_collection: n/a
+  index_version_or_snapshot: n/a
+  embedding_model: n/a
+model:
+  model_name: meta-llama/Llama-3.1-8B
+  model_or_adapter_hash: 0c441f6933b65a7397e0877c31513872ba389cb0854cd70eaf4803a8c9ec846f
+  config: metrics/preflight_static.json
+  random_seed: 42
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: qwen2.5:14b
+  judge_config: october-2026.v1, writing_order_holds, retrieval off. Checkpoint 250 rows were reused from EXP-20261114-004 arm B. The unmodified baseline was regenerated on the same one-line prompt.
+environment:
+  python_version: 3.11.9
+  package_snapshot: transformers 5.5.0, torch 2.10.0+cu128, peft 0.19.1, bitsandbytes 0.49.2, unsloth 2026.5.2
+  hardware: Windows RTX 5070 Ti, 16303 MiB. Clean-pass training 2294 seconds, GPU peak allocated 9838275584 bytes, minimum available RAM 1105207296 bytes.
+outputs:
+  raw: raw/generations.jsonl
+  metrics: metrics/comparison.json
+  warnings_and_failures: The first attempt stopped at step 56 on a 3.21 GiB fused-loss allocation. A resume from checkpoint 50 repeated six windows and was archived in raw/repeated_window_run. The reported adapter is the later uninterrupted pass. The base snapshot does not contain tokenizer.json; the verified shared Llama 3.1 vocabulary was copied locally and was not downloaded. No style tag was added.

@@ -1,0 +1,14 @@
+{
+  "blogs": [
+    {"key": "blog-a", "panel": "reused", "seed": 2986909, "adapters": ["pass2", "joint-60", "joint-120", "joint-180"], "instruction": "Write a blog post in the style of Jason Lemkin about: when a seed-stage founder should hire a recruiter"},
+    {"key": "blog-b", "panel": "reused", "seed": 2986910, "adapters": ["pass2", "joint-60", "joint-120", "joint-180"], "instruction": "Write a blog post in the style of Jason Lemkin about: multi-product packaging after the first product is working"},
+    {"key": "blog-c", "panel": "reused", "seed": 2986911, "adapters": ["pass2", "joint-60", "joint-120", "joint-180"], "instruction": "Write a blog post in the style of Jason Lemkin about: what changes when expansion revenue goes flat"},
+    {"key": "blog-d", "panel": "fresh", "seed": 2986921, "adapters": ["pass2", "joint-120"], "instruction": "Write a blog post in the style of Jason Lemkin about: founder-led sales"},
+    {"key": "blog-e", "panel": "fresh", "seed": 2986922, "adapters": ["pass2", "joint-120"], "instruction": "Write a blog post in the style of Jason Lemkin about: when a VP of sales should still carry a personal quota"}
+  ],
+  "architecture": [
+    {"key": "arch-blog", "medium": "blog", "seed": 2986921, "arms": ["B", "C"], "instruction": "Write a blog post in the style of Jason Lemkin about: founder-led sales"},
+    {"key": "arch-x", "medium": "x", "seed": 2986931, "arms": ["A", "B", "C"], "instruction": "Write an X post in the style of Jason Lemkin about: founder-led sales"},
+    {"key": "arch-li", "medium": "linkedin", "seed": 2986932, "arms": ["A", "B", "C"], "instruction": "Write a LinkedIn post in the style of Jason Lemkin about: founder-led sales"}
+  ]
+}

@@ -1,0 +1,39 @@
+experiment_id: EXP-20261201-002-application-resolution
+timestamp: "2026-12-01T07:45:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-002-application-resolution/config/retrieve_new.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-002-application-resolution/config/run.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-002-application-resolution/config/run.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-002-application-resolution/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "development rows of experiments/EXP-20261120-002-reverse-instruction-sft/FROZEN_EVALUATION_TOPICS.jsonl"
+  source_hashes:
+    prior_runs: "EXP-20261201-001 raw/runs.jsonl reused as the historical and topic-conditioned controls"
+  processed_dataset_hash: "no dataset was rewritten"
+  split_manifest_hash: "assignments were not changed"
+  gold_eval_hash: "n/a; gold, the 64-title panel, and the 376 reserved families were not read"
+rag:
+  persona_profile_hash: "a9e9831e58218496bd1d195e1f360a0245c6a99fb4f5f15bb6e6a68086b3f513"
+  chroma_collection: "lemkin_train_only count 21193"
+  index_version_or_snapshot: "artifacts/lightrag/model_f/storage_expand_v1_snapshot queried through the EXP-20261201-001 copy"
+  embedding_model: "nomic-embed-text"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit revision f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a"
+  config: "pass 2; temperature 0.7; top_p 0.9; repetition_penalty 1.15; no training"
+  random_seed: "topic seeds from the development rows; context seeds 2986401 and 2986402; boundary seed 29863"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge is not used"
+  judge_config: "train-owned style distance, topic coverage, ending class, required-string and distractor checks"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; bitsandbytes 0.49.2"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/runs.jsonl and raw/retrieval_new.json"
+  metrics: "metrics/boundary.json, metrics/scored.jsonl, metrics/summary.json"
+  warnings_and_failures: "Four confirmation X rows used the compact prompt by mistake and are marked invalid_prompt_bug. Fresh length-guided X posts hit 256 tokens. Supplied figures were not used. No memory abort and no weights were trained."

@@ -1,0 +1,26 @@
+[W1110 00:56:28.000000000 sdp_utils.cpp:771] Warning: Torch was not compiled with flash attention. (function can_use_flash_attention)
+[W1110 00:56:28.000000000 sdp_utils_cpp.h:426] Warning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 32, 512, 128], Key sizes(): [1, 8, 512, 128], Value sizes(): [1, 8, 512, 128] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (function check_batch_size_and_num_heads_dense)
+explicit_causal_mask SDPBackend.FLASH_ATTENTION REJECTED RuntimeError('No available kernel. Aborting execution.')
+[W1110 00:56:28.000000000 sdp_utils.cpp:771] Warning: Torch was not compiled with flash attention. (function can_use_flash_attention)
+[W1110 00:56:28.000000000 sdp_utils_cpp.h:426] Warning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 32, 512, 128], Key sizes(): [1, 8, 512, 128], Value sizes(): [1, 8, 512, 128] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (function check_batch_size_and_num_heads_dense)
+explicit_causal_mask SDPBackend.EFFICIENT_ATTENTION REJECTED RuntimeError('No available kernel. Aborting execution.')
+[W1110 00:56:28.000000000 sdp_utils.cpp:771] Warning: Torch was not compiled with flash attention. (function can_use_flash_attention)
+[W1110 00:56:28.000000000 sdp_utils_cpp.h:426] Warning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 32, 512, 128], Key sizes(): [1, 8, 512, 128], Value sizes(): [1, 8, 512, 128] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (function check_batch_size_and_num_heads_dense)
+C:\Users\okevi\SJSU\DATA298\298P\host_finetune\.venv\Lib\site-packages\torch\profiler\profiler.py:217: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+explicit_causal_mask SDPBackend.CUDNN_ATTENTION PASS 
+[W1110 00:56:30.000000000 sdp_utils.cpp:771] Warning: Torch was not compiled with flash attention. (function can_use_flash_attention)
+[W1110 00:56:30.000000000 sdp_utils_cpp.h:426] Warning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 32, 512, 128], Key sizes(): [1, 8, 512, 128], Value sizes(): [1, 8, 512, 128] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (function check_batch_size_and_num_heads_dense)
+causal_flag SDPBackend.FLASH_ATTENTION REJECTED RuntimeError('No available kernel. Aborting execution.')
+[W1110 00:56:30.000000000 sdp_utils.cpp:771] Warning: Torch was not compiled with flash attention. (function can_use_flash_attention)
+[W1110 00:56:30.000000000 sdp_utils_cpp.h:426] Warning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 32, 512, 128], Key sizes(): [1, 8, 512, 128], Value sizes(): [1, 8, 512, 128] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (function check_batch_size_and_num_heads_dense)
+causal_flag SDPBackend.EFFICIENT_ATTENTION REJECTED RuntimeError('No available kernel. Aborting execution.')
+[W1110 00:56:30.000000000 sdp_utils.cpp:771] Warning: Torch was not compiled with flash attention. (function can_use_flash_attention)
+[W1110 00:56:30.000000000 sdp_utils_cpp.h:426] Warning: For dense input, both fused kernels require query, key and value to have the same num_heads. Query.sizes(): [1, 32, 512, 128], Key sizes(): [1, 8, 512, 128], Value sizes(): [1, 8, 512, 128] instead. To broadcast dense inputs, try using unsqueeze and expand_to before passing them into the kernel. (function check_batch_size_and_num_heads_dense)
+causal_flag SDPBackend.CUDNN_ATTENTION PASS 
+[W1110 00:56:31.000000000 sdp_utils.cpp:771] Warning: Torch was not compiled with flash attention. (function can_use_flash_attention)
+expanded_kv SDPBackend.FLASH_ATTENTION REJECTED RuntimeError('No available kernel. Aborting execution.')
+[W1110 00:56:31.000000000 sdp_utils.cpp:771] Warning: Torch was not compiled with flash attention. (function can_use_flash_attention)
+expanded_kv SDPBackend.EFFICIENT_ATTENTION PASS 
+[W1110 00:56:31.000000000 sdp_utils.cpp:771] Warning: Torch was not compiled with flash attention. (function can_use_flash_attention)
+expanded_kv SDPBackend.CUDNN_ATTENTION PASS 

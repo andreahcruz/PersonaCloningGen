@@ -1,0 +1,50 @@
+{
+  "module": "base_model.model.model.layers.0.self_attn.q_proj",
+  "lora_a_shape": [
+    8,
+    4096
+  ],
+  "lora_b_shape": [
+    4096,
+    8
+  ],
+  "initialized_style_b_max_abs": 0.0,
+  "quantization": "nf4",
+  "compute_dtype": "bfloat16",
+  "dropout": 0.0,
+  "unsloth_note": "A prior run with dropout 0.1 patched 0 QKV layers and its cached step differed from the full forward by 0.82 logit units. This run uses dropout 0 so Unsloth can patch QKV.",
+  "basis_shape": [
+    4096,
+    8
+  ],
+  "input_dim": 4096,
+  "singular_values": [
+    0.5904797315597534,
+    0.5869652032852173,
+    0.5847518444061279,
+    0.5820581316947937,
+    0.5775898694992065,
+    0.5731462240219116,
+    0.5696858763694763,
+    0.5564256310462952
+  ],
+  "diagnostic_copied_into_style_b": false,
+  "zero_strength_max_abs": 0.0,
+  "deflated_input_component_max_abs": 0.006917275488376617,
+  "deflation_changes_output": true,
+  "style_lora_a_grad_at_zero_b": false,
+  "style_lora_b_grad": true,
+  "input_grad": true,
+  "style_lora_a_grad_after_nonzero_b": true,
+  "checkpointed_backward_ran": true,
+  "checkpointed_style_lora_a_grad": true,
+  "cache_without_hook_max_abs": 0.8984375,
+  "cache_last_logit_max_abs": 0.8984375,
+  "model_forward_hook_effect": 0.0,
+  "cached_step_hook_effect": 0.0,
+  "save_load_max_abs": 0.0,
+  "diagnostic_adapter_saved": false,
+  "style_adapter_path": null,
+  "peak_allocated_mib": 5771.9,
+  "pass": false
+}

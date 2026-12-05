@@ -1,0 +1,41 @@
+experiment_id: EXP-20261122-008-styleadapted-identifier
+timestamp: "2026-11-22T18:40:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261122-008-styleadapted-identifier/config/build_sequences.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261122-008-styleadapted-identifier/config/verify_smoke.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261122-008-styleadapted-identifier/config/train.py full"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261122-008-styleadapted-identifier/config/transfer_verify.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261122-008-styleadapted-identifier/config/generate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261122-008-styleadapted-identifier/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261116-001-raw-text-style-transfer/config/train_sequences.jsonl"
+  source_hashes:
+    exp001_sequences: "06e339e1cdc0bffef0076a0f3069d08fc64f41fe53688f33218403d2504110b2"
+  processed_dataset_hash: "4c307ef150c4cd2a77924c1d27158e5921d680f56477b64b0bf2e453af977125"
+  split_manifest_hash: "n/a: the 1,637 train blogs are the EXP-001 set, with the style identifier added"
+  gold_eval_hash: "n/a: the 30-topic gold file and the 32-topic test are not used"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "meta-llama/Llama-3.1-8B NF4 base; delta applied to unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit snapshot f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "6a26e68aad5382a73c6d94332f7a0441f0a08d2802e8d5846177c5252d195fcc"
+  config: "identifier Blog post written by [[Jason Lemkin]]. rank 16 alpha 32 lr 1e-4 cosine warmup 0.03 103 steps seed 42; inference uses the frozen title line"
+  random_seed: 42
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October evaluators; summarize_paired seed 298; development titles only"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; unsloth 2026.5.2; transformers 5.5.0"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 15.92 GB"
+outputs:
+  raw: "config/train_sequences.jsonl; PAIRED_GENERATIONS.jsonl"
+  metrics: "DEVELOPMENT_RESULTS.md; metrics/development_contrasts.json; metrics/training.json; metrics/transfer.json"
+  warnings_and_failures: "Host RAM stopped the first process at step 57. Resume from checkpoint-57 finished step 103. Neither transfer passed the development rule. Confirmation was not run."

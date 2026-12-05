@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Uses direct address, plain diction, and conversational rhythm. Includes concise paragraphs and actionable framing, but lacks the personal touch and specific examples of the excerpts."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Matches the plain diction and conversational tone of the excerpts. Uses concise paragraphs and actionable framing, includes a specific hypothetical example, and mirrors the excerpt's predictive and analytical style."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:56:25.549089Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Uses direct address, plain diction, and conversational rhythm. Includes concise paragraphs and actionable framing, but lacks the personal touch and specific examples of the excerpts.\"},\"B\":{\"author_style\":4,\"observations\":\"Matches the plain diction and conversational tone of the excerpts. Uses concise paragraphs and actionable framing, includes a specific hypothetical example, and mirrors the excerpt's predictive and analytical style.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1530178300,
+        "load_duration": 4205900,
+        "prompt_eval_count": 1163,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 329432000,
+        "eval_count": 90,
+        "eval_duration": 1144148000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "blog",
+    "style_excerpts": [
+      {
+        "id": "anchor_blog_1",
+        "text": "“Thanks for the discussion, but we’ve have 4 years more on our contract with your competitor.  Talk to you in a few years.”\n— email forwarded from SaaStr community CEO a little ways back\n_______\nOnce you’ve been selling for even a little while, you’ll start to assemble a list of the common “objections” to buying your app.  These so-called objections will bother you, not because they are wrong per se — but because they are coming from\nleads\n.  Truly qualified leads and prospects. Especially, in-bound leads.\nI mean — why did the prospect even bother to in-bound if they aren’t interested in buying?\nIt’s the most common objection"
+      },
+      {
+        "id": "anchor_blog_2",
+        "text": "SaaStr Annual 2021 is back and better than ever this year in the SF Bay Area — 100% outdoors, 100% vaccinated, 100% tested, and 100% awesome.\nBut many of you can’t make the trek this year, so we’ve added a\nFREE Digital Day\n!  Speakers include:\nPresident of Shopify\nCEO of YCombinator\nCEO of Checkr\nCEO of Neo4j\nCEO of Automation Anywhere\nCEO of Xactly\nCMO of Blackline\nCMO of Atlassian\nCEO mmhmm\nCEO SendBird\nCMO Canva\nVPE Freshworks\nVPP Loom\nCMO Tipalti\nCMO Atlassian\nCMO Miro\nVPM Workato\nVPS Dooly\nCEO Treasure Data\nCEO PartnerStack\nVPM Guru\nVPP Xero\nCRO Pilot\nCOO Dataiku\nVPCS Verifone\nGM Dropbox\nand much"
+      }
+    ],
+    "A": "The current public market has been brutal for SaaS companies.  And we haven’t seen a correction like this since the dot-com bust.\nThere is no question that it’s gotten very tough out there.  For every company raising money at high valuations, many others have struggled to raise even $10m at all.  I am seeing founders struggle to close deals they used to take for granted — even when their numbers look great.\nBut let me tell you something else:\nI’m seeing some pretty impressive companies get raised from scratch.  With no prior revenue.  And these companies are getting funded by top-tier VCs at $500m+ pre-money valuations.\nThis doesn’t mean anyone who raises money today will be successful tomorrow.  Or next year.  Or ever.  But what it does mean is that capital availability can sometimes create an environment where irrational exuberance prevails.\nSo here’s my prediction for the next few years:\nAbout half of all public SaaS companies trade below 5-6 times ARR.  Yes, really.  This may seem impossible right now, but bear with me on why I think it’s going to happen.  And how you should plan accordingly.",
+    "B": "**The Unsettling Reality of SaaS Valuations**\n\nLet's face it - public SaaS companies have become synonymous with growth at all costs. But beneath this veneer of explosive revenue expansion lies an uncomfortable truth: half of these publicly traded SaaS companies trade at under 6x annual recurring revenue (ARR) today.\n\nThat's right, for every successful Zoom or Shopify, there's another company like [hypothetical example] \"Catalyst Software\", which just went public last year but is now valued at less than $50 million despite generating over $30 million in ARR annually. It's clear that investors are increasingly skeptical about the long-term viability of many SaaS businesses.\n\nSo what does this mean? In our next post, we'll dive into some hard data on why so many SaaS startups struggle to achieve sustainable valuations, even after going public."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

@@ -1,0 +1,373 @@
+{
+  "rows": 250,
+  "decision": {
+    "ABSTAIN_UNCERTAIN": 58,
+    "AUTO_ACCEPT": 169,
+    "AUTO_REJECT": 23
+  },
+  "bucket": {
+    "abstain": 58,
+    "accept": 169,
+    "content_reject": 15,
+    "topic_reject": 8
+  },
+  "repairs": {
+    "2": 66,
+    "0": 152,
+    "1": 32
+  },
+  "model_calls": 551,
+  "elapsed_ms": 3343931,
+  "platforms": {
+    "linkedin": {
+      "rows": 150,
+      "decision": {
+        "ABSTAIN_UNCERTAIN": 27,
+        "AUTO_ACCEPT": 114,
+        "AUTO_REJECT": 9
+      },
+      "bucket": {
+        "abstain": 27,
+        "accept": 114,
+        "content_reject": 6,
+        "topic_reject": 3
+      },
+      "accepted": 114,
+      "accepted_tokens": 28874,
+      "accepted_class": {
+        "personal_anecdote": 12,
+        "original_argument": 102
+      },
+      "accepted_unchanged": 86,
+      "accepted_repaired": 28
+    },
+    "x": {
+      "rows": 100,
+      "decision": {
+        "AUTO_ACCEPT": 55,
+        "AUTO_REJECT": 14,
+        "ABSTAIN_UNCERTAIN": 31
+      },
+      "bucket": {
+        "accept": 55,
+        "content_reject": 9,
+        "abstain": 31,
+        "topic_reject": 5
+      },
+      "accepted": 55,
+      "accepted_tokens": 4515,
+      "accepted_class": {
+        "original_argument": 16,
+        "short_observation": 25,
+        "authentic_question": 7,
+        "personal_anecdote": 7
+      },
+      "accepted_unchanged": 45,
+      "accepted_repaired": 10
+    }
+  },
+  "accepted_tokens": 33389,
+  "examples": {
+    "accept": [
+      {
+        "review_id": "review-linkedin-002",
+        "source_document_id": "linkedin:1153",
+        "original_topic": "common mistakes of first-time founders",
+        "final_topic": "common mistakes of first-time founders",
+        "reasons": [
+          "supported"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-003",
+        "source_document_id": "linkedin:512",
+        "original_topic": "vibe coding platforms profitability",
+        "final_topic": "vibe coding platforms profitability",
+        "reasons": [
+          "supported"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-004",
+        "source_document_id": "linkedin:1383",
+        "original_topic": "honesty in sales reps",
+        "final_topic": "honesty in sales reps",
+        "reasons": [
+          "supported"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-005",
+        "source_document_id": "linkedin:470",
+        "original_topic": "receiving painful feedback",
+        "final_topic": "receiving painful feedback",
+        "reasons": [
+          "supported"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-006",
+        "source_document_id": "linkedin:1331",
+        "original_topic": "making up for slow sales quarters",
+        "final_topic": "sales teams struggle to recover from slow quarters",
+        "reasons": [
+          "causal_reversal"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-007",
+        "source_document_id": "linkedin:320",
+        "original_topic": "AI Agents vs Human Colleagues",
+        "final_topic": "AI Agents vs Human Colleagues",
+        "reasons": [
+          "supported"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-008",
+        "source_document_id": "linkedin:789",
+        "original_topic": "vendor migration requests",
+        "final_topic": "vendor responses to migration requests",
+        "reasons": [
+          "uncertain"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-009",
+        "source_document_id": "linkedin:761",
+        "original_topic": "AI Slow Roll in B2B and SaaS",
+        "final_topic": "AI Slow Roll in B2B and SaaS",
+        "reasons": [
+          "supported"
+        ]
+      }
+    ],
+    "content_reject": [
+      {
+        "review_id": "review-linkedin-016",
+        "source_document_id": "linkedin:1049",
+        "original_topic": "personalized experience in SaaS",
+        "final_topic": null,
+        "reasons": [
+          "third_party_quotation"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-041",
+        "source_document_id": "linkedin:730",
+        "original_topic": "SaaStr 2025 VIP Summits for CRO, CMO, CCO, and CFO",
+        "final_topic": null,
+        "reasons": [
+          "event_listing"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-046",
+        "source_document_id": "linkedin:1749",
+        "original_topic": "Joining an early-stage high-growth company",
+        "final_topic": null,
+        "reasons": [
+          "job_listing"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-111",
+        "source_document_id": "linkedin:1487",
+        "original_topic": "conflicting trends in SaaS and B2B software growth",
+        "final_topic": null,
+        "reasons": [
+          "third_party_quotation"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-118",
+        "source_document_id": "linkedin:1759",
+        "original_topic": "split opinions on VP of Sales candidate",
+        "final_topic": null,
+        "reasons": [
+          "third_party_quotation"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-145",
+        "source_document_id": "linkedin:1256",
+        "original_topic": "SaaS IPOs in 2021",
+        "final_topic": null,
+        "reasons": [
+          "third_party_quotation"
+        ]
+      },
+      {
+        "review_id": "review-x-003",
+        "source_document_id": "x:341",
+        "original_topic": "AI Agent Deployment Skills",
+        "final_topic": null,
+        "reasons": [
+          "third_party_quotation"
+        ]
+      },
+      {
+        "review_id": "review-x-017",
+        "source_document_id": "x:22096",
+        "original_topic": "ADP cutting off Zenefits' access to their system",
+        "final_topic": null,
+        "reasons": [
+          "link_pointer"
+        ]
+      }
+    ],
+    "topic_reject": [
+      {
+        "review_id": "review-linkedin-025",
+        "source_document_id": "linkedin:330",
+        "original_topic": "executive job seeker communication",
+        "final_topic": null,
+        "reasons": [
+          "job_listing"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-059",
+        "source_document_id": "linkedin:915",
+        "original_topic": "screening questions for VP of Sales",
+        "final_topic": null,
+        "reasons": [
+          "not_a_user_topic",
+          "job_listing"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-149",
+        "source_document_id": "linkedin:875",
+        "original_topic": "Networking opportunities for B2B CEOs and founders at SaaStr Annual",
+        "final_topic": null,
+        "reasons": [
+          "not_a_user_topic",
+          "event_listing"
+        ]
+      },
+      {
+        "review_id": "review-x-019",
+        "source_document_id": "x:10049",
+        "original_topic": "Stretch VP vs Didn't Really Do it VP",
+        "final_topic": null,
+        "reasons": [
+          "excessive_copying",
+          "uncertain"
+        ]
+      },
+      {
+        "review_id": "review-x-043",
+        "source_document_id": "x:11731",
+        "original_topic": "gender balance at SaaStr Annual",
+        "final_topic": null,
+        "reasons": [
+          "uncertain"
+        ]
+      },
+      {
+        "review_id": "review-x-071",
+        "source_document_id": "x:2054",
+        "original_topic": "hiring seasoned VPs in SaaS and B2B",
+        "final_topic": null,
+        "reasons": [
+          "job_listing"
+        ]
+      },
+      {
+        "review_id": "review-x-072",
+        "source_document_id": "x:21815",
+        "original_topic": "meeting founders at TechCrunch party",
+        "final_topic": null,
+        "reasons": [
+          "not_a_user_topic",
+          "event_listing"
+        ]
+      },
+      {
+        "review_id": "review-x-098",
+        "source_document_id": "x:2953",
+        "original_topic": "hiring a VP and their right hand person",
+        "final_topic": null,
+        "reasons": [
+          "job_listing"
+        ]
+      }
+    ],
+    "abstain": [
+      {
+        "review_id": "review-linkedin-001",
+        "source_document_id": "linkedin:275",
+        "original_topic": "AI BDR for inbound qualification",
+        "final_topic": null,
+        "reasons": [
+          "stance_stronger_than_post"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-010",
+        "source_document_id": "linkedin:270",
+        "original_topic": "evaluating a new VP's performance",
+        "final_topic": null,
+        "reasons": [
+          "uncertain"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-011",
+        "source_document_id": "linkedin:613",
+        "original_topic": "The Great Separation in the AI Age",
+        "final_topic": null,
+        "reasons": [
+          "too_vague"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-013",
+        "source_document_id": "linkedin:136",
+        "original_topic": "CEO behaviors in struggling start-ups",
+        "final_topic": null,
+        "reasons": [
+          "stance_stronger_than_post"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-018",
+        "source_document_id": "linkedin:1260",
+        "original_topic": "Zscaler's Growth and Efficiency",
+        "final_topic": null,
+        "reasons": [
+          "unsupported_fact",
+          "causal_reversal"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-019",
+        "source_document_id": "linkedin:378",
+        "original_topic": "adding value before upselling",
+        "final_topic": null,
+        "reasons": [
+          "answer_leak"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-028",
+        "source_document_id": "linkedin:1399",
+        "original_topic": "dumb investments in 2021",
+        "final_topic": null,
+        "reasons": [
+          "stance_stronger_than_post"
+        ]
+      },
+      {
+        "review_id": "review-linkedin-029",
+        "source_document_id": "linkedin:1758",
+        "original_topic": "growing during revenue stagnation",
+        "final_topic": null,
+        "reasons": [
+          "unsupported_fact"
+        ]
+      }
+    ]
+  }
+}

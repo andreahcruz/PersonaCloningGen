@@ -1,0 +1,17 @@
+{
+  "rubric_id": "social-semantic-topic-audit.v1",
+  "frozen_before_hybrid_reading": true,
+  "source": "experiments/EXP-20261202-004-development-closeout/SOCIAL_SEMANTIC_TOPIC_AUDIT.md",
+  "codes": ["direct", "partial", "neighboring", "unrelated", "ambiguous"],
+  "rules": {
+    "direct": "The draft addresses the requested subject and the requested angle. A thin but on-angle sentence is direct.",
+    "partial": "The draft is on the subject and misses part of the angle, or the on-topic part is only the opening of a different essay.",
+    "neighboring": "A related SaaS topic replaces the requested angle.",
+    "unrelated": "The draft is substantially off the request.",
+    "ambiguous": "The draft does not contain enough of an answer to judge."
+  },
+  "taxonomy_note": "When the request is only a taxonomy label, there is no extra angle beyond that label. A pitch-contest reading of 'startup competition' is partial, matching the historical base-model reading.",
+  "reader_for_this_experiment": "cursor session 2026-12-04; not the EXP-20261203-001 reader",
+  "historical_reader": "agent-assisted; not an independent human rating",
+  "semantic_joint": "semantic_joint.v1 is completion-assessment.v2 finished (substantive and an end-of-sequence stop, not a ceiling) AND platform character compliance AND topic code direct. No copy gate. No new composite."
+}

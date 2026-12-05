@@ -1,0 +1,55 @@
+{
+  "loss_is_pre_update": true,
+  "loss_timing": "The stored loss uses the no-gradient policy log probabilities taken before backward and before optimizer.step.",
+  "first_loss_below_0.001": 6,
+  "step6_pre_update_loss": 1.8983406334882602e-05,
+  "step6_margin": 10.871936035156251,
+  "step6_grad_norm": 0.010343280620872974,
+  "step6_l1": 712.7811051905155,
+  "steps_1_to_6": {
+    "mean_loss": 0.149108,
+    "mean_grad_norm": 31.0352,
+    "l1_start": 208.92,
+    "l1_end": 712.78,
+    "l1_change": 503.86
+  },
+  "steps_7_to_32": {
+    "mean_loss": 0.0,
+    "mean_grad_norm": 0.0001,
+    "l1_start": 791.72,
+    "l1_end": 1478.66,
+    "l1_change": 686.94
+  },
+  "steps_33_to_256": {
+    "mean_loss": 0.0,
+    "mean_grad_norm": 0.0,
+    "l1_start": 1485.12,
+    "l1_end": 1550.09,
+    "l1_change": 64.97
+  },
+  "final_l1": 1550.0914519429207,
+  "mean_grad_norm_all": 0.7274,
+  "panel_step32_by_visit": {
+    "visited": {
+      "n": 32,
+      "chosen_delta": -7.38,
+      "rejected_delta": -290.06
+    },
+    "unvisited": {
+      "n": 96,
+      "chosen_delta": -12.42,
+      "rejected_delta": -270.17
+    }
+  },
+  "panel_step128_pass1_complete": {
+    "visited": {
+      "n": 128,
+      "chosen_delta": -12.07,
+      "rejected_delta": -288.65
+    }
+  },
+  "adam_exp_avg_l2_at_step32": 0.0173,
+  "adam_exp_avg_rms_at_step32": 2.67e-06,
+  "checkpoint250_matches_lock": true,
+  "checkpoint250_sha256": "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed"
+}

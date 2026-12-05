@@ -1,0 +1,41 @@
+experiment_id: EXP-20261125-011-cpe-screen
+timestamp: "2026-11-25T20:56:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-011-cpe-screen/config/generate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-011-cpe-screen/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "development titles blog:1030, blog:1037, blog:1039, blog:1047"
+  source_hashes:
+    checkpoint_250: "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed"
+    hybrid: "670641bdf9cc4c89da08f04cf3e6f59b03ca8e6fbda7485286c38357e970dced"
+    ppo: "36d469830728b350fa4fbbabb1d1da0bfb042f4304880c52d90b7f971a868b12"
+    refresh: "3311072ccef36e8a9477f93f94a048cdc39301838a4d09b01711497ea10c4427"
+  processed_dataset_hash: "raw/generations.jsonl"
+  split_manifest_hash: "development p0 titles 4 through 7"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "existing Critique-Post-Edit adapters on the pinned Llama 3.1 4-bit snapshot"
+  model_or_adapter_hash: "670641bdf9cc4c89da08f04cf3e6f59b03ca8e6fbda7485286c38357e970dced"
+  config: "temperature 0.7, top_p 0.9, repetition_penalty 1.15, 2008 new tokens; no new training"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October style, perspective, and topic coverage"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti"
+outputs:
+  raw: "raw/generations.jsonl"
+  metrics: "metrics/scores.json"
+  warnings_and_failures: "No arm is closer than checkpoint 250 on style. No larger panel was run."
+status: complete

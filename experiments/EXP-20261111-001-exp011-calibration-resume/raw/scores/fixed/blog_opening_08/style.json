@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 2,
+      "observations": "Uses direct address, plain diction, and concise paragraphs. However, the rhythm is less conversational and more declarative compared to the excerpts."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Matches the conversational tone, practical contrasts, and concise framing of the excerpts."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:57:21.1413061Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":2,\"observations\":\"Uses direct address, plain diction, and concise paragraphs. However, the rhythm is less conversational and more declarative compared to the excerpts.\"},\"B\":{\"author_style\":4,\"observations\":\"Matches the conversational tone, practical contrasts, and concise framing of the excerpts.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1203086300,
+        "load_duration": 5257100,
+        "prompt_eval_count": 1135,
+        "prompt_eval_cached_count": 325,
+        "prompt_eval_duration": 234427000,
+        "eval_count": 67,
+        "eval_duration": 859670000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "blog",
+    "style_excerpts": [
+      {
+        "id": "anchor_blog_2",
+        "text": "SaaStr Annual 2021 is back and better than ever this year in the SF Bay Area — 100% outdoors, 100% vaccinated, 100% tested, and 100% awesome.\nBut many of you can’t make the trek this year, so we’ve added a\nFREE Digital Day\n!  Speakers include:\nPresident of Shopify\nCEO of YCombinator\nCEO of Checkr\nCEO of Neo4j\nCEO of Automation Anywhere\nCEO of Xactly\nCMO of Blackline\nCMO of Atlassian\nCEO mmhmm\nCEO SendBird\nCMO Canva\nVPE Freshworks\nVPP Loom\nCMO Tipalti\nCMO Atlassian\nCMO Miro\nVPM Workato\nVPS Dooly\nCEO Treasure Data\nCEO PartnerStack\nVPM Guru\nVPP Xero\nCRO Pilot\nCOO Dataiku\nVPCS Verifone\nGM Dropbox\nand much"
+      },
+      {
+        "id": "anchor_blog_3",
+        "text": "I remember the first time I had a “head of product” in SaaS.  I’d known him for many years, and knew he was great … but didn’t really know what help he could give us.  I just knew we needed help around $2m-$3m so I asked him to help.  I told him just to help us however he thought best.\nHe went away and first did something I didn’t totally get.  The first thing he did was meet in person or on a web conference with our Top 20 customers.  I thought it was sort of training for him.  I thought I knew what they all thought (our top 20"
+      }
+    ],
+    "A": "**The Unavoidable Truth About CRM**\n\nLet's face it - every growing business needs some kind of customer relationship management (CRM) system to keep track of its contacts, sales pipeline, and customer interactions. And when I say \"every growing business,\" I mean it. Whether you're a B2B software company, an e-commerce store, or a services firm, your team will inevitably need something like Salesforce.\n\nMaybe that's why Salesforce is one of the most popular CRMs out there, with millions of users worldwide. But here's the thing - just because you might end up using Salesforce doesn't mean you have to love it. In fact, many businesses struggle with implementing and optimizing their CRM systems for maximum ROI. So what are the reasons you'll probably end up using Salesforce? Let me count them down...",
+    "B": "The world is getting smaller — especially when it comes to enterprise software. In fact, I’ve seen many companies that start out as SaaS-only go on to adopt some form of CRM over time.\nBut here’s what I think will happen more often than you might expect:\nYou’re going to end up using Salesforce at your company even if it’s not really “your thing.”\nWhy? Here are five reasons this could play out:\n\n1. The first hire who can actually sell anything usually goes straight into Salesforce.\n2. Most BDR tools integrate with Salesforce already.\n3. Your VP of Sales has used it before.\n4. At least one major customer uses it (and wants you to too).\n5. It’s just easier to use for things like custom reporting and automation.\n\nThese aren’t necessarily bad decisions, but they are common ones. And once you have any part of Salesforce set up, it becomes harder and harder to avoid setting up more parts. So how much does it really cost to get started?\nIt’s not free, but it doesn’t cost $20 per user either. There are some big discounts available for new customers that you should be aware of."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

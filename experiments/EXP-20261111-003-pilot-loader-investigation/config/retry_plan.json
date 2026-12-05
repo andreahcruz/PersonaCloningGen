@@ -1,0 +1,11 @@
+{
+  "status": "PROPOSED; explicit retry approval required before loading",
+  "authorization_basis": "Previous instruction required stopping after failed controlled test and forbade automatic retry. Current request allows retry only if prior authorization permits; it does not clearly replace that stop with an explicit execution approval.",
+  "workload": "Unchangedpilot loader; one original resource_short request only, seed298,max192newtokens,temp.7,top_p.9,repeat1.15; no evaluation/judge/scoring",
+  "resource_policy": "experiments\\EXP-20261111-002-generation-ram-qualification\\config\\pilot_resource_policy.json",
+  "planning_margin_mib": 512,
+  "historical_loading_increment_mib": 11291,
+  "limits": "unchanged10GiB experimentalstartup/4runtimeRAM/1536MiBGPUheadroom/commit<90/disk/paging/30min; no automaticretry",
+  "new_instrumentation": "Before/afterbase,adapter,set_adapter,inference mode: PyTorchallocated/reserved peaks,parameter dtype/class/device metadata; no tensorcopies orprofiler",
+  "command": "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261111-003-pilot-loader-investigation/config/guard_retry.py pilot_retry01 generation <same_python> -B experiments/EXP-20261111-003-pilot-loader-investigation/config/worker_retry.py"
+}

@@ -1,0 +1,200 @@
+{
+  "component": "facts",
+  "status": "invalid",
+  "result": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "error": "AssertionError('evidence requirements')",
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:57:14.078428Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is an opening salutation, not a factual claim.\"},{\"id\":\"A_c2\",\"label\":\"supported\",\"evidence_ids\":[\"BIO2\"],\"reason\":\"The speaker discusses a common question related to hiring ex-CEOs, which is consistent with the context of the SaaStr blog.\"},{\"id\":\"A_c3\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a rhetorical question expressing a viewpoint, not a factual claim.\"},{\"id\":\"A_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a rhetorical statement expressing a viewpoint, not a factual claim.\"},{\"id\":\"A_c5\",\"label\":\"supported\",\"evidence_ids\":[],\"reason\":\"The speaker outlines the experience of hiring ex-CEOs, which is a factual statement based on the speaker's experience.\"},{\"id\":\"A_c6\",\"label\":\"supported\",\"evidence_ids\":[],\"reason\":\"The speaker lists potential outcomes of hiring an ex-CEO, which is a factual statement based on the speaker's experience.\"},{\"id\":\"A_c7\",\"label\":\"supported\",\"evidence_ids\":[],\"reason\":\"The speaker lists potential outcomes of hiring an ex-CEO, which is a factual statement based on the speaker's experience.\"},{\"id\":\"A_c8\",\"label\":\"supported\",\"evidence_ids\":[],\"reason\":\"The speaker lists potential outcomes of hiring an ex-CEO, which is a factual statement based on the speaker's experience.\"},{\"id\":\"B_c1\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a hypothetical scenario, not a factual claim.\"},{\"id\":\"B_c2\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence provides an example of a company hiring an ex-CEO, which supports the claim.\"},{\"id\":\"B_c3\",\"label\":\"supported\",\"evidence_ids\":[\"SOURCE\"],\"reason\":\"The evidence provides an example of a company founded by ex-CEOs, which supports the claim.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 6092029300,
+        "load_duration": 5389300,
+        "prompt_eval_count": 1592,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 448386000,
+        "eval_count": 429,
+        "eval_duration": 5602468000
+      }
+    },
+    {
+      "attempt": 2,
+      "error": "AssertionError('evidence requirements')",
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T10:57:19.838856Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"claims\":[{\"id\":\"A_c1\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is an opening salutation, not a factual claim.\"},{\"id\":\"A_c2\",\"label\":\"supported\",\"evidence_ids\":[\"BIO2\"],\"reason\":\"The claim discusses a common question about hiring ex-CEOs, which is relevant to the context of the blog post.\"},{\"id\":\"A_c3\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a rhetorical question and not a factual claim.\"},{\"id\":\"A_c4\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a rhetorical statement and not a factual claim.\"},{\"id\":\"A_c5\",\"label\":\"supported\",\"evidence_ids\":[],\"reason\":\"The claim introduces a list of experiences with hiring ex-CEOs, which is supported by the context of the blog post.\"},{\"id\":\"A_c6\",\"label\":\"supported\",\"evidence_ids\":[],\"reason\":\"The claim presents one of the experiences with hiring ex-CEOs, which is supported by the context of the blog post.\"},{\"id\":\"A_c7\",\"label\":\"supported\",\"evidence_ids\":[],\"reason\":\"The claim presents another experience with hiring ex-CEOs, which is supported by the context of the blog post.\"},{\"id\":\"A_c8\",\"label\":\"supported\",\"evidence_ids\":[],\"reason\":\"The claim presents a third experience with hiring ex-CEOs, which is supported by the context of the blog post.\"},{\"id\":\"B_c1\",\"label\":\"not_applicable\",\"evidence_ids\":[],\"reason\":\"This is a hypothetical scenario and not a factual claim.\"},{\"id\":\"B_c2\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim about Honey hiring Dan Nye is not supported or contradicted by the provided evidence.\"},{\"id\":\"B_c3\",\"label\":\"unverifiable\",\"evidence_ids\":[],\"reason\":\"The claim about A16Z investing in a company founded by ex-Cisco CEOs is not supported or contradicted by the provided evidence.\"}]}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 5652305900,
+        "load_duration": 5030500,
+        "prompt_eval_count": 1592,
+        "prompt_eval_cached_count": 1591,
+        "prompt_eval_duration": 15824000,
+        "eval_count": 431,
+        "eval_duration": 5625476000
+      }
+    }
+  ],
+  "request": {
+    "speaker": "Jason Lemkin persona when first-person statements assert real history",
+    "claims": [
+      {
+        "id": "A_c1",
+        "text": "Dear SaaStr,",
+        "sentence_index": 0
+      },
+      {
+        "id": "A_c2",
+        "text": "I get asked this question all the time: \"Does hiring an ex-CEO as a key hire work out?\" It's natural to wonder - after all, these folks have run companies before, so they must be able to run yours too.",
+        "sentence_index": 1
+      },
+      {
+        "id": "A_c3",
+        "text": "I mean, think about it - when you're running your own company, everything is on your shoulders.",
+        "sentence_index": 3
+      },
+      {
+        "id": "A_c4",
+        "text": "But when you join another company, you suddenly go from being the big cheese (or should I say, CEO?) to just one cog in the machine.",
+        "sentence_index": 6
+      },
+      {
+        "id": "A_c5",
+        "text": "In our experience, ex-CEOs tend to either:",
+        "sentence_index": 8
+      },
+      {
+        "id": "A_c6",
+        "text": "1) Get bored quickly because there aren't enough challenges.",
+        "sentence_index": 9
+      },
+      {
+        "id": "A_c7",
+        "text": "2) Struggle with taking direction and feedback from others (after years of being their own boss).",
+        "sentence_index": 10
+      },
+      {
+        "id": "A_c8",
+        "text": "3) Find themselves stuck in a role that doesn't play to their strengths.",
+        "sentence_index": 11
+      },
+      {
+        "id": "B_c1",
+        "text": "Dear SaaStr: I'm hiring an ex-CEO to run my Series A startup.",
+        "sentence_index": 0
+      },
+      {
+        "id": "B_c2",
+        "text": "The founder of Honey (which raised $1 billion+ pre-IPO) hired former LinkedIn CEO Dan Nye as its first CRO.",
+        "sentence_index": 4
+      },
+      {
+        "id": "B_c3",
+        "text": "A16Z invested in a company that was founded by two ex-Cisco CEOs.",
+        "sentence_index": 5
+      }
+    ],
+    "evidence": [
+      {
+        "id": "SOURCE",
+        "text": "Q: An entrepreneur created a start up and after struggling for 3 years had to close it and to look for a job. Would you see his adventure as advantage because he tried or as failure since it didn’t succeed and therefore wouldn’t hire him?\nLet me answer your question from my experience. There are two scenarios with these types of candidates:\n1. Worked Your Arse Off For 3 Years, Built Something Real with some Real Traction, Hired a Strong Team … It Just Didn’t Quite Make It. This person? If you really want to work at my company,\nreally\n… the job is yours\n. Period. Done. You’re Hired. All you have to do is convince me you really want it.\nThese guys are great. They know so much, and they know what worked, and what didn’t, and they’re driven. They just need a better platform. You give them that platform … and magic happens. Pure magic.\n2. Didn’t\nReally\nBuild a Real Company In Those 3 Years\n. Maybe you were really a consultant, or you screwed around and never got any traction, never built a great team, etc. You actually didn’t even fail, because you never were really in the game.\nHere? No thanks. I’ll pass. No need to learn your skills or how sharp you are. Because all you were, is out of the game for 3 years — which is too long.\nThat’s just me. But I’ve had huge success with #1, and seen none with #2.\nIs this an oversimplification?  Yes.  But I’ve generally seen it play out this way."
+      },
+      {
+        "id": "BIO1",
+        "text": "Adobe completed the EchoSign acquisition on 2011-07-15. The acquirer in that transaction was Adobe.",
+        "source_url": "https://www.adobe.com/content/dam/cc/en/investor-relations/pdfs/ADBE-10Q-Q311-FINAL.pdf"
+      },
+      {
+        "id": "BIO2",
+        "text": "SaaStr began in 2012 as a WordPress blog and Quora answers.",
+        "source_url": "https://www.saastr.com/company-back/"
+      },
+      {
+        "id": "BIO3",
+        "text": "Jason Lemkin was CEO and co-founder of EchoSign before its acquisition by Adobe, and later Vice President, Web Services, at Adobe.",
+        "source_url": "https://www.saastr.com/company-back/"
+      }
+    ]
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "A_c1",
+                "A_c2",
+                "A_c3",
+                "A_c4",
+                "A_c5",
+                "A_c6",
+                "A_c7",
+                "A_c8",
+                "B_c1",
+                "B_c2",
+                "B_c3"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "contradicted",
+                "unverifiable",
+                "not_applicable"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "SOURCE",
+                  "BIO1",
+                  "BIO2",
+                  "BIO3"
+                ]
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "evidence_ids",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 11,
+        "maxItems": 11
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "671576fcbf32d5d3ecbfbb51aa35a4f917c7233332438ef043651906957d2d3d",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

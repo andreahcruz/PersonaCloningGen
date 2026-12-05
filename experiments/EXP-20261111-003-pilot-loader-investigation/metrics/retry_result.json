@@ -1,0 +1,118 @@
+{
+  "status": {
+    "status": "PASS",
+    "label": "pilot_retry01",
+    "workload": "generation",
+    "reasons": [],
+    "returncode": 0,
+    "monitor_stop": null,
+    "elapsed_seconds": 36.10899999993853
+  },
+  "actual_interpreter_pid": 17912,
+  "launcher_pid": 47008,
+  "preflight": {
+    "time": 1794391142.2136748,
+    "gpu_used_mib": 2044.0,
+    "gpu_total_mib": 16303.0,
+    "gpu_util_pct": 1.0,
+    "ram_available_bytes": 15911403520,
+    "ram_total_bytes": 33454698496,
+    "commit_used_bytes": 30704705536,
+    "commit_limit_bytes": 80699338752,
+    "pagefile_used_bytes": 739483648,
+    "page_in": 0,
+    "page_out": 0,
+    "disk_free_bytes": 6863372288,
+    "pages_input_per_sec": 0.0,
+    "supervisor_process": {
+      "pid": 36752,
+      "name": "python.exe",
+      "create_time": 1794391139.968022,
+      "working_set_bytes": 33497088,
+      "private_commit_bytes": 20406272,
+      "pagefile_bytes": 20406272,
+      "virtual_bytes": 20406272
+    }
+  },
+  "peak_device_mib": 13363.0,
+  "minimum_headroom_mib": 2940.0,
+  "minimum_available_ram_gib": 8.75714111328125,
+  "peak_private_commit_gib": 15.01593017578125,
+  "peak_sampled_working_set_gib": 5.216144561767578,
+  "maximum_commit_fraction": 0.5821494552808303,
+  "maximum_pages_input_per_second": 435920.25147335994,
+  "minimum_disk_gib": 6.386226654052734,
+  "recovery_15s": {
+    "time": 1794391193.6382391,
+    "gpu_used_mib": 2020.0,
+    "gpu_total_mib": 16303.0,
+    "gpu_util_pct": 13.0,
+    "ram_available_bytes": 15902642176,
+    "ram_total_bytes": 33454698496,
+    "commit_used_bytes": 30722547712,
+    "commit_limit_bytes": 80699338752,
+    "pagefile_used_bytes": 739483648,
+    "page_in": 0,
+    "page_out": 0,
+    "disk_free_bytes": 6862458880,
+    "pages_input_per_sec": 8.703837393327301,
+    "supervisor_process": {
+      "pid": 36752,
+      "name": "python.exe",
+      "create_time": 1794391139.968022,
+      "working_set_bytes": 34562048,
+      "private_commit_bytes": 22167552,
+      "pagefile_bytes": 22167552,
+      "virtual_bytes": 22167552
+    },
+    "worker_process": {
+      "pid": 47008,
+      "unavailable": "psutil.NoSuchProcess(pid=47008, msg='process PID not found')"
+    }
+  },
+  "probe": {
+    "id": "resource_short",
+    "seed": 298,
+    "budget": 192,
+    "output_tokens": 142,
+    "cap_terminated": false,
+    "terminal_token": 128009,
+    "seconds": 6.265341800055467
+  },
+  "loading_complete": true,
+  "quantized_base_parameter_metadata_differences": [],
+  "base_parameters_compared": 291,
+  "added_parameters": 448,
+  "cuda_before_adapter": {
+    "allocated": 5749023744,
+    "reserved": 5771362304,
+    "peak_allocated": 5765800960,
+    "peak_reserved": 5771362304
+  },
+  "cuda_after_adapter": {
+    "allocated": 5832909824,
+    "reserved": 11593056256,
+    "peak_allocated": 11486831616,
+    "peak_reserved": 11593056256
+  },
+  "unused_reserved_after_adapter": 5760146432,
+  "peak_transient_above_after_adapter_live": 5653921792,
+  "live_metadata_cpu_warmup_replay": {
+    "metadata_bytes": 5675425792,
+    "mock_temporary_allocation_bytes": 5653087232,
+    "calls": [
+      {
+        "bytes": 5653087232,
+        "kwargs": {
+          "dtype": "float16",
+          "device": "Device(name='cuda:0', type='cuda', index=0)",
+          "requires_grad": "False"
+        }
+      }
+    ],
+    "scope": "CPU replay of installed arithmetic using observed live parameter metadata and measured before-adapter unused reserve; no CUDA or function-level GPU trace.",
+    "unused_bytes_input": 22338560
+  },
+  "attribution": "Confirmed cache growth during adapter loading. Allocator warmup is strongly supported by installed source and replay scale; no function-level GPU trace was captured.",
+  "warmup_replay_vs_observed_transient_difference_bytes": 834560
+}

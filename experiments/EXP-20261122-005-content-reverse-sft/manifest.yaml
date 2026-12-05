@@ -1,0 +1,38 @@
+experiment_id: EXP-20261122-005-content-reverse-sft
+status: incomplete
+timestamp: "2026-11-22T18:20:00+00:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261122-005-content-reverse-sft/config/generate_instructions.py sample"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261122-005-content-reverse-sft/config/generate_instructions.py all"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261120-002-reverse-instruction-sft/FROZEN_CONTROL_VISITS.jsonl"
+  source_hashes:
+    control_visits: "pending until the instruction file is closed"
+  processed_dataset_hash: "pending"
+  split_manifest_hash: "n/a: train ids stay the frozen 1,829; validation bodies are not read"
+  gold_eval_hash: "n/a: the 30-topic gold file and the 32-topic test are not used"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit; continuations from checkpoint 250"
+  model_or_adapter_hash: "checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed; content ab26f778dc3134166856b8937d75901ca1f2c0939af9feaf4801405212406978; title 0ed10bb6692a03b10d7afc0a22786ad92467fbc3c5c542d5d3c36fb17fe5ac03"
+  config: "both arms 104 steps, 1658 documents, same targets; development prompts were title-only"
+  random_seed: 250
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October evaluators; summarize_paired seed 298; development only"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "host_finetune venv; torch 2.10.0+cu128; unsloth 2026.5.2"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 15.92 GB"
+outputs:
+  raw: "PAIRED_GENERATIONS.jsonl; raw/accepted_instructions.jsonl"
+  metrics: "DEVELOPMENT_RESULTS.md; metrics/development_contrasts.json; metrics/title_memory.jsonl"
+  warnings_and_failures: "Neither arm passed the development rule. Confirmation topics unused. Title first-200 interval [+0.005, +0.177] excludes zero and is not entirely above +0.05. Content train_loss 0.870 is the resumed-process average."

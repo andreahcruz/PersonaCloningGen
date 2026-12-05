@@ -1,0 +1,37 @@
+experiment_id: EXP-20261122-007-planned-inference
+timestamp: "2026-11-23T00:45:00+00:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261122-007-planned-inference/config/plan.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261122-007-planned-inference/config/generate.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261122-007-planned-inference/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "experiments/EXP-20261120-002-reverse-instruction-sft/FROZEN_EVALUATION_TOPICS.jsonl development rows only"
+  source_hashes: {}
+  processed_dataset_hash: "n/a: no training set is built"
+  split_manifest_hash: "n/a: the frozen 24 development titles are the panel"
+  gold_eval_hash: "n/a: the 30-topic gold file and the 32-topic test are not used"
+rag:
+  persona_profile_hash: "n/a"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "n/a"
+model:
+  model_name: "local Llama 3.1 8B Instruct planner; checkpoint 250 and the two EXP-005 adapters"
+  model_or_adapter_hash: "checkpoint 250 11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed; title 0ed10bb6692a03b10d7afc0a22786ad92467fbc3c5c542d5d3c36fb17fe5ac03; content ab26f778dc3134166856b8937d75901ca1f2c0939af9feaf4801405212406978"
+  config: "greedy title-only plans; generation temperature 0.7 top_p 0.9 repetition_penalty 1.15 max_new_tokens 2008"
+  random_seed: "topic seed from the frozen development row"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October evaluators; summarize_paired seed 298"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; unsloth 2026.5.2; transformers 5.5.0"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 15.92 GB"
+outputs:
+  raw: "raw/plans.jsonl; PAIRED_GENERATIONS.jsonl"
+  metrics: "DEVELOPMENT_RESULTS.md; metrics/development_contrasts.json; metrics/plan_validity.json"
+  warnings_and_failures: "Title-word overlap passed while the qualitative sample still invented details. The plan did not improve either adapter. Not a LongForm reproduction."

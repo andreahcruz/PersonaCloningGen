@@ -1,0 +1,42 @@
+experiment_id: EXP-20261201-007-writing-selection
+timestamp: "2026-12-01T23:55:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-007-writing-selection/config/audit.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-007-writing-selection/config/build_topics.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-007-writing-selection/config/generate.py all"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-007-writing-selection/config/retrieve_dense.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-007-writing-selection/config/generate_retrieval.py"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-007-writing-selection/config/extract_topics.py 16"
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261201-007-writing-selection/config/score.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "read-only joint rows from experiments/EXP-20261201-006-targeted-joint/raw/joint.jsonl and topic labels from experiments/EXP-20261115-007-automated-topic-repair/raw/batch_outcomes.jsonl"
+  source_hashes:
+    joint_jsonl: "6cce97641c6808c1f6ebe7356e713ce607b59479d67adf369aea12e937cdc294"
+  processed_dataset_hash: "6cce97641c6808c1f6ebe7356e713ce607b59479d67adf369aea12e937cdc294"
+  split_manifest_hash: "train split only; assignments were not changed"
+  gold_eval_hash: "n/a; gold, the 64-title panel, and the 376 reserved families were not read"
+rag:
+  persona_profile_hash: "guidance from host_finetune/medium_guidance.py; one style excerpt per medium is a train persona row, not an embedding rank"
+  chroma_collection: "lemkin_train_only count 21193"
+  index_version_or_snapshot: "existing LightRAG query copy under experiments/EXP-20261201-001-medium-aware-architecture/raw/lightrag_query_copy; one hybrid line returned"
+  embedding_model: "nomic-embed-text, cpu embed, for the founder-led sales query"
+model:
+  model_name: "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit revision f15c379fb32bb402fa06a7ae9aecb1febf4b79ec"
+  model_or_adapter_hash: "pass 2 18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a; joint step 60 c70d13d8ac5083dd37630da90dd511e647a63b28c0b4d0d037db244be9952433; step 120 8a5b02ccbba5a537e8d8c7259361ae4db380835c82989fe0fffeced8f1141b64; step 180 1cb22bccd5956c4fa87a15c0968025965b2b4b9fce5954ec0e0ce345005e6c02"
+  config: "inference only in this pass; temperature 0.7; top_p 0.9; repetition_penalty 1.15; 4096 total sequence"
+  random_seed: "blog seeds 2986909-2986911 and 2986921-2986922; architecture seeds 2986921 and 2986931-2986932"
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a; the Qwen judge is not used"
+  judge_config: "completion, train-blog style distance, repetition, and invented-figure checks; one draft per cell"
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1; bitsandbytes 0.49.2"
+  hardware: "NVIDIA GeForce RTX 5070 Ti, 16303 MiB"
+outputs:
+  raw: "raw/generations.jsonl, raw/style_examples.json, raw/social_topics.jsonl, raw/dense.json, raw/lightrag.json, raw/extracted_topics.jsonl"
+  metrics: "metrics/audit.json, metrics/social_topics.json, metrics/scored.json, metrics/summary.json, metrics/prior_grounded.json, metrics/extracted_topics.json"
+  warnings_and_failures: "No adapter was promoted. Continuation and DPO were not run. The punctuation rule marked one blog per side complete. The full context stack on step 120 repeated the phrase No projectiles. The 16-topic probe mislabeled some posts and was not used for training. One social subject was used for the architecture arms."

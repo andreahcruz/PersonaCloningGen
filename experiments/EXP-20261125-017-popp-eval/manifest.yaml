@@ -1,0 +1,37 @@
+experiment_id: EXP-20261125-017-popp-eval
+timestamp: "2026-11-25T23:02:00-08:00"
+execution_commands:
+  - "host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261125-017-popp-eval/config/evaluate.py"
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+data:
+  source_manifest: "saved directions plus two train calibration prompts and four development titles"
+  source_hashes:
+    directions: "D:/hf-models/literature/EXP-20261125-015/directions.pt"
+  processed_dataset_hash: "frozen lambda 0.4"
+  split_manifest_hash: "calibration on pairs 8 and 9; development topics 8:12"
+  gold_eval_hash: "n/a"
+rag:
+  persona_profile_hash: "October blog profile from load_reference_texts(40)"
+  chroma_collection: "n/a"
+  index_version_or_snapshot: "n/a"
+  embedding_model: "AnnaWegmann/Style-Embedding revision d7d0f5ca829316a8f5695e49dfce80b86db5e76c"
+model:
+  model_name: "pinned Llama 3.1 4-bit; checkpoint 250 read only"
+  model_or_adapter_hash: "11af8df642ec0d695398a8418da9e1a1598acd6f2c6bc21a1097f12257b4e6ed"
+  config: "layer 16 residual; greedy 64-token calibration and 192-token drafts"
+  random_seed: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: "n/a"
+  judge_config: "October style on 192-token greedy drafts. Not a full-article score."
+environment:
+  python_version: "3.11.9"
+  package_snapshot: "torch 2.10.0+cu128; transformers 5.5.0; peft 0.19.1"
+  hardware: "NVIDIA GeForce RTX 5070 Ti"
+outputs:
+  raw: "D:/hf-models/literature/EXP-20261125-015/directions.pt"
+  metrics: "metrics/evaluation.json"
+  warnings_and_failures: "Predicted drafts are repetitive. Lambda 0.2 collapsed and 0.4 did not. The hypernetwork repeat fit is not the saved network."
+status: complete

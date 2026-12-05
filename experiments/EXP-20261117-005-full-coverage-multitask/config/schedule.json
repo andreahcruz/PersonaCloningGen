@@ -1,0 +1,22 @@
+{
+  "frozen_before_training": true,
+  "epochs": 1,
+  "per_device_train_batch_size": 1,
+  "gradient_accumulation_steps": 16,
+  "optimizer_steps": 338,
+  "warmup_steps": 11,
+  "learning_rate": 0.0001,
+  "lr_scheduler_type": "cosine",
+  "warmup_policy": "ceil(0.03 * optimizer_steps)",
+  "max_grad_norm": 0.3,
+  "optim": "adamw_8bit",
+  "seed": 42,
+  "max_length": 16384,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0,
+  "loss": "assistant-only token-mean cross-entropy",
+  "packing": false,
+  "manifest_sha256": "5226bbc36c8f6ecbf553ea7576e286fa3de8ee8cea950c8aa37f074019f25a78",
+  "visit_count": 5407
+}

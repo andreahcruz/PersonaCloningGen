@@ -1,0 +1,20 @@
+{
+  "limit": 512,
+  "status": "FAIL",
+  "gradients": [],
+  "steps": [],
+  "microstep_losses": [],
+  "error": "AssertionError('unexpected truncation or tokenization change')",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261110-002-long-context-feasibility\\config/run.py\", line 137, in worker\n    ft.main();trainer=captured[0];assert trainer.state.global_step==3;result['parameter_changed']=not torch.equal(trainer.before,trainer.probe.detach().cpu());assert result['parameter_changed']\n    ^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\host_finetune\\finetune.py\", line 471, in main\n    trainer = SFTTrainer(\n              ^^^^^^^^^^^\n  File \"C:\\Users\\okevi\\SJSU\\DATA298\\298P\\experiments\\EXP-20261110-002-long-context-feasibility\\config/run.py\", line 110, in __init__\n    raw=read(env['FINETUNE_DATASET'])[0 if ds is self.train_dataset else -1];expected=self.processing_class(ft.training_text_from_row(self.processing_class,raw['instruction'],raw['input'],raw['output']),add_special_tokens=False)['input_ids'];assert ids==expected,'unexpected truncation or tokenization change'\n                                                                                                                                                                                                                                                         ^^^^^^^^^^^^^\nAssertionError: unexpected truncation or tokenization change\n",
+  "returncode": 1,
+  "monitor_stop": null,
+  "elapsed_seconds": 17.42200000002049,
+  "observed_resources": {
+    "max_gpu_used_mib": 8991.0,
+    "min_ram_available_bytes": 12958961664,
+    "max_commit_used_bytes": 39978803200,
+    "max_pagefile_used_bytes": 864550912,
+    "max_pages_input_per_sec": 4614.738560394685,
+    "min_gpu_headroom_mib": 7312.0
+  }
+}

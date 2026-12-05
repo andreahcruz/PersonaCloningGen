@@ -1,0 +1,50 @@
+[
+  {
+    "id": "base-llama-3.1-8b-instruct",
+    "role": "unadapted baseline",
+    "base": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+    "revision": "f15c379fb32bb402fa06a7ae9aecb1febf4b79ec",
+    "context": "none",
+    "evaluation": "EXP-20261203-001 arm A",
+    "panel": "independent-20261203",
+    "n_per_medium": 30,
+    "raw_generations": "experiments/EXP-20261203-001-independent-architecture-eval/raw/generations.jsonl",
+    "status": "independently evaluated, not a persona writer"
+  },
+  {
+    "id": "dpo-pass2-step8000",
+    "role": "operational blog candidate, not installed",
+    "hash": "18ce6586113a4a64a7031f25d3d4ee0d864d0b317b0e6564a40bdee546dbb13a",
+    "sft": "checkpoint 250 multitask SFT",
+    "dpo": "8000 steps on 4000 pairs",
+    "context": "none on arm B",
+    "evaluation": "EXP-20261203-001 arm B",
+    "panel": "independent-20261203",
+    "n_per_medium": 30,
+    "raw_generations": true
+  },
+  {
+    "id": "joint735-dpo-step735",
+    "role": "frozen social and joint candidate",
+    "hash": "f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43",
+    "sft": "joint step 120, then interleaved step 3632",
+    "dpo": "735 packed rows, context-free pairs, beta 0.1, lr 5e-7",
+    "context": "none on independent arm C; medium contract on EXP-20261204-004 C00",
+    "evaluations": ["EXP-20261203-001 arm C", "EXP-20261204-004"],
+    "raw_generations": true
+  },
+  {
+    "id": "joint735-c06",
+    "role": "optional blog inference recipe, not installed",
+    "hash": "f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43",
+    "context": "dense RAG plus one style exemplar",
+    "evaluation": "EXP-20261204-004 fresh finalist, blogs only",
+    "n": 15
+  },
+  {
+    "id": "interleaved-sft-step3632",
+    "role": "parent of Joint735, not a substitute checkpoint",
+    "path": "experiments/EXP-20261202-002-interleaved-sft/raw/interleaved/step_3632",
+    "evaluated_as_writer_here": false
+  }
+]

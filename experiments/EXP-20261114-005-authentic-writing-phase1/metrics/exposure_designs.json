@@ -1,0 +1,201 @@
+{
+  "checkpoint_250_train": {
+    "visits": 4000,
+    "optimizer_steps": 250,
+    "unique_source_documents": 2630,
+    "unique_group_ids": 2481,
+    "supervised_tokens": 2986457,
+    "by_task": {
+      "complete_article": {
+        "visits": 1600,
+        "unique_source_documents": 1600,
+        "unique_group_ids": 1537,
+        "supervised_tokens": 2047689
+      },
+      "complete_short": {
+        "visits": 1000,
+        "unique_source_documents": 1000,
+        "unique_group_ids": 949,
+        "supervised_tokens": 108589
+      },
+      "continuation": {
+        "visits": 600,
+        "unique_source_documents": 600,
+        "unique_group_ids": 593,
+        "supervised_tokens": 603320
+      },
+      "opening": {
+        "visits": 800,
+        "unique_source_documents": 800,
+        "unique_group_ids": 783,
+        "supervised_tokens": 226859
+      }
+    },
+    "documents_with_two_visits": 822,
+    "documents_with_three_visits": 274
+  },
+  "restored_auxiliary_only_blogs": {
+    "requested": 30,
+    "found_in_pool": 30,
+    "missing": [],
+    "supervised_tokens": 33884
+  },
+  "design_a_one_pass": {
+    "visits": 2630,
+    "optimizer_steps": 164,
+    "remainder_visits": 6,
+    "unique_source_documents": 2630,
+    "unique_group_ids": 2481,
+    "documents_repeated": 0,
+    "extra_presentations": 0,
+    "visit_histogram": {
+      "1": 2630
+    },
+    "supervised_tokens": 2190162,
+    "by_format": {
+      "blog": {
+        "visits": 1630,
+        "unique_source_documents": 1630,
+        "unique_group_ids": 1565,
+        "supervised_tokens": 2081573
+      },
+      "linkedin": {
+        "visits": 300,
+        "unique_source_documents": 300,
+        "unique_group_ids": 281,
+        "supervised_tokens": 76477
+      },
+      "x": {
+        "visits": 700,
+        "unique_source_documents": 700,
+        "unique_group_ids": 689,
+        "supervised_tokens": 32112
+      }
+    }
+  },
+  "design_a_runnable_drop_shortest_x": {
+    "visits": 2624,
+    "optimizer_steps": 164,
+    "remainder_visits": 0,
+    "unique_source_documents": 2624,
+    "unique_group_ids": 2475,
+    "documents_repeated": 0,
+    "extra_presentations": 0,
+    "visit_histogram": {
+      "1": 2624
+    },
+    "supervised_tokens": 2190077,
+    "by_format": {
+      "blog": {
+        "visits": 1630,
+        "unique_source_documents": 1630,
+        "unique_group_ids": 1565,
+        "supervised_tokens": 2081573
+      },
+      "linkedin": {
+        "visits": 300,
+        "unique_source_documents": 300,
+        "unique_group_ids": 281,
+        "supervised_tokens": 76477
+      },
+      "x": {
+        "visits": 694,
+        "unique_source_documents": 694,
+        "unique_group_ids": 683,
+        "supervised_tokens": 32027
+      }
+    },
+    "dropped_x": [
+      {
+        "source_document_id": "x:14086",
+        "group_id": "634963e119caf79741a90ea8d4b1de0ba37a80048ac37e15243fda388bb51d67",
+        "supervised_tokens": 13
+      },
+      {
+        "source_document_id": "x:17166",
+        "group_id": "72ef211aa06041de4e17ccfe1fb03ea26d9816ce655433a3caddf98f74a8131b",
+        "supervised_tokens": 13
+      },
+      {
+        "source_document_id": "x:12367",
+        "group_id": "90a71336ecf905fcf834dcbcf724928e4e016b90d0d6b84787b0ddaa7f987520",
+        "supervised_tokens": 14
+      },
+      {
+        "source_document_id": "x:16142",
+        "group_id": "4db8b9012af4687721ba8b60e522ff3cfcd1dd41a05c8b2c040ac8de10d75a32",
+        "supervised_tokens": 15
+      },
+      {
+        "source_document_id": "x:18240",
+        "group_id": "5e799b5be8549cb48e4780df14f123e54677fc70a83643c5fb4daeef850fce1e",
+        "supervised_tokens": 15
+      },
+      {
+        "source_document_id": "x:19810",
+        "group_id": "529e3991683a2e9669dee8b34e02200112858aa9d7484859aa42a5f8709ed984",
+        "supervised_tokens": 15
+      }
+    ]
+  },
+  "design_b_4000": {
+    "visits": 4000,
+    "optimizer_steps": 250,
+    "remainder_visits": 0,
+    "unique_source_documents": 2630,
+    "unique_group_ids": 2481,
+    "documents_repeated": 1370,
+    "extra_presentations": 1370,
+    "visit_histogram": {
+      "1": 1260,
+      "2": 1370
+    },
+    "supervised_tokens": 3943726,
+    "by_format": {
+      "blog": {
+        "visits": 3000,
+        "unique_source_documents": 1630,
+        "unique_group_ids": 1565,
+        "supervised_tokens": 3835137
+      },
+      "linkedin": {
+        "visits": 300,
+        "unique_source_documents": 300,
+        "unique_group_ids": 281,
+        "supervised_tokens": 76477
+      },
+      "x": {
+        "visits": 700,
+        "unique_source_documents": 700,
+        "unique_group_ids": 689,
+        "supervised_tokens": 32112
+      }
+    },
+    "seed": 42,
+    "cycle": "shuffle the 1,630 complete articles with seed 42, then walk that order with wraparound until the visit count is 4000",
+    "articles_receiving_a_second_visit": 1370,
+    "articles_seen_once": 260,
+    "extra_article_tokens": 1753564
+  },
+  "checkpoint_250_measured_cost": {
+    "segment_006_train_runtime_seconds": null,
+    "segment_006_logged_steps": 150,
+    "segment_006_step_seconds_mean": 16.514373744663317,
+    "segment_006_step_seconds_median": 16.54466479999246,
+    "segment_006_peak_allocated_bytes": 8720921600,
+    "logged_lr_min_step": null,
+    "logged_lr_max": null,
+    "logged_lr_final": null,
+    "scheduler": {
+      "type": "cosine",
+      "learning_rate": 0.0001,
+      "warmup_steps_field": 0.03,
+      "max_steps": 250,
+      "per_device_train_batch_size": 1,
+      "gradient_accumulation_steps": 16,
+      "weight_decay": 0.01,
+      "max_grad_norm": 0.3,
+      "optim": "adamw_8bit"
+    }
+  }
+}

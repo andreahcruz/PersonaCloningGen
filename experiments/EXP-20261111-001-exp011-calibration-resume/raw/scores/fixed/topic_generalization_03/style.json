@@ -1,0 +1,102 @@
+{
+  "component": "style",
+  "status": "valid",
+  "result": {
+    "A": {
+      "author_style": 3,
+      "observations": "Uses direct address, plain diction, and actionable framing. However, the paragraph structure is more formal and less conversational compared to the excerpts."
+    },
+    "B": {
+      "author_style": 4,
+      "observations": "Matches the conversational rhythm and practical contrasts of the excerpts. Uses concise paragraphs and actionable framing."
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "response": {
+        "model": "qwen2.5:14b",
+        "created_at": "2026-11-11T17:53:57.8155374Z",
+        "message": {
+          "role": "assistant",
+          "content": "{\"A\":{\"author_style\":3,\"observations\":\"Uses direct address, plain diction, and actionable framing. However, the paragraph structure is more formal and less conversational compared to the excerpts.\"},\"B\":{\"author_style\":4,\"observations\":\"Matches the conversational rhythm and practical contrasts of the excerpts. Uses concise paragraphs and actionable framing.\"}}"
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1415535400,
+        "load_duration": 5006900,
+        "prompt_eval_count": 1474,
+        "prompt_eval_cached_count": 3,
+        "prompt_eval_duration": 419921000,
+        "eval_count": 70,
+        "eval_duration": 936087000
+      },
+      "valid": true
+    }
+  ],
+  "request": {
+    "medium": "blog",
+    "style_excerpts": [
+      {
+        "id": "anchor_blog_1",
+        "text": "“Thanks for the discussion, but we’ve have 4 years more on our contract with your competitor.  Talk to you in a few years.”\n— email forwarded from SaaStr community CEO a little ways back\n_______\nOnce you’ve been selling for even a little while, you’ll start to assemble a list of the common “objections” to buying your app.  These so-called objections will bother you, not because they are wrong per se — but because they are coming from\nleads\n.  Truly qualified leads and prospects. Especially, in-bound leads.\nI mean — why did the prospect even bother to in-bound if they aren’t interested in buying?\nIt’s the most common objection"
+      },
+      {
+        "id": "anchor_blog_3",
+        "text": "I remember the first time I had a “head of product” in SaaS.  I’d known him for many years, and knew he was great … but didn’t really know what help he could give us.  I just knew we needed help around $2m-$3m so I asked him to help.  I told him just to help us however he thought best.\nHe went away and first did something I didn’t totally get.  The first thing he did was meet in person or on a web conference with our Top 20 customers.  I thought it was sort of training for him.  I thought I knew what they all thought (our top 20"
+      }
+    ],
+    "A": "**Beware The Arrogant Chief of Staff**\n\nAs your startup grows, you'll inevitably bring on a high-level executive to help drive decision-making – meet the Chief of Staff (CoS). This role is meant to provide strategic support, facilitate communication between teams, and help you prioritize effectively.\n\nHowever, there's a darker side to this position that can wreak havoc on your organization if left unchecked: the arrogant CoS.\n\nHere's how it plays out:\n\nImagine your CoS has been at the company for years, accumulating power and influence behind closed doors. They start making decisions without consulting you, claiming they know what's best for the business. When challenged, they become defensive, dismissive, or even condescending towards others' opinions.\n\nThe problem isn't just their attitude; it's also their actions. An arrogant CoS might:\n\n* Overlook critical information from other departments, leading to poor decisions.\n* Politicize internal conflicts instead of resolving them.\n* Hoard resources, limiting collaboration across teams.\n\nThis creates a toxic environment where employees feel belittled, ignored, or powerless. As a result, morale plummets, talent leaves, and innovation stalls.\n\nTo avoid this nightmare scenario, strike a balance between delegating authority and maintaining accountability. Here's the key take-away:\n\nWhen hiring a CoS, **establish clear expectations around transparency, inclusivity, and feedback loops**. Define specific goals, metrics, and reporting requirements upfront, ensuring open communication channels throughout the process.\n\nBy doing so, you'll foster a healthy working relationship with your CoS, preventing arrogance from taking hold and safeguarding your team's success.",
+    "B": "When you’re building a high-growth SaaS company, your chief of staff is usually one of your most important hires.\nBut what happens when that person starts to think they know better than everyone else?\nThe arrogant chief of staff can be like a toxic combination of a bad coach, a mediocre manager, and a clueless leader all rolled into one.\nThey may have started out as a brilliant operator who could do anything and everything, but over time, their confidence turns into arrogance.\nAnd once they start acting like they know it all, things go downhill fast.\nHere’s why:\nAt first, this type of behavior doesn’t seem so bad. After all, it means the COO is confident and capable.\nIt means she has faith in her own abilities.\nShe believes in herself.\nThat’s great! She should!\nBut here’s the problem:\nConfidence isn’t always enough.\nIn fact, too much confidence can lead to disaster.\nThere’s nothing wrong with being sure you can accomplish something.\nBut there’s a difference between “I’m sure I can do this” and “You shouldn’t bother trying because I’ve got this.”\nA true leader knows both sides of the coin.\nHe knows he needs help sometimes, even from people below him.\nHe knows he might need guidance himself.\nHe trusts his team.\nAnd he lets them make decisions when necessary.\nThis kind of humility keeps teams healthy, motivated, and productive.\nAn arrogant chief of staff undermines trust at every turn.\nShe stops listening to advice from others.\nShe convinces herself she knows best – often because nobody contradicts her anymore.\nTeams stop speaking up for fear of looking stupid.\nDecisions get made without input or feedback from other stakeholders.\nAnd before long, that whole dynamic becomes destructive.\nSo how do you deal with this? Here are some suggestions:\n1) Hire someone who’s humble and hungry to learn.\n2) Give them specific responsibilities where they don’t feel threatened by feedback or questioning.\n3) Make sure other leaders on your team have regular opportunities to offer constructive criticism.\n4) Be open yourself about areas where you struggle.\n5) Create processes around decision-making where multiple voices are heard."
+  },
+  "format_schema": {
+    "type": "object",
+    "properties": {
+      "A": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "B": {
+        "type": "object",
+        "properties": {
+          "author_style": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "observations": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "author_style",
+          "observations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "A",
+      "B"
+    ],
+    "additionalProperties": false
+  },
+  "system_sha256": "0cf6216c30818c523c763d260a86b100e5c2c6f59a5fe34e7ba622343558d509",
+  "revision_sha256": "e5fab285e643ecc4681c3bfe90ba387334bf5817e9d563ce4625710d1afaf7e4",
+  "parent_protocol_sha256": "9afce8127b3eae410279a02d232505b77cc244aca096c86683aaf26190d52a56",
+  "judge_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

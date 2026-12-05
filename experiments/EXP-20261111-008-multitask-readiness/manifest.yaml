@@ -1,0 +1,58 @@
+experiment_id: EXP-20261111-008-multitask-readiness
+timestamp: '2026-11-11T23:10:26+00:00'
+status: readiness_fail_host_ram_only
+git:
+  commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  dirty: true
+  branch: codex/ft-mtask-01
+execution_commands:
+- CUDA_VISIBLE_DEVICES=-1 host_finetune/.venv/Scripts/python.exe -B experiments/EXP-20261111-008-multitask-readiness/config/readiness.py
+- CUDA_VISIBLE_DEVICES=-1 host_finetune/.venv/Scripts/python.exe -B -m unittest experiments.EXP-20261111-008-multitask-readiness.config.test_readiness
+data:
+  source_manifest: experiments/EXP-20261111-007-multitask-preparation-repair/raw/document_ledger.jsonl
+  source_hashes:
+    data/cleaned/jasonlemkin_blog.jsonl: 07dc0623f567ec5e05cee71b3577e62be143ddf651bec4257b9955593f2a7bab
+    data/cleaned/jasonlemkinlinkedin.jsonl: da4361c56f93820291fb583d3386e7a211aadaf9e66d8d0a971873a9920ccbf2
+    data/cleaned/jasonlk_originals.jsonl: e779f42fbb951d6ea4da9e8e35862563bd267d0fb635c2619aefb1ba593770c5
+    experiments/EXP-20261001-008-repaired-balanced-split/raw/split_assignments.jsonl: 1e3ae21d2dd857c097b8d6816bb0941376d3f6719d142bd0f78a8c1848a8b3f6
+    artifacts/refactor/provenance/split_manifest.preview.jsonl: a65019b778f19c21cc0e889f7bc9aa44f09f4af92d827cb6c19d926e7459ebe1
+    artifacts/refactor/provenance/cleaned_manifest.preview.jsonl: 62ce445dd4150385133bb36448b073953278d89425fd9c909f7132f8fbd2837b
+    artifacts/refactor/provenance/balanced_manifest.preview.jsonl: 3a6bafccebed43e479c2e17e0bc0f5a5a61dc5c244032a48a37a1efb68ad4f6c
+    data/openai_ft/lemkin_gold_eval.jsonl: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+  processed_dataset_hash: 30722f21d3b59c17a30f63ebbba9418d2523dfb666f23d183fbd2b2da90d2ac4
+  split_manifest_hash: 1e3ae21d2dd857c097b8d6816bb0941376d3f6719d142bd0f78a8c1848a8b3f6
+  gold_eval_hash: d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e
+  note: Same EXP-007 candidate. This run did not write a new dataset.
+rag:
+  persona_profile_hash: 'n/a: retrieval off'
+  chroma_collection: 'n/a: retrieval off'
+  index_version_or_snapshot: 'n/a: retrieval off'
+  embedding_model: 'n/a: retrieval off'
+model:
+  model_name: unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit
+  model_or_adapter_hash:
+    config.json: 4a1f6ac044b8d8d419d7ef3840aa463c225915857e4848bc66fcb1a3fd5a56ed
+    generation_config.json: 280388b9a56fc9ad1f05d9096dc399ff6b5cf4a9c0a0a48d9ccc1dbc15290f7f
+    model.safetensors: f6c8ab7a8b2790ce56f3ae3946ad39866fc5250b51b277c9d0eee83ac4f26a92
+    special_tokens_map.json: 94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f
+    tokenizer.json: 6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b
+    tokenizer_config.json: 4d18eae3017839b17cb3598f589b62ec212652d183582ee0fc33a4f1e8b3da67
+  config: EXP-007 config/proposed_model.json held fixed; model weights not loaded or rehashed
+  random_seed:
+    training: 42
+    sampling: 298
+evaluation:
+  evaluator_commit: 2793adef040fa4461931ecd5c5ceb32bf390fc6e
+  judge_model: 'n/a: no judge execution'
+  judge_config: 'n/a: no judge execution'
+environment:
+  python_version: 3.11.9
+  package_snapshot: experiments/EXP-20261111-007-multitask-preparation-repair/config/packages.txt
+  hardware:
+    gpu: NVIDIA GeForce RTX 5070 Ti, 16303 MiB, 610.88
+    gpu_note: Name and driver come from the same-day EXP-007 snapshot. This run queried used/total only, 3920/16303 MiB.
+    platform: Windows-10-10.0.26200-SP0
+outputs:
+  raw: raw/
+  metrics: metrics/
+  warnings_and_failures: metrics/readiness.json; final_report.md
