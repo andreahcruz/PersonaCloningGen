@@ -1,8 +1,200 @@
 # Jason Lemkin persona generation (DATA 298B)
 
-This repository generates Jason Lemkin / SaaStr writing in four media: blog, LinkedIn, X, and talk.
+This repository builds a writing system for Jason Lemkin / SaaStr prose. The research corpus includes blog posts, LinkedIn posts, X posts, and YouTube transcripts. The production writer supports three mediums: blog, LinkedIn, and X.
 
-## Model F
+The objective is a usable writer that can draft in those mediums from a user request, with optional related-source display that does not change the draft. Retrieval, persona profiles, style exemplars, and graph conditioning were measured and were not selected as mandatory production conditioning.
+
+## Production writer
+
+The production writer is **Joint735**, the frozen DPO adapter at `experiments/EXP-20261202-002-interleaved-sft/raw/dpo/step_0735`.
+
+| Identity | Value |
+|---|---|
+| Directory hash | `f3495d989133f5303bf54f7dd396cb9e76d732bcc08cfc8278988ca15fe17c43` |
+| Weight sha256 | `9eff5be2ab6ad84a0ae1a48bf853dd3ac210873a10a059ffe3cd30271d09af23` |
+| Base model | `unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit` |
+| Base revision | `f15c379fb32bb402fa06a7ae9aecb1febf4b79ec` |
+| Backend | transformers 4-bit NF4, double quantization, bfloat16 compute, then `PeftModel` |
+
+The adapter files are local. They are not modified by the application. This publication did not reload the weights to generate new samples.
+
+```mermaid
+flowchart LR
+    request[User request] --> prompt[Medium line plus the request]
+    prompt --> writer[Joint735]
+    writer --> draft[Draft]
+    draft --> checks[Heuristic validation]
+    request --> lookup[Optional train-only dense lookup]
+    lookup --> sources[Related passages shown separately]
+```
+
+The lookup does not connect to the prompt.
+
+### Inference contract
+
+The contract is the corrected single-BOS path from `experiments/EXP-20261204-006-joint735-hybrid-benchmark`. The chat string comes from `apply_chat_template(..., tokenize=True, add_generation_prompt=True)`. That path keeps one beginning-of-sequence token, id 128000. A second beginning-of-sequence token is rejected.
+
+| Setting | Value |
+|---|---|
+| Temperature | 0.7 |
+| Top-p | 0.9 |
+| Repetition penalty | 1.15 |
+| Stop ids | 128001 and 128009 |
+| Excluded stop id | 128008 |
+| Total sequence budget | 4096 |
+| Blog new-token ceiling | 2560 |
+| LinkedIn new-token ceiling | 768 |
+| X new-token ceiling | 256 |
+
+Medium lines, and only these lines, are the system text:
+
+- `Medium: blog.`
+- `Medium: linkedin. Do not exceed 3000 characters.`
+- `Medium: x. Do not exceed 280 characters.`
+
+The user turn is the request text. For every medium the prompt disables dense RAG injection, LightRAG injection, style exemplars, persona profiles, detailed format guidance, and PersonaRAG.
+
+### Show related sources
+
+The control is optional and defaults to off. When it is on, the app queries the existing train-only dense index, collection `lemkin_train_only`, and shows passages beside the draft. A passage is shown when it shares at least two content words with the request. Otherwise the app says that no relevant source is available.
+
+Displayed fields are the source id, title, link, date, and excerpt when the index or the assignment file has them. The train-only index stores the source id, medium, and text. Titles come from the assignment file when that file is present. Links and dates are shown when a record carries them. This index does not store links or dates, so those fields are marked unavailable rather than invented.
+
+The same lookup can run before generation. After a draft exists, turning the control on or off does not regenerate the draft, change the writer, change the prompt, change decoding, or change the seed.
+
+Related passages are retrieved independently for reference. They do not verify the generated draft, and factual claims may require independent verification.
+
+They are not labeled as citations. Enabling the control is not described as an improvement in grounding.
+
+### Output validation
+
+The draft is not truncated, rewritten, or fact-corrected. The checks reuse the existing length helper, `completion-assessment.v2`, the instruction-judge repetition caps as warnings only, and the deterministic quantity helper. They report:
+
+- word count and character count
+- platform length compliance, 280 characters for X and 3000 for LinkedIn
+- a potential incomplete ending
+- a repetition warning
+- quantities in the request that are missing from the draft
+- quantities in the draft that are not in the request
+
+Those are heuristic warnings. They are not a verified factual assessment. No second model judges or rewrites the draft.
+
+### Launch
+
+From the repository root, with the host environment installed:
+
+```powershell
+host_finetune\.venv\Scripts\activate
+streamlit run user_interface.py
+```
+
+The page has medium, request, Generate, Show related sources, the draft, validation, and download. Checkpoint 250 and the Ollama path remain under Research comparison. They are not the production writer.
+
+The API defaults to the same writer:
+
+```powershell
+host_finetune\.venv\Scripts\python.exe -m uvicorn backend.main:app --port 8000
+```
+
+`POST /generate` with `backend` `checkpoint250` or `ollama` still calls the historical path. `show_related_sources` does not insert passages into the Joint735 prompt.
+
+Full end-to-end generation in this application was not run for this publication. The contract was checked against the EXP-006 generation settings and against unit tests that mock the model and the retriever.
+
+### Hardware
+
+Inference was measured on an RTX 5070 Ti with 16 GB, loading the 4-bit base and the LoRA. EXP-20261204-004 recorded peak allocated GPU memory under 6.0 GiB. Training used a 16 GiB startup gate on the same class of machine. The base weights and the Chroma directory are local and are not in Git.
+
+### Data
+
+Raw source files are not edited in place. Cleaned exports live under `data/cleaned/` for blog, LinkedIn, X, and YouTube. The fixed comparison set is `data/openai_ft/lemkin_gold_eval.jsonl`, 30 topics, sha256 `d7c4f997899e28f28eb3ea9aa3417857da6f0666acbf72fd8ac31422034e520e`. It is a reused benchmark, not an untouched final test. The train-only dense index has 21,193 documents in `lemkin_train_only`. `train_26148` is absent. The historical 21,194 count is the earlier exit log.
+
+### Training lineage
+
+The production adapter is the end of this line. Earlier adapters stay in their experiment directories and are not substitutes.
+
+- Relabel QLoRA, then the October multitask run that kept checkpoint 250.
+- DPO pass 2, kept as an operational comparator in DEC-046 through DEC-051.
+- Interleaved SFT under `experiments/EXP-20261202-002-interleaved-sft`.
+- Joint735, DPO step 735 of that interleaved run. Directory hash above.
+
+Pass 2 and interleaved step 3632 are not the production writer.
+
+### Why retrieval and style conditioning were not required
+
+Dense RAG, LightRAG, persona profiles, and style exemplars were tested because they might have grounded facts or moved the draft toward the author. On the Joint735 evidence they did not establish a grounding gain, and several of them lowered joint success.
+
+The historical no-context panel and the later hybrid run are different contracts. They are shown together so the numbers stay visible. They are not a new production benchmark.
+
+| Architecture | Blog semantic joint | LinkedIn semantic joint | X semantic joint |
+|---|---:|---:|---:|
+| Base 8B | 14/30 | 3/30 | 0/30 |
+| DPO Pass 2 | 13/30 | 10/30 | 7/30 |
+| Joint735 historical standalone | 19/30 | 17/30 | 23/30 |
+| Joint735 Hybrid, EXP-006 | 12/30 | 13/30 | 26/30 |
+
+The first three rows are the no-context arms on the independent panel. Semantic joint there is `semantic_joint.v1`. The hybrid row is EXP-20261204-006. Its blog arm added dense retrieval plus one style exemplar. Its LinkedIn and X arms used the corrected contract and no retrieved note. Corrected-contract context-free LinkedIn and X results exist. Corrected-contract context-free blog text was not regenerated. The 12/30 blog result is not a pure retrieval effect, and it is not the production recipe. Production disables retrieval and style injection for every medium, including blogs.
+
+Matched historical retrieval subset, same prompts, historical single-BOS contract, no medium line:
+
+| Medium | No context | Dense RAG |
+|---|---:|---:|
+| Blog semantic joint | 5/10 | 2/10 |
+| LinkedIn semantic joint | 6/9 | 4/9 |
+| X semantic joint | 7/9 | 7/9 |
+
+Other measured values on that subset, from EXP-20261204-007. Lower style and perspective distances are closer to the 2026-12-01 train profiles. Evidence-word overlap is not factual grounding.
+
+| Medium | Arm | Style | Perspective | Completion | Length | Evidence-word overlap | Latency |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Blog | no context | 0.687 | 0.582 | 6/10 | 10/10 | 15.9 | 56.4 s |
+| Blog | dense | 0.835 | 0.684 | 7/10 | 10/10 | 10.9 | 50.7 s |
+| LinkedIn | no context | 0.704 | 0.593 | 7/9 | 9/9 | 4.67 | 14.0 s |
+| LinkedIn | dense | 0.720 | 0.795 | 5/9 | 9/9 | 1.89 | 10.8 s |
+| X | no context | 0.678 | 0.937 | 8/9 | 9/9 | 1.11 | 2.0 s |
+| X | dense | 0.758 | 1.006 | 9/9 | 9/9 | 0.56 | 1.4 s |
+
+On the corrected-contract 90, historical context-free style was blog 0.682, LinkedIn 0.754, and X 0.702. The hybrid blog arm, which is not the production recipe, was style 0.735 and perspective 0.671, with completion 18/30. Corrected-contract LinkedIn and X without retrieval were style 0.793 and 0.707, perspective 0.740 and 0.829, completion 16/30 and 29/30. Generation latency was about 51.4 s, 12.8 s, and 1.8 s. Eighteen of 30 blog notes were off the requested story. Three of 30 blog posts conflicted with the note lead.
+
+### Evaluation
+
+Joint success in the tables above is the metric named in each row. `semantic_joint.v1` and `lexical_joint.v1` are different rules. The historical X result of 23/30 is semantic joint on taxonomy labels. The same historical tweets score 0/30 under the lexical rule. Opening-sentence prompts are a separate panel and are not pooled with the realistic 90.
+
+The 30-topic gold file remains the older architecture-comparison set. It has known training-family exposure. It was not regenerated here.
+
+### Findings and limitations
+
+- Retrieval did not establish improved factual grounding. Dense RAG lowered blog and LinkedIn semantic joint on the matched subset and left X unchanged.
+- Evidence-word overlap is not factual grounding. Overlap fell when the dense note was added.
+- Retrieved-source relevance was inconsistent. Seven of nine LinkedIn notes in that subset were the same passage.
+- Social evaluation panels had limited unique request diversity. LinkedIn has 8 wordings and X has 7 on the realistic panel described in EXP-20261204-007.
+- Smaller-model findings did not reliably transfer to Joint735. The 3B factorial's blog LightRAG gain did not become a Joint735 result.
+- The original opening-conditioned evaluation was not representative of normal user requests. It used opening sentences, a double beginning-of-sequence token, and lexical joint.
+- Historical benchmark results are not untouched final-test results.
+- Joint735 is the strongest observed overall usability-oriented model. It is not universally superior on every metric. Pass 2 remained closer on some blog style comparisons.
+- Specific fact incorporation and hallucination remain limitations. Supplied figures are often missed, and drafts still introduce quantities that were not in the request.
+- A shown source is a neighboring training passage. It is not proof that the draft used it. Opinion posts are not grounded posts.
+- ARCH-INF-02, the held-out evaluation, was not run.
+
+### Reproduce a recorded experiment
+
+Each run lives in `experiments/EXP-*` with a `manifest.yaml`. Do not edit frozen raw outputs. A new run needs a new directory. Check the tree with:
+
+```powershell
+python -m project_pm check
+python -m project_pm check-manifest experiments/EXP-YYYYMMDD-NNN-name/manifest.yaml
+```
+
+The campaign records, among others, the historical baseline and persona-conditioning runs, dense RAG and LightRAG, SFT and DPO, the interleaved Joint735 line, the 1B/3B proxy runs, the 96-architecture factorial, the context and termination ablations, the 34-configuration Joint735 inference search, the unified rescore, the hybrid 90-prompt benchmark, and the grounded-toggle retrospective. Reports and HTML dashboards stay in those directories. This publication did not add a generation experiment.
+
+### Tests
+
+Contract tests mock generation and retrieval. They do not load Joint735.
+
+```powershell
+host_finetune\.venv\Scripts\python.exe -m pytest tests/test_production_writer.py tests/test_ui.py tests/test_medium_guidance.py tests/test_completion_assessment.py -q
+```
+
+## Historical candidate: Model F
 
 Model F is LightRAG retrieval plus the same Relabel QLoRA generator used by the earlier dense-RAG candidate. The official scored profile is **F-REL**: source-supported relationship lines added to source-grounded claims. A frozen 8-question pilot selected **F-SOURCE** and was not revised. A later 26-question development comparison recommended F-REL. The 120-prompt panel did not choose the arm.
 
@@ -89,7 +281,7 @@ The deployment candidate is **Relabel QLoRA + Factual Dense RAG v1 + atomic evid
 
 `docs/project_state.md` is a 2026-10-04 audit. It is not the deployment description.
 
-## Final architecture
+## Historical candidate: Relabel plus dense RAG architecture
 
 ```
 user topic
@@ -254,4 +446,4 @@ python -m pytest tests/test_compare_prompts.py tests/test_evidence_capsule.py te
 
 `docker-compose.yml` still defines Airflow, Spark, MinIO, a Chroma server, and Streamlit. That stack loads collection `lemkin_content` and generates with an Ollama model. It is an earlier application. It is not the Relabel adapter, not `lemkin_train_only`, and not the atomic-evidence prompt.
 
-Do not treat a Streamlit reply from that stack as output from this deployment candidate.
+Do not treat a Streamlit reply from that stack as output from Joint735. The production Streamlit path is the Joint735 writer described above. The Compose stack remains an earlier application.

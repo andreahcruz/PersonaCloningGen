@@ -116,4 +116,28 @@ Record, when applicable:
 - metrics
 - warnings and failures
 
+EXP-20261202-003 records the development model tournament. It did not train and did not install an adapter. DEC-046 keeps pass 2 for blogs and proposes DPO step 735 for X and LinkedIn. The reserved evaluation sets were not read.
+
+EXP-20261202-004 reads those saved drafts and adds 21 chosen-context generations. It did not train and did not install an adapter. DEC-047 authorized one later topic-preference update.
+
+EXP-20261202-005 trained that update from a copy of DPO step 735. One hundred fourteen pairs were used. The candidate missed the preregistered acceptance lines. DEC-048 keeps step 735 and does not install the new checkpoints.
+
+EXP-20261203-001 is the expanded independent evaluation. It saved 495 valid drafts and recorded 45 missing-retrieval cells. It does not train and it does not install an adapter. DEC-049 leaves the DEC-046 route unchanged.
+
+EXP-20261203-002 reopens finite training for medium specialization and context alignment. It does not overwrite pass 2 or step 735, and it does not edit the DEC-049 ledger.
+
 New experiment directories whose id date is on or after `validate_id_date_on_or_after` in `docs/project/state.json` are checked by `python -m project_pm check`. `python -m project_pm check-manifest <path>` checks one manifest. Neither command edits the directory. A manifest may set `status: incomplete`; missing fields then stay visible as warnings and the run is not a finished result. Do not add that status to a frozen experiment to silence the checker.
+
+On 2026-11-25, resume-only `optimizer.pt`, `scheduler.pt`, and `rng_state.pth` files were removed from finished runs, and byte-identical extra `adapter_model.safetensors` copies were removed when the same run still had the surviving adapter. Metrics, notes, trainer states, and the retained adapter path were left in place. Checkpoint 250 and its recovery checkpoints 200 and 225 were not removed. The file list is `docs/project/storage_cleanup_deleted.jsonl`. The narrative is `docs/project/STORAGE_CLEANUP_REPORT.md`. Those deletions do not change any recorded metric.
+
+DEC-052 selects context-free Joint735 as the production writer for blog, LinkedIn, and X. The decision reads saved results. It does not edit those results. The 2026-12-04 campaign remains the record of the proxy factorial, the context and termination diagnosis, the 34-cell Joint735 inference search, the unified rescore, the hybrid 90-prompt benchmark, and the grounded-toggle retrospective:
+
+- EXP-20261204-001 records the 1B/3B proxy feasibility check.
+- EXP-20261204-002 records the 96-architecture factorial.
+- EXP-20261204-003 records the context-aware training and inference ablation and the termination diagnosis.
+- EXP-20261204-004 records the 34-configuration Joint735 inference search.
+- EXP-20261204-005 records the unified historical rescore.
+- EXP-20261204-006 records the hybrid 90-prompt benchmark. Its blog arm used dense retrieval plus one style exemplar. That arm is not the production prompt.
+- EXP-20261204-007 records the retrospective that rejected prompt injection and kept related-source display independent of generation.
+
+Earlier registered runs remain the record of the baseline and persona-conditioning work, dense RAG, LightRAG, SFT, DPO, and the interleaved line that produced step 735. Unfavorable findings in those reports stay as written.
