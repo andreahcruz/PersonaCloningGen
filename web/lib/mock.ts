@@ -1,4 +1,6 @@
 import type {
+  AskRequest,
+  AskResult,
   EvaluationData,
   FormatId,
   GenerateRequest,
@@ -165,4 +167,13 @@ export const EVALUATION: EvaluationData = {
 export function mockGrammarCheck(text: string): GrammarCheckResult {
   const wordCount = text.trim().split(/\s+/).filter(Boolean).length;
   return { word_count: wordCount, issue_count: 0, issues_per_100_words: 0, issues: [] };
+}
+
+export function mockAsk(req: AskRequest): AskResult {
+  return {
+    answer: `[Sample interview answer, not model output] Your question was: ${req.question}`,
+    sources: [{ id: "sample-interview", text: "Sample passage only; no real quotation.", sourceType: "interview", score: null }],
+    model: "sample (no model)", latencyMs: 0, style: req.style ?? "interview",
+    answerSource: "retrieval_prompt", method: "rag", mock: true,
+  };
 }

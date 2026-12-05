@@ -6,6 +6,7 @@ import pytest
 
 from research.ontology_publication import validate_automatic_evidence, expand_mapping
 from research.ontology_validation import Settings, VERIFY_PROMPT, DIMENSIONS, VERSION, calibration_report, digest, active_dimensions, programmatic_checks
+from research.ontology_validation_v9 import VERSION as V9_VERSION, programmatic_checks_v9
 from test_ontology_automation import source, proposal
 
 
@@ -161,6 +162,43 @@ def test_contract_v2_keeps_historical_human_veto_without_requiring_new_approvals
     value["review_vetoes"][0]["claim_id"] = value["results"][0]["claim_id"]
     with pytest.raises(ValueError, match="Previously rejected"):
         validate_automatic_evidence(value)
+
+
+def test_contract_v3_revalidates_new_automatic_claims_and_preserves_v8():
+    legacy = contract_payload()
+    legacy["version"] = "ontology-contract-auto.v2"
+    legacy["review_vetoes"] = [{"claim_id": f"historical-{i}", "human_label": "reject",
+                                "reviewer": "Andrea", "review_reference": "recorded review"} for i in range(4)]
+    document = source("Add value in the first interaction.")
+    document.update({"source_id": "new-source", "url": "https://example.test/new",
+                     "group_id": "new-group", "author_status": "dataset_attributed_unverified"})
+    claim = proposal(text="Jason Lemkin recommends adding value in the first interaction.",
+                     predicate="recommends", object="adding value in the first interaction",
+                     quote=document["body"], conditions=[])
+    verdict = {name: "supported" if name in active_dimensions(claim) else "not_applicable" for name in DIMENSIONS}
+    result = {"version": V9_VERSION, "decision": "automatic_pass_candidate", "validation_origin": "automated",
+              "source_id": document["source_id"], "source_sha256": document["body_sha256"],
+              "claim": claim.model_dump(), "claim_id": digest({"source": document["source_id"],
+                  "body": document["body_sha256"], "claim": claim.model_dump()}),
+              "programmatic": programmatic_checks_v9(document, claim),
+              "passage_chroma_ids": ["train_1"],
+              "verification": {"model_digest": Settings().verifier_digest},
+              "semantic": {**verdict, "missing_qualifications": []},
+              "verifier_prompt_sha256": hashlib.sha256(VERIFY_PROMPT.encode()).hexdigest()}
+    value = {"version": "ontology-contract-auto.v3",
+             "validation_scope": "automatic_contract_checks_not_human_approved",
+             "validation_run_id": "synthetic-v9", "validator_version": V9_VERSION,
+             "verifier_prompt_sha256": result["verifier_prompt_sha256"],
+             "legacy_evidence": legacy, "sources": [document], "results": [result]}
+    assert len(validate_automatic_evidence(value)) == 2
+    mapped = expand_mapping({"assertions": [], "admitted_chroma_ids": []}, value)
+    assert len(mapped["assertions"]) == 2
+    assert any(row.get("source_author_status") == "dataset_attributed_unverified"
+               for row in mapped["assertions"])
+    changed = deepcopy(value)
+    changed["results"][0]["claim"]["text"] += " Always."
+    with pytest.raises(ValueError, match="exact-evidence|provenance"):
+        validate_automatic_evidence(changed)
 
 
 @pytest.mark.parametrize("tamper", ["body", "claim", "programmatic", "semantic", "decision", "source", "model"])

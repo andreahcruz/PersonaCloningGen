@@ -59,6 +59,13 @@ services:
   ollama:
     image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
     container_name: ollama
+    environment:
+      # The CPU candidate also keeps the separate step-735/Elon adapter server
+      # resident. Evict the previous Ollama model before loading another one;
+      # otherwise LightRAG's 16k query context can exhaust 16 GiB RAM.
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_KEEP_ALIVE: "30s"
     volumes:
       - ollama-data:/root/.ollama
       - ./models:/models:ro
@@ -157,15 +164,59 @@ services:
       ollama:
         condition: service_healthy
     # Hybrid queries load the verified graph plus all three vector stores.
-    # 1.5 GiB OOM-kills the process on t3.xlarge; keep it private but give it
-    # enough RAM to complete a request without affecting the public interface.
-    mem_limit: 4g
+    # Hybrid query expansion exceeded 4 GiB on the shared CPU candidate.
+    # The adapter server sleeps when idle, leaving room for this private cap.
+    mem_limit: 6g
     cpus: "1.00"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8010/healthz')"]
       interval: 30s
       timeout: 5s
       retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+
+  # Optional CPU-only shared adapter server. Request-scoped LoRA selection keeps
+  # the Lemkin step-735 and Elon SFT adapters separate on one loaded base model.
+  # There is intentionally no host/public port; only FastAPI may call it.
+  dpo-step735:
+    # Pin LLAMA_CPP_SERVER_IMAGE to a verified digest in the release .env.
+    image: ${LLAMA_CPP_SERVER_IMAGE:-ghcr.io/ggml-org/llama.cpp:server}
+    profiles: ["dpo-cpu"]
+    command:
+      - "-m"
+      - "/models/base.gguf"
+      - "--lora"
+      - "/models/step735-lora.gguf"
+      - "--lora"
+      - "/models/elon-sft-lora.gguf"
+      - "--lora-init-without-apply"
+      - "--alias"
+      - "lemkin-dpo-step735"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8080"
+      - "--ctx-size"
+      - "4096"
+      - "--threads"
+      - "4"
+      - "--parallel"
+      - "1"
+      # Free the shared 8B adapter model while Ollama serves LightRAG's
+      # 16k-context keyword query; the next adapter request reloads it.
+      - "--sleep-idle-seconds"
+      - "10"
+    volumes:
+      - ${DPO_STEP735_BASE_GGUF:-/opt/298p-models/base.gguf}:/models/base.gguf:ro
+      - ${DPO_STEP735_ADAPTER_GGUF:-/opt/298p-models/step735-lora.gguf}:/models/step735-lora.gguf:ro
+      - ${ELON_SFT_ADAPTER_GGUF:-/opt/298p-models/elon-sft-lora.gguf}:/models/elon-sft-lora.gguf:ro
+    mem_limit: 8g
+    cpus: "2.00"
     logging:
       driver: json-file
       options:
@@ -207,6 +258,13 @@ services:
       # Retrieval can be slow on the CPU candidate; remain below the web
       # relay's ten-minute ceiling so the client gets a controlled response.
       LIGHTRAG_TIMEOUT: ${LIGHTRAG_TIMEOUT:-480}
+      DPO_STEP735_BASE: ${DPO_STEP735_BASE:-}
+      ELON_SFT_BASE: ${ELON_SFT_BASE:-}
+      DPO_STEP735_TIMEOUT: ${DPO_STEP735_TIMEOUT:-600}
+      MODEL_SERVER_URL: ${MODEL_SERVER_URL:-}
+      ELON_SFT_MODEL: ${ELON_SFT_MODEL:-}
+      ELON_BASE_MODEL: ${ELON_BASE_MODEL:-}
+      ELON_CHROMA_COPY: "true"
       # Ontology RAG is an opt-in pilot. Enabling it requires the separate
       # verified Chroma v2 volume and reviewed DuckDB/mapping artifacts.
       ONTOLOGY_RAG_ENABLED: ${ONTOLOGY_RAG_ENABLED:-false}
@@ -224,7 +282,9 @@ services:
       CHROMA_HOST: chroma
       CHROMA_PORT: "8000"
       CHROMA_COLLECTION_NAME: lemkin_content
-      PERSONA_PATH: /app/data/deploy/persona_profile.json
+      # Existing candidate profile is the same byte-verified file previously
+      # deployed under data/deploy; Airflow can still override this path.
+      PERSONA_PATH: ${PERSONA_PATH_IN_CONTAINER:-/app/data/persona_profile.json}
       FORMAT_SPECS_PATH: /app/formats/format_specs.yaml
     volumes:
       - ./data:/app/data:ro

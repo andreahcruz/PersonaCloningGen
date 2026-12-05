@@ -41,6 +41,35 @@ describe("live mode", () => {
     vi.unstubAllGlobals();
   });
 
+  it("makes Step 735 available only when its private CPU service reports ready", async () => {
+    const api = await loadApi("live");
+    fetchMock.mockResolvedValueOnce(jsonResponse({ configured: true, available: true, detail: "Ready" }));
+    expect(await api.getOptionalModelStatus("dpo-step735")).toMatchObject({ available: true });
+    expect(fetchMock).toHaveBeenCalledWith("http://backend.test/dpo-step735/status", expect.anything());
+  });
+
+  it("keeps optional adapters unavailable without breaking generation", async () => {
+    const api = await loadApi("live");
+    fetchMock.mockResolvedValueOnce(new Response("not found", { status: 404 }));
+    expect(await api.getOptionalModelStatus("dpo-step735")).toMatchObject({ available: false });
+    fetchMock.mockResolvedValueOnce(jsonResponse({ draft: "A normal draft." }));
+    expect((await api.generate(REQ)).content).toBe("A normal draft.");
+  });
+
+  it("maps the separate Elon interview response and its source cards", async () => {
+    const api = await loadApi("live");
+    fetchMock.mockResolvedValueOnce(jsonResponse({
+      answer: "A sourced answer.", method: "rag", answer_source: "retrieval_prompt", style: "interview",
+      model: "llama3.1", latency_ms: 1234,
+      sources: [{ id: "elon-1", text: "A passage", source_type: "interview", score: 0.5 }],
+    }));
+    const result = await api.askPersona({ persona: "elon_musk", question: "How do rockets land?", k: 1 });
+    expect(result.answer).toBe("A sourced answer.");
+    expect(result.sources[0].sourceType).toBe("interview");
+    expect(result.latencyMs).toBe(1234);
+    expect(result.mock).toBe(false);
+  });
+
   it("maps the current backend response ({ draft }) to a result", async () => {
     const api = await loadApi("live");
     fetchMock.mockResolvedValueOnce(jsonResponse({ draft: "Hello world" }));
@@ -79,7 +108,7 @@ describe("live mode", () => {
           scope: "deterministic",
         },
         sources: [
-          { text: "Passage", score: 0.87, source_type: "Blog" },
+          { text: "Passage", score: 0.87, source_type: "Blog", source_author_status: "dataset_attributed_unverified" },
           { text: "Other", source_type: "podcast" },
         ],
       }),
@@ -89,7 +118,8 @@ describe("live mode", () => {
 
     expect(res.latencyMs).toBe(4820);
     expect(res.requestId).toBe("abc");
-    expect(res.sources[0]).toMatchObject({ sourceType: "blog", score: 0.87 });
+    expect(res.sources[0]).toMatchObject({ sourceType: "blog", score: 0.87,
+      sourceAuthorStatus: "dataset_attributed_unverified" });
     expect(res.sources[1]).toMatchObject({ sourceType: "unknown", score: null });
     expect(res.metrics).toMatchObject({ wordCount: 1, sourceCount: 2, scope: "operational" });
     expect(res.checks).toMatchObject({
@@ -277,6 +307,23 @@ describe("live mode", () => {
     expect(res.status).toBe("insufficient_evidence");
     expect(res.content).toBe("");
     expect(res.sources).toEqual([]);
+  });
+
+  it("keeps an evidence-screened ontology draft hidden from the client", async () => {
+    const api = await loadApi("live");
+    fetchMock.mockResolvedValueOnce(jsonResponse({
+      draft: null,
+      method: "ontology_rag",
+      status: "draft_withheld",
+      model: "lemkin-qlora",
+      sources: [],
+      metrics: { word_count: 0, character_count: 0, sentence_count: 0, source_count: 0, source_types: [], scope: "operational" },
+    }));
+
+    const res = await api.generate({ ...REQ, method: "ontology_rag" });
+
+    expect(res.status).toBe("draft_withheld");
+    expect(res.content).toBe("");
   });
 
   it("loads the versioned evaluation manifest", async () => {

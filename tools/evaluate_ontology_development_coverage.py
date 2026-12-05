@@ -40,6 +40,7 @@ def main() -> int:
         "OLLAMA_BASE": "http://127.0.0.1:11434",
     })
     from backend.main import ollama_embed, ontology_retriever, required_ontology_claims
+    from backend.ontology_relevance import screen_relevance
 
     status = ontology_retriever.status()
     if not status.available:
@@ -48,18 +49,24 @@ def main() -> int:
     for question in questions:
         try:
             embedding = ollama_embed(question["topic"], "http://127.0.0.1:11434", "nomic-embed-text")
-            pack = ontology_retriever.retrieve(embedding)
+            pack = ontology_retriever.retrieve(
+                embedding, topic=question["topic"],
+                relevance_checker=lambda topic, claims: screen_relevance(
+                    topic, claims, base_url="http://127.0.0.1:11434", model="llama3.1:8b"),
+            )
             n = len(pack["claims"])
             rows.append({"id": question["id"], "topic": question["topic"], "format": question["format"],
                          "status": "covered" if n >= required_ontology_claims(question["format"]) else "insufficient_evidence",
                          "retrieved_claims": n, "required_claims": required_ontology_claims(question["format"]),
                          "assertion_ids": [item["assertion_id"] for item in pack["claims"]],
-                         "exclusions": pack["exclusions"], "retrieval_latency_ms": pack["retrieval_latency_ms"]})
+                         "exclusions": pack["exclusions"],
+                         "topic_relevance": pack.get("topic_relevance"),
+                         "retrieval_latency_ms": pack["retrieval_latency_ms"]})
         except Exception as error:
             rows.append({"id": question["id"], "topic": question["topic"], "format": question["format"],
                          "status": "error", "error": str(error)})
-    result = {"version": "ontology-development-coverage.v1", "run_at": datetime.now(timezone.utc).isoformat(),
-              "scope": "Kevin 24 development questions; retrieval/eligibility only; no writer or accuracy judgment",
+    result = {"version": "ontology-development-coverage.v2", "run_at": datetime.now(timezone.utc).isoformat(),
+              "scope": "Kevin 24 development questions; retrieval/eligibility/topic-fit only; no writer or accuracy judgment",
               "release_id": json.loads((release / "release-contract.json").read_text())["release_id"],
               "questions_sha256": hashlib.sha256(questions_path.read_bytes()).hexdigest(),
               "total": len(rows), "covered": sum(row["status"] == "covered" for row in rows),

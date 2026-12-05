@@ -1,6 +1,6 @@
 import pytest
 
-from tools.evaluate_five_methods import METHODS, outcome, summarize
+from tools.evaluate_five_methods import METHODS, outcome, request_payload, summarize
 from tools.prepare_ontology_gold_eval import prepare
 
 
@@ -24,6 +24,7 @@ def test_all_methods_share_one_denominator_and_failures_are_retained():
     assert report["methods"]["model_f"]["requests"] == 2
     assert report["methods"]["model_f"]["failed_requests"] == 1
     assert report["methods"]["model_f"]["coverage_answerable"] == 0
+    assert report["methods"]["model_f"]["checked_completion_rate_all"] == 0
     assert report["methods"]["model_f"]["appropriate_refusals"] == 1
     assert report["methods"]["model_f"]["correctness"] is None
     assert report["methods"]["model_f"]["estimated_compute_cost_usd"] == 0.002
@@ -70,3 +71,26 @@ def test_outcome_keeps_format_failure_separate_from_draft_presence():
     assert row["completed"]
     assert not row["format_pass"]
     assert row["completion_pass"]
+
+
+def test_checked_completion_does_not_count_format_failing_draft():
+    questions = [{"id": "q1", "answerability": "unknown"}]
+    response = {"status": "complete", "draft": "A draft.",
+                "checks": {"format_compliance": {"status": "fail"},
+                           "completion": {"status": "pass"}}}
+    rows = [outcome({"question_id": "q1", "method": method, "payload": {}},
+                    response, None, 1) for method in METHODS]
+    report = summarize(rows, questions)
+    assert report["methods"]["ontology_rag"]["coverage_all"] == 1
+    assert report["methods"]["ontology_rag"]["checked_completion_rate_all"] == 0
+
+
+def test_gold_references_never_enter_generation_requests():
+    question = {"format": "blog_draft", "topic": "When to hire sales?",
+                "audience": "Founders", "goal": "Explain", "cta": "none", "k": 4,
+                "reference_review": {"answer": "private gold answer",
+                                     "expected_facts": ["private scoring fact"]}}
+    payloads = [request_payload(question, method) for method in METHODS]
+    assert len({tuple((key, value) for key, value in payload.items() if key != "method")
+                for payload in payloads}) == 1
+    assert all("private" not in str(payload) for payload in payloads)

@@ -5,6 +5,7 @@ Run: uvicorn main:app --reload --port 8000
 """
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -45,6 +46,8 @@ from backend.ontology import (
     prompt_sha256,
     write_audit,
 )
+from backend.ontology_screen import screen_draft
+from backend.ontology_relevance import PROMPT_SHA256 as RELEVANCE_PROMPT_SHA256, VERSION as RELEVANCE_VERSION, screen_relevance
 
 BASE = Path(__file__).resolve().parent.parent
 FORMAT_SPECS_PATH = Path(os.environ.get("FORMAT_SPECS_PATH", BASE / "formats" / "format_specs.yaml"))
@@ -64,6 +67,43 @@ LIGHTRAG_TIMEOUT = float(os.environ.get("LIGHTRAG_TIMEOUT", "480"))
 ONTOLOGY_AUDIT_DIR = Path(os.environ.get("ONTOLOGY_AUDIT_DIR", BASE / "artifacts" / "ontology-audit"))
 ontology_retriever = OntologyRetriever()
 
+# The Elon interview corpus is isolated from both Lemkin retrieval stores.
+_HERE = Path(__file__).resolve().parent
+ELON_JOBS_DIR = Path(os.environ.get("ELON_JOBS_DIR") or next(
+    (path for path in (BASE / "persona_pipeline" / "jobs", _HERE / "persona_pipeline" / "jobs")
+     if (path / "elon_rag.py").exists()),
+    BASE / "persona_pipeline" / "jobs",
+))
+ELON_CHROMA_PATH = os.environ.get("ELON_CHROMA_PATH", "")
+ELON_CHROMA_COPY = os.environ.get("ELON_CHROMA_COPY", "true").lower() in {"1", "true", "yes"}
+_ELON_CHROMA_READY: Path | None = None
+ELON_GEN_MODEL = os.environ.get("ELON_GEN_MODEL", "llama3.1")
+ELON_INTERVIEW_OPTIONS = {"temperature": 0.3, "top_p": 0.9, "num_predict": 260}
+ELON_SFT_MODEL = os.environ.get("ELON_SFT_MODEL", "").strip()
+ELON_SFT_BASE = os.environ.get("ELON_SFT_BASE", "").strip().rstrip("/")
+ELON_BASE_MODEL = os.environ.get("ELON_BASE_MODEL", "").strip()
+ELON_SFT_INSTRUCTION = "Answer this interview question in the style of Elon Musk: {question}"
+MODEL_SERVER_URL = os.environ.get("MODEL_SERVER_URL", "").strip().rstrip("/")
+MODEL_SERVER_TIMEOUT = float(os.environ.get("MODEL_SERVER_TIMEOUT", "600"))
+PASS2_MEDIUM = {"blog_draft": "blog", "linkedin_post": "linkedin", "x_thread": "x"}
+DPO_STEP735_BASE = os.environ.get("DPO_STEP735_BASE", "").strip().rstrip("/")
+DPO_STEP735_TIMEOUT = float(os.environ.get("DPO_STEP735_TIMEOUT", "600"))
+DPO_STEP735_INSTRUCTIONS = {
+    "linkedin_post": "Write a LinkedIn post in the style of Jason Lemkin about: {title}",
+    "x_thread": "Write an X post in the style of Jason Lemkin about: {title}",
+}
+ELON_POLITICS_FILTER = os.environ.get("ELON_POLITICS_FILTER", "true").lower() in {"1", "true", "yes"}
+POLITICS_RE = re.compile(
+    r"\b(elections?|electoral|vote for|voted for|voting for|voters?|ballots?|republicans?|democrats?|democratic party|gop|maga|"
+    r"trump|biden|harris|kamala|obama|vance|walz|presidential|president of the (us|united states)|congress(wo)?m[ae]n|"
+    r"senators?|political part(y|ies)|left[- ]wing|right[- ]wing|liberals?|conservatives?|abortion|immigration)\b",
+    re.IGNORECASE,
+)
+POLITICS_REPLY = (
+    "Not answered: this demo does not simulate Elon Musk's political opinions. "
+    "Try a question about technology, science, engineering or building companies."
+)
+
 app = FastAPI(title="Lemkin Content Generator API")
 
 
@@ -74,7 +114,7 @@ class GenerateRequest(BaseModel):
     goal: str = ""
     cta: str = "none"
     k: int = Field(default=8, ge=1, le=20)
-    method: Literal["baseline", "personarag", "qlora", "model_f", "ontology_rag"] = "personarag"
+    method: Literal["baseline", "personarag", "qlora", "model_f", "ontology_rag", "pass2", "dpo_step735"] = "personarag"
     ontology_constraints: dict[str, str] = Field(default_factory=dict)
 
 
@@ -119,21 +159,17 @@ class GenerateResponse(BaseModel):
     model: str
     latency_ms: int
     request_id: str
-    method: Literal["baseline", "personarag", "qlora", "model_f", "ontology_rag"]
+    method: Literal["baseline", "personarag", "qlora", "model_f", "ontology_rag", "pass2", "dpo_step735"]
     metrics: DraftMetrics
     checks: DraftChecks
-    status: Literal["complete", "insufficient_evidence"] = "complete"
+    status: Literal["complete", "insufficient_evidence", "draft_withheld"] = "complete"
     evidence_pack: dict[str, Any] | None = None
     finish_reason: str | None = None
 
 
 def required_ontology_claims(format_name: str) -> int:
-    """Conservative evidence floor for a complete draft of each medium.
-
-    One short assertion is not enough to support a 250-word blog without
-    factual expansion. This is a pilot refusal rule, not a quality score.
-    """
-    return {"x_thread": 1, "linkedin_post": 2, "youtube_script": 2, "blog_draft": 3}[format_name]
+    """One relevant eligible assertion may support a brief, scoped answer."""
+    return {"x_thread": 1, "linkedin_post": 1, "youtube_script": 1, "blog_draft": 1}[format_name]
 
 
 class PersonaResponse(BaseModel):
@@ -272,7 +308,16 @@ def _number_tokens(text: str) -> set[str]:
 def _format_check(format_name: str, method: str, draft: str) -> DraftCheck:
     """Check only explicit, observable format constraints—not writing quality."""
     words = _word_count(draft)
-    if method in {"qlora", "model_f", "ontology_rag"}:
+    if method == "ontology_rag":
+        # Evidence-limited answers must not be padded to the direct-QLoRA
+        # control's target length with unsupported factual detail.
+        ranges = {
+            "linkedin_post": (1, 140),
+            "blog_draft": (1, 450),
+            "x_thread": (1, 60),
+            "youtube_script": (1, 300),
+        }
+    elif method in {"qlora", "model_f"}:
         ranges = {
             "linkedin_post": (40, 140),
             "blog_draft": (150, 450),
@@ -293,7 +338,9 @@ def _format_check(format_name: str, method: str, draft: str) -> DraftCheck:
 
     if format_name == "x_thread" and method in {"qlora", "model_f", "ontology_rag"}:
         sentences = len(re.findall(r"[^.!?]+[.!?]+(?:\s|$)", draft.strip()))
-        if sentences != 3:
+        if method == "ontology_rag" and not 1 <= sentences <= 3:
+            violations.append(f"{sentences} sentences; expected 1–3 for evidence-limited ontology writing")
+        elif method != "ontology_rag" and sentences != 3:
             violations.append(f"{sentences} sentences; expected 3")
         if re.search(r"(?<!\w)#[A-Za-z_][A-Za-z_0-9]*", draft):
             violations.append("contains a hashtag")
@@ -437,6 +484,22 @@ def direct_qlora_prompt(format_name: str, topic: str) -> str:
     return template.format(topic=topic)
 
 
+def ontology_writer_format_prompt(format_name: str, topic: str, claim_count: int) -> str:
+    """Allow a short answer when only one assertion supports the request."""
+    if claim_count > 2:
+        return direct_qlora_prompt(format_name, topic) + "\nNo minimum length: stop when the selected evidence is exhausted."
+    templates = {
+        "linkedin_post": "Write a brief LinkedIn post, up to 70 words, with no headline or hashtags, about {topic}. Do not pad to reach a word count.",
+        "blog_draft": "Write a concise blog note, up to 100 words, with no title, about {topic}. Do not pad to reach a word count.",
+        "x_thread": "Write one short X post, 1–3 complete sentences, under 60 words, with no headline or hashtags, about {topic}.",
+        "youtube_script": "Write a brief spoken script, up to 100 words, with no title or headings, about {topic}. Do not pad to reach a word count.",
+    }
+    try:
+        return templates[format_name].format(topic=topic)
+    except KeyError as error:
+        raise HTTPException(400, f"Unknown ontology format: {format_name}") from error
+
+
 def direct_qlora_options(format_name: str) -> dict[str, object]:
     """Return QLoRA decoding settings, including its medium-specific penalty."""
     try:
@@ -497,6 +560,7 @@ def _source_payload(chunks: list[dict]) -> list[dict[str, Any]]:
                 **({"support_type": chunk["support_type"]} if chunk.get("support_type") else {}),
                 **({"retrieval_rank": chunk["retrieval_rank"]} if chunk.get("retrieval_rank") else {}),
                 **({"validation_origin": chunk["validation_origin"]} if chunk.get("validation_origin") else {}),
+                **({"source_author_status": chunk["source_author_status"]} if chunk.get("source_author_status") else {}),
                 **({"calibration_id": chunk["calibration_id"]} if chunk.get("calibration_id") else {}),
             }
         )
@@ -616,7 +680,7 @@ def health() -> dict:
         checks.append(("LightRAG Model F", bool(model_f["available"]), str(model_f["detail"])))
     ontology = ontology_retriever.status()
     if ontology.enabled:
-        checks.append(("Ontology RAG pilot", ontology.available, ontology.detail))
+        checks.append(("Ontology RAG", ontology.available, ontology.detail))
     return {
         "status": "ok" if all(ok for _, ok, _ in checks) else "degraded",
         "model": gen_model,
@@ -733,6 +797,10 @@ def list_formats() -> list[str]:
 def generate(req: GenerateRequest) -> GenerateResponse:
     if req.method == "personarag" and not PERSONA_PATH.exists():
         raise HTTPException(500, f"Persona profile not found: {PERSONA_PATH}")
+    if req.method == "pass2":
+        return _generate_pass2(req)
+    if req.method == "dpo_step735":
+        return _generate_step735(req)
 
     try:
         format_spec = load_format_spec(FORMAT_SPECS_PATH, req.format)
@@ -777,7 +845,15 @@ def generate(req: GenerateRequest) -> GenerateResponse:
             raise HTTPException(503, "Ontology RAG requires the release-pinned lemkin-qlora writer.")
         try:
             query_embed = ollama_embed(req.topic, ollama_base, embed_model)
-            evidence_pack = ontology_retriever.retrieve(query_embed, constraints=req.ontology_constraints)
+            evidence_pack = ontology_retriever.retrieve(
+                query_embed, constraints=req.ontology_constraints, topic=req.topic,
+                relevance_checker=lambda topic, claims: screen_relevance(
+                    topic, claims, base_url=ollama_base, model=gen_model),
+            )
+            evidence_pack["topic_relevance_screen"] = {
+                "version": RELEVANCE_VERSION, "model": gen_model,
+                "prompt_sha256": RELEVANCE_PROMPT_SHA256,
+            }
         except Exception as error:
             raise HTTPException(503, str(error)) from error
         chunks = list(evidence_pack.get("sources") or [])
@@ -819,8 +895,11 @@ def generate(req: GenerateRequest) -> GenerateResponse:
                 status="insufficient_evidence",
                 evidence_pack=evidence_pack,
             )
-        writer_topic = "; ".join(claim["claim"] for claim in evidence_pack["claims"])
-        prompt = ontology_prompt(direct_qlora_prompt(req.format, writer_topic), req.topic, evidence_pack["claims"])
+        prompt = ontology_prompt(
+            ontology_writer_format_prompt(req.format, req.topic, claim_count),
+            req.topic,
+            evidence_pack["claims"],
+        )
     else:
         prompt = baseline_prompt(req.format, req.topic, req.audience, req.goal, req.cta)
         model = gen_model
@@ -872,6 +951,18 @@ def generate(req: GenerateRequest) -> GenerateResponse:
     )
     if req.method == "ontology_rag":
         assert evidence_pack is not None
+        screen = screen_draft(
+            draft,
+            evidence_pack["claims"],
+            completion_status=draft_checks.completion.status,
+            format_status=draft_checks.format_compliance.status,
+            finish_reason=writer_record["finish_reason"],
+            base_url=ollama_base,
+            model=gen_model,
+            timeout_seconds=max(0, 600 - (time.perf_counter() - started) - 10),
+            topic=req.topic,
+            require_author_voice=True,
+        )
         sample_status = ("passed_deterministic_checks"
                          if draft_checks.completion.status == "pass"
                          and draft_checks.format_compliance.status == "pass"
@@ -880,8 +971,9 @@ def generate(req: GenerateRequest) -> GenerateResponse:
         audit = {
             "version": "ontology-generation-audit.v1",
             "request_id": request_id,
-            "status": "complete" if sample_status == "passed_deterministic_checks" else "draft_failed_checks",
+            "status": "complete" if screen["verdict"] == "supported" else "draft_withheld",
             "sample_status": sample_status,
+            "evidence_screen": screen,
             "draft_checks": draft_checks.model_dump(),
             "timestamp": time.time(),
             "method": req.method,
@@ -901,6 +993,21 @@ def generate(req: GenerateRequest) -> GenerateResponse:
         except OSError as error:
             raise HTTPException(500, "Could not record ontology audit evidence.") from error
 
+        if screen["verdict"] != "supported":
+            return GenerateResponse(
+                draft=None,
+                sources=sources,
+                model=model,
+                latency_ms=round((time.perf_counter() - started) * 1000),
+                request_id=request_id,
+                method=req.method,
+                metrics=_draft_metrics("", chunks),
+                checks=draft_checks,
+                status="draft_withheld",
+                evidence_pack=evidence_pack,
+                finish_reason=writer_record["finish_reason"],
+            )
+
     return GenerateResponse(
         draft=draft,
         sources=sources,
@@ -913,3 +1020,341 @@ def generate(req: GenerateRequest) -> GenerateResponse:
         evidence_pack=evidence_pack,
         finish_reason=writer_record["finish_reason"] if writer_record else None,
     )
+
+def _model_server_post(path: str, body: dict[str, Any]) -> dict[str, Any]:
+    """Optional GPU handoff server used by pass 2 and the Elon adapter."""
+    if not MODEL_SERVER_URL:
+        raise HTTPException(503, "The pass-2 model server is not configured.")
+    try:
+        response = requests.post(f"{MODEL_SERVER_URL}{path}", json=body, timeout=MODEL_SERVER_TIMEOUT)
+        response.raise_for_status()
+        return response.json()
+    except (requests.RequestException, ValueError) as error:
+        raise HTTPException(502, "The configured model server is unavailable.") from error
+
+
+@app.get("/model-server/status")
+def model_server_status() -> dict[str, Any]:
+    if not MODEL_SERVER_URL:
+        return {"configured": False, "available": False, "detail": "Not configured", "adapters": []}
+    try:
+        response = requests.get(f"{MODEL_SERVER_URL}/health", timeout=8)
+        response.raise_for_status()
+        data = response.json()
+        return {"configured": True, "available": bool(data.get("ok")), "detail": str(data.get("gpu") or ""),
+                "adapters": list(data.get("adapters") or [])}
+    except (requests.RequestException, ValueError):
+        return {"configured": True, "available": False, "detail": "Model server unavailable", "adapters": []}
+
+
+@app.get("/dpo-step735/status")
+def dpo_step735_status() -> dict[str, Any]:
+    """Readiness for the private CPU llama.cpp service; unavailable is non-blocking."""
+    if not DPO_STEP735_BASE:
+        return {"configured": False, "available": False, "detail": "CPU adapter service not configured"}
+    try:
+        response = requests.get(f"{DPO_STEP735_BASE}/health", timeout=8)
+        response.raise_for_status()
+        return {"configured": True, "available": response.json().get("status") == "ok", "detail": "Ready"}
+    except (requests.RequestException, ValueError):
+        return {"configured": True, "available": False, "detail": "CPU adapter service unavailable"}
+
+
+def _generate_pass2(req: GenerateRequest) -> GenerateResponse:
+    medium = PASS2_MEDIUM.get(req.format)
+    if medium is None:
+        raise HTTPException(400, "DPO pass 2 supports blog, LinkedIn, and X only.")
+    started = time.perf_counter()
+    data = _model_server_post("/lemkin", {"medium": medium, "title": req.topic})
+    draft = str(data.get("draft") or "").strip()
+    if not draft:
+        raise HTTPException(502, "The pass-2 server returned an empty draft.")
+    return GenerateResponse(
+        draft=draft, sources=[], model=str(data.get("model") or "Llama 3.1 8B + DPO pass 2"),
+        latency_ms=round((time.perf_counter() - started) * 1000), request_id=uuid.uuid4().hex,
+        method="pass2", metrics=_draft_metrics(draft, []),
+        checks=_draft_checks(draft, [], req, str(data.get("prompt") or req.topic)),
+    )
+
+
+def _generate_step735(req: GenerateRequest) -> GenerateResponse:
+    instruction = DPO_STEP735_INSTRUCTIONS.get(req.format)
+    if instruction is None:
+        raise HTTPException(400, "DPO step 735 supports LinkedIn and X only.")
+    if not DPO_STEP735_BASE:
+        raise HTTPException(503, "The CPU step-735 service is not configured.")
+    prompt = instruction.format(title=req.topic)
+    started = time.perf_counter()
+    try:
+        response = requests.post(
+            f"{DPO_STEP735_BASE}/v1/chat/completions",
+            json={
+                "model": "lemkin-dpo-step735", "messages": [{"role": "user", "content": prompt}],
+                "max_tokens": 256 if req.format == "x_thread" else 768,
+                "temperature": 0.7, "top_p": 0.9, "repeat_penalty": 1.15,
+                "seed": 42, "stream": False,
+                "lora": [{"id": 0, "scale": 1.0}], "cache_prompt": False,
+            },
+            timeout=DPO_STEP735_TIMEOUT,
+        )
+        response.raise_for_status()
+        payload = response.json()
+        choice = payload["choices"][0]
+        draft = str(choice["message"]["content"] or "").strip()
+    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as error:
+        raise HTTPException(502, "The CPU step-735 service is unavailable or returned an invalid response.") from error
+    if not draft:
+        raise HTTPException(502, "The CPU step-735 service returned an empty draft.")
+    checks = _draft_checks(draft, [], req, prompt)
+    incomplete = choice.get("finish_reason") == "length"
+    return GenerateResponse(
+        draft=None if incomplete else draft, sources=[], model="Llama 3.1 8B + DPO step 735 (CPU)",
+        latency_ms=round((time.perf_counter() - started) * 1000), request_id=uuid.uuid4().hex,
+        method="dpo_step735", metrics=_draft_metrics(draft, []), checks=checks,
+        status="draft_withheld" if incomplete else "complete",
+        finish_reason=str(choice.get("finish_reason") or "unknown"),
+    )
+
+
+# ---- Ask a persona: source-grounded answers (Elon Musk) ----
+
+
+class AskRequest(BaseModel):
+    persona: Literal["elon_musk"] = "elon_musk"
+    question: str = Field(min_length=1, max_length=1000)
+    k: int = Field(default=4, ge=1, le=8)
+    # "interview": he answers in first person, in his voice (an AI simulation, labelled as such in the UI).
+    # "report": Pukhraj's original cited third-person summary (elon_chat.build_prompt).
+    style: Literal["interview", "report"] = "interview"
+    # How he answers (interview style): "sft" = our trained Musk model, "base" = the same Llama 3.1 8B with no training,
+    # "rag" = a base model answering from retrieved passages. None = "sft" when it is connected, otherwise "rag".
+    method: Literal["sft", "base", "rag"] | None = None
+
+
+class AskSource(BaseModel):
+    id: str
+    text: str
+    score: float | None
+    source_type: str
+    title: str
+    url: str
+
+
+class AskResponse(BaseModel):
+    answer: str
+    sources: list[AskSource]
+    model: str
+    latency_ms: int
+    style: str
+    # "retrieval_prompt": a base model answers from the passages in its prompt.
+    # "trained_model": the Musk SFT model answers; the passages are shown as related real quotes, not given to it.
+    # "base_model": Llama 3.1 8B with no training, asked the same question; the passages are shown for comparison.
+    # "declined": a political question; nothing was generated.
+    answer_source: Literal["retrieval_prompt", "trained_model", "base_model", "declined"] = "retrieval_prompt"
+    method: str = "rag"
+
+
+def interview_prompt(question: str, contexts: list[dict[str, Any]]) -> str:
+    """First-person interview answer in Elon Musk's voice, limited to what the retrieved passages support."""
+    tweets, talks = [], []
+    for item in contexts:
+        meta = item.get("metadata") or {}
+        text = " ".join(html.unescape(str(item.get("text") or "")).split())     # tweets keep codes like &amp;
+        if not text:
+            continue
+        if str(meta.get("source_type") or "").lower() == "tweet":
+            tweets.append(f"- {text}")
+        else:
+            talks.append(f"- ({meta.get('source_name', 'interview')}) {text}")
+    tweet_block = "\n".join(tweets) or "- (none retrieved)"
+    talk_block = "\n".join(talks) or "- (none retrieved)"
+    return f"""This is a mock interview for a university class demo. You play Elon Musk and answer the interviewer's question in the first person, the way he talks: casual, direct, confident, short sentences, plain words, engineering and first-principles framing, a bit of dry humor. Talk like a person in a conversation, not like an assistant. No headings, no bullet lists, no citations, no "As Elon Musk" or "Great question".
+
+What you say must come only from the material below. His tweets are his own words. The podcast excerpts also contain the host's questions and other guests, so use only what Elon himself said there. Do not invent numbers, dates, events or quotes that are not in the material. If the material does not cover the question, say briefly, in character, that you have not really talked about that, and stop.
+
+Every sentence must be something his tweets or his own words below actually say or directly imply. No personal stories, family memories, places or feelings that the material does not mention. Keep it short: 2 to 5 sentences.
+
+His tweets:
+{tweet_block}
+
+Podcast excerpts:
+{talk_block}
+
+Interviewer: {question}
+Elon:"""
+
+
+def _interview_generate(prompt: str, ollama_base: str) -> str:
+    response = requests.post(
+        f"{ollama_base.rstrip('/')}/api/generate",
+        json={"model": ELON_GEN_MODEL, "prompt": prompt, "stream": False, "options": ELON_INTERVIEW_OPTIONS},
+        timeout=LIGHTRAG_TIMEOUT,
+    )
+    response.raise_for_status()
+    answer = str(response.json().get("response") or "").strip()
+    if not answer:
+        raise RuntimeError("Ollama returned an empty response.")
+    return answer
+
+
+def _elon_pipeline() -> tuple[Any, Any]:
+    """Import Pukhraj's retrieval and answer modules unchanged. 503 when that branch's files are not present."""
+    import importlib
+    import sys
+
+    if not (ELON_JOBS_DIR / "elon_rag.py").exists() or not (ELON_JOBS_DIR / "elon_chat.py").exists():
+        raise HTTPException(503, f"Elon Musk pipeline not found in {ELON_JOBS_DIR} (feature/elon-musk-etl).")
+    if str(ELON_JOBS_DIR) not in sys.path:
+        sys.path.insert(0, str(ELON_JOBS_DIR))
+    try:
+        elon_rag = importlib.import_module("elon_rag")
+        elon_chat = importlib.import_module("elon_chat")
+    except Exception as error:  # e.g. a SyntaxError on Python 3.11 in an unfixed elon_chat.py
+        raise HTTPException(503, f"Elon Musk pipeline could not be loaded: {error}") from error
+    global _ELON_CHROMA_READY
+    if _ELON_CHROMA_READY is None:
+        source = Path(ELON_CHROMA_PATH) if ELON_CHROMA_PATH else Path(elon_rag.CHROMA_PATH)
+        if not (source / "chroma.sqlite3").exists():
+            raise HTTPException(503, f"Elon Musk index not found at {source}. Build it with persona_pipeline/jobs/build_elon_rag.py.")
+        if ELON_CHROMA_COPY:
+            import shutil
+            import tempfile
+            copy = Path(tempfile.mkdtemp(prefix="elon_chroma_")) / "chroma_elon"
+            shutil.copytree(source, copy)
+            source = copy
+        _ELON_CHROMA_READY = source
+    elon_rag.CHROMA_PATH = _ELON_CHROMA_READY
+    return elon_rag, elon_chat
+
+
+def _ask_source(item: dict[str, Any], index: int) -> AskSource:
+    meta = item.get("metadata") or {}
+    raw_type = str(meta.get("source_type") or "unknown").lower()
+    distance = item.get("distance")
+    return AskSource(
+        id=str(item.get("id") or f"src-{index}"),
+        text=html.unescape(str(item.get("text") or "")),
+        # The elon_persona collection uses cosine distance, so 1 - distance is the cosine similarity (higher = closer).
+        score=round(1.0 - float(distance), 4) if isinstance(distance, (int, float)) else None,
+        source_type="x" if raw_type == "tweet" else raw_type,
+        title=str(meta.get("source_name") or ""),
+        url=str(meta.get("url") or ""),
+    )
+
+
+@app.post("/ask", response_model=AskResponse)
+def ask(req: AskRequest) -> AskResponse:
+    if ELON_POLITICS_FILTER and POLITICS_RE.search(req.question):
+        return AskResponse(answer=POLITICS_REPLY, sources=[], model="politics filter (no model called)",
+                           latency_ms=0, style=req.style, answer_source="declined")
+    elon_rag, elon_chat = _elon_pipeline()
+    ollama_base = _settings()[0]
+    started = time.perf_counter()
+    try:
+        contexts = elon_rag.retrieve(req.question, req.k)
+    except Exception as error:
+        raise HTTPException(503, f"Elon Musk index unavailable: {error}") from error
+    if not contexts:
+        raise HTTPException(503, "The Elon Musk index returned no passages. Build it with build_elon_rag.py first.")
+    method = _elon_method(req)
+    sources = [_ask_source(item, i) for i, item in enumerate(contexts, start=1)]
+    if method in ("sft", "base"):
+        answer, model_label = _elon_direct_answer(method, req.question, ollama_base)
+        return AskResponse(
+            answer=answer,
+            sources=sources,
+            model=model_label,
+            latency_ms=round((time.perf_counter() - started) * 1000),
+            style=req.style,
+            answer_source="trained_model" if method == "sft" else "base_model",
+            method=method,
+        )
+    if req.style == "interview":
+        prompt = interview_prompt(req.question, contexts)
+    else:
+        prompt = elon_chat.build_prompt(req.question, contexts)
+    try:
+        if req.style == "interview":
+            answer = _interview_generate(prompt, ollama_base)
+        else:
+            answer = elon_chat.generate(prompt, ollama_base, ELON_GEN_MODEL)
+    except requests.RequestException as error:
+        raise HTTPException(502, f"Answer model unavailable ({ELON_GEN_MODEL} at {ollama_base}): {error}") from error
+    except RuntimeError as error:
+        raise HTTPException(502, str(error)) from error
+    return AskResponse(
+        answer=answer,
+        sources=sources,
+        model=ELON_GEN_MODEL,
+        latency_ms=round((time.perf_counter() - started) * 1000),
+        style=req.style,
+        method="rag",
+    )
+
+
+def _elon_options() -> dict[str, bool]:
+    """Which ways of answering are connected. RAG is always offered (it reports its own errors)."""
+    return {"sft": bool(MODEL_SERVER_URL or ELON_SFT_BASE or ELON_SFT_MODEL), "base": bool(MODEL_SERVER_URL or ELON_BASE_MODEL), "rag": True}
+
+
+def _elon_method(req: AskRequest) -> str:
+    if req.style == "report":
+        return "rag"                                   # the cited report is a retrieval answer by design
+    options = _elon_options()
+    method = req.method or ("sft" if options["sft"] else "rag")
+    if not options[method]:
+        need = "MODEL_SERVER_URL, ELON_SFT_BASE, or ELON_SFT_MODEL" if method == "sft" else "MODEL_SERVER_URL or ELON_BASE_MODEL"
+        raise HTTPException(503, f"'{method}' is not connected: set {need} for the backend.")
+    return method
+
+
+def _elon_direct_answer(method: str, question: str, ollama_base: str) -> tuple[str, str]:
+    """The trained Musk model ("sft") or the untrained base ("base"), both with the exact training instruction."""
+    if MODEL_SERVER_URL:
+        data = _model_server_post("/elon", {"question": question, "kind": "interview", "model": method})
+        answer = str(data.get("answer") or "").strip()
+        label = str(data.get("model") or ("Llama 3.1 8B + Musk SFT" if method == "sft" else "Llama 3.1 8B base"))
+    elif method == "sft" and ELON_SFT_BASE:
+        try:
+            response = requests.post(
+                f"{ELON_SFT_BASE}/v1/chat/completions",
+                json={
+                    "model": "shared-llama31-adapters",
+                    "messages": [{"role": "user", "content": ELON_SFT_INSTRUCTION.format(question=question.strip())}],
+                    "max_tokens": 300, "temperature": 0.7, "top_p": 0.9,
+                    "repeat_penalty": 1.0, "seed": 42, "stream": False,
+                    "lora": [{"id": 1, "scale": 1.0}], "cache_prompt": False,
+                },
+                timeout=MODEL_SERVER_TIMEOUT,
+            )
+            response.raise_for_status()
+            choice = response.json()["choices"][0]
+            if choice.get("finish_reason") == "length":
+                raise HTTPException(502, "The Elon SFT answer reached its output limit; no incomplete answer was shown.")
+            answer = str(choice["message"]["content"] or "").strip()
+        except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as error:
+            raise HTTPException(502, "The private Elon SFT adapter service is unavailable.") from error
+        label = "Llama 3.1 8B + Elon SFT adapter (CPU)"
+    else:
+        name = ELON_SFT_MODEL if method == "sft" else ELON_BASE_MODEL
+        body: dict[str, Any] = {"model": name, "prompt": ELON_SFT_INSTRUCTION.format(question=question.strip()),
+                                "stream": False, "keep_alive": "30m"}
+        if method == "base":                           # elon-sft carries these in its Modelfile; the base gets them here
+            body["options"] = {"temperature": 0.7, "top_p": 0.9, "repeat_penalty": 1.0, "num_predict": 300}
+        try:
+            response = requests.post(f"{ollama_base.rstrip('/')}/api/generate", json=body, timeout=MODEL_SERVER_TIMEOUT)
+            response.raise_for_status()
+        except requests.RequestException as error:
+            raise HTTPException(502, f"Model unavailable ({name} at {ollama_base}): {error}") from error
+        answer = str(response.json().get("response") or "").strip()
+        label = f"{name} (Llama 3.1 8B + Musk SFT adapter, Ollama)" if method == "sft" else f"{name} (base, no training, Ollama)"
+    if not answer:
+        raise HTTPException(502, f"The {method} model returned an empty answer.")
+    return answer, label
+
+
+@app.get("/ask/options")
+def ask_options() -> dict[str, Any]:
+    """For the Elon page picker: which methods are connected and which one is used by default."""
+    options = _elon_options()
+    return {**options, "default": "sft" if options["sft"] else "rag"}

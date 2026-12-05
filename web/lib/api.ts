@@ -6,11 +6,15 @@ import {
   MOCK_PERSONA,
   MOCK_STATS,
   mockGrammarCheck,
+  mockAsk,
   mockGenerate,
   mockSearch,
 } from "./mock";
 import type {
   EvaluationData,
+  AskRequest,
+  AskResult,
+  ElonOptions,
   DraftMetrics,
   DraftChecks,
   FormatId,
@@ -20,6 +24,7 @@ import type {
   GrammarCheckResult,
   ModelInfo,
   ModelFStatus,
+  OptionalModelStatus,
   OntologyStatus,
   PersonaProfile,
   ServiceStatus,
@@ -177,6 +182,43 @@ export async function getOntologyStatus(): Promise<OntologyStatus> {
   }
 }
 
+/** An unavailable optional adapter must never disable the other methods. */
+export async function getOptionalModelStatus(kind: "model-server" | "dpo-step735"): Promise<OptionalModelStatus> {
+  if (IS_MOCK) return { configured: false, available: false, detail: "Not available in mock mode." };
+  try {
+    return await request<OptionalModelStatus>(`/${kind}/status`);
+  } catch (error) {
+    return { configured: false, available: false, detail: error instanceof ApiError ? error.message : "Status unavailable." };
+  }
+}
+
+export async function getElonOptions(): Promise<ElonOptions> {
+  const fallback: ElonOptions = { sft: false, base: false, rag: true, default: "rag" };
+  if (IS_MOCK) return fallback;
+  try { return await request<ElonOptions>("/ask/options"); } catch { return fallback; }
+}
+
+export async function askPersona(req: AskRequest): Promise<AskResult> {
+  if (IS_MOCK) { await wait(600); return mockAsk(req); }
+  const started = performance.now();
+  const raw = await request<{
+    answer?: string; sources?: RawSource[]; model?: string; latency_ms?: number;
+    style?: string; answer_source?: string; method?: string;
+  }>("/ask", { method: "POST", body: JSON.stringify(req) });
+  if (!raw.answer?.trim()) throw new ApiError("The interview model returned an empty answer.", 502);
+  return {
+    answer: raw.answer,
+    sources: (raw.sources ?? []).map(mapSource),
+    model: raw.model ?? "unknown",
+    latencyMs: raw.latency_ms ?? Math.round(performance.now() - started),
+    style: raw.style === "report" ? "report" : "interview",
+    answerSource: raw.answer_source === "trained_model" || raw.answer_source === "base_model" || raw.answer_source === "declined"
+      ? raw.answer_source : "retrieval_prompt",
+    method: raw.method === "sft" || raw.method === "base" ? raw.method : "rag",
+    mock: false,
+  };
+}
+
 // ---- Generate (exists: POST /generate -> { draft }; target adds sources, model, latency) ----
 interface RawSource {
   id?: string;
@@ -191,6 +233,7 @@ interface RawSource {
   support_type?: "passage" | "document";
   retrieval_rank?: number;
   validation_origin?: "human" | "automated";
+  source_author_status?: "human_admitted" | "dataset_attributed_unverified";
   calibration_id?: string;
 }
 
@@ -202,7 +245,7 @@ interface RawGenerate {
   latency_ms?: number;
   request_id?: string;
   method?: GenerationMethod;
-  status?: "complete" | "insufficient_evidence";
+  status?: "complete" | "insufficient_evidence" | "draft_withheld";
   evidence_pack?: GenerateResult["evidencePack"];
   finish_reason?: string | null;
   metrics?: {
@@ -223,7 +266,7 @@ interface RawGenerate {
   };
 }
 
-const SOURCE_TYPES: SourceType[] = ["blog", "linkedin", "x", "youtube"];
+const SOURCE_TYPES: SourceType[] = ["blog", "linkedin", "x", "youtube", "interview"];
 
 function mapSource(s: RawSource, i: number): Source {
   const t = (s.source_type ?? "unknown").toLowerCase();
@@ -240,6 +283,7 @@ function mapSource(s: RawSource, i: number): Source {
     supportType: s.support_type,
     retrievalRank: s.retrieval_rank,
     validationOrigin: s.validation_origin,
+    sourceAuthorStatus: s.source_author_status,
     calibrationId: s.calibration_id,
   };
 }

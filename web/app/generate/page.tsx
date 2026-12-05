@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ApiError, checkGrammar, generate, getModelFStatus, getOntologyStatus, getPersona } from "@/lib/api";
+import { ApiError, checkGrammar, generate, getModelFStatus, getOntologyStatus, getOptionalModelStatus, getPersona } from "@/lib/api";
 import { type ComparisonEntry, LiveComparison } from "@/components/LiveComparison";
 import { addHistory } from "@/lib/history";
+import { usePersonaId } from "@/lib/prefs";
+import AskPanel from "@/components/AskPanel";
 import {
   FORMATS,
   type FormatId,
@@ -13,6 +15,7 @@ import {
   type GrammarCheckResult,
   type ModelFStatus,
   type OntologyStatus,
+  type OptionalModelStatus,
   type PersonaProfile,
 } from "@/lib/types";
 import {
@@ -59,9 +62,21 @@ const METHODS: Array<{
   },
   {
     id: "ontology_rag",
-    label: "Experimental Ontology RAG",
+    label: "Ontology RAG",
     model: "Relabel GGUF + evidence-screened claims",
     detail: "Uses human-approved and separately labeled automatically checked claims from Chroma v2. Automatic checks do not prove semantic truth; unsupported topics still refuse.",
+  },
+  {
+    id: "pass2",
+    label: "DPO pass 2",
+    model: "Llama 3.1 8B + pass-2 adapter",
+    detail: "Teammate handoff: DPO pass 2 for blogs. Requires its separate model server; no retrieval sources.",
+  },
+  {
+    id: "dpo_step735",
+    label: "DPO step 735",
+    model: "Llama 3.1 8B + step-735 adapter (CPU)",
+    detail: "Teammate handoff: step 735 for X and LinkedIn. CPU inference is slower than GPU and does not retrieve sources.",
   },
 ];
 
@@ -120,7 +135,7 @@ function slug(text: string): string {
   );
 }
 
-export default function GeneratorPage() {
+function WriteStudio() {
   const [format, setFormat] = useState<FormatId>("linkedin_post");
   const [topic, setTopic] = useState("");
   const [audience, setAudience] = useState("");
@@ -138,6 +153,8 @@ export default function GeneratorPage() {
   const [personaError, setPersonaError] = useState<string | null>(null);
   const [modelFStatus, setModelFStatus] = useState<ModelFStatus | null>(null);
   const [ontologyStatus, setOntologyStatus] = useState<OntologyStatus | null>(null);
+  const [pass2Status, setPass2Status] = useState<OptionalModelStatus | null>(null);
+  const [step735Status, setStep735Status] = useState<OptionalModelStatus | null>(null);
   const [grammarResult, setGrammarResult] = useState<GrammarCheckResult | null>(null);
   const [grammarError, setGrammarError] = useState<string | null>(null);
   const [grammarBusy, setGrammarBusy] = useState(false);
@@ -176,10 +193,22 @@ export default function GeneratorPage() {
     };
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    getOptionalModelStatus("model-server").then((status) => { if (active) setPass2Status(status); });
+    getOptionalModelStatus("dpo-step735").then((status) => { if (active) setStep735Status(status); });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if ((method === "dpo_step735" && format !== "linkedin_post" && format !== "x_thread")
+      || (method === "pass2" && format === "youtube_script")) setMethod("qlora");
+  }, [method, format]);
+
   const missing = useMemo(() => {
     const out: string[] = [];
     if (!topic.trim()) out.push("topic");
-    if (compareMode || (method !== "qlora" && method !== "model_f" && method !== "ontology_rag")) {
+    if (compareMode || !["qlora", "model_f", "ontology_rag", "pass2", "dpo_step735"].includes(method)) {
       if (!audience.trim()) out.push("audience");
       if (!goal.trim()) out.push("goal");
     }
@@ -190,7 +219,7 @@ export default function GeneratorPage() {
     // QLoRA remains training-aligned. The shared brief is the topic; the
     // baseline and RAG paths additionally receive audience/goal/CTA because
     // those are part of their deployed prompt contracts.
-    return targetMethod === "qlora" || targetMethod === "model_f" || targetMethod === "ontology_rag"
+    return ["qlora", "model_f", "ontology_rag", "pass2", "dpo_step735"].includes(targetMethod)
       ? {
           format,
           topic: qloraTopicOnly(topic).trim(),
@@ -318,7 +347,9 @@ export default function GeneratorPage() {
 
   const visibleMethods = METHODS.filter(
     (item) => (item.id !== "model_f" || modelFStatus?.available)
-      && (item.id !== "ontology_rag" || ontologyStatus?.available),
+      && (item.id !== "ontology_rag" || ontologyStatus?.available)
+      && (item.id !== "pass2" || (pass2Status?.available && format !== "youtube_script"))
+      && (item.id !== "dpo_step735" || (step735Status?.available && ["linkedin_post", "x_thread"].includes(format))),
   );
   const activeMethod = visibleMethods.find((item) => item.id === method) ?? METHODS[0];
   const displayedSourceResult = compareMode ? comparison.find((entry) => entry.method === "personarag")?.result : result;
@@ -427,6 +458,9 @@ export default function GeneratorPage() {
                 Ontology RAG is staged but unavailable: {ontologyStatus.detail}
               </p>
             ) : null}
+            {step735Status && !step735Status.available ? (
+              <p className="text-xs leading-relaxed text-mute">DPO step 735 is unavailable: {step735Status.detail}</p>
+            ) : null}
             {(method === "personarag" || compareMode) ? (
               <Field label={`Retrieved chunks: ${k}`}>
                 <input
@@ -449,7 +483,7 @@ export default function GeneratorPage() {
               <input
                 className={inputClass}
                 value={topic}
-                onChange={(e) => setTopic(method === "qlora" && !compareMode ? qloraTopicOnly(e.target.value) : e.target.value)}
+                onChange={(e) => setTopic(["qlora", "pass2", "dpo_step735"].includes(method) && !compareMode ? qloraTopicOnly(e.target.value) : e.target.value)}
                 placeholder="e.g. Hiring your first salesperson"
               />
             </Field>
@@ -465,7 +499,7 @@ export default function GeneratorPage() {
                 </p>
               </div>
             ) : null}
-            {(method !== "qlora" && method !== "model_f" && method !== "ontology_rag") || compareMode ? (
+            {!["qlora", "model_f", "ontology_rag", "pass2", "dpo_step735"].includes(method) || compareMode ? (
               <>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Audience">
@@ -544,7 +578,13 @@ export default function GeneratorPage() {
                 ) : null}
                 {result.status === "insufficient_evidence" ? (
                   <Notice tone="warn" title="Insufficient ontology evidence">
-                    Ontology RAG found too few eligible, passage-supported claims for this topic and format. No draft was generated, and it did not fall back to another method or call the writer.
+                    Ontology RAG found no eligible, passage-supported claim for this topic. No draft was generated, and it did not fall back to another method or call the writer.
+                  </Notice>
+                ) : result.status === "draft_withheld" ? (
+                  <Notice tone="warn" title="Draft withheld">
+                    {result.method === "ontology_rag"
+                      ? "Relabel produced a draft, but the automatic evidence or format screen could not clear it. The raw output remains in the private audit."
+                      : "The model reached its output limit before finishing. Try a shorter topic or another method."}
                   </Notice>
                 ) : (
                   <>
@@ -560,7 +600,7 @@ export default function GeneratorPage() {
                       {result.content}
                     </div>
                     <p className="mt-3 text-xs text-mute">
-                      {result.metrics.wordCount} words - {result.method === "personarag" ? "PersonaRAG" : result.method === "qlora" ? "direct QLoRA" : result.method === "model_f" ? "LightRAG + Relabel" : result.method === "ontology_rag" ? "Ontology RAG pilot" : "Base Llama"} - {result.model}
+                      {result.metrics.wordCount} words - {METHODS.find((item) => item.id === result.method)?.label ?? result.method} - {result.model}
                       {result.latencyMs !== null ? ` - ${(result.latencyMs / 1000).toFixed(1)} s` : ""}
                     </p>
                   </>
@@ -582,10 +622,14 @@ export default function GeneratorPage() {
                     <summary className="cursor-pointer font-medium text-text">Ontology evidence trail</summary>
                     <p className="mt-2">Release: {result.evidencePack.release_id ?? "unknown"}</p>
                     <p>Collection: {result.evidencePack.collection} · {result.evidencePack.documents?.toLocaleString()} indexed documents</p>
-                    <p>{result.evidencePack.claims?.length ?? 0} eligible claim(s) selected. Human-approved and automatically checked claims are distinct.</p>
+                    <p>{result.evidencePack.claims?.length ?? 0} eligible, topic-checked claim(s) selected. Human-approved and automatically checked claims are distinct; automatic checks do not guarantee factual correctness.</p>
                     {result.evidencePack.claims?.map((claim) => (
                       <div key={claim.assertion_id} className="mt-2 rounded-lg border border-line p-2">
                         <p className="font-medium text-text">{claim.validation_origin === "automated" ? (claim.validation_scope === "automatic_contract_checks_not_human_approved" ? "Automatically checked (not human-approved)" : "Development-screened (not independently validated)") : "Human-approved"}</p>
+                        {claim.structured_claim?.predicate ? <p className="mt-1">Relationship: {claim.structured_claim.subject ?? "subject"} → {claim.structured_claim.predicate.replaceAll("_", " ")} → {claim.structured_claim.object ?? "object"}</p> : null}
+                        {claim.structured_claim?.conditions?.length ? <p className="mt-1">Conditions: {claim.structured_claim.conditions.join("; ")}</p> : null}
+                        {claim.structured_claim?.time ? <p className="mt-1">Time: {claim.structured_claim.time}</p> : null}
+                        {claim.source_author_status === "dataset_attributed_unverified" ? <p className="mt-1">Source authorship: dataset-attributed; independent byline unverified.</p> : null}
                         <p className="mt-1">{claim.claim}</p>
                         <p className="mt-1 italic">Evidence: “{claim.support_quote}”</p>
                         {claim.source_url ? <a href={claim.source_url} target="_blank" rel="noreferrer" className="text-accent underline">Open source</a> : null}
@@ -699,7 +743,8 @@ export default function GeneratorPage() {
                     {s.title ? <span className="truncate text-xs text-mute">{s.title}</span> : null}
                   </div>
                   <p className={`${s.assertionId ? "whitespace-pre-wrap" : "line-clamp-4"} text-xs leading-relaxed text-mute`}>{s.text}</p>
-                  {s.claim ? <p className="mt-2 text-xs leading-relaxed text-text">{s.validationOrigin === "automated" ? "Automatically validated claim" : "Human-reviewed claim"}: {s.claim}</p> : null}
+                  {s.claim ? <p className="mt-2 text-xs leading-relaxed text-text">{s.validationOrigin === "automated" ? "Automatically checked claim (not human-approved)" : "Human-reviewed claim"}: {s.claim}</p> : null}
+                  {s.sourceAuthorStatus === "dataset_attributed_unverified" ? <p className="mt-1 text-xs text-mute">Dataset-attributed source; independent byline unverified.</p> : null}
                   {s.assertionId ? (
                     <div className="mt-2 space-y-1 text-xs text-mute">
                       <p>Passage-supported · retrieval rank {s.retrievalRank}</p>
@@ -741,4 +786,9 @@ export default function GeneratorPage() {
       </div>
     </>
   );
+}
+
+export default function GeneratorPage() {
+  const [persona] = usePersonaId();
+  return persona === "musk" ? <AskPanel /> : <WriteStudio />;
 }

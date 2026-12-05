@@ -16,6 +16,8 @@ const METHOD_LABEL: Record<GenerationMethod, string> = {
   qlora: "direct QLoRA",
   model_f: "LightRAG + Relabel",
   ontology_rag: "Experimental Ontology RAG",
+  pass2: "DPO pass 2",
+  dpo_step735: "DPO step 735",
 };
 
 function metric(value: string | number, label: string) {

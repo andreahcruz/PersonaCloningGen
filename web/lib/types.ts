@@ -18,8 +18,15 @@ export const FORMATS: FormatOption[] = [
   { id: "youtube_script", label: "YouTube script", blurb: "Spoken, with hooks" },
 ];
 
-export type SourceType = "blog" | "linkedin" | "x" | "youtube" | "unknown";
-export type GenerationMethod = "baseline" | "personarag" | "qlora" | "model_f" | "ontology_rag";
+export type SourceType = "blog" | "linkedin" | "x" | "youtube" | "interview" | "unknown";
+export type GenerationMethod = "baseline" | "personarag" | "qlora" | "model_f" | "ontology_rag" | "pass2" | "dpo_step735";
+
+export interface OptionalModelStatus {
+  configured: boolean;
+  available: boolean;
+  detail: string;
+  adapters?: string[];
+}
 
 /** Readiness of the optional LightRAG + Relabel deployment path. */
 export interface ModelFStatus {
@@ -63,6 +70,7 @@ export interface Source {
   supportType?: "passage" | "document";
   retrievalRank?: number;
   validationOrigin?: "human" | "automated";
+  sourceAuthorStatus?: "human_admitted" | "dataset_attributed_unverified";
   calibrationId?: string;
 }
 
@@ -119,17 +127,19 @@ export interface GenerateResult {
   method: GenerationMethod;
   metrics: DraftMetrics;
   checks: DraftChecks;
-  status: "complete" | "insufficient_evidence";
+  status: "complete" | "insufficient_evidence" | "draft_withheld";
   finishReason?: string | null;
   evidencePack?: {
     status: "complete" | "insufficient_evidence";
     collection?: string;
     documents?: number;
     retrieval_latency_ms?: number;
+    topic_relevance?: Record<string, { verdict: "relevant" | "irrelevant" | "uncertain"; reason: string }> | null;
+    topic_relevance_screen?: { version: string; model: string; prompt_sha256: string };
     exclusions?: Array<{ assertion_id: string; reason: string }>;
     document_expansions?: Array<{ assertion_id: string; source_url?: string; support_quote: string; retrieval_rank: number; support_type: "document"; writer_eligible: false }>;
     release_id?: string;
-    claims?: Array<{ assertion_id: string; claim: string; support_quote: string; support_type: string; source_url?: string; retrieval_rank: number; validation_origin?: "human" | "automated"; validation_scope?: string }>;
+    claims?: Array<{ assertion_id: string; claim: string; support_quote: string; support_type: string; source_url?: string; retrieval_rank: number; validation_origin?: "human" | "automated"; validation_scope?: string; source_author_status?: "human_admitted" | "dataset_attributed_unverified"; structured_claim?: { predicate?: string; subject?: string; object?: string; conditions?: string[]; time?: string | null } }>;
   };
   /** True when the data is sample data, not real model output. */
   mock: boolean;
@@ -211,6 +221,32 @@ export interface GrammarCheckResult {
   issue_count: number;
   issues_per_100_words: number;
   issues: GrammarIssue[];
+}
+
+/** Separate source-grounded interview mode; it does not replace Lemkin generation. */
+export type ElonMethod = "sft" | "base" | "rag";
+export interface AskRequest {
+  persona: "elon_musk";
+  question: string;
+  k: number;
+  style?: "interview" | "report";
+  method?: ElonMethod;
+}
+export interface ElonOptions {
+  sft: boolean;
+  base: boolean;
+  rag: boolean;
+  default: ElonMethod;
+}
+export interface AskResult {
+  answer: string;
+  sources: Source[];
+  model: string;
+  latencyMs: number | null;
+  style: "interview" | "report";
+  answerSource: "trained_model" | "retrieval_prompt" | "base_model" | "declined";
+  method: ElonMethod;
+  mock: boolean;
 }
 
 export interface HistoryItem {

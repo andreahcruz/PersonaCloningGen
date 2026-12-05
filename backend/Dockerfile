@@ -15,8 +15,16 @@ COPY tools/verify_ontology_release.py ./tools/verify_ontology_release.py
 COPY backend/main.py ./main.py
 COPY backend/ontology.py ./backend/ontology.py
 COPY backend/ontology_contract.py ./backend/ontology_contract.py
+COPY backend/ontology_relevance.py ./backend/ontology_relevance.py
+COPY backend/ontology_screen.py ./backend/ontology_screen.py
 COPY research/ontology_validation.py ./research/ontology_validation.py
+COPY research/ontology_validation_v9.py ./research/ontology_validation_v9.py
+COPY research/ontology_validation_v11.py ./research/ontology_validation_v11.py
+COPY research/ontology_advice_anchor.py ./research/ontology_advice_anchor.py
 COPY research/ontology_publication.py ./research/ontology_publication.py
+COPY persona_pipeline/jobs/elon_rag.py ./persona_pipeline/jobs/elon_rag.py
+COPY persona_pipeline/jobs/elon_chat.py ./persona_pipeline/jobs/elon_chat.py
+COPY persona_pipeline/data/chroma_elon/ ./persona_pipeline/data/chroma_elon/
 
 ENV CHROMA_USE_HTTP=true
 ENV CHROMA_HOST=chroma
